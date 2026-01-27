@@ -1,0 +1,45 @@
+﻿name: CI Full
+
+on:
+  workflow_dispatch:
+
+jobs:
+  full-test:
+    runs-on: ubuntu-latest
+    env:
+      RALPHY_ENABLED: '0'
+      SPELLING_DATA_DIR: ${{ runner.temp }}/spelling_data
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.14'
+
+      - name: Install base + optional requirements
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-base.txt
+          pip install -r requirements-optional.txt || true
+
+      - name: Install dev tools (lint/typecheck)
+        run: |
+          pip install flake8 mypy
+
+      - name: Run linters
+        run: |
+          flake8 src tests
+          mypy src --ignore-missing-imports
+
+      - name: Prepare sample data
+        run: python -u src/spelling_checker/sample_data.py
+
+      - name: Build improved dictionaries
+        run: python -u src/spelling_checker/improve_dictionary.py
+
+      - name: Run tests
+        run: |
+          python -m pip install pytest
+          pytest -q
