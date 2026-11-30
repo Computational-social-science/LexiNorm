@@ -1,68 +1,55 @@
-﻿import argparse
-import logging
+"""Command-line entry point for spelling correction."""
+
+import argparse
 import sys
 from pathlib import Path
+from typing import Optional, Sequence
 
-# Ensure project root is on sys.path so 'src' package imports work
-# when executing as a script. project root is two levels up from this file.
-ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+# Preserve direct invocation from an uninstalled source checkout.
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    __package__ = "spelling_checker"
 
-try:
-    from src.spelling_checker.checker import check_spelling
-    from src.spelling_checker.config import get_data_dir
-    from src.spelling_checker.intelligent_checker import IntelligentChecker
-except Exception as e:
-    print(f"Fatal import error: {e}")
-    raise
+from . import DictionaryError, IntelligentChecker, SpellingChecker
 
-logging.basicConfig(
-    level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s"
-)
+DEMO = ("Goverment", "offical", "thw", "United Stats", "High Scool", "using iPhone")
 
 
-def main():
-    parser = argparse.ArgumentParser(description="Spelling Checker CLI")
-    parser.add_argument("--mode", choices=["basic", "intelligent"], default="basic")
-    args = parser.parse_args()
-
-    data_dir = get_data_dir()
-    print(f"Data directory: {data_dir}")
-    # Generate sample data if none exists (safe noop if files already exist)
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    parser = argparse.ArgumentParser(description="Correct English spelling.")
+    parser.add_argument("--mode", choices=("basic", "intelligent"), default="basic")
+    parser.add_argument(
+        "--data-dir", type=Path, help="directory containing custom dictionaries"
+    )
+    parser.add_argument("text", nargs="*", help="text to correct")
+    args = parser.parse_args(argv)
     try:
-        from src.spelling_checker.sample_data import generate_all
-
-        print("Ensuring sample data exists...")
-        generate_all()
-    except Exception:
-        pass
-    # Try invoking Ralphy (optional automation agent) to run project-level checks
-    try:
-        from tools.ralphy_adapter import is_enabled, run_task
-
-        if is_enabled():
-            print("Invoking Ralphy to run automated checks...")
-            res = run_task("run_checks")
-            print("Ralphy result:", res)
-    except Exception:
-        # Ralphy is optional; ignore failures
-        pass
-
-    if args.mode == "basic":
-        check_spelling()
-    else:
-        checker = IntelligentChecker()
-        # Interactive demo
-        while True:
-            try:
-                text = input("\nEnter text (or blank to quit): ").strip()
-            except EOFError:
-                break
-            if not text:
-                break
-            checker.correct_text(text)
+        checker: SpellingChecker
+        if args.mode == "intelligent":
+            intelligent = IntelligentChecker(args.data_dir)
+            for name, status in intelligent.feature_status.items():
+                print(f"{name}: {status}", file=sys.stderr)
+            checker = intelligent
+        else:
+            checker = SpellingChecker(args.data_dir)
+        if args.text:
+            print(checker.correct_text(" ".join(args.text)))
+        elif args.mode == "basic":
+            for text in DEMO:
+                print(f"{text} -> {checker.correct_text(text)}")
+        else:
+            while True:
+                try:
+                    text = input("Enter text (or blank to quit): ")
+                except EOFError:
+                    break
+                if not text.strip():
+                    break
+                print(checker.correct_text(text))
+    except DictionaryError as error:
+        parser.exit(2, f"spelling-checker: {error}\n")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

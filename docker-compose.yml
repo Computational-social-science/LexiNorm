@@ -1,13 +1,8 @@
-﻿version: '3.8'
-
 services:
-  app:
+  spelling-checker:
     build: .
-    volumes:
-      - ./:/workspace:cached
-    working_dir: /workspace
-    command: bash -lc "python -u src/spelling_checker/main.py --mode basic"
     environment:
-      - SPELLING_DATA_DIR=/workspace/src/data
-      - RALPHY_ENABLED=0
-    ports: []
+      SPELLING_DATA_DIR: /data
+    volumes:
+      - ./data:/data:ro
+    command: ["--help"]

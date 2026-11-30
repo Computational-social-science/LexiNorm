@@ -1,74 +1,57 @@
-﻿Spelling Checker
-================
+# Spelling Checker
 
-This project implements a hybrid spelling correction system built around SymSpell, with optional modules for NER protection (spaCy), phonetic candidate generation (Metaphone), and contextual reranking (DistilBERT).
+Local English spelling correction built around SymSpell. The core install is small. Phonetic matching, spaCy named entity recognition and transformer reranking are optional.
 
-Quickstart
-----------
+## Install and run
 
-1. Install dependencies:
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-2. Download spaCy model (for intelligent mode):
-
-   ```bash
-   python -m spacy download en_core_web_sm
-   ```
-
-Development tools
------------------
-
-**Python Version Requirements:**
-- Basic mode: Python 3.10+
-- Intelligent mode (spaCy/transformers): Python 3.10-3.12 (spaCy not yet compatible with 3.14)
-- Recommended: Use Docker or devcontainer for full functionality
-
-Install development tools (formatter, linters, type checker):
+Python 3.10 or newer is required.
 
 ```bash
-pip install -r requirements-dev.txt
-pre-commit install
+python -m pip install .
+spelling-checker 'Goverment'
+spelling-checker --mode intelligent 'Goverment'
 ```
 
-3. Run basic demo:
+The default run uses SymSpell's bundled English frequency dictionary and the package's small whitelist. It works without downloaded project data. Intelligent mode uses the same correction engine and enables optional features only when their dependencies and local resources are available.
 
-   ```bash
-   python -u src/spelling_checker/main.py --mode basic
-   ```
+To use project dictionaries, set `SPELLING_DATA_DIR` or pass `--data-dir PATH`. A custom data directory must contain `improved_symspell_dict.txt` with `term|count` entries. `improved_bigram_dict.txt` and `whitelist.txt` are optional. The CLI reports a clear error when the required unigram file is absent. Corrections operate within existing word boundaries and preserve whitespace.
 
-4. Run intelligent demo (interactive):
+Optional features can be installed separately.
 
-   ```bash
-   python -u src/spelling_checker/main.py --mode intelligent
-   ```
+```bash
+python -m pip install '.[phonetic]'
+python -m pip install '.[ner]'
+python -m pip install '.[context]'
+```
 
-Configuration
--------------
+Install spaCy model data locally, then set `SPACY_MODEL` to its installed model name or directory. Set `SPELLING_BERT_MODEL` to a local masked-language model directory to enable contextual reranking. Add `oewn_vocab_with_freq.csv` to your custom data directory to let Metaphone supply additional candidates to the reranker.
 
-- Data directory: by default `src/data/`. Override by setting `SPELLING_DATA_DIR` environment variable.
+## Existing scripts
 
-Files expected in data directory (for full functionality):
+The prior source-tree CLI entry point continues to work:
 
-- `improved_symspell_dict.txt` (unigram, `term|count`)
-- `improved_bigram_dict.txt` (bigram, `term|count`)
-- `whitelist.txt`
-- `oewn_vocab_with_freq.csv`
+```bash
+python src/spelling_checker/main.py 'Goverment'
+python src/spelling_checker/main.py --mode intelligent 'Goverment'
+```
 
-Ralphy Integration
-------------------
+The dictionary builders remain available as direct scripts. Point `SPELLING_DATA_DIR` to a directory containing the input files or pass their explicit options:
 
-An optional adapter `tools/ralphy_adapter.py` is provided to integrate an external automation agent named Ralphy. To enable, set environment variable `RALPHY_ENABLED=1` and ensure a `ralphy` CLI is available in PATH or configure `RALPHY_CMD`.
+```bash
+python src/spelling_checker/build_dictionary.py --csv oewn_vocab_with_freq.csv --out my_symspell_dict.txt
+python src/spelling_checker/improve_dictionary.py --csv oewn_vocab_with_freq.csv --existing symspell_freq_dict.txt --out-unigram improved_symspell_dict.txt --out-bigram improved_bigram_dict.txt
+```
 
-Testing & Development
----------------------
+## Development
 
-- `src/spelling_checker/sample_data.py` can generate minimal sample data for quick tests.
-- `build_dictionary.py` and `improve_dictionary.py` support CLI arguments and write to the configured data directory.
+```bash
+python -m pip install -e '.[dev]'
+python -m pytest
+python -m black --check src tests
+python -m isort --check-only src tests
+python -m flake8 src tests
+```
 
-Contributing
-------------
+Run `pre-commit install` from the active development environment to enable the local Git checks.
 
-I can help add unit tests, CI configuration, and further automation for dictionary building. Contact me with tasks to prioritize.
+The Docker image installs only the core package. Mount a custom dictionary directory at `/data` and set `SPELLING_DATA_DIR=/data` to use it.

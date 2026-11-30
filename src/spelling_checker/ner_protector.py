@@ -1,51 +1,36 @@
-﻿import logging
+"""Protect named entities with a locally installed spaCy model."""
+
 import os
-from typing import Any, List, Optional, Tuple
+from typing import Optional
 
 
 class NERProtector:
-    def __init__(self, model_name=None):
-        if model_name is None:
-            model_name = os.environ.get("SPACY_MODEL", "en_core_web_sm")
-        self.enabled = False
-        self.nlp: Optional[Any] = None
-        log = logging.getLogger(__name__)
-
+    def __init__(self, model_name: Optional[str] = None):
+        model_name = model_name or os.environ.get("SPACY_MODEL", "en_core_web_sm")
+        self.nlp = None
         try:
             import spacy
 
-            try:
-                self.nlp = spacy.load(model_name)
-                self.enabled = True
-                log.info("NERProtector: Loaded spaCy model '%s'", model_name)
-            except OSError:
-                log.warning(
-                    "NERProtector: spaCy model '%s' not found. "
-                    "Please run 'python -m spacy download %s'",
-                    model_name,
-                    model_name,
-                )
+            self.nlp = spacy.load(model_name)
+            self.status = f"enabled ({model_name})"
         except ImportError:
-            log.warning(
-                "NERProtector: spaCy not installed. Install with 'pip install spacy'"
-            )
-        except Exception as e:
-            log.exception("NERProtector: Error loading spaCy: %s", e)
+            self.status = "unavailable (spaCy is not installed)"
+        except Exception as error:
+            self.status = f"unavailable ({model_name}: {error})"
 
-    def find_entities(self, text):
-        if not self.enabled:
+    @property
+    def enabled(self) -> bool:
+        return self.nlp is not None
+
+    def find_entities(self, text: str) -> list[tuple[int, int, str, str]]:
+        if self.nlp is None:
             return []
-
-        # self.nlp is typed as Optional[Any] to avoid requiring spaCy at import-time
-        doc = self.nlp(text)  # type: ignore[operator]
-        entities: List[Tuple[int, int, str, str]] = []
-        for ent in doc.ents:
-            entities.append((ent.start_char, ent.end_char, ent.label_, ent.text))
-        return entities
-
-
-if __name__ == "__main__":
-    ner = NERProtector()
-    text = "Biden met with Trump in the United States."
-    print(f"Text: {text}")
-    print(f"Entities: {ner.find_entities(text)}")
+        try:
+            return [
+                (ent.start_char, ent.end_char, ent.label_, ent.text)
+                for ent in self.nlp(text).ents
+            ]
+        except Exception as error:
+            self.nlp = None
+            self.status = f"unavailable (spaCy inference failed: {error})"
+            return []

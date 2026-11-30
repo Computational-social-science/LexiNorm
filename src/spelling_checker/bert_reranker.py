@@ -1,59 +1,72 @@
+"""Rerank candidates using an explicitly selected, local DistilBERT model."""
+
+import os
+from pathlib import Path
+from typing import Optional
+
+
 class BertReranker:
-    def __init__(self, model_name="distilbert-base-uncased"):
+    def __init__(self, model_name: Optional[str] = None):
         self.enabled = False
+        model_name = model_name or os.environ.get("SPELLING_BERT_MODEL")
+        if not model_name:
+            self.status = (
+                "unavailable (set SPELLING_BERT_MODEL to a local model directory)"
+            )
+            return
+        path = Path(model_name).expanduser()
+        if not path.is_dir():
+            self.status = f"unavailable (no local model directory at {path})"
+            return
         try:
             import torch
-            from transformers import DistilBertForMaskedLM, DistilBertTokenizer
+            from transformers import AutoModelForMaskedLM, AutoTokenizer
 
-            print(
-                f"BertReranker: Loading model '{model_name}'... "
-                "(this may take time on first run)"
+            self.tokenizer = AutoTokenizer.from_pretrained(path, local_files_only=True)
+            self.model = AutoModelForMaskedLM.from_pretrained(
+                path, local_files_only=True
             )
-            self.tokenizer = DistilBertTokenizer.from_pretrained(model_name)
-            self.model = DistilBertForMaskedLM.from_pretrained(model_name)
             self.model.eval()
             self.torch = torch
             self.enabled = True
-            print("BertReranker: Model loaded successfully.")
-        except Exception as e:
-            print(f"BertReranker: Error loading model: {e}")
-            print("BertReranker: Running in disabled mode.")
+            self.status = f"enabled ({path})"
+        except Exception as error:
+            self.status = f"unavailable ({path}: {error})"
 
-    def score_sentence(self, sentence):
+    def score_sentence(self, sentence: str) -> float:
         if not self.enabled:
             return 0.0
+        encoded = self.tokenizer(
+            sentence, truncation=True, max_length=512, return_tensors="pt"
+        )
+        with self.torch.inference_mode():
+            output = self.model(**encoded, labels=encoded["input_ids"])
+        return -float(output.loss.item())
 
-        # Tokenize and compute loss as a proxy for sentence quality
-        tok = self.tokenizer.tokenize(sentence)
-        ids = self.tokenizer.convert_tokens_to_ids(tok)
-        tensor_input = self.torch.tensor([ids])
-
-        with self.torch.no_grad():
-            outputs = self.model(tensor_input, labels=tensor_input)
-            loss = outputs[0]
-
-        return -float(loss.item())
-
-    def rank_candidates(self, context_sentence, target_word, candidates):
+    def rank_at(
+        self, text: str, start: int, end: int, candidates: list[str]
+    ) -> list[str]:
         if not self.enabled:
-            # Return candidates unchanged but prefer original order
+            return candidates
+        # Keep the candidate within the model's finite context.
+        before, after = text[max(0, start - 80) : start], text[end : end + 80]
+        try:
+            return sorted(
+                candidates,
+                key=lambda term: self.score_sentence(before + term + after),
+                reverse=True,
+            )
+        except Exception as error:
+            self.enabled = False
+            self.status = f"unavailable (BERT inference failed: {error})"
             return candidates
 
-        scored_candidates = []
-        for cand in candidates:
-            sent = context_sentence.replace("*", cand)
-            score = self.score_sentence(sent)
-            scored_candidates.append((cand, score))
-
-        scored_candidates.sort(key=lambda x: x[1], reverse=True)
-        return [x[0] for x in scored_candidates]
-
-
-if __name__ == "__main__":
-    reranker = BertReranker()
-    if reranker.enabled:
-        context = "The * of liberty."
-        candidates = ["statue", "state", "status"]
-        print(f"Context: {context}")
-        ranked = reranker.rank_candidates(context, "*", candidates)
-        print(f"Ranked: {ranked}")
+    def rank_candidates(self, context_sentence, target_word, candidates):
+        """Retain the original asterisk placeholder calling convention."""
+        target = "*" if "*" in context_sentence else target_word
+        start = context_sentence.find(target)
+        if start == -1 or not target:
+            return candidates
+        return self.rank_at(
+            context_sentence, start, start + len(target), list(candidates)
+        )

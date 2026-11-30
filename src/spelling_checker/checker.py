@@ -1,138 +1,229 @@
-﻿import logging
-import os
+"""Offline English spelling correction with optional custom dictionaries."""
+
+import re
+from collections import deque
+from importlib.resources import files
+from pathlib import Path
+from typing import Callable, Iterable, Optional
 
 from symspellpy import SymSpell, Verbosity
 
-logger = logging.getLogger(__name__)
+from .config import DataDir, selected_data_dir
 
-# Config helper: try package import then relative
-try:
-    from src.spelling_checker.config import get_data_path
-except Exception:
-    from .config import get_data_path
+WORD = re.compile(r"\w+(?:['’]\w+)*")
+ENGLISH_WORD = re.compile(r"[a-zA-Z]+(?:['’][a-zA-Z]+)*")
+VERBATIM = re.compile(r"(?:https?://|www\.)[^\s]+|[\w.+-]+@[\w.-]+\.\w+", re.I)
+NEARBY = re.compile(r"[^\S\r\n]+")
 
-
-def load_whitelist(path):
-    whitelist = set()
-    if os.path.exists(path):
-        with open(path, "r", encoding="utf-8") as f:
-            for line in f:
-                word = line.strip()
-                if word:
-                    whitelist.add(word)
-    return whitelist
+UNIGRAM_FILE = "improved_symspell_dict.txt"
+BIGRAM_FILE = "improved_bigram_dict.txt"
+BUNDLED_UNIGRAM = "frequency_dictionary_en_82_765.txt"
 
 
-def check_spelling():
-    # Initialize SymSpell
-    sym_spell = SymSpell(max_dictionary_edit_distance=2, prefix_length=7)
+class DictionaryError(ValueError):
+    """A required dictionary is missing, unreadable, or malformed."""
 
-    # Data files (use configurable data dir)
-    unigram_path = get_data_path("improved_symspell_dict.txt")
-    bigram_path = get_data_path("improved_bigram_dict.txt")
-    whitelist_path = get_data_path("whitelist.txt")
 
-    # 1. Load Unigram Dictionary
-    if not os.path.exists(unigram_path):
-        logger.error(
-            "Unigram dictionary not found at %s. "
-            "Please generate or place the file there.",
-            unigram_path,
-        )
-        return
+def _pipe_entries(path: Path) -> Iterable[tuple[str, int]]:
+    try:
+        with path.open(encoding="utf-8-sig") as stream:
+            for line_number, line in enumerate(stream, 1):
+                if not line.strip():
+                    continue
+                term, _, raw_count = line.strip().partition("|")
+                try:
+                    count = int(raw_count)
+                except ValueError:
+                    count = -1
+                if not term.strip() or not 0 <= count <= 2**63 - 1:
+                    raise DictionaryError(
+                        f"{path}:{line_number}: expected term|nonnegative count"
+                    )
+                if count:
+                    yield " ".join(term.lower().replace("’", "'").split()), count
+    except (OSError, UnicodeError) as error:
+        raise DictionaryError(f"{path}: {error}") from error
 
-    if not sym_spell.load_dictionary(
-        unigram_path, term_index=0, count_index=1, separator="|"
-    ):
-        print("Unigram dictionary failed to load (format error). Check file format.")
-        return
-    else:
-        logger.info("Unigram dictionary loaded from %s", unigram_path)
 
-    # 2. Load Bigram Dictionary (optional)
-    if os.path.exists(bigram_path):
-        if not sym_spell.load_bigram_dictionary(
-            bigram_path, term_index=0, count_index=1, separator="|"
-        ):
-            print("Bigram dictionary failed to load (format error).")
-        else:
-            logger.info("Bigram dictionary loaded from %s", bigram_path)
-    else:
-        logger.info(
-            "Bigram dictionary not found at %s. Continuing without bigrams.",
-            bigram_path,
-        )
+def _whitelist(data_dir: Optional[Path]) -> set[str]:
+    bundled = (
+        files(__package__ or "spelling_checker")
+        .joinpath("whitelist.txt")
+        .read_text(encoding="utf-8-sig")
+    )
+    entries = bundled.splitlines()
+    if data_dir is not None:
+        custom = data_dir / "whitelist.txt"
+        try:
+            entries.extend(custom.read_text(encoding="utf-8-sig").splitlines())
+        except FileNotFoundError:
+            pass
+        except (OSError, UnicodeError) as error:
+            raise DictionaryError(f"{custom}: {error}") from error
+    return {word.strip().lower() for word in entries if word.strip()}
 
-    # 3. Load Whitelist & Add to SymSpell
-    whitelist = load_whitelist(whitelist_path)
-    logger.info(
-        "Loaded %d words from whitelist (from %s).", len(whitelist), whitelist_path
+
+def _case_like(source: str, candidate: str) -> str:
+    if source.isupper():
+        return candidate.upper()
+    return candidate.capitalize() if source.istitle() else candidate
+
+
+def _is_editable(word: str) -> bool:
+    return bool(
+        len(word) >= 3
+        and ENGLISH_WORD.fullmatch(word)
+        and (word.islower() or word.istitle() or word.isupper())
     )
 
-    # We give them a very high count to ensure they are preserved
-    WHITELIST_COUNT = 100_000_000_000
 
-    for word in whitelist:
-        try:
-            sym_spell.create_dictionary_entry(word, WHITELIST_COUNT)
-        except Exception:
-            # Some words may be malformed for symspell; skip
-            pass
+class SpellingChecker:
+    """Correct English text while preserving the original layout."""
 
-    logger.info("Whitelist words added to runtime dictionary.")
-
-    logger.info("--- Testing Spelling Correction ---")
-
-    test_inputs = [
-        "Goverment",
-        "offical",
-        "The",
-        "the",
-        "thw",
-        "United Stats",
-        "High Scool",
-        "in for",
-        "Biden met with Trump",
-        "Gaza situation",
-        "using iPhone",
-    ]
-
-    for input_term in test_inputs:
-        logger.info("Input: '%s'", input_term)
-
-        compound_suggestions = sym_spell.lookup_compound(
-            input_term, max_edit_distance=2, transfer_casing=True
-        )
-
-        best_compound = compound_suggestions[0] if compound_suggestions else None
-
-        phrase_suggestions = sym_spell.lookup(
-            input_term, Verbosity.TOP, max_edit_distance=2
-        )
-        best_phrase = phrase_suggestions[0] if phrase_suggestions else None
-
-        final_suggestion = best_compound
-        source = "Compound"
-
-        if best_phrase:
-            compound_count = best_compound.count if best_compound else 0
-            if best_phrase.count > compound_count:
-                final_suggestion = best_phrase
-                source = "Lookup"
-
-        if final_suggestion:
-            logger.info(
-                "  [%s] %s (dist=%s, count=%s)",
-                source,
-                final_suggestion.term,
-                final_suggestion.distance,
-                final_suggestion.count,
-            )
+    def __init__(self, data_dir: Optional[DataDir] = None):
+        self.data_dir = selected_data_dir(data_dir)
+        self.sym_spell = SymSpell(max_dictionary_edit_distance=2, prefix_length=7)
+        self._phrases: dict[tuple[str, ...], dict[str, int]] = {}
+        self._longest_prefix = 0
+        if self.data_dir is None:
+            unigram = files("symspellpy").joinpath(BUNDLED_UNIGRAM)
+            with unigram.open(encoding="utf-8") as stream:
+                self.sym_spell.load_dictionary(stream, term_index=0, count_index=1)
         else:
-            logger.info("  [No Suggestion]")
+            self._load_custom(self.data_dir)
+        whitelist = _whitelist(self.data_dir)
+        names = (
+            r"[^\S\r\n]+".join(re.escape(part) for part in entry.split())
+            for entry in sorted(whitelist, key=lambda entry: (-len(entry), entry))
+        )
+        self._protected_names = re.compile(
+            r"(?<!\w)(?:" + "|".join(names) + r")(?!\w)", re.I
+        )
 
-        logger.info("%s", "-" * 30)
+    def _load_custom(self, data_dir: Path) -> None:
+        unigram = data_dir / UNIGRAM_FILE
+        for term, count in _pipe_entries(unigram):
+            if " " in term:
+                self._add_phrase(term, count)
+            else:
+                self.sym_spell.create_dictionary_entry(term, count)
+        if not self.sym_spell.words:
+            raise DictionaryError(f"{unigram}: expected at least one unigram")
+        bigram = data_dir / BIGRAM_FILE
+        if bigram.exists():
+            for term, count in _pipe_entries(bigram):
+                if " " not in term:
+                    raise DictionaryError(f"{bigram}: expected a multiword term")
+                self._add_phrase(term, count)
+
+    def _add_phrase(self, term: str, count: int) -> None:
+        parts = term.split()
+        if not all(ENGLISH_WORD.fullmatch(part) for part in parts):
+            return
+        prefix, last = tuple(parts[:-1]), parts[-1]
+        self._longest_prefix = max(self._longest_prefix, len(prefix))
+        options = self._phrases.setdefault(prefix, {})
+        options[last] = max(options.get(last, 0), count)
+
+    def _best_word(self, word: str) -> str:
+        # In running text a two-edit guess is noisy for short words.
+        limit = 2 if len(word) >= 6 else 1
+        suggestions = self.sym_spell.lookup(
+            word, Verbosity.CLOSEST, max_edit_distance=limit
+        )
+        if not suggestions:
+            return word
+        return min(suggestions, key=lambda item: (-item.count, item.term)).term
+
+    def _phrase_word(self, previous: tuple[str, ...], source: str) -> Optional[str]:
+        normalized = tuple(word.lower().replace("’", "'") for word in previous)
+        word = source.lower().replace("’", "'")
+        options = [
+            (index, choices)
+            for index in range(len(previous))
+            if (choices := self._phrases.get(normalized[index:])) is not None
+        ]
+        if any(word in choices for _, choices in options):
+            return word
+        current_count = self.sym_spell.words.get(word, 0)
+        if current_count:
+            options = [
+                (index, choices)
+                for index, choices in options
+                if source.istitle() and all(term.istitle() for term in previous[index:])
+            ]
+        if not options:
+            return None
+        suggestions = self.sym_spell.lookup(word, Verbosity.ALL, max_edit_distance=1)
+        for _, choices in options:
+            matches = [
+                item.term
+                for item in suggestions
+                if item.term in choices
+                and item.count >= 10 * current_count
+                and choices[item.term] >= 10 * current_count
+            ]
+            if matches:
+                return min(matches, key=lambda term: (-choices[term], term))
+        return None
+
+    def _correct(
+        self,
+        text: str,
+        protected: Iterable[tuple[int, int]] = (),
+        choose: Optional[Callable[[str, int, int, str, str], str]] = None,
+    ) -> str:
+        spans = sorted(
+            [*protected]
+            + [match.span() for match in self._protected_names.finditer(text)]
+            + [match.span() for match in VERBATIM.finditer(text)]
+        )
+        pieces = []
+        cursor = 0
+        span_index = 0
+        previous: deque[str] = deque(maxlen=self._longest_prefix)
+        for match in WORD.finditer(text):
+            start, end = match.span()
+            word = match.group()
+            pieces.append(text[cursor:start])
+            while span_index < len(spans) and spans[span_index][1] <= start:
+                span_index += 1
+            overlaps = span_index < len(spans) and spans[span_index][0] < end
+            if not NEARBY.fullmatch(text[cursor:start]):
+                previous.clear()
+            if overlaps or not _is_editable(word):
+                pieces.append(word)
+                previous.clear()
+            else:
+                normalized = word.lower().replace("’", "'")
+                phrase_word = (
+                    self._phrase_word(tuple(previous), word) if previous else None
+                )
+                candidate = phrase_word or self._best_word(normalized)
+                if (
+                    choose is not None
+                    and phrase_word is None
+                    and normalized not in self.sym_spell.words
+                ):
+                    candidate = choose(text, start, end, normalized, candidate)
+                if candidate != normalized:
+                    replacement = _case_like(word, candidate)
+                    if "’" in word:
+                        replacement = replacement.replace("'", "’")
+                    pieces.append(replacement)
+                else:
+                    pieces.append(word)
+                previous.append(word)
+            cursor = end
+        pieces.append(text[cursor:])
+        return "".join(pieces)
+
+    def correct_text(self, text: str) -> str:
+        return self._correct(text)
 
 
-if __name__ == "__main__":
-    check_spelling()
+def check_spelling() -> None:
+    """Retain the old callable demo entry point."""
+    from .main import main
+
+    main([])

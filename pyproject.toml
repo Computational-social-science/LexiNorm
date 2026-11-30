@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spelling-checker"
+version = "0.1.0"
+description = "Local spelling correction with SymSpell and optional language models"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["symspellpy>=6.9"]
+
+[project.optional-dependencies]
+phonetic = ["Metaphone>=0.6"]
+ner = ["spacy>=3.7"]
+context = ["torch>=2.0", "transformers>=4.30"]
+dev = [
+    "pytest>=7",
+    "pytest-cov>=4",
+    "black>=23",
+    "isort>=5.12",
+    "flake8>=6",
+    "mypy>=1",
+    "build>=1",
+    "pre-commit>=3",
+]
+
+[project.scripts]
+spelling-checker = "spelling_checker.main:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+spelling_checker = ["whitelist.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.black]
+line-length = 88
+
+[tool.isort]
+profile = "black"

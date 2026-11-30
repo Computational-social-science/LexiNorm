@@ -1,6 +1,5 @@
-﻿#!/usr/bin/env bash
+#!/usr/bin/env bash
 set -euo pipefail
 
-source .venv/bin/activate || true
-
-pytest -q
+PYTHON=${PYTHON:-python}
+"${PYTHON}" -m pytest -q
