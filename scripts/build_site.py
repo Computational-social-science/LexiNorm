@@ -54,6 +54,10 @@ DICTIONARY_REPLAY = Path("validation/LEXINORM-DICTIONARY-REPLAY.md")
 INTAKE_STATUS = Path("validation/lexinorm-paired-intake-status.json")
 SIM_FEASIBILITY = Path("validation/LEXINORM-SIM-FEASIBILITY.md")
 SIM_SOURCE = Path("validation/LEXINORM-CRSI-SOURCE.md")
+SPACING_DEVELOPMENT = Path("validation/lexinorm-acl-spacing-factorial-development.json")
+SPACING_TEST = Path("validation/lexinorm-acl-spacing-factorial-test.json")
+SPACING_REPORT = Path("validation/LEXINORM-SPACING-FACTORIAL-RESULTS.md")
+SPACING_PROTOCOL = Path("validation/LEXINORM-SPACING-FACTORIAL-PROTOCOL.md")
 OPTIONAL_DOWNLOADS = (
     COMPOUND_RESULT,
     COMPOUND_REPORT,
@@ -62,6 +66,10 @@ OPTIONAL_DOWNLOADS = (
     INTAKE_STATUS,
     SIM_FEASIBILITY,
     SIM_SOURCE,
+    SPACING_DEVELOPMENT,
+    SPACING_TEST,
+    SPACING_REPORT,
+    SPACING_PROTOCOL,
     Path("validation/lexinorm-context-development-results.json"),
     Path("validation/LEXINORM-CONTEXT-DEVELOPMENT.md"),
 )
@@ -744,6 +752,126 @@ def acl_software_panel(source):
         f"It changed {lost} of {kept + lost} lines that already matched the spacing reference.</p>"
         f'<p><a href="{GITHUB_BLOB}{ACL_SOFTWARE_RESULT.as_posix()}">Verified ACL OCR result</a> · '
         f'<a href="{GITHUB_BLOB}{SOFTWARE_CONTEXT_PROTOCOL.as_posix()}">Protocol</a></p></section>'
+    )
+
+
+def spacing_factorial_panel(evidence):
+    arms = (
+        ("noop", "Unchanged"),
+        ("spelling", "Spelling only"),
+        ("boundary", "Boundary only"),
+        ("combined", "Combined"),
+    )
+    datasets = []
+    if SPACING_DEVELOPMENT in evidence:
+        result = json.loads(evidence[SPACING_DEVELOPMENT])
+        if (
+            result["version"] != "lexinorm-spacing-factorial-verified-v1"
+            or result["combined_equals_prior_unique"] is not True
+            or (result["rows"], result["source_files"]) != (500, 478)
+        ):
+            raise ValueError("Invalid ACL spacing development replay")
+        datasets.append(("Development", result, None))
+    if SPACING_TEST in evidence:
+        result = json.loads(evidence[SPACING_TEST])
+        if result["version"] != "lexinorm-acl-test-factorial-v1":
+            raise ValueError("Invalid ACL spacing test result")
+        partition = result["partitions"]["source_disjoint"]
+        scores = partition["scores"]
+        if (partition["rows"], partition["source_files"]) != (
+            scores["rows"],
+            scores["source_files"],
+        ):
+            raise ValueError("ACL spacing test denominators disagree")
+        datasets.append(
+            ("Source-disjoint test", scores, partition["directional_comparisons"])
+        )
+    if not datasets:
+        return ""
+
+    columns = []
+    comparisons = []
+    for name, scores, directions in datasets:
+        n, files = scores["rows"], scores["source_files"]
+        exact = {arm: scores["totals"]["corrupt"][arm]["exact"] for arm, _ in arms}
+        if (
+            not bounded_count(n, 500)
+            or not bounded_count(files, n)
+            or not files
+            or any(not bounded_count(count, n) for count in exact.values())
+        ):
+            raise ValueError("Invalid ACL spacing result counts")
+        columns.append((name, n, exact))
+        pairs = scores["pairs"]["corrupt"]
+        details = []
+        for arm, label in (("combined", "Combined"), ("noop", "Unchanged")):
+            if arm == "combined":
+                pair = pairs["boundary_vs_combined"]
+                gain, loss = pair["gained"], pair["lost"]
+            else:
+                pair = pairs["noop_vs_boundary"]
+                gain, loss = pair["lost"], pair["gained"]
+            if (
+                not bounded_count(gain, min(exact["boundary"], n - exact[arm]))
+                or not bounded_count(loss, min(exact[arm], n - exact["boundary"]))
+                or gain - loss != exact["boundary"] - exact[arm]
+            ):
+                raise ValueError("ACL spacing paired counts disagree with exact totals")
+            net = gain - loss
+            if directions is not None:
+                expected = {
+                    "gains": gain,
+                    "losses": loss,
+                    "net": net,
+                    "direction": "supported" if net > 0 else "refuted",
+                }
+                if directions[f"boundary_vs_{arm}"] != expected:
+                    raise ValueError(
+                        "ACL spacing test directional comparison disagrees"
+                    )
+            gains = "gain" if gain == 1 else "gains"
+            losses = "loss" if loss == 1 else "losses"
+            details.append(
+                f"{gain} {gains} and {loss} {losses} versus {label} (net {net:+})"
+            )
+        provenance = (
+            " previously examined development lines"
+            if directions is None
+            else " lines from the authors’ test split"
+        )
+        comparisons.append(
+            f"<p><strong>{name}.</strong> {n}{provenance} across {files} source files. "
+            f"Boundary only had {' and '.join(details)}.</p>"
+        )
+
+    headings = "".join(f'<th scope="col">{name}</th>' for name, _, _ in columns)
+    rows = []
+    for arm, label in arms:
+        cells = "".join(f"<td>{exact[arm]}/{n}</td>" for _, n, exact in columns)
+        rows.append(f'<tr><th scope="row">{label}</th>{cells}</tr>')
+    links = " · ".join(
+        f'<a href="evidence/{path.as_posix()}">{label}</a>'
+        for path, label in (
+            (SPACING_REPORT, "Results and interpretation"),
+            (SPACING_DEVELOPMENT, "Development counts"),
+            (SPACING_TEST, "Test counts"),
+            (SPACING_PROTOCOL, "Protocol"),
+        )
+        if path in evidence
+    )
+    source_note = (
+        "<p>The test subset uses source-file identifiers absent from development.</p>"
+        if SPACING_TEST in evidence
+        else ""
+    )
+    return (
+        '<section class="panel" id="ocr-spacing"><h2>ACL OCR spacing and spelling</h2>'
+        f"{source_note}"
+        '<div class="table-wrap" role="region" aria-label="ACL OCR exact restoration" tabindex="0">'
+        '<table class="pair-table"><caption>Whole lines matching the spacing reference</caption>'
+        f'<thead><tr><th scope="col">Arm</th>{headings}</tr></thead>'
+        f'<tbody>{"".join(rows)}</tbody></table></div>'
+        f'{"".join(comparisons)}<p>{links}</p></section>'
     )
 
 
@@ -1457,6 +1585,7 @@ def pages(root):
     ):
         if (root / path).is_file():
             context += render((root / path).read_bytes())
+    context += spacing_factorial_panel(text)
     progress_path = root / BOUNDARY_WORK
     progress = (
         work_summary(

@@ -1,0 +1,2034 @@
+{
+  "dictionary_sha256": {
+    "improved_bigram_dict.txt": "04d3c4d773f7125847065be3b8308e94278c9c389c74a642c7973d02e447b3ed",
+    "improved_symspell_dict.txt": "82b313f28d10abc16d456df0354f55e02692768e287242b469463fa02105cbd4",
+    "whitelist.txt": "8409a37d8f81785592e70da1169e2687a1421336fdf79adaf2beae8e5356f70c"
+  },
+  "engine_sha256": {
+    "boundary_context.py": "35ad56567206c4e6c55d3b3ec3484dffe7927d51c601340fd0647f6ce271a179",
+    "checker.py": "9497538f61690c2c1ff644d669c01d437ad5cccafcf86fbb7b3274a90108b466",
+    "lexinorm_context_development.py": "8060bd4bf16e2a4abadb8f66f7350d389e0a424829764588c7fb32bb90ba8502"
+  },
+  "files_sha256": {
+    "correct.txt": "b4647a7ae133e33935dd961e1eddf182aaca19be7104e06d7ef652b107f3599d",
+    "corrupt.txt": "2907598b3e33c840f2f3c36242716e1dfd62eefc00bf0eb7e47d69b0db77ca7f",
+    "source_files.txt": "2f798e823f18c6297d4d1f60ef985d5729a45b043aab45d65c66eeba27e46cb0",
+    "spelling.txt": "d3276ef0899e6954d4666f155ab07432232b7af7251148da43c77658bb203619"
+  },
+  "partitions": {
+    "all": {
+      "directional_comparisons": {
+        "boundary_vs_combined": {
+          "direction": "supported",
+          "gains": 124,
+          "losses": 0,
+          "net": 124
+        },
+        "boundary_vs_noop": {
+          "direction": "refuted",
+          "gains": 3,
+          "losses": 6,
+          "net": -3
+        }
+      },
+      "rows": 500,
+      "scores": {
+        "boundary_physical_edits": {
+          "clean": {
+            "deleted_ascii_spaces": 1,
+            "inserted_ascii_spaces": 25
+          },
+          "corrupt": {
+            "deleted_ascii_spaces": 47,
+            "inserted_ascii_spaces": 68
+          }
+        },
+        "pairs": {
+          "clean": {
+            "boundary_vs_combined": {
+              "both_exact": 239,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 239,
+                  "gained": 238,
+                  "lost": 0,
+                  "neither_exact": 23
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "neither_exact": 0
+                }
+              },
+              "different_rows": 257,
+              "gained": 238,
+              "gained_source_files": 230,
+              "lost": 0,
+              "lost_source_files": 0,
+              "neither_exact": 23,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 241
+                },
+                {
+                  "gained": 1,
+                  "lost": 0,
+                  "source_files": 223
+                },
+                {
+                  "gained": 2,
+                  "lost": 0,
+                  "source_files": 6
+                },
+                {
+                  "gained": 3,
+                  "lost": 0,
+                  "source_files": 1
+                }
+              ]
+            },
+            "noop_vs_boundary": {
+              "both_exact": 477,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 477,
+                  "gained": 23,
+                  "lost": 0,
+                  "neither_exact": 0
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "neither_exact": 0
+                }
+              },
+              "different_rows": 23,
+              "gained": 23,
+              "gained_source_files": 23,
+              "lost": 0,
+              "lost_source_files": 0,
+              "neither_exact": 0,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 448
+                },
+                {
+                  "gained": 1,
+                  "lost": 0,
+                  "source_files": 23
+                }
+              ]
+            },
+            "noop_vs_combined": {
+              "both_exact": 239,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 239,
+                  "gained": 261,
+                  "lost": 0,
+                  "neither_exact": 0
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "neither_exact": 0
+                }
+              },
+              "different_rows": 261,
+              "gained": 261,
+              "gained_source_files": 252,
+              "lost": 0,
+              "lost_source_files": 0,
+              "neither_exact": 0,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 219
+                },
+                {
+                  "gained": 1,
+                  "lost": 0,
+                  "source_files": 245
+                },
+                {
+                  "gained": 2,
+                  "lost": 0,
+                  "source_files": 6
+                },
+                {
+                  "gained": 4,
+                  "lost": 0,
+                  "source_files": 1
+                }
+              ]
+            },
+            "noop_vs_spelling": {
+              "both_exact": 240,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 240,
+                  "gained": 260,
+                  "lost": 0,
+                  "neither_exact": 0
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "neither_exact": 0
+                }
+              },
+              "different_rows": 260,
+              "gained": 260,
+              "gained_source_files": 251,
+              "lost": 0,
+              "lost_source_files": 0,
+              "neither_exact": 0,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 220
+                },
+                {
+                  "gained": 1,
+                  "lost": 0,
+                  "source_files": 244
+                },
+                {
+                  "gained": 2,
+                  "lost": 0,
+                  "source_files": 6
+                },
+                {
+                  "gained": 4,
+                  "lost": 0,
+                  "source_files": 1
+                }
+              ]
+            },
+            "spelling_vs_boundary": {
+              "both_exact": 239,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 239,
+                  "gained": 1,
+                  "lost": 238,
+                  "neither_exact": 22
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "neither_exact": 0
+                }
+              },
+              "different_rows": 261,
+              "gained": 1,
+              "gained_source_files": 1,
+              "lost": 238,
+              "lost_source_files": 230,
+              "neither_exact": 22,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 240
+                },
+                {
+                  "gained": 0,
+                  "lost": 1,
+                  "source_files": 223
+                },
+                {
+                  "gained": 0,
+                  "lost": 2,
+                  "source_files": 6
+                },
+                {
+                  "gained": 0,
+                  "lost": 3,
+                  "source_files": 1
+                },
+                {
+                  "gained": 1,
+                  "lost": 0,
+                  "source_files": 1
+                }
+              ]
+            },
+            "spelling_vs_combined": {
+              "both_exact": 239,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 239,
+                  "gained": 1,
+                  "lost": 0,
+                  "neither_exact": 260
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "neither_exact": 0
+                }
+              },
+              "different_rows": 23,
+              "gained": 1,
+              "gained_source_files": 1,
+              "lost": 0,
+              "lost_source_files": 0,
+              "neither_exact": 260,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 470
+                },
+                {
+                  "gained": 1,
+                  "lost": 0,
+                  "source_files": 1
+                }
+              ]
+            }
+          },
+          "corrupt": {
+            "boundary_vs_combined": {
+              "both_exact": 183,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 181,
+                  "gained": 123,
+                  "lost": 0,
+                  "neither_exact": 6
+                },
+                "inexact": {
+                  "both_exact": 2,
+                  "gained": 1,
+                  "lost": 0,
+                  "neither_exact": 187
+                }
+              },
+              "different_rows": 267,
+              "gained": 124,
+              "gained_source_files": 123,
+              "lost": 0,
+              "lost_source_files": 0,
+              "neither_exact": 193,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 348
+                },
+                {
+                  "gained": 1,
+                  "lost": 0,
+                  "source_files": 122
+                },
+                {
+                  "gained": 2,
+                  "lost": 0,
+                  "source_files": 1
+                }
+              ]
+            },
+            "noop_vs_boundary": {
+              "both_exact": 304,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 304,
+                  "gained": 6,
+                  "lost": 0,
+                  "neither_exact": 0
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 3,
+                  "neither_exact": 187
+                }
+              },
+              "different_rows": 59,
+              "gained": 6,
+              "gained_source_files": 6,
+              "lost": 3,
+              "lost_source_files": 3,
+              "neither_exact": 187,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 462
+                },
+                {
+                  "gained": 0,
+                  "lost": 1,
+                  "source_files": 3
+                },
+                {
+                  "gained": 1,
+                  "lost": 0,
+                  "source_files": 6
+                }
+              ]
+            },
+            "noop_vs_combined": {
+              "both_exact": 181,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 181,
+                  "gained": 129,
+                  "lost": 0,
+                  "neither_exact": 0
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 2,
+                  "neither_exact": 188
+                }
+              },
+              "different_rows": 279,
+              "gained": 129,
+              "gained_source_files": 128,
+              "lost": 2,
+              "lost_source_files": 2,
+              "neither_exact": 188,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 341
+                },
+                {
+                  "gained": 0,
+                  "lost": 1,
+                  "source_files": 2
+                },
+                {
+                  "gained": 1,
+                  "lost": 0,
+                  "source_files": 127
+                },
+                {
+                  "gained": 2,
+                  "lost": 0,
+                  "source_files": 1
+                }
+              ]
+            },
+            "noop_vs_spelling": {
+              "both_exact": 181,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 181,
+                  "gained": 129,
+                  "lost": 0,
+                  "neither_exact": 0
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "neither_exact": 190
+                }
+              },
+              "different_rows": 275,
+              "gained": 129,
+              "gained_source_files": 128,
+              "lost": 0,
+              "lost_source_files": 0,
+              "neither_exact": 190,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 343
+                },
+                {
+                  "gained": 1,
+                  "lost": 0,
+                  "source_files": 127
+                },
+                {
+                  "gained": 2,
+                  "lost": 0,
+                  "source_files": 1
+                }
+              ]
+            },
+            "spelling_vs_boundary": {
+              "both_exact": 181,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 181,
+                  "gained": 0,
+                  "lost": 123,
+                  "neither_exact": 6
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 3,
+                  "neither_exact": 187
+                }
+              },
+              "different_rows": 279,
+              "gained": 0,
+              "gained_source_files": 0,
+              "lost": 126,
+              "lost_source_files": 125,
+              "neither_exact": 193,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 346
+                },
+                {
+                  "gained": 0,
+                  "lost": 1,
+                  "source_files": 124
+                },
+                {
+                  "gained": 0,
+                  "lost": 2,
+                  "source_files": 1
+                }
+              ]
+            },
+            "spelling_vs_combined": {
+              "both_exact": 181,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 181,
+                  "gained": 0,
+                  "lost": 0,
+                  "neither_exact": 129
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 2,
+                  "neither_exact": 188
+                }
+              },
+              "different_rows": 59,
+              "gained": 0,
+              "gained_source_files": 0,
+              "lost": 2,
+              "lost_source_files": 2,
+              "neither_exact": 317,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 469
+                },
+                {
+                  "gained": 0,
+                  "lost": 1,
+                  "source_files": 2
+                }
+              ]
+            }
+          }
+        },
+        "primary_pair": "boundary_vs_combined",
+        "rows": 500,
+        "source_files": 471,
+        "totals": {
+          "clean": {
+            "boundary": {
+              "exact": 477,
+              "gap_eligible_rows": 500,
+              "initially_exact_lost": 23,
+              "initially_exact_stayed_exact": 477,
+              "initially_inexact_repaired": 0,
+              "initially_inexact_stayed_inexact": 0,
+              "new_excess_spaces": 25,
+              "new_missing_spaces": 1,
+              "nonspace_changed": 0,
+              "residual_excess_spaces": 25,
+              "residual_missing_spaces": 1,
+              "resolved_excess_spaces": 0,
+              "resolved_missing_spaces": 0,
+              "retained_excess_spaces": 0,
+              "retained_missing_spaces": 0,
+              "same_as_input": 477
+            },
+            "combined": {
+              "exact": 239,
+              "gap_eligible_rows": 243,
+              "initially_exact_lost": 261,
+              "initially_exact_stayed_exact": 239,
+              "initially_inexact_repaired": 0,
+              "initially_inexact_stayed_inexact": 0,
+              "new_excess_spaces": 5,
+              "new_missing_spaces": 0,
+              "nonspace_changed": 257,
+              "residual_excess_spaces": 5,
+              "residual_missing_spaces": 0,
+              "resolved_excess_spaces": 0,
+              "resolved_missing_spaces": 0,
+              "retained_excess_spaces": 0,
+              "retained_missing_spaces": 0,
+              "same_as_input": 239
+            },
+            "noop": {
+              "exact": 500,
+              "gap_eligible_rows": 500,
+              "initially_exact_lost": 0,
+              "initially_exact_stayed_exact": 500,
+              "initially_inexact_repaired": 0,
+              "initially_inexact_stayed_inexact": 0,
+              "new_excess_spaces": 0,
+              "new_missing_spaces": 0,
+              "nonspace_changed": 0,
+              "residual_excess_spaces": 0,
+              "residual_missing_spaces": 0,
+              "resolved_excess_spaces": 0,
+              "resolved_missing_spaces": 0,
+              "retained_excess_spaces": 0,
+              "retained_missing_spaces": 0,
+              "same_as_input": 500
+            },
+            "spelling": {
+              "exact": 240,
+              "gap_eligible_rows": 240,
+              "initially_exact_lost": 260,
+              "initially_exact_stayed_exact": 240,
+              "initially_inexact_repaired": 0,
+              "initially_inexact_stayed_inexact": 0,
+              "new_excess_spaces": 0,
+              "new_missing_spaces": 0,
+              "nonspace_changed": 260,
+              "residual_excess_spaces": 0,
+              "residual_missing_spaces": 0,
+              "resolved_excess_spaces": 0,
+              "resolved_missing_spaces": 0,
+              "retained_excess_spaces": 0,
+              "retained_missing_spaces": 0,
+              "same_as_input": 240
+            }
+          },
+          "corrupt": {
+            "boundary": {
+              "exact": 307,
+              "gap_eligible_rows": 500,
+              "initially_exact_lost": 6,
+              "initially_exact_stayed_exact": 304,
+              "initially_inexact_repaired": 3,
+              "initially_inexact_stayed_inexact": 187,
+              "new_excess_spaces": 24,
+              "new_missing_spaces": 1,
+              "nonspace_changed": 0,
+              "residual_excess_spaces": 1138,
+              "residual_missing_spaces": 254,
+              "resolved_excess_spaces": 46,
+              "resolved_missing_spaces": 44,
+              "retained_excess_spaces": 1114,
+              "retained_missing_spaces": 253,
+              "same_as_input": 441
+            },
+            "combined": {
+              "exact": 183,
+              "gap_eligible_rows": 233,
+              "initially_exact_lost": 129,
+              "initially_exact_stayed_exact": 181,
+              "initially_inexact_repaired": 2,
+              "initially_inexact_stayed_inexact": 188,
+              "new_excess_spaces": 5,
+              "new_missing_spaces": 0,
+              "nonspace_changed": 267,
+              "residual_excess_spaces": 110,
+              "residual_missing_spaces": 28,
+              "resolved_excess_spaces": 7,
+              "resolved_missing_spaces": 5,
+              "retained_excess_spaces": 105,
+              "retained_missing_spaces": 28,
+              "same_as_input": 221
+            },
+            "noop": {
+              "exact": 310,
+              "gap_eligible_rows": 500,
+              "initially_exact_lost": 0,
+              "initially_exact_stayed_exact": 310,
+              "initially_inexact_repaired": 0,
+              "initially_inexact_stayed_inexact": 190,
+              "new_excess_spaces": 0,
+              "new_missing_spaces": 0,
+              "nonspace_changed": 0,
+              "residual_excess_spaces": 1160,
+              "residual_missing_spaces": 297,
+              "resolved_excess_spaces": 0,
+              "resolved_missing_spaces": 0,
+              "retained_excess_spaces": 1160,
+              "retained_missing_spaces": 297,
+              "same_as_input": 500
+            },
+            "spelling": {
+              "exact": 181,
+              "gap_eligible_rows": 225,
+              "initially_exact_lost": 129,
+              "initially_exact_stayed_exact": 181,
+              "initially_inexact_repaired": 0,
+              "initially_inexact_stayed_inexact": 190,
+              "new_excess_spaces": 0,
+              "new_missing_spaces": 0,
+              "nonspace_changed": 275,
+              "residual_excess_spaces": 82,
+              "residual_missing_spaces": 26,
+              "resolved_excess_spaces": 0,
+              "resolved_missing_spaces": 0,
+              "retained_excess_spaces": 82,
+              "retained_missing_spaces": 26,
+              "same_as_input": 225
+            }
+          }
+        }
+      },
+      "source_files": 471
+    },
+    "source_and_text_disjoint": {
+      "directional_comparisons": {
+        "boundary_vs_combined": {
+          "direction": "supported",
+          "gains": 116,
+          "losses": 0,
+          "net": 116
+        },
+        "boundary_vs_noop": {
+          "direction": "refuted",
+          "gains": 3,
+          "losses": 4,
+          "net": -1
+        }
+      },
+      "rows": 440,
+      "scores": {
+        "boundary_physical_edits": {
+          "clean": {
+            "deleted_ascii_spaces": 1,
+            "inserted_ascii_spaces": 21
+          },
+          "corrupt": {
+            "deleted_ascii_spaces": 45,
+            "inserted_ascii_spaces": 55
+          }
+        },
+        "pairs": {
+          "clean": {
+            "boundary_vs_combined": {
+              "both_exact": 211,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 211,
+                  "gained": 210,
+                  "lost": 0,
+                  "neither_exact": 19
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "neither_exact": 0
+                }
+              },
+              "different_rows": 225,
+              "gained": 210,
+              "gained_source_files": 204,
+              "lost": 0,
+              "lost_source_files": 0,
+              "neither_exact": 19,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 214
+                },
+                {
+                  "gained": 1,
+                  "lost": 0,
+                  "source_files": 198
+                },
+                {
+                  "gained": 2,
+                  "lost": 0,
+                  "source_files": 6
+                }
+              ]
+            },
+            "noop_vs_boundary": {
+              "both_exact": 421,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 421,
+                  "gained": 19,
+                  "lost": 0,
+                  "neither_exact": 0
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "neither_exact": 0
+                }
+              },
+              "different_rows": 19,
+              "gained": 19,
+              "gained_source_files": 19,
+              "lost": 0,
+              "lost_source_files": 0,
+              "neither_exact": 0,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 399
+                },
+                {
+                  "gained": 1,
+                  "lost": 0,
+                  "source_files": 19
+                }
+              ]
+            },
+            "noop_vs_combined": {
+              "both_exact": 211,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 211,
+                  "gained": 229,
+                  "lost": 0,
+                  "neither_exact": 0
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "neither_exact": 0
+                }
+              },
+              "different_rows": 229,
+              "gained": 229,
+              "gained_source_files": 223,
+              "lost": 0,
+              "lost_source_files": 0,
+              "neither_exact": 0,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 195
+                },
+                {
+                  "gained": 1,
+                  "lost": 0,
+                  "source_files": 217
+                },
+                {
+                  "gained": 2,
+                  "lost": 0,
+                  "source_files": 6
+                }
+              ]
+            },
+            "noop_vs_spelling": {
+              "both_exact": 212,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 212,
+                  "gained": 228,
+                  "lost": 0,
+                  "neither_exact": 0
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "neither_exact": 0
+                }
+              },
+              "different_rows": 228,
+              "gained": 228,
+              "gained_source_files": 222,
+              "lost": 0,
+              "lost_source_files": 0,
+              "neither_exact": 0,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 196
+                },
+                {
+                  "gained": 1,
+                  "lost": 0,
+                  "source_files": 216
+                },
+                {
+                  "gained": 2,
+                  "lost": 0,
+                  "source_files": 6
+                }
+              ]
+            },
+            "spelling_vs_boundary": {
+              "both_exact": 211,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 211,
+                  "gained": 1,
+                  "lost": 210,
+                  "neither_exact": 18
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "neither_exact": 0
+                }
+              },
+              "different_rows": 229,
+              "gained": 1,
+              "gained_source_files": 1,
+              "lost": 210,
+              "lost_source_files": 204,
+              "neither_exact": 18,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 213
+                },
+                {
+                  "gained": 0,
+                  "lost": 1,
+                  "source_files": 198
+                },
+                {
+                  "gained": 0,
+                  "lost": 2,
+                  "source_files": 6
+                },
+                {
+                  "gained": 1,
+                  "lost": 0,
+                  "source_files": 1
+                }
+              ]
+            },
+            "spelling_vs_combined": {
+              "both_exact": 211,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 211,
+                  "gained": 1,
+                  "lost": 0,
+                  "neither_exact": 228
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "neither_exact": 0
+                }
+              },
+              "different_rows": 19,
+              "gained": 1,
+              "gained_source_files": 1,
+              "lost": 0,
+              "lost_source_files": 0,
+              "neither_exact": 228,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 417
+                },
+                {
+                  "gained": 1,
+                  "lost": 0,
+                  "source_files": 1
+                }
+              ]
+            }
+          },
+          "corrupt": {
+            "boundary_vs_combined": {
+              "both_exact": 168,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 166,
+                  "gained": 115,
+                  "lost": 0,
+                  "neither_exact": 4
+                },
+                "inexact": {
+                  "both_exact": 2,
+                  "gained": 1,
+                  "lost": 0,
+                  "neither_exact": 152
+                }
+              },
+              "different_rows": 231,
+              "gained": 116,
+              "gained_source_files": 115,
+              "lost": 0,
+              "lost_source_files": 0,
+              "neither_exact": 156,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 303
+                },
+                {
+                  "gained": 1,
+                  "lost": 0,
+                  "source_files": 114
+                },
+                {
+                  "gained": 2,
+                  "lost": 0,
+                  "source_files": 1
+                }
+              ]
+            },
+            "noop_vs_boundary": {
+              "both_exact": 281,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 281,
+                  "gained": 4,
+                  "lost": 0,
+                  "neither_exact": 0
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 3,
+                  "neither_exact": 152
+                }
+              },
+              "different_rows": 50,
+              "gained": 4,
+              "gained_source_files": 4,
+              "lost": 3,
+              "lost_source_files": 3,
+              "neither_exact": 152,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 411
+                },
+                {
+                  "gained": 0,
+                  "lost": 1,
+                  "source_files": 3
+                },
+                {
+                  "gained": 1,
+                  "lost": 0,
+                  "source_files": 4
+                }
+              ]
+            },
+            "noop_vs_combined": {
+              "both_exact": 166,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 166,
+                  "gained": 119,
+                  "lost": 0,
+                  "neither_exact": 0
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 2,
+                  "neither_exact": 153
+                }
+              },
+              "different_rows": 242,
+              "gained": 119,
+              "gained_source_files": 118,
+              "lost": 2,
+              "lost_source_files": 2,
+              "neither_exact": 153,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 298
+                },
+                {
+                  "gained": 0,
+                  "lost": 1,
+                  "source_files": 2
+                },
+                {
+                  "gained": 1,
+                  "lost": 0,
+                  "source_files": 117
+                },
+                {
+                  "gained": 2,
+                  "lost": 0,
+                  "source_files": 1
+                }
+              ]
+            },
+            "noop_vs_spelling": {
+              "both_exact": 166,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 166,
+                  "gained": 119,
+                  "lost": 0,
+                  "neither_exact": 0
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "neither_exact": 155
+                }
+              },
+              "different_rows": 238,
+              "gained": 119,
+              "gained_source_files": 118,
+              "lost": 0,
+              "lost_source_files": 0,
+              "neither_exact": 155,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 300
+                },
+                {
+                  "gained": 1,
+                  "lost": 0,
+                  "source_files": 117
+                },
+                {
+                  "gained": 2,
+                  "lost": 0,
+                  "source_files": 1
+                }
+              ]
+            },
+            "spelling_vs_boundary": {
+              "both_exact": 166,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 166,
+                  "gained": 0,
+                  "lost": 115,
+                  "neither_exact": 4
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 3,
+                  "neither_exact": 152
+                }
+              },
+              "different_rows": 242,
+              "gained": 0,
+              "gained_source_files": 0,
+              "lost": 118,
+              "lost_source_files": 117,
+              "neither_exact": 156,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 301
+                },
+                {
+                  "gained": 0,
+                  "lost": 1,
+                  "source_files": 116
+                },
+                {
+                  "gained": 0,
+                  "lost": 2,
+                  "source_files": 1
+                }
+              ]
+            },
+            "spelling_vs_combined": {
+              "both_exact": 166,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 166,
+                  "gained": 0,
+                  "lost": 0,
+                  "neither_exact": 119
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 2,
+                  "neither_exact": 153
+                }
+              },
+              "different_rows": 50,
+              "gained": 0,
+              "gained_source_files": 0,
+              "lost": 2,
+              "lost_source_files": 2,
+              "neither_exact": 272,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 416
+                },
+                {
+                  "gained": 0,
+                  "lost": 1,
+                  "source_files": 2
+                }
+              ]
+            }
+          }
+        },
+        "primary_pair": "boundary_vs_combined",
+        "rows": 440,
+        "source_files": 418,
+        "totals": {
+          "clean": {
+            "boundary": {
+              "exact": 421,
+              "gap_eligible_rows": 440,
+              "initially_exact_lost": 19,
+              "initially_exact_stayed_exact": 421,
+              "initially_inexact_repaired": 0,
+              "initially_inexact_stayed_inexact": 0,
+              "new_excess_spaces": 21,
+              "new_missing_spaces": 1,
+              "nonspace_changed": 0,
+              "residual_excess_spaces": 21,
+              "residual_missing_spaces": 1,
+              "resolved_excess_spaces": 0,
+              "resolved_missing_spaces": 0,
+              "retained_excess_spaces": 0,
+              "retained_missing_spaces": 0,
+              "same_as_input": 421
+            },
+            "combined": {
+              "exact": 211,
+              "gap_eligible_rows": 215,
+              "initially_exact_lost": 229,
+              "initially_exact_stayed_exact": 211,
+              "initially_inexact_repaired": 0,
+              "initially_inexact_stayed_inexact": 0,
+              "new_excess_spaces": 5,
+              "new_missing_spaces": 0,
+              "nonspace_changed": 225,
+              "residual_excess_spaces": 5,
+              "residual_missing_spaces": 0,
+              "resolved_excess_spaces": 0,
+              "resolved_missing_spaces": 0,
+              "retained_excess_spaces": 0,
+              "retained_missing_spaces": 0,
+              "same_as_input": 211
+            },
+            "noop": {
+              "exact": 440,
+              "gap_eligible_rows": 440,
+              "initially_exact_lost": 0,
+              "initially_exact_stayed_exact": 440,
+              "initially_inexact_repaired": 0,
+              "initially_inexact_stayed_inexact": 0,
+              "new_excess_spaces": 0,
+              "new_missing_spaces": 0,
+              "nonspace_changed": 0,
+              "residual_excess_spaces": 0,
+              "residual_missing_spaces": 0,
+              "resolved_excess_spaces": 0,
+              "resolved_missing_spaces": 0,
+              "retained_excess_spaces": 0,
+              "retained_missing_spaces": 0,
+              "same_as_input": 440
+            },
+            "spelling": {
+              "exact": 212,
+              "gap_eligible_rows": 212,
+              "initially_exact_lost": 228,
+              "initially_exact_stayed_exact": 212,
+              "initially_inexact_repaired": 0,
+              "initially_inexact_stayed_inexact": 0,
+              "new_excess_spaces": 0,
+              "new_missing_spaces": 0,
+              "nonspace_changed": 228,
+              "residual_excess_spaces": 0,
+              "residual_missing_spaces": 0,
+              "resolved_excess_spaces": 0,
+              "resolved_missing_spaces": 0,
+              "retained_excess_spaces": 0,
+              "retained_missing_spaces": 0,
+              "same_as_input": 212
+            }
+          },
+          "corrupt": {
+            "boundary": {
+              "exact": 284,
+              "gap_eligible_rows": 440,
+              "initially_exact_lost": 4,
+              "initially_exact_stayed_exact": 281,
+              "initially_inexact_repaired": 3,
+              "initially_inexact_stayed_inexact": 152,
+              "new_excess_spaces": 20,
+              "new_missing_spaces": 1,
+              "nonspace_changed": 0,
+              "residual_excess_spaces": 906,
+              "residual_missing_spaces": 220,
+              "resolved_excess_spaces": 44,
+              "resolved_missing_spaces": 35,
+              "retained_excess_spaces": 886,
+              "retained_missing_spaces": 219,
+              "same_as_input": 390
+            },
+            "combined": {
+              "exact": 168,
+              "gap_eligible_rows": 209,
+              "initially_exact_lost": 119,
+              "initially_exact_stayed_exact": 166,
+              "initially_inexact_repaired": 2,
+              "initially_inexact_stayed_inexact": 153,
+              "new_excess_spaces": 5,
+              "new_missing_spaces": 0,
+              "nonspace_changed": 231,
+              "residual_excess_spaces": 56,
+              "residual_missing_spaces": 27,
+              "resolved_excess_spaces": 6,
+              "resolved_missing_spaces": 5,
+              "retained_excess_spaces": 51,
+              "retained_missing_spaces": 27,
+              "same_as_input": 198
+            },
+            "noop": {
+              "exact": 285,
+              "gap_eligible_rows": 440,
+              "initially_exact_lost": 0,
+              "initially_exact_stayed_exact": 285,
+              "initially_inexact_repaired": 0,
+              "initially_inexact_stayed_inexact": 155,
+              "new_excess_spaces": 0,
+              "new_missing_spaces": 0,
+              "nonspace_changed": 0,
+              "residual_excess_spaces": 930,
+              "residual_missing_spaces": 254,
+              "resolved_excess_spaces": 0,
+              "resolved_missing_spaces": 0,
+              "retained_excess_spaces": 930,
+              "retained_missing_spaces": 254,
+              "same_as_input": 440
+            },
+            "spelling": {
+              "exact": 166,
+              "gap_eligible_rows": 202,
+              "initially_exact_lost": 119,
+              "initially_exact_stayed_exact": 166,
+              "initially_inexact_repaired": 0,
+              "initially_inexact_stayed_inexact": 155,
+              "new_excess_spaces": 0,
+              "new_missing_spaces": 0,
+              "nonspace_changed": 238,
+              "residual_excess_spaces": 40,
+              "residual_missing_spaces": 25,
+              "resolved_excess_spaces": 0,
+              "resolved_missing_spaces": 0,
+              "retained_excess_spaces": 40,
+              "retained_missing_spaces": 25,
+              "same_as_input": 202
+            }
+          }
+        }
+      },
+      "source_files": 418
+    },
+    "source_disjoint": {
+      "directional_comparisons": {
+        "boundary_vs_combined": {
+          "direction": "supported",
+          "gains": 116,
+          "losses": 0,
+          "net": 116
+        },
+        "boundary_vs_noop": {
+          "direction": "refuted",
+          "gains": 3,
+          "losses": 4,
+          "net": -1
+        }
+      },
+      "rows": 446,
+      "scores": {
+        "boundary_physical_edits": {
+          "clean": {
+            "deleted_ascii_spaces": 1,
+            "inserted_ascii_spaces": 21
+          },
+          "corrupt": {
+            "deleted_ascii_spaces": 45,
+            "inserted_ascii_spaces": 55
+          }
+        },
+        "pairs": {
+          "clean": {
+            "boundary_vs_combined": {
+              "both_exact": 217,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 217,
+                  "gained": 210,
+                  "lost": 0,
+                  "neither_exact": 19
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "neither_exact": 0
+                }
+              },
+              "different_rows": 225,
+              "gained": 210,
+              "gained_source_files": 204,
+              "lost": 0,
+              "lost_source_files": 0,
+              "neither_exact": 19,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 220
+                },
+                {
+                  "gained": 1,
+                  "lost": 0,
+                  "source_files": 198
+                },
+                {
+                  "gained": 2,
+                  "lost": 0,
+                  "source_files": 6
+                }
+              ]
+            },
+            "noop_vs_boundary": {
+              "both_exact": 427,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 427,
+                  "gained": 19,
+                  "lost": 0,
+                  "neither_exact": 0
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "neither_exact": 0
+                }
+              },
+              "different_rows": 19,
+              "gained": 19,
+              "gained_source_files": 19,
+              "lost": 0,
+              "lost_source_files": 0,
+              "neither_exact": 0,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 405
+                },
+                {
+                  "gained": 1,
+                  "lost": 0,
+                  "source_files": 19
+                }
+              ]
+            },
+            "noop_vs_combined": {
+              "both_exact": 217,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 217,
+                  "gained": 229,
+                  "lost": 0,
+                  "neither_exact": 0
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "neither_exact": 0
+                }
+              },
+              "different_rows": 229,
+              "gained": 229,
+              "gained_source_files": 223,
+              "lost": 0,
+              "lost_source_files": 0,
+              "neither_exact": 0,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 201
+                },
+                {
+                  "gained": 1,
+                  "lost": 0,
+                  "source_files": 217
+                },
+                {
+                  "gained": 2,
+                  "lost": 0,
+                  "source_files": 6
+                }
+              ]
+            },
+            "noop_vs_spelling": {
+              "both_exact": 218,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 218,
+                  "gained": 228,
+                  "lost": 0,
+                  "neither_exact": 0
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "neither_exact": 0
+                }
+              },
+              "different_rows": 228,
+              "gained": 228,
+              "gained_source_files": 222,
+              "lost": 0,
+              "lost_source_files": 0,
+              "neither_exact": 0,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 202
+                },
+                {
+                  "gained": 1,
+                  "lost": 0,
+                  "source_files": 216
+                },
+                {
+                  "gained": 2,
+                  "lost": 0,
+                  "source_files": 6
+                }
+              ]
+            },
+            "spelling_vs_boundary": {
+              "both_exact": 217,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 217,
+                  "gained": 1,
+                  "lost": 210,
+                  "neither_exact": 18
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "neither_exact": 0
+                }
+              },
+              "different_rows": 229,
+              "gained": 1,
+              "gained_source_files": 1,
+              "lost": 210,
+              "lost_source_files": 204,
+              "neither_exact": 18,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 219
+                },
+                {
+                  "gained": 0,
+                  "lost": 1,
+                  "source_files": 198
+                },
+                {
+                  "gained": 0,
+                  "lost": 2,
+                  "source_files": 6
+                },
+                {
+                  "gained": 1,
+                  "lost": 0,
+                  "source_files": 1
+                }
+              ]
+            },
+            "spelling_vs_combined": {
+              "both_exact": 217,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 217,
+                  "gained": 1,
+                  "lost": 0,
+                  "neither_exact": 228
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "neither_exact": 0
+                }
+              },
+              "different_rows": 19,
+              "gained": 1,
+              "gained_source_files": 1,
+              "lost": 0,
+              "lost_source_files": 0,
+              "neither_exact": 228,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 423
+                },
+                {
+                  "gained": 1,
+                  "lost": 0,
+                  "source_files": 1
+                }
+              ]
+            }
+          },
+          "corrupt": {
+            "boundary_vs_combined": {
+              "both_exact": 170,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 168,
+                  "gained": 115,
+                  "lost": 0,
+                  "neither_exact": 4
+                },
+                "inexact": {
+                  "both_exact": 2,
+                  "gained": 1,
+                  "lost": 0,
+                  "neither_exact": 156
+                }
+              },
+              "different_rows": 235,
+              "gained": 116,
+              "gained_source_files": 115,
+              "lost": 0,
+              "lost_source_files": 0,
+              "neither_exact": 160,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 309
+                },
+                {
+                  "gained": 1,
+                  "lost": 0,
+                  "source_files": 114
+                },
+                {
+                  "gained": 2,
+                  "lost": 0,
+                  "source_files": 1
+                }
+              ]
+            },
+            "noop_vs_boundary": {
+              "both_exact": 283,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 283,
+                  "gained": 4,
+                  "lost": 0,
+                  "neither_exact": 0
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 3,
+                  "neither_exact": 156
+                }
+              },
+              "different_rows": 50,
+              "gained": 4,
+              "gained_source_files": 4,
+              "lost": 3,
+              "lost_source_files": 3,
+              "neither_exact": 156,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 417
+                },
+                {
+                  "gained": 0,
+                  "lost": 1,
+                  "source_files": 3
+                },
+                {
+                  "gained": 1,
+                  "lost": 0,
+                  "source_files": 4
+                }
+              ]
+            },
+            "noop_vs_combined": {
+              "both_exact": 168,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 168,
+                  "gained": 119,
+                  "lost": 0,
+                  "neither_exact": 0
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 2,
+                  "neither_exact": 157
+                }
+              },
+              "different_rows": 246,
+              "gained": 119,
+              "gained_source_files": 118,
+              "lost": 2,
+              "lost_source_files": 2,
+              "neither_exact": 157,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 304
+                },
+                {
+                  "gained": 0,
+                  "lost": 1,
+                  "source_files": 2
+                },
+                {
+                  "gained": 1,
+                  "lost": 0,
+                  "source_files": 117
+                },
+                {
+                  "gained": 2,
+                  "lost": 0,
+                  "source_files": 1
+                }
+              ]
+            },
+            "noop_vs_spelling": {
+              "both_exact": 168,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 168,
+                  "gained": 119,
+                  "lost": 0,
+                  "neither_exact": 0
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "neither_exact": 159
+                }
+              },
+              "different_rows": 242,
+              "gained": 119,
+              "gained_source_files": 118,
+              "lost": 0,
+              "lost_source_files": 0,
+              "neither_exact": 159,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 306
+                },
+                {
+                  "gained": 1,
+                  "lost": 0,
+                  "source_files": 117
+                },
+                {
+                  "gained": 2,
+                  "lost": 0,
+                  "source_files": 1
+                }
+              ]
+            },
+            "spelling_vs_boundary": {
+              "both_exact": 168,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 168,
+                  "gained": 0,
+                  "lost": 115,
+                  "neither_exact": 4
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 3,
+                  "neither_exact": 156
+                }
+              },
+              "different_rows": 246,
+              "gained": 0,
+              "gained_source_files": 0,
+              "lost": 118,
+              "lost_source_files": 117,
+              "neither_exact": 160,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 307
+                },
+                {
+                  "gained": 0,
+                  "lost": 1,
+                  "source_files": 116
+                },
+                {
+                  "gained": 0,
+                  "lost": 2,
+                  "source_files": 1
+                }
+              ]
+            },
+            "spelling_vs_combined": {
+              "both_exact": 168,
+              "by_initial_input": {
+                "exact": {
+                  "both_exact": 168,
+                  "gained": 0,
+                  "lost": 0,
+                  "neither_exact": 119
+                },
+                "inexact": {
+                  "both_exact": 0,
+                  "gained": 0,
+                  "lost": 2,
+                  "neither_exact": 157
+                }
+              },
+              "different_rows": 50,
+              "gained": 0,
+              "gained_source_files": 0,
+              "lost": 2,
+              "lost_source_files": 2,
+              "neither_exact": 276,
+              "source_gain_loss_histogram": [
+                {
+                  "gained": 0,
+                  "lost": 0,
+                  "source_files": 422
+                },
+                {
+                  "gained": 0,
+                  "lost": 1,
+                  "source_files": 2
+                }
+              ]
+            }
+          }
+        },
+        "primary_pair": "boundary_vs_combined",
+        "rows": 446,
+        "source_files": 424,
+        "totals": {
+          "clean": {
+            "boundary": {
+              "exact": 427,
+              "gap_eligible_rows": 446,
+              "initially_exact_lost": 19,
+              "initially_exact_stayed_exact": 427,
+              "initially_inexact_repaired": 0,
+              "initially_inexact_stayed_inexact": 0,
+              "new_excess_spaces": 21,
+              "new_missing_spaces": 1,
+              "nonspace_changed": 0,
+              "residual_excess_spaces": 21,
+              "residual_missing_spaces": 1,
+              "resolved_excess_spaces": 0,
+              "resolved_missing_spaces": 0,
+              "retained_excess_spaces": 0,
+              "retained_missing_spaces": 0,
+              "same_as_input": 427
+            },
+            "combined": {
+              "exact": 217,
+              "gap_eligible_rows": 221,
+              "initially_exact_lost": 229,
+              "initially_exact_stayed_exact": 217,
+              "initially_inexact_repaired": 0,
+              "initially_inexact_stayed_inexact": 0,
+              "new_excess_spaces": 5,
+              "new_missing_spaces": 0,
+              "nonspace_changed": 225,
+              "residual_excess_spaces": 5,
+              "residual_missing_spaces": 0,
+              "resolved_excess_spaces": 0,
+              "resolved_missing_spaces": 0,
+              "retained_excess_spaces": 0,
+              "retained_missing_spaces": 0,
+              "same_as_input": 217
+            },
+            "noop": {
+              "exact": 446,
+              "gap_eligible_rows": 446,
+              "initially_exact_lost": 0,
+              "initially_exact_stayed_exact": 446,
+              "initially_inexact_repaired": 0,
+              "initially_inexact_stayed_inexact": 0,
+              "new_excess_spaces": 0,
+              "new_missing_spaces": 0,
+              "nonspace_changed": 0,
+              "residual_excess_spaces": 0,
+              "residual_missing_spaces": 0,
+              "resolved_excess_spaces": 0,
+              "resolved_missing_spaces": 0,
+              "retained_excess_spaces": 0,
+              "retained_missing_spaces": 0,
+              "same_as_input": 446
+            },
+            "spelling": {
+              "exact": 218,
+              "gap_eligible_rows": 218,
+              "initially_exact_lost": 228,
+              "initially_exact_stayed_exact": 218,
+              "initially_inexact_repaired": 0,
+              "initially_inexact_stayed_inexact": 0,
+              "new_excess_spaces": 0,
+              "new_missing_spaces": 0,
+              "nonspace_changed": 228,
+              "residual_excess_spaces": 0,
+              "residual_missing_spaces": 0,
+              "resolved_excess_spaces": 0,
+              "resolved_missing_spaces": 0,
+              "retained_excess_spaces": 0,
+              "retained_missing_spaces": 0,
+              "same_as_input": 218
+            }
+          },
+          "corrupt": {
+            "boundary": {
+              "exact": 286,
+              "gap_eligible_rows": 446,
+              "initially_exact_lost": 4,
+              "initially_exact_stayed_exact": 283,
+              "initially_inexact_repaired": 3,
+              "initially_inexact_stayed_inexact": 156,
+              "new_excess_spaces": 20,
+              "new_missing_spaces": 1,
+              "nonspace_changed": 0,
+              "residual_excess_spaces": 915,
+              "residual_missing_spaces": 220,
+              "resolved_excess_spaces": 44,
+              "resolved_missing_spaces": 35,
+              "retained_excess_spaces": 895,
+              "retained_missing_spaces": 219,
+              "same_as_input": 396
+            },
+            "combined": {
+              "exact": 170,
+              "gap_eligible_rows": 211,
+              "initially_exact_lost": 119,
+              "initially_exact_stayed_exact": 168,
+              "initially_inexact_repaired": 2,
+              "initially_inexact_stayed_inexact": 157,
+              "new_excess_spaces": 5,
+              "new_missing_spaces": 0,
+              "nonspace_changed": 235,
+              "residual_excess_spaces": 56,
+              "residual_missing_spaces": 27,
+              "resolved_excess_spaces": 6,
+              "resolved_missing_spaces": 5,
+              "retained_excess_spaces": 51,
+              "retained_missing_spaces": 27,
+              "same_as_input": 200
+            },
+            "noop": {
+              "exact": 287,
+              "gap_eligible_rows": 446,
+              "initially_exact_lost": 0,
+              "initially_exact_stayed_exact": 287,
+              "initially_inexact_repaired": 0,
+              "initially_inexact_stayed_inexact": 159,
+              "new_excess_spaces": 0,
+              "new_missing_spaces": 0,
+              "nonspace_changed": 0,
+              "residual_excess_spaces": 939,
+              "residual_missing_spaces": 254,
+              "resolved_excess_spaces": 0,
+              "resolved_missing_spaces": 0,
+              "retained_excess_spaces": 939,
+              "retained_missing_spaces": 254,
+              "same_as_input": 446
+            },
+            "spelling": {
+              "exact": 168,
+              "gap_eligible_rows": 204,
+              "initially_exact_lost": 119,
+              "initially_exact_stayed_exact": 168,
+              "initially_inexact_repaired": 0,
+              "initially_inexact_stayed_inexact": 159,
+              "new_excess_spaces": 0,
+              "new_missing_spaces": 0,
+              "nonspace_changed": 242,
+              "residual_excess_spaces": 40,
+              "residual_missing_spaces": 25,
+              "resolved_excess_spaces": 0,
+              "resolved_missing_spaces": 0,
+              "retained_excess_spaces": 40,
+              "retained_missing_spaces": 25,
+              "same_as_input": 204
+            }
+          }
+        }
+      },
+      "source_files": 424
+    }
+  },
+  "trace_sha256": "24313af7da21760b5a36201fa1d315f630f4eb0191a5b40e969821f7ff802c14",
+  "version": "lexinorm-acl-test-factorial-v1"
+}

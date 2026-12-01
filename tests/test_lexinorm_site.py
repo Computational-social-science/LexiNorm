@@ -239,6 +239,80 @@ def test_acl_ocr_panel_validates_paired_counts(checkout):
         site.pages(checkout)
 
 
+def test_acl_spacing_factorial_separates_development_and_source_disjoint_test(checkout):
+    def scores(rows, files, exact, combined, unchanged):
+        return {
+            "rows": rows,
+            "source_files": files,
+            "totals": {
+                "corrupt": {
+                    arm: {"exact": count}
+                    for arm, count in zip(
+                        ("noop", "spelling", "boundary", "combined"), exact, strict=True
+                    )
+                }
+            },
+            "pairs": {
+                "corrupt": {
+                    "boundary_vs_combined": {
+                        "gained": combined[0],
+                        "lost": combined[1],
+                    },
+                    "noop_vs_boundary": {"gained": unchanged[1], "lost": unchanged[0]},
+                }
+            },
+        }
+
+    development = {
+        "version": "lexinorm-spacing-factorial-verified-v1",
+        "combined_equals_prior_unique": True,
+        **scores(500, 478, (9, 3, 10, 4), (7, 1), (2, 1)),
+    }
+    directions = {
+        "boundary_vs_combined": {
+            "gains": 8,
+            "losses": 1,
+            "net": 7,
+            "direction": "supported",
+        },
+        "boundary_vs_noop": {
+            "gains": 1,
+            "losses": 2,
+            "net": -1,
+            "direction": "refuted",
+        },
+    }
+    test = {
+        "version": "lexinorm-acl-test-factorial-v1",
+        "partitions": {
+            "source_disjoint": {
+                "rows": 23,
+                "source_files": 21,
+                "scores": scores(23, 21, (12, 2, 11, 4), (8, 1), (1, 2)),
+                "directional_comparisons": directions,
+            }
+        },
+    }
+    (checkout / site.SPACING_DEVELOPMENT).write_text(json.dumps(development))
+    (checkout / site.SPACING_TEST).write_text(json.dumps(test))
+    (checkout / site.SPACING_REPORT).write_text("# Registered results\n")
+    pages = site.pages(checkout)
+    assert Path("evidence") / site.SPACING_DEVELOPMENT in pages
+    assert Path("evidence") / site.SPACING_TEST in pages
+    for filename in ("index.html", "dashboard.html"):
+        page = pages[Path(filename)].decode()
+        assert "23 lines from the authors’ test split across 21 source files" in page
+        assert "10/500</td><td>11/23" in page
+        assert "8 gains and 1 loss versus Combined (net +7)" in page
+        assert "1 gain and 2 losses versus Unchanged (net -1)" in page
+        assert f'href="evidence/{site.SPACING_REPORT.as_posix()}"' in page
+
+    directions["boundary_vs_noop"]["net"] = 1
+    (checkout / site.SPACING_TEST).write_text(json.dumps(test))
+    with pytest.raises(ValueError, match="ACL spacing test directional"):
+        site.pages(checkout)
+
+
 def test_context_development_is_optional_and_threshold_checked(checkout):
     result = {
         "version": "lexinorm-context-development-v1",
