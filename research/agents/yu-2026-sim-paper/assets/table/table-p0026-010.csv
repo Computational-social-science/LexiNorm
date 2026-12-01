@@ -1,0 +1,4 @@
+Round,Edit
+r6,"New execution_gating_interlock.py (137 lines), wired into terminus_2.py: a cross-turn state machine that refuses completion when the previous turn had a parse error or no command actually executed, capped at three rejections."
+r8,"Also intercepts simulated multi-turn text, truncated output with discarded command blocks, and completion after at most one real command (adds terminus_json_plain_parser.py)."
+r10,"Detects terminal crashes, assertion failures, HTTP 404s, and test errors at the moment completion is requested (adds both prompt templates)."

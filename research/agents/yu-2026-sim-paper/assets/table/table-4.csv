@@ -1,0 +1,12 @@
+Domain,Benchmark,Total,Evolve tasks / rollouts,Held-out tasks / rollouts,Metric
+Coding,S: TB2.1,89,44 / 220,45 / 225,pass@1
+Coding,T: TB4,66,33 / 165,33 / 165,pass@1
+Text cls.,S: 3 datasets,412,"206 / 1,030","206 / 1,030",accuracy
+Text cls.,T: 8 datasets,"1,000","500 / 2,500","500 / 2,500",accuracy
+Workspace,S: Harvey LAB,160,80 / 400,80 / 400,rubric
+Workspace,T: JobBench,65,32 / 160,33 / 165,rubric
+Workspace,T: GDPval,220,110 / 550,110 / 550,win rate
+Workspace,T: APEX-Agents,480,"240 / 1,200","240 / 1,200",pass@1
+Workspace,T: merged,765,"382 / 1,910","383 / 1,915",mean of 3
+Engineering,S: EngDesign,67,34 / 170,33 / 165,pass rate
+Engineering,T: Frontier-Eng,47,24 / 120,23 / 115,medal

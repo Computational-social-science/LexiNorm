@@ -1,0 +1,9 @@
+Harness construction,Evolve,Held-out,All
+B1: Per-model harnesses,77.40,75.20,76.30
+B2: Shared seed,72.36,73.28,72.82
+S1: Sequential CRSI,76.72,74.20,75.46
+S2: Unified synthesis,78.92,75.24,77.08
+S3: Source policy used for RSI,,,
+Gemini 3.8 Flash,74.28,71.24,72.76
+Grok 4.20 Reasoning,68.24,66.84,67.54
+Claude Opus 5.5,75.20,72.24,73.72

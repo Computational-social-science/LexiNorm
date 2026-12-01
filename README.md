@@ -4,6 +4,8 @@ LexiNorm is a local tool for conservative English spelling correction built on S
 
 Read the [LexiNorm Research Plan](LexiNorm-Research-Plan.md) for the question, evidence, scope, and next milestone.
 
+For questions about continual recursive self-improvement, give your LLM the [CRSI/SIM reading skill](research/agents/yu-2026-sim-paper/SKILL.md) and access to its folder. It includes the reviewed paper, figures, equations and tables. The [LexiNorm pilot design](validation/LEXINORM-SIM-FEASIBILITY.md) explains how to test the idea on separate development data.
+
 For existing installations and repository history, see the [SpellingChecker migration guide](MIGRATION.md).
 
 ```bash

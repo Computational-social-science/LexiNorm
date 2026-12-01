@@ -44,6 +44,8 @@ coverage.xml
 # Data files (generated/downloaded)
 /.local-data/
 *.csv
+!/research/agents/yu-2026-sim-paper/assets/table/*.csv
+!/research/agents/yu-2026-sim-paper/assets/supp_table/*.csv
 improved_*.txt
 my_*.txt
 symspell_freq_dict.txt

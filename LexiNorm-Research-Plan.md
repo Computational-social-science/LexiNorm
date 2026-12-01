@@ -54,6 +54,12 @@ Evaluate a whole-document KEEP-or-fixed-candidate gate. Define the loss on each 
 
 ## Later hypotheses
 
+### Memory for policy development
+
+Test whether a developer proposing boundary-policy revisions benefits from a history of earlier interventions. On nine exposed cases, requiring positive phrase evidence protected both known closed terms and discarded all seven known exact splits. This tradeoff supplies an example with known outcomes and a missing prospective prediction. A proposed three-arm comparison isolates continuation with ordinary run history, with root-cause names and with full self-improvement memory. It needs its own development assessment, independent source-policy runs and an isolated local optimizer. The prospective paired boundary set remains reserved for its single frozen comparison. [Feasibility assessment and experimental decision](validation/LEXINORM-SIM-FEASIBILITY.md) · [Original CRSI/SIM study, v2](https://arxiv.org/abs/2611.18856v2)
+
+### Additional model hypotheses
+
 Entity grounding, an optional language-model backend, and an evolving lexicon remain hypotheses. Evaluate each behind an independently measured ablation. Entity detection may help protect known names but does not establish typo repair. A reranker may improve contextual choices but may also increase false alterations. Lexicon updates may improve coverage while admitting recurring errors. Do not promote any of these to an accepted contribution without independent references, controls, and source-level leakage analysis.
 
 ## Manuscript and evidence standard
@@ -63,6 +69,8 @@ Use the Nature Machine Intelligence Article requirements as the writing baseline
 Tie each quantitative claim to a frozen run and each mathematical claim to an explicit property and proof. A manuscript update can include a negative or descriptive result with its denominator and limitations. The historical builder now recreates both frequency dictionaries byte-for-byte from local precursor files, and the 48-case descriptive result was reproduced from a clean clone. Before submission, resolve authorized access to the exact inputs, verify independent annotation and confirm authorship and declarations with the human contributors. A claim of general utility requires comparisons against suitable contemporary systems and evidence beyond the current fixed English samples. [Dictionary replay](validation/LEXINORM-DICTIONARY-REPLAY.md)
 
 ## Literature grounding
+
+The December 2026 ecosystem check identifies a versioned engineering comparator for the technical-prose pipeline. The `typos` source-code spell checker released v1.53.0 with its November dictionary update. Freeze the release, configuration and dictionary if it enters a future comparison, and report both unchanged outputs and unsupported edits on the same windows. No comparative performance has been measured here. [Upstream release](https://github.com/crate-ci/typos/releases/tag/v1.53.0)
 
 GECToR is a token-level sequence tagger with custom token transformations. Its paper includes operations that can insert or delete material, so it supports a careful comparison about split and merge capability rather than a claim that it is restricted to one-to-one substitutions. [Omelianchuk et al., BEA 2020](https://aclanthology.org/2020.bea-1.16/)
 

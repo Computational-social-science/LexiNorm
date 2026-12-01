@@ -1,0 +1,7 @@
+Appendix,Contents
+A,"Extended Related Work: harness optimization, transfer, and memory."
+B,"Benchmarks and Evaluation: datasets, splits, feedback access, and scoring."
+C,"Experimental Setup: models, seeds, budgets, comparison conditions, and repeated runs."
+D,"SIM Implementation: how agents read, update, and store SIM."
+E,"Additional Results: source and target scores, source retention, and ablations."
+F,"Case Studies: source RSI, continual adaptation, memory records, and transfer patterns."

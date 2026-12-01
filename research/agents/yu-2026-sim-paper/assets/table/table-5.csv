@@ -1,0 +1,7 @@
+Domain / seed,Cold Start — Before,Cold Start — After,Harness Transfer — Before,Harness Transfer — After,Problem-Only Memory — Before,Problem-Only Memory — After,Full SIM (ours) — Before,Full SIM (ours) — After
+Coding / AHE,16.36,19.39,18.18,20.61,18.18,18.79,18.18,24.85
+Coding / Terminus-2,18.18,19.39,19.39,19.39,19.39,20.61,19.39,21.82
+Text cls. / NoMemory,68.60,72.00,71.40,71.00,71.40,73.40,71.40,73.60
+Text cls. / FewShotAll,75.72,75.92,72.92,74.12,72.92,75.52,72.92,77.92
+Workspace / ReAct,73.89,82.98,74.93,85.07,74.93,85.54,74.93,87.89
+Engineering / ReAct,39.13,40.87,39.13,42.61,39.13,42.61,39.13,46.96

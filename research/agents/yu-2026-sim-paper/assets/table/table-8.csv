@@ -1,0 +1,9 @@
+Domain / shift,Reused directly,Reused with adaptation ,Inherited and extended,Setting-dependent
+Coding Dataset,"Shell, terminal, and process layer","Paste-buffer transport (key normalization, foreground detection)","Completion contract, with new target predicates",Source completion predicates; refusal handling (idle)
+Coding / Model,Terminal and process layer; interlock accounting,—,"Lifecycle control, with recalibrated interception heuristics",Parser repairs tuned to one model’s output
+Text cls. Dataset,BM25 index and retriever; query sanitization,"Top-_k_, score filter, and class quotas (recalibrated constants)",Multi-template routing skeleton,Data-specific post-processing (SMILES normalization)
+Text cls. / Model,Indexing; query sanitization,Retrieval budgets (re-tuned to model capacity),"Routing skeleton, with rewritten rubrics",Output schema and decoding contract
+Workspace Dataset,Soft gate before final_answer,Evidence probe (file system_→_invocation history),Truncation limits and context budget,Evaluator-specific registration assumption; substring heuristics
+Workspace / Model,System-prompt injection pipeline,Budget-triggered sparse intervention,Rubric taxonomy with counterexamples,Calibrations to one model’s failure rate or API schema
+Engineering Dataset,Central tool-call interception point,Deliverable check_→_ continuous checkpointing,Context buffers and truncation budgets,Prompt guidelines without SIM (reverted)
+Engineering / Model,Deliverable observation layer; re-execution check,Intervention schedules (time and step thresholds),Composable soft-gate predicates,Intervention intensity; environment-specific bypasses

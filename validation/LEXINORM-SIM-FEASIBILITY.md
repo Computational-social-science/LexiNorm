@@ -1,0 +1,36 @@
+# Can a spelling-policy developer learn from earlier experiments?
+
+**Design decision, 1 December 2026.** A development-only trial of self-improvement memory (SIM) is feasible in principle. The available evidence supplies a useful first memory entry. LexiNorm has yet to demonstrate that memory improves the next policy. The operational dashboard's automatic repair of generated files addresses a separate engineering task.
+
+## What would transfer
+
+In continual recursive self-improvement (CRSI), an optimizer continues changing a task harness after a compatible task environment or model changes. In SIM, it can consult a chronological record of earlier diagnoses, interventions, predictions, outcomes and their context. The proposer and selector see development feedback. The benchmark evaluator holds back the assessment feedback. The authors' most informative comparison paired ten independently obtained coding harnesses. With the same starting harness in each pair, full SIM won nine pairs and gained a mean 2.36 score points (reported 95% CI 1.05 to 3.68). Other domains had one run per condition. The improvement combines inherited memory with updates on the new task. [Yu et al., v2, §§3–4, Table 3 and Limitations](https://arxiv.org/html/2611.18856v2#S4.T3)
+
+For LexiNorm the task solver is the spelling checker. The optimizer would propose changes to a narrowly scoped, opt-in boundary decision. The memory belongs to the developer of that policy. An eligible transition would keep the candidate interface fixed and change the technical-prose source family. Proposed revisions could be replayed and discarded without changing defaults. Automatically writing dictionary entries during correction would be a different intervention.
+
+The versioned source assessment links the figures, tables and evaluation rules and records the independent arithmetic check. [Source assessment](LEXINORM-CRSI-SOURCE.md)
+
+## A first entry from exposed development evidence
+
+| Field | Retrospective example |
+| --- | --- |
+| Problem | Unique-cut splitting altered two attested closed terms. The same policy also repaired seven known missing-space examples. These nine cases had already informed development. |
+| Intervention | Require positive evidence for the proposed two-word phrase. The rationale was that neither erroneous split had a positive historical phrase count. |
+| Prediction before execution | The earlier report proposed the check. It did not freeze a quantitative prediction for these nine cases. Leave the prediction missing. |
+| Observed | The rule prevented 2/2 known false splits and retained 0/7 known exact splits. The lexical guard prevented 0/2 and retained 7/7. |
+| Transfer hypothesis | Missing phrase evidence can occur for valid repairs as well as false splits. A veto based on relative closed/open support in comparable contexts might distinguish them. Sparse support should leave the baseline decision in force. |
+| Provenance and use | The engine revision, dictionary versions, policy definitions and development denominators are in the linked records. This entry can inform the design of new proposals. |
+
+[Original diagnosis](LEXINORM-BOUNDARY-RESULTS.md) · [Development comparisons and engine revision](LEXINORM-COMPOUND-RESULTS.md)
+
+## How to test whether the memory earns its cost
+
+1. **Form matched continuations.** For each independently developed source policy, freeze its revision and source history, then fork it into three isolated sessions. Supply the same base policy and target-development observations to each. Give arm A ordinary within-run history, arm B that history plus problem names, and arm C that history plus full SIM. B and C keep their assigned memory format when appending target attempts. The primary contrast is C versus A. B tests whether the names alone explain any gain. A later inherited-only versus updates-only ablation could distinguish the two components of full SIM.
+2. **Control the opportunity to improve.** Pin verified self-hosted proposer and selector weights, dictionaries, allowed edit surface, target inputs, search budget, candidate executions and stopping rule across arms. Set equal context and compute ceilings, record consumed tokens, wall time and evaluated candidates, and keep separate working copies and fresh conversations. Log proposed changes and predictions before execution. Preserve missed predictions and superseded edits with their provenance. An empty-memory reader must have no other path to retrieve the prior diagnosis. Hold the evaluator, reference collector, quotas and promotion criteria outside the writable surface.
+3. **Reserve two kinds of evidence.** Use a separate, non-overlapping development assessment set with clean compounds, genuine splits and genuine merges. Seal its labels with an evaluator before optimization and return no assessment feedback to any arm until all final candidates have been frozen. Only target-development feedback enters memory. Exclude the prospective 72-case study, its review sheets, filenames, hashes, candidate outputs and interim summaries from every optimizer session. If those boundaries cannot be enforced, defer the experiment.
+4. **Define success at the right unit.** For each frozen final policy assign 1 if it passes the same finite preservation-and-retention rule against the common unique-cut checker on the complete development assessment, and 0 for a determinate failure. Compare the mean paired difference between C and A across independent source-policy runs. Show all discordant pairs, the C versus B contrast, resource use and per-stratum adverse flips. Incomplete references, missing executions or absent baseline repair opportunities leave the primary comparison indeterminate. Reusing one assessment set limits inference to that set. Several revisions of one source policy do not provide independent runs.
+5. **Set the decision before the first run.** Size the source-run pairs for a predeclared minimum worthwhile advantage and plausible discordance, freeze a paired uncertainty method and a compute ceiling, and independently verify the scoring rule and its Lean property. Exercise known-success, lost-repair, missing-stratum, empty-memory and deliberately leaked-input controls on the actual pilot path. Stop at the frozen budget. Keep the equal-budget comparison inconclusive if achievable precision is insufficient. Even a favorable pilot yields a candidate for the separate single-use prospective gate.
+
+## What would change the decision
+
+Start the pilot when the optimizer can run locally with pinned weights, the separate development assessment and independent runs can be reserved, and an external evaluator can verify isolation. Repeated proposals becoming cheaper would support an engineering-efficiency claim. Better held-out preservation at the matched budget would support a policy-development claim. New false edits, lost repairs, leakage, or equal outcomes with higher cost each have a distinct interpretation. The current matched boundary study still requires its own independently adjudicated references. [Prospective protocol](LEXINORM-PAIRED-PROTOCOL.md) · [Current intake](lexinorm-paired-intake-status.json)

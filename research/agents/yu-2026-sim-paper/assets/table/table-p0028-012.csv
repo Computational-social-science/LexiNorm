@@ -1,0 +1,8 @@
+,P5 (carried),P8 (target-native)
+Provenance,"coding_enriched, source round 6","tb4, target round 2"
+Missing evidence,Execution did not occur or did not succeed,Execution succeeded but the solution is only feasible
+Marked accepted,"3 of 3, all on the source","2 of 2, both on the target"
+Realized predictions,4 of 6,0 of 4
+Diagnosis opened in,Source RSI,Target RSI
+Component,Interlock created,Interlock extended
+Completion behavior,Four source rejection paths,Quality advice in final harness
