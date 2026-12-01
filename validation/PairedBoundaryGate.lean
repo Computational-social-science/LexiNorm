@@ -26,7 +26,10 @@ theorem zeroRegressionImpliesRetention (rows : List (Bool × Bool))
   · have filtered : row ∈ rows.filter (fun x => x.1 && !x.2) := by
       exact List.mem_filter.mpr ⟨hr, by simp [hb, hc]⟩
     have empty : rows.filter (fun x => x.1 && !x.2) = [] := by
-      exact List.length_eq_zero.mp h
+      change (rows.filter (fun x => x.1 && !x.2)).length = 0 at h
+      cases hfilter : rows.filter (fun x => x.1 && !x.2) with
+      | nil => rfl
+      | cons head tail => simp [hfilter] at h
     rw [empty] at filtered
     simp at filtered
   · rfl
