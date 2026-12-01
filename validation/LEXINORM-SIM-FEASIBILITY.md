@@ -37,6 +37,10 @@ The versioned source assessment links the figures, tables and evaluation rules a
 
 [Frozen comparison and replay](LEXINORM-CONTEXT-DEVELOPMENT.md) · [Verified outcomes](lexinorm-context-development-results.json)
 
+## Follow-up with a replacement corpus
+
+The next registered attempt changed the corpus while preserving the decision rule, candidate identities and scoring threshold. It tested whether RFC terminology would enable at least one protection among the two historical false splits while retaining seven prior repairs. The 990-document corpus yielded zero vetoes on the same 20 proposals. Both closed terms were absent even from the raw documents. Retain the failed coverage prediction with the earlier entry. For the next attempt, distinguish introducing evidence for an unobserved term from changing how already attested forms are selected. These consecutive engineering decisions share the same exposed cases and provide no comparison of memory conditions. [RFC protocol](LEXINORM-RFC-CONTEXT-PROTOCOL.md) · [Independent result](LEXINORM-RFC-CONTEXT-RESULTS.md)
+
 ## How to test whether the memory earns its cost
 
 1. **Form matched continuations.** For each independently developed source policy, freeze its revision and source history, then fork it into three isolated sessions. Supply the same base policy and target-development observations to each. Give arm A ordinary within-run history, arm B that history plus problem names, and arm C that history plus full SIM. B and C keep their assigned memory format when appending target attempts. The primary contrast is C versus A. B tests whether the names alone explain any gain. A later inherited-only versus updates-only ablation could distinguish the two components of full SIM.
