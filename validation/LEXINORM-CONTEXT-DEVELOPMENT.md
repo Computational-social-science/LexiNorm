@@ -17,3 +17,44 @@ Before reading new outcomes, compile the Lean properties and test the actual bui
 ### Corpus freeze before replay
 
 Of 68 eligible Django topic files, 66 yielded prose. Of 189 eligible Kubernetes concept files, 98 of the first 100 yielded prose. Four empty extracts were skipped without replacement. The 164 input documents have 164 distinct normalized token-run signatures. The UTF-8 corpus contains 762,661 bytes with SHA-256 `3b6affc5bb19cdeae7c037fe3b44082085611f5ebcd847317cb54cf2fadd896c`. Its file-level provenance manifest has SHA-256 `33f9ea6bf83e6c3816f1800caffbfcac4a8036721b9ede881a8f297192cb4513`. Offline re-extraction reproduced both digests. Two builds under different Python hash seeds on the replay installation yielded the same SQLite SHA-256 `cce684e75420c90fa725ba72bd7660074cdddbb85ca96b585ffde07270a60430`. The extractor drops markup-bearing lines and respects physical line breaks. These choices limit which neighbors can be attested. None of the 72 historical case repositories has the same repository identifier as either training source. [Corpus extraction](lexinorm_context_corpus.py) · [Formal properties](CompoundProtection.lean)
+
+## Frozen replay result
+
+The developmental criterion **failed**. The veto preserved neither of the two known closed windows and retained all seven exact split repairs. Unique-cut replay matched the historical exact-repair and clean-change flags on all 72 pairs. The frozen implementation and corpus pins are in revision `9c044b959f6dd75d3647fd3fdfbf9c40ddafb613`. [Machine-readable result and independent verification](lexinorm-context-development-results.json)
+
+| Outcome | Unique cut | Context veto |
+| --- | ---: | ---: |
+| Known closed windows preserved | 0/2 | 0/2 |
+| Known exact split repairs retained | 7/7 | 7/7 |
+| Exact repairs across all exposed pairs | 23/72 | 23/72 |
+| Corrected windows altered across all exposed pairs | 18/72 | 18/72 |
+
+Neither arm had a case-only exact repair or a case-only alteration of a corrected window. An independent direct corpus scan reconstructed 20 eligible queries and checked 64 document-frequency cells covering 52 distinct sequences. It confirmed zero vetoes. The independent scorer also checked both arms' outputs against the historical references on all 72 pairs. [Independent verification code](verify_context_counts.py)
+
+For both known false splits, each available neighbor gave zero closed and zero open counts. One case had only a left neighbor and the other had both neighbors. A separate post hoc scan found each closed token in 0/164 normalized documents even when neighbors were ignored. Under the frozen counting rule, zero token support entails zero support for every anchored sequence containing that token. The corpus therefore provided no opportunity for the contextual veto to protect these terms, and the seven retained repairs give no evidence about safety when that veto does fire. This result is limited to exposed development cases. The independently adjudicated test remains pending. [Prospective protocol](LEXINORM-PAIRED-PROTOCOL.md)
+
+## Replay commands
+
+Use the reporting revision for all four commands below. It retains the frozen checker, corpus builder and replay from `9c044b9` and extends the independent verifier to check the public per-case summaries and post hoc token coverage. Use Python 3.14.2, `symspellpy==6.9.0` and `editdistpy==0.1.6`. Supply the pinned historical reference and three historical dictionaries whose SHA-256 values are in the result JSON. Set the four source and data paths below for your installation. Use a fresh private output directory for the trace, which contains historical source text.
+
+```powershell
+$djangoRepo = 'E:/sources/django'
+$kubernetesRepo = 'E:/sources/kubernetes-website'
+$reference = 'E:/private/sealed-private.json'
+$dataDir = 'E:/private/historical-dictionaries'
+$work = 'E:/private/context-replay'
+$env:PYTHONPATH = (Resolve-Path src).Path
+$env:PYTHONHASHSEED = '0'
+python validation/lexinorm_context_corpus.py --django $djangoRepo --kubernetes $kubernetesRepo --output-dir $work
+python scripts/build_boundary_context.py --corpus "$work/corpus.jsonl" --output "$work/context.sqlite3"
+python validation/lexinorm_context_development.py --reference $reference --data-dir $dataDir `
+  --context-index "$work/context.sqlite3" --corpus-provenance "$work/provenance.json" `
+  --corpus-sha256 3b6affc5bb19cdeae7c037fe3b44082085611f5ebcd847317cb54cf2fadd896c `
+  --trace "$work/development-trace.json" | Out-File -Encoding utf8 "$work/raw-summary.json"
+$replayExit = $LASTEXITCODE
+if ($replayExit -notin @(0, 1)) { throw "Replay incomplete with exit code $replayExit" }
+python validation/verify_context_counts.py --corpus "$work/corpus.jsonl" --trace "$work/development-trace.json" `
+  --result "$work/raw-summary.json" --reference $reference
+```
+
+Replay exit code 1 denotes the scientific failure above. The verifier must exit 0 and recover the published counts. Compare the parsed JSON because indentation, output encoding and line endings may differ.

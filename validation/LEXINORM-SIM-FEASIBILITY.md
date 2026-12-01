@@ -23,6 +23,20 @@ The versioned source assessment links the figures, tables and evaluation rules a
 
 [Original diagnosis](LEXINORM-BOUNDARY-RESULTS.md) · [Development comparisons and engine revision](LEXINORM-COMPOUND-RESULTS.md)
 
+## Continuation recorded on 1 December 2026
+
+| Field | Context-veto attempt |
+| --- | --- |
+| Match to prior diagnosis | The same unique-cut policy confused valid closed terms with missing spaces. Requiring positive open-phrase evidence had removed genuine repairs. |
+| Proposed intervention | Veto a split after overlap arbitration when either adjacent word supports the closed form in at least two distinct development documents and neither available side attests the open form. With sparse evidence, keep the baseline decision. |
+| Prediction and criterion before execution | Contextual attestation would prevent at least one of the two known false splits while retaining all seven previously exact missing-space repairs. |
+| Observed | The candidate prevented 0/2 false splits and retained 7/7 exact repairs. Direct scan confirmed zero vetoes across 20 eligible proposals. On the 72 exposed historical pairs, the baseline and candidate each produced 23 exact corrections and changed 18 reference-corrected windows, with no discordant pairs on either measure. |
+| Diagnosis after execution | Neither closed token occurred in any of the 164 extracted Django and Kubernetes documents, even when the post hoc coverage check dropped all neighbor constraints. This corpus could supply no positive closed-form evidence for either term under the registered rule. |
+| Disposition | The attempt failed the frozen development criterion and received no promotion. Keep the failed prediction in the record. A subsequent proposal can test lexical coverage on independently sourced development material before attributing failure to a choice of adjacent words. |
+| Provenance and evidence scope | The criterion was frozen at `a66a5d9` and the implementation, corpus manifest and replay were frozen at `9c044b9`. This is one development attempt on exposed cases. Comparison of memory strategies remains pending. |
+
+[Frozen comparison and replay](LEXINORM-CONTEXT-DEVELOPMENT.md) · [Verified outcomes](lexinorm-context-development-results.json)
+
 ## How to test whether the memory earns its cost
 
 1. **Form matched continuations.** For each independently developed source policy, freeze its revision and source history, then fork it into three isolated sessions. Supply the same base policy and target-development observations to each. Give arm A ordinary within-run history, arm B that history plus problem names, and arm C that history plus full SIM. B and C keep their assigned memory format when appending target attempts. The primary contrast is C versus A. B tests whether the names alone explain any gain. A later inherited-only versus updates-only ablation could distinguish the two components of full SIM.

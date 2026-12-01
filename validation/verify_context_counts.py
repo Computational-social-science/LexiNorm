@@ -104,6 +104,9 @@ def verify(corpus, trace_raw, result):
     if not grams:
         raise ValueError("No observable contextual counts to compare")
     frequency = {g: sum(f" {g} " in doc for doc in signatures) for g in grams}
+    primary = result["primary"]
+    closed_cases = {key: [] for key in primary["closed_ids"]}
+    lexical_coverage = []
     cells = veto_count = 0
     for number, (query, ctx) in enumerate(zip(queries, contexts), 1):
         closed_support, open_support = [], []
@@ -129,6 +132,33 @@ def verify(corpus, trace_raw, result):
         if query["veto"] is not veto:
             raise ValueError(f"Veto differs at query {number}")
         veto_count += veto
+        if query["id"] in closed_cases and query["side"] == "clean":
+            proposal = {
+                "closed_attested": max(closed_support, default=0) >= 2,
+                "open_unattested": sum(open_support) == 0,
+                "veto": veto,
+            }
+            for side in ("left", "right"):
+                proposal[f"{side}_closed_df"] = (
+                    frequency[ctx[side][1]] if side in ctx else 0
+                )
+                proposal[f"{side}_open_df"] = (
+                    frequency[ctx[side][2]] if side in ctx else 0
+                )
+            closed_cases[query["id"]].append(proposal)
+            token = query["text"][query["start"] : query["end"]].lower()
+            lexical_coverage.append(
+                {
+                    "id": query["id"],
+                    "closed_token_documents": sum(
+                        f" {token} " in doc for doc in signatures
+                    ),
+                }
+            )
+    if primary["closed_attestation"] != [
+        {"id": key, "proposals": values} for key, values in sorted(closed_cases.items())
+    ]:
+        raise ValueError("Published primary attestation differs from direct scan")
     return {
         "input_documents": len(ids),
         "unique_documents": len(signatures),
@@ -136,6 +166,7 @@ def verify(corpus, trace_raw, result):
         "distinct_ngrams": len(grams),
         "count_cells": cells,
         "vetoed": veto_count,
+        "posthoc_closed_token_coverage": lexical_coverage,
     }
 
 
@@ -144,11 +175,23 @@ def scored_cases(reference_raw, published_raw, trace, result):
     previous = {r["id"]: r for r in json.loads(published_raw)["records"]}
     outputs = {row["id"]: row for row in trace["outputs"]}
     case_ids = {r["id"] for r in references}
+    closed_ids = sorted(
+        k
+        for k, r in previous.items()
+        if r["candidate"]["clean_changed"] and not r["lightweight"]["clean_changed"]
+    )
+    split_ids = sorted(
+        k
+        for k, r in previous.items()
+        if r["kind"] == "split" and r["candidate"]["typo_exact"]
+    )
     if (
         len(trace["outputs"]) != 72
         or len(case_ids) != 72
         or set(outputs) != case_ids
         or set(previous) != case_ids
+        or result["primary"]["closed_ids"] != closed_ids
+        or result["primary"]["split_ids"] != split_ids
         or hashlib.sha256(reference_raw).hexdigest() != result["reference_sha256"]
         or hashlib.sha256(published_raw).hexdigest() != result["published_sha256"]
     ):

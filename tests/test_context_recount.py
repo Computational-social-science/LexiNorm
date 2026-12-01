@@ -13,7 +13,7 @@ oracle = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(oracle)
 
 
-@pytest.mark.parametrize("alter", [None, "closed_df", "veto"])
+@pytest.mark.parametrize("alter", [None, "closed_df", "veto", "published"])
 def test_recount_checks_the_reported_decision_and_each_count(alter):
     documents = [
         "use notebook for notes",
@@ -28,6 +28,8 @@ def test_recount_checks_the_reported_decision_and_each_count(alter):
         for i, text in enumerate(documents)
     )
     query = {
+        "id": "positive-control",
+        "side": "clean",
         "text": "use notebook for",
         "start": 4,
         "end": 12,
@@ -48,7 +50,28 @@ def test_recount_checks_the_reported_decision_and_each_count(alter):
         "trace_sha256": hashlib.sha256(trace).hexdigest(),
         "query_count": 1,
         "corpus": {"corpus_sha256": hashlib.sha256(corpus).hexdigest()},
+        "primary": {
+            "closed_ids": ["positive-control"],
+            "closed_attestation": [
+                {
+                    "id": "positive-control",
+                    "proposals": [
+                        {
+                            "closed_attested": True,
+                            "open_unattested": False,
+                            "veto": False,
+                            "left_closed_df": 1,
+                            "left_open_df": 1,
+                            "right_closed_df": 2,
+                            "right_open_df": 0,
+                        }
+                    ],
+                }
+            ],
+        },
     }
+    if alter == "published":
+        result["primary"]["closed_attestation"][0]["proposals"][0]["veto"] = True
     if alter:
         with pytest.raises(ValueError, match="differs"):
             oracle.verify(corpus, trace, result)
@@ -60,4 +83,7 @@ def test_recount_checks_the_reported_decision_and_each_count(alter):
             "distinct_ngrams": 4,
             "count_cells": 4,
             "vetoed": 0,
+            "posthoc_closed_token_coverage": [
+                {"id": "positive-control", "closed_token_documents": 3}
+            ],
         }

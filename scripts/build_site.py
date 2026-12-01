@@ -421,6 +421,18 @@ def context_development(source):
 def context_panel(result):
     primary = result["replay"]["primary"]
     verification = result["verification"]
+    coverage = verification.get("posthoc_closed_token_coverage", [])
+    coverage_note = ""
+    if (
+        len(coverage) == 2
+        and sorted(row["id"] for row in coverage) == primary["closed_ids"]
+        and all(row["closed_token_documents"] == 0 for row in coverage)
+    ):
+        coverage_note = (
+            f"<p>Post hoc check: neither known closed form occurred in the "
+            f'{verification["unique_documents"]} development documents, even without '
+            "requiring a matching neighbor.</p>"
+        )
     rows = "".join(
         f'<tr><th scope="row">{label}</th><td>{primary[arm]["preserved_closed"]}<small>/2</small></td>'
         f'<td>{primary[arm]["retained_split_exact"]}<small>/7</small></td></tr>'
@@ -440,6 +452,7 @@ def context_panel(result):
         f'<p>Independent corpus scan: {verification["queries"]} queries, '
         f'{verification["count_cells"]} count cells, {verification["vetoed"]} vetoed, '
         f'{verification["scored_cases"]} scored cases.</p>'
+        f"{coverage_note}"
         f'<p><a href="evidence/{CONTEXT_RESULT.as_posix()}">Machine-readable result</a> · '
         f'<a href="evidence/{CONTEXT_REPORT.as_posix()}">Development protocol</a></p></section>'
     )

@@ -115,6 +115,7 @@ def test_context_development_is_optional_and_threshold_checked(checkout):
         "replay": {
             "status": "PASS",
             "primary": {
+                "closed_ids": ["a", "b"],
                 "unique": {"preserved_closed": 0, "retained_split_exact": 7},
                 "candidate": {"preserved_closed": 1, "retained_split_exact": 7},
             },
@@ -127,6 +128,11 @@ def test_context_development_is_optional_and_threshold_checked(checkout):
             "count_cells": 12,
             "vetoed": 1,
             "scored_cases": 72,
+            "unique_documents": 164,
+            "posthoc_closed_token_coverage": [
+                {"id": "a", "closed_token_documents": 3},
+                {"id": "b", "closed_token_documents": 0},
+            ],
         },
     }
     (checkout / site.CONTEXT_RESULT).write_text(json.dumps(result), encoding="utf-8")
@@ -143,6 +149,15 @@ def test_context_development_is_optional_and_threshold_checked(checkout):
         assert f"evidence/{site.CONTEXT_RESULT.as_posix()}" in page
         assert f"evidence/{site.CONTEXT_REPORT.as_posix()}" in page
     assert Path("evidence") / site.CONTEXT_RESULT in pages
+    result["replay"]["primary"]["candidate"]["preserved_closed"] = 0
+    result["replay"]["status"] = "FAIL"
+    result["verification"]["posthoc_closed_token_coverage"][0][
+        "closed_token_documents"
+    ] = 0
+    assert (
+        "neither known closed form occurred in the 164 development documents"
+        in site.context_panel(site.context_development(json.dumps(result)))
+    )
     result["verification"]["scored_cases"] = 9
     with pytest.raises(ValueError, match="verification totals"):
         site.context_development(json.dumps(result))
