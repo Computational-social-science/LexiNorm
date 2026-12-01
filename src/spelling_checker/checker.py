@@ -3,8 +3,10 @@
 import re
 from collections import deque
 from importlib.resources import files
+from itertools import pairwise
 from pathlib import Path
 from typing import Callable, Iterable, Optional
+from unicodedata import category
 
 from symspellpy import SymSpell, Verbosity
 
@@ -12,6 +14,7 @@ from .config import DataDir, selected_data_dir
 
 WORD = re.compile(r"\w+(?:['’]\w+)*")
 ENGLISH_WORD = re.compile(r"[a-zA-Z]+(?:['’][a-zA-Z]+)*")
+JOIN_WORD = re.compile(r"[a-z]+")
 VERBATIM = re.compile(r"(?:https?://|www\.)[^\s]+|[\w.+-]+@[\w.-]+\.\w+", re.I)
 NEARBY = re.compile(r"[^\S\r\n]+")
 
@@ -80,8 +83,15 @@ def _is_editable(word: str) -> bool:
 class SpellingChecker:
     """Correct English text while preserving the original layout."""
 
-    def __init__(self, data_dir: Optional[DataDir] = None):
+    def __init__(
+        self, data_dir: Optional[DataDir] = None, *, experimental_join: bool = False
+    ):
         self.data_dir = selected_data_dir(data_dir)
+        self._experimental_join = experimental_join
+        if experimental_join and self.data_dir is None:
+            raise DictionaryError(
+                "experimental join requires custom unigram and bigram dictionaries"
+            )
         self.sym_spell = SymSpell(max_dictionary_edit_distance=2, prefix_length=7)
         self._phrases: dict[tuple[str, ...], dict[str, int]] = {}
         self._longest_prefix = 0
@@ -110,20 +120,83 @@ class SpellingChecker:
         if not self.sym_spell.words:
             raise DictionaryError(f"{unigram}: expected at least one unigram")
         bigram = data_dir / BIGRAM_FILE
+        loaded_bigram = False
         if bigram.exists():
             for term, count in _pipe_entries(bigram):
                 if " " not in term:
                     raise DictionaryError(f"{bigram}: expected a multiword term")
-                self._add_phrase(term, count)
+                if self._add_phrase(term, count) and term.count(" ") == 1:
+                    loaded_bigram = True
+        if self._experimental_join and not loaded_bigram:
+            raise DictionaryError(
+                f"{bigram}: experimental join requires at least one positive English bigram"
+            )
 
-    def _add_phrase(self, term: str, count: int) -> None:
+    def _add_phrase(self, term: str, count: int) -> bool:
         parts = term.split()
         if not all(ENGLISH_WORD.fullmatch(part) for part in parts):
-            return
+            return False
         prefix, last = tuple(parts[:-1]), parts[-1]
         self._longest_prefix = max(self._longest_prefix, len(prefix))
         options = self._phrases.setdefault(prefix, {})
         options[last] = max(options.get(last, 0), count)
+        return True
+
+    def _protected_spans(self, text: str) -> list[tuple[int, int]]:
+        return [match.span() for match in self._protected_names.finditer(text)] + [
+            match.span() for match in VERBATIM.finditer(text)
+        ]
+
+    def _join_candidates(self, text: str) -> Iterable[tuple[int, int, str]]:
+        """Yield eligible original character offsets [start, end) before arbitration."""
+        return self._eligible_joins(text, sorted(self._protected_spans(text)))
+
+    def _eligible_joins(
+        self, text: str, protected: list[tuple[int, int]]
+    ) -> Iterable[tuple[int, int, str]]:
+        if not self._experimental_join:
+            return
+        protection_index = 0
+        words = self.sym_spell.words
+        for left, right in pairwise(WORD.finditer(text)):
+            first, second = left.group(), right.group()
+            start, end = left.start(), right.end()
+            if not (
+                text[left.end() : right.start()] == " "
+                and JOIN_WORD.fullmatch(first)
+                and JOIN_WORD.fullmatch(second)
+                and not (start > 0 and category(text[start - 1]).startswith("M"))
+                and not (end < len(text) and category(text[end]).startswith("M"))
+            ):
+                continue
+            while (
+                protection_index < len(protected)
+                and protected[protection_index][1] <= start
+            ):
+                protection_index += 1
+            if (
+                protection_index < len(protected)
+                and protected[protection_index][0] < end
+            ):
+                continue
+            joined = first + second
+            if (
+                (first in words) != (second in words)
+                and joined in words
+                and second not in self._phrases.get((first,), {})
+            ):
+                yield start, end, joined
+
+    def _nonoverlapping_joins(
+        self, text: str, protected: list[tuple[int, int]]
+    ) -> dict[int, tuple[int, str]]:
+        proposals = list(self._eligible_joins(text, protected))
+        return {
+            start: (end, joined)
+            for index, (start, end, joined) in enumerate(proposals)
+            if (index == 0 or proposals[index - 1][1] <= start)
+            and (index + 1 == len(proposals) or end <= proposals[index + 1][0])
+        }
 
     def _best_word(self, word: str) -> str:
         # In running text a two-edit guess is noisy for short words.
@@ -173,16 +246,16 @@ class SpellingChecker:
         protected: Iterable[tuple[int, int]] = (),
         choose: Optional[Callable[[str, int, int, str, str], str]] = None,
     ) -> str:
-        spans = sorted(
-            [*protected]
-            + [match.span() for match in self._protected_names.finditer(text)]
-            + [match.span() for match in VERBATIM.finditer(text)]
+        spans = sorted([*protected] + self._protected_spans(text))
+        joins = (
+            self._nonoverlapping_joins(text, spans) if self._experimental_join else {}
         )
         pieces = []
         cursor = 0
         span_index = 0
         previous: deque[str] = deque(maxlen=self._longest_prefix)
-        for match in WORD.finditer(text):
+        matches = WORD.finditer(text)
+        for match in matches:
             start, end = match.span()
             word = match.group()
             pieces.append(text[cursor:start])
@@ -191,7 +264,12 @@ class SpellingChecker:
             overlaps = span_index < len(spans) and spans[span_index][0] < end
             if not NEARBY.fullmatch(text[cursor:start]):
                 previous.clear()
-            if overlaps or not _is_editable(word):
+            if start in joins:
+                end, joined = joins[start]
+                pieces.append(joined)
+                next(matches)
+                previous.clear()
+            elif overlaps or not _is_editable(word):
                 pieces.append(word)
                 previous.clear()
             else:

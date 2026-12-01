@@ -26,8 +26,15 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             "(overrides LEXINORM_DATA_DIR and SPELLING_DATA_DIR)"
         ),
     )
+    parser.add_argument(
+        "--experimental-join",
+        action="store_true",
+        help="try conservative two-word joins with custom dictionaries in basic mode",
+    )
     parser.add_argument("text", nargs="*", help="text to correct")
     args = parser.parse_args(argv)
+    if args.experimental_join and args.mode != "basic":
+        parser.error("--experimental-join requires --mode basic")
     try:
         checker: SpellingChecker
         if args.mode == "intelligent":
@@ -36,7 +43,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 print(f"{name}: {status}", file=sys.stderr)
             checker = intelligent
         else:
-            checker = SpellingChecker(args.data_dir)
+            checker = SpellingChecker(
+                args.data_dir, experimental_join=args.experimental_join
+            )
         if args.text:
             print(checker.correct_text(" ".join(args.text)))
         elif args.mode == "basic":
