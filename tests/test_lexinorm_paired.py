@@ -159,6 +159,37 @@ def test_reused_exact_target_cannot_cross_blocks(tmp_path, evidence):
     assert "window_sha256" in json.loads(scored.stdout)["reason"]
 
 
+def test_paired_strata_cannot_assign_two_targets_to_one_input(tmp_path, evidence):
+    reference, predictions = evidence
+    keep, split = reference["cases"][:2]
+    split["input_sha256"] = predictions[1]["input_sha256"] = keep["input_sha256"]
+    converted = run(tmp_path, reference, predictions, "materialize")
+    assert converted.returncode == 2
+    assert not converted.stdout
+    assert "Repeated input_sha256" in converted.stderr
+
+    claimed = [
+        dict(id=row["id"], baseline=row is not predictions[0], candidate=True)
+        for row in predictions
+    ]
+    scored = run(tmp_path, reference, claimed, "score")
+    assert scored.returncode == 2
+    assert json.loads(scored.stdout)["status"] == "INDETERMINATE"
+    assert "Repeated input_sha256" in json.loads(scored.stdout)["reason"]
+
+
+def test_attested_keep_window_may_be_split_target_in_its_block(tmp_path, evidence):
+    reference, predictions = evidence
+    reference["cases"][1]["target_sha256"] = reference["cases"][0]["input_sha256"]
+    predictions[1]["baseline"] = predictions[1]["candidate"] = predictions[0][
+        "candidate"
+    ]
+    converted = run(tmp_path, reference, predictions, "materialize")
+    assert converted.returncode == 0, converted.stderr
+    scored = run(tmp_path, reference, json.loads(converted.stdout)["cases"], "score")
+    assert scored.returncode == 0, scored.stdout
+
+
 def test_self_sealed_smaller_declared_quota_cannot_pass(tmp_path, evidence):
     reference, predictions = evidence
     reference["expected"] = dict.fromkeys(reference["expected"], 1)

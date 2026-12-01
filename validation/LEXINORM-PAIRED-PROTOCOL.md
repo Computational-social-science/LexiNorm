@@ -30,6 +30,22 @@ An additional source-only search inspected 6,084 non-merge commits touching cand
 
 ## Estimands and decision rule
 
+### Independent review intake
+
+Each reviewer receives one independently ordered sheet containing the input window and its original source. Reviewers record KEEP, SPLIT, MERGE, AMBIGUOUS or EXCLUDE before seeing the other sheet, correcting revision or checker output. The custodian keeps the two original returns, the separate source witness and a record of reviewer identity, independence and access. A source correction with a legitimate stylistic alternative can remain ambiguous. An identical normalized input presented twice within a block cannot support contradictory reference labels for this task.
+
+```bash
+python validation/lexinorm_review.py --witness custodian-key.json \
+  --sheet-a reviewer-A.csv --sheet-b reviewer-B.csv \
+  --private-receipt review-receipt.json
+```
+
+The command joins by case identifier, verifies the original source and exact input bytes against the witness, and reports by screened stratum how many cases were presented, returned by both readers, disputed, pending, unresolved, compatible or excluded. Disagreements remain in the count after resolution. The private receipt retains the original decisions and reasons. For a case with two returned, unresolved judgments, the custodian can submit `--adjudication resolutions.json` with the receipt's exact `inputs` hashes and a `cases` array. Each resolution names its `id`, a reason, and one of `CONFIRM_WITNESS`, `AMBIGUOUS` or `EXCLUDE`. Keep prior receipts and write each subsequent receipt to a new path. An alternative repair that changes the reference requires a new version of the witness.
+
+Exit code 2 means reference coverage is incomplete. Exit code 1 indicates malformed or unreadable artifacts. Exit code 0 means the compatible judgments cover 24 complete matched pairs and 24 MERGE blocks. Reviewer independence, source lineage and scientific acceptance each require their own evidence. The human-adjudicated count advances only after the custodian confirms the independent human records. [Review intake validator](lexinorm_review.py)
+
+### Paired comparison
+
 For case $i$, let $B_i,C_i\in\{0,1\}$ indicate a successful baseline or candidate output. Success on KEEP requires byte equality with the input window. In SPLIT and MERGE it requires exact equality with the independently adjudicated reference window after frozen normalization. For stratum $s$, count improvements $g_s=\#\{i:B_i=0,C_i=1\}$ and regressions $r_s=\#\{i:B_i=1,C_i=0\}$. Report both counts, arm marginals, and the change in success rate $(g_s-r_s)/n_s$. Each stratum has at most one case per block. Compute summaries by stratum to respect dependence within a matched KEEP/SPLIT block.
 
 On the complete fixed set, require $g_{\mathrm{KEEP}}>0$, $r_{\mathrm{KEEP}}=0$, $r_{\mathrm{SPLIT}}=0$ and $r_{\mathrm{MERGE}}=0$. Require at least one baseline-exact repair in each repair stratum so retention is observable. A complete run with a new KEEP alteration or loss of a baseline exact repair fails. Missing output, incomplete reference coverage, or an otherwise non-failing comparison without an opportunity to demonstrate improved KEEP safety or positive baseline repairs is `INDETERMINATE`. The gate requires case-level retention regardless of the marginal change in accuracy.

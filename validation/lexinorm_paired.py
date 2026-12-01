@@ -60,6 +60,7 @@ def reference_cases(reference, registered):
     cases = {}
     blocks = defaultdict(Counter)
     owners = {}
+    inputs = set()
     for row in reference["cases"]:
         case_id = label(row, "id")
         if case_id in cases:
@@ -86,6 +87,11 @@ def reference_cases(reference, registered):
         ):
             if owners.setdefault((field, value), block) != block:
                 raise ValueError(f"{field} spans independent blocks: {case_id}")
+        if input_sha in inputs:
+            raise ValueError(
+                f"Repeated input_sha256 within an independent block: {case_id}"
+            )
+        inputs.add(input_sha)
         blocks[block][stratum] += 1
         cases[case_id] = stratum
 

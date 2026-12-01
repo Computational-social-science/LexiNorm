@@ -70,6 +70,8 @@ Tie each quantitative claim to a frozen run and each mathematical claim to an ex
 
 ## Literature grounding
 
+Hassan's WNUT 2026 study of Urdu document conversion illustrates why the choice of denominator matters for a boundary checker. The high-confidence group contained 266 candidates, 226 with decisive silver labels and 219 judged correct. Its reported precision is 219/226 (96.9%). It recovered 219 of the 282 splits labelled correct across the sample (77.7%). The system and the silver labels both used corpus frequency. For LexiNorm, publish how many cases were presented, judged independently, deferred, and retained in each stratum before reporting exact-repair results. This makes uncertainty visible when restrictive settings suppress both false edits and genuine repairs. [Hassan, WNUT 2026, §5 and Tables 3–6](https://aclanthology.org/2026.wnut-1.1.pdf#page=5)
+
 The December 2026 ecosystem check identifies a versioned engineering comparator for the technical-prose pipeline. The `typos` source-code spell checker released v1.53.0 with its November dictionary update. Freeze the release, configuration and dictionary if it enters a future comparison, and report both unchanged outputs and unsupported edits on the same windows. No comparative performance has been measured here. [Upstream release](https://github.com/crate-ci/typos/releases/tag/v1.53.0)
 
 GECToR is a token-level sequence tagger with custom token transformations. Its paper includes operations that can insert or delete material, so it supports a careful comparison about split and merge capability rather than a claim that it is restricted to one-to-one substitutions. [Omelianchuk et al., BEA 2020](https://aclanthology.org/2020.bea-1.16/)
