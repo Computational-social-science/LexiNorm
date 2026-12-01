@@ -121,6 +121,26 @@ def judgment(decision, proposed, reason, original, location):
     }
 
 
+def boundary_target_matches(original, stratum, target_hash):
+    if stratum == "keep":
+        return digest(original.encode("utf-8")) == target_hash
+    if stratum == "split":
+        edits = (
+            original[:index] + " " + original[index:]
+            for index in range(1, len(original))
+            if original[index - 1].isalpha() and original[index].isalpha()
+        )
+    else:
+        edits = (
+            original[:index] + original[index + 1 :]
+            for index in range(1, len(original) - 1)
+            if original[index] == " "
+            and original[index - 1].isalpha()
+            and original[index + 1].isalpha()
+        )
+    return any(digest(edited.encode("utf-8")) == target_hash for edited in edits)
+
+
 def sheet_judgments(raw, cases, name):
     stream = io.StringIO(raw.decode("utf-8-sig"), newline="")
     reader = csv.reader(stream, strict=True)
@@ -142,6 +162,12 @@ def sheet_judgments(raw, cases, name):
             raise ValueError(
                 f"Presented source or window differs from the witness in {location}"
             )
+        if not boundary_target_matches(
+            original, row["screening_stratum"], row["target_sha256"]
+        ):
+            raise ValueError(f"Witness target violates the boundary rule in {location}")
+        # A different reviewer proposal remains evidence of unresolved judgment,
+        # even if its edit would be ineligible as the witnessed correction.
         judgments[case_id] = judgment(decision, proposed, reason, original, location)
     if judgments.keys() != cases.keys():
         raise ValueError(f"Case rows are missing from review sheet {name}")

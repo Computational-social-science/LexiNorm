@@ -251,9 +251,14 @@ def test_full_site_keeps_frozen_gate_and_prospective_intake_distinct():
     pages = site.pages(ROOT)
     index = pages[Path("index.html")].decode()
     dashboard = pages[Path("dashboard.html")].decode()
-    assert "<dt>Screened KEEP/SPLIT pairs</dt><dd>16<small>/24</small>" in index
-    assert "<dt>Eligible natural MERGE cases</dt><dd>0<small>/24</small>" in dashboard
-    assert "<dt>Human-adjudicated cases</dt><dd>0<small>/72</small>" in dashboard
+    intake = json.loads((ROOT / site.INTAKE_STATUS).read_bytes())["counts"]
+    for label, field, quota in (
+        ("Screened KEEP/SPLIT pairs", "keep_split_screened", 24),
+        ("Source-screened natural MERGE cases", "merge_eligible", 24),
+        ("Human-adjudicated cases", "human_adjudicated", 72),
+    ):
+        statistic = f"<dt>{label}</dt><dd>{intake[field]}<small>/{quota}</small>"
+        assert statistic in index and statistic in dashboard
     risk = index.split('data-metric="clean_changed"', 1)[1].split("</ul>", 1)[0]
     assert "Lightweight" in risk and "Historical" not in risk
     assert "16<small>/72</small>" in risk and "18<small>/72</small>" in risk

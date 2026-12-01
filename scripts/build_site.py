@@ -493,7 +493,7 @@ def intake_panels(source, available):
     stats = []
     for count_key, target_key, label in (
         ("keep_split_screened", "keep_split_target", "Screened KEEP/SPLIT pairs"),
-        ("merge_eligible", "merge_target", "Eligible natural MERGE cases"),
+        ("merge_eligible", "merge_target", "Source-screened natural MERGE cases"),
         ("human_adjudicated", "human_target", "Human-adjudicated cases"),
     ):
         count, target = counts[count_key], counts[target_key]

@@ -204,6 +204,12 @@ def measure(cases, expected, blocks, outcomes):
         gates[f"{stratum}_coverage"] = "PASS" if covered else "INDETERMINATE"
         counts["improved"] = len(counts["improved_ids"])
         counts["regressed"] = len(counts["regressed_ids"])
+        counts["change_in_success_rate"] = (
+            (counts["candidate_success"] - counts["baseline_success"])
+            / counts["complete"]
+            if covered and counts["complete"]
+            else None
+        )
 
     coverage = all(gates[f"{stratum}_coverage"] == "PASS" for stratum in STRATA)
     if not coverage:

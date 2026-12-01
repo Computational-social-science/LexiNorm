@@ -110,6 +110,14 @@ def test_materialize_then_score_exact_bytes(tmp_path, evidence, candidate, exit_
         assert count["candidate_success"] - count["baseline_success"] == (
             count["improved"] - count["regressed"]
         )
+    assert counts["keep"]["change_in_success_rate"] == 1.0
+    assert counts["split"]["change_in_success_rate"] == 0.0
+    if candidate is None:
+        assert counts["merge"]["change_in_success_rate"] is None
+    else:
+        assert counts["merge"]["change_in_success_rate"] == (
+            0.0 if exit_code == 0 else -1 / 24
+        )
 
 
 @pytest.mark.parametrize(

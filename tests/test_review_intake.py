@@ -165,6 +165,95 @@ def test_agreement_on_alternative_target_remains_unresolved(tmp_path, evidence):
     assert summary["compatible_keep_split_blocks"] == 0
 
 
+def replace_witness_target(witness, index, before, after):
+    data = json.loads(witness.read_bytes())
+    data["cases"][index].update(input_sha256=sha(before), target_sha256=sha(after))
+    witness.write_text(json.dumps(data), encoding="utf-8")
+
+
+@pytest.mark.parametrize(
+    "index,before,after",
+    [
+        (1, "twowords", "new phrase"),
+        (1, "twowords", "two world"),
+        (1, "twowords", "two  words"),
+        (1, "threeparttext", "three part text"),
+        (1, "twowords", " twowords"),
+        (1, "twowords", "twowords "),
+        (1, "twowords", "two\u00a0words"),
+        (1, "version2", "version 2"),
+        (2, "class ifier", "newphrase"),
+        (2, "class ifier", "classifiex"),
+        (2, "class  ifier", "classifier"),
+        (2, "three part text", "threeparttext"),
+        (2, " classifier", "classifier"),
+        (2, "classifier ", "classifier"),
+        (2, "class\u00a0ifier", "classifier"),
+        (2, "version 2", "version2"),
+    ],
+)
+def test_agreement_cannot_confirm_a_corrupted_witness(
+    tmp_path, evidence, index, before, after
+):
+    witness, rows = evidence
+    replace_witness_target(witness, index, before, after)
+    rows[index][1], rows[index][4] = before, after
+    result = review(tmp_path, witness, rows, list(reversed(rows)))
+    assert result.returncode == 1
+    assert "Witness target violates the boundary rule" in result.stderr
+    assert not result.stdout
+
+
+@pytest.mark.parametrize(
+    "index,before,after",
+    [(1, "trèsbien", "très bien"), (2, "résu mé", "résumé")],
+)
+def test_utf8_witness_hashes_allow_a_single_ascii_space(
+    tmp_path, evidence, index, before, after
+):
+    witness, rows = evidence
+    replace_witness_target(witness, index, before, after)
+    rows[index][1], rows[index][4] = before, after
+    result = review(tmp_path, witness, rows, list(reversed(rows)))
+    assert result.returncode == 2
+    label = rows[index][3]
+    assert json.loads(result.stdout)["strata"][label]["compatible"] == 1
+
+
+@pytest.mark.parametrize("index,invalid_target", [(1, "two world"), (2, "classifiex")])
+def test_adjudication_cannot_confirm_an_unproposed_corrupted_target(
+    tmp_path, evidence, index, invalid_target
+):
+    witness, rows_a = evidence
+    rows_b = [row.copy() for row in rows_a]
+    rows_a[index][3:] = ["KEEP", "", "The original may be intentional."]
+    rows_b[index][3:] = ["AMBIGUOUS", "", "The boundary is unclear."]
+    receipt = tmp_path / "private.json"
+    initial = review(tmp_path, witness, rows_a, rows_b, receipt)
+    assert initial.returncode == 2
+    bindings = json.loads(receipt.read_bytes())["inputs"]
+    adjudication = {
+        "inputs": bindings,
+        "cases": [
+            {
+                "id": rows_a[index][0],
+                "decision": "CONFIRM_WITNESS",
+                "reason": "Checked the source.",
+            }
+        ],
+    }
+    valid = review(tmp_path, witness, rows_a, rows_b, adjudication=adjudication)
+    assert valid.returncode == 2
+    label = rows_a[index][0].removeprefix("SECRET-")
+    assert json.loads(valid.stdout)["strata"][label]["compatible"] == 1
+
+    replace_witness_target(witness, index, rows_a[index][1], invalid_target)
+    bindings["witness_sha256"] = hashlib.sha256(witness.read_bytes()).hexdigest()
+    rejected = review(tmp_path, witness, rows_a, rows_b, adjudication=adjudication)
+    assert rejected.returncode == 1
+    assert "Witness target violates the boundary rule" in rejected.stderr
+
+
 def test_registered_mechanical_quota_does_not_certify_human_review(tmp_path, evidence):
     witness, source_rows = evidence
     provisional = json.loads(witness.read_bytes())

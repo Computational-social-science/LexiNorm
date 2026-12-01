@@ -14,7 +14,7 @@ The evidence applies to fixed sets of normalized English school-writing and tech
 
 ## Next milestone
 
-Seal independently reviewed keep, split and merge references. Then test one contextual split veto against the current unique-cut policy using per-case retention and zero new changes to correct text.
+The two blind review sheets now cover all 24 planned KEEP/SPLIT pairs and six natural MERGE cases. Obtain independent judgments on these 54 observations and source the remaining 18 MERGE cases from distinct document lineages. Replace any cases excluded during review before sealing the benchmark. Then test one contextual split veto against the current unique-cut policy using per-case retention and zero new changes to correct text. [Intake and evidence](validation/LEXINORM-PAIRED-PROTOCOL.md)
 
 ## Evidence and limits
 
