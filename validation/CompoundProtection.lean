@@ -77,4 +77,13 @@ theorem scarceClosedTokenPrecludesVeto (lc rc lo ro tokenDF : Nat)
     ¬ contextVeto lc rc lo ro :=
   sparseContextsPreserveDecision lc rc lo ro (by omega) (by omega)
 
+theorem anchoredProtectionImpliesTermProtection (lc rc lo ro tokenDF : Nat)
+    (left : lc ≤ tokenDF) (right : rc ≤ tokenDF) (veto : contextVeto lc rc lo ro) :
+    2 ≤ tokenDF := by
+  obtain ⟨h, _, _⟩ := veto
+  omega
+
+example : 2 ≤ (2 : Nat) ∧ ¬ contextVeto 0 0 0 0 :=
+  ⟨by decide, sparseContextsPreserveDecision 0 0 0 0 (by decide) (by decide)⟩
+
 end LexiNorm
