@@ -18,4 +18,20 @@ Plant a successful split and a successful merge, an introduced clean edit, a los
 
 ## Pre-replay reference audit
 
-The curator screened the mechanical reservation before seeing predictions and searched the remaining merge candidates. The available archive did not supply 24 clearly grounded merge cases under the required semantic review, and the split stratum also contained unresolved style choices. The sealed 72 may therefore be replayed for descriptive sensitivity against upstream edits. The scientific promotion decision remains `INDETERMINATE` on the reference prerequisite regardless of the descriptive scorer results. No source-clean compound challenge was reserved.
+An initial reservation was retired without predictions after the audit found overlap with the previous boundary shortlist. Before replay, a new scan reserved 24 split and 24 ordinary spelling cases with no repository or symmetric edit-family overlap against 288 rows across the two prior shortlists. All 48 archive locators were verified. The final seal contains no merge or source-clean challenge cases. The source-labeled windows support a descriptive replay against upstream edits. The scientific promotion decision remains `INDETERMINATE` because the full independently adjudicated reference is missing. [Reservation and source locators](lexinorm-compound-reservation.json)
+
+## Replay the descriptive sample
+
+From a full LexiNorm checkout, set `corpus` to the pinned archive and `dictionaries` to the pinned local dictionary directory. Set `seal` and `results` to new local paths. The seal contains the normalized windows and is kept local.
+
+```bash
+export PYTHONHASHSEED=0
+lean validation/CompoundProtection.lean
+python validation/lexinorm_compound.py controls
+python validation/lexinorm_compound.py seal --corpus "$corpus" \
+  --reservation validation/lexinorm-compound-reservation.json --output "$seal"
+python validation/lexinorm_compound.py run --descriptive-only --seal "$seal" \
+  --seal-sha256 4e4e6c58645d938e7b18ee40eb64a9ca38891b3ce8a1bf3b6a0d94d15998c330 \
+  --candidate-commit f1f9309ab8fe589fd4644ff7033e3df65dd0d330 \
+  --data-dir "$dictionaries" --output "$results"
+```
