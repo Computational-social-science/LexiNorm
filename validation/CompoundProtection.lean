@@ -56,4 +56,25 @@ theorem sparseContextsPreserveDecision (lc rc lo ro : Nat) (hl : lc < 2) (hr : r
   obtain ⟨evidence, _, _⟩ := veto
   omega
 
+/-- One row per distinct normalized document. The first Boolean records
+    a closed sequence with its anchor; the second records its closed token. -/
+theorem anchoredDFBound (docs : List (Bool × Bool))
+    (contained : ∀ d ∈ docs, d.1 = true → d.2 = true) :
+    positives (docs.map Prod.fst) ≤ positives (docs.map Prod.snd) := by
+  induction docs with
+  | nil => simp [positives]
+  | cons d rest ih =>
+    have tail : ∀ p ∈ rest, p.1 = true → p.2 = true := by
+      intro p hp
+      exact contained p (List.mem_cons_of_mem _ hp)
+    have bound := ih tail
+    have hd := contained d (by simp)
+    obtain ⟨a, b⟩ := d
+    cases a <;> cases b <;> simp [positives] at * <;> omega
+
+theorem scarceClosedTokenPrecludesVeto (lc rc lo ro tokenDF : Nat)
+    (left : lc ≤ tokenDF) (right : rc ≤ tokenDF) (scarce : tokenDF < 2) :
+    ¬ contextVeto lc rc lo ro :=
+  sparseContextsPreserveDecision lc rc lo ro (by omega) (by omega)
+
 end LexiNorm
