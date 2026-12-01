@@ -8,7 +8,7 @@ On the exposed ACL development set, even a selector given the reference could re
 
 A developer used the recorded failure to test character-level spacing candidates. Under the same pooled budget the new model gained three exact lines and lost three against unchanged, so the incumbent was retained. Its unrestricted decoder subsequently repaired 60 historical OCR gaps and damaged 550. This is one memory-assisted development decision. The causal benefit of giving the developer memory remains unmeasured. [Candidate results](validation/LEXINORM-RANKED-GAPS-RESULTS.md) · [Replay the memory handoff](validation/LEXINORM-SIM-FEASIBILITY.md#what-has-actually-run)
 
-Read the [LexiNorm Research Plan](LexiNorm-Research-Plan.md) for the question, evidence, scope, and next milestone.
+All 72 planned windows for the prospective technical-prose study have source witnesses. Two independent reviewers still need to judge them. The current packet includes 24 matched pairs and 24 natural extra-space candidates. The checker comparison awaits an adjudicated reference. [Intake record](validation/LEXINORM-INTAKE-V4.md) · [Research plan](LexiNorm-Research-Plan.md)
 
 To try the CRSI/SIM paper agent with the question below, give a file-reading LLM access to the [agent folder](research/agents/yu-2026-sim-paper/) and ask it to start at [SKILL.md](research/agents/yu-2026-sim-paper/SKILL.md).
 

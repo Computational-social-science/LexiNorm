@@ -38,6 +38,10 @@ A follow-up search allowed rewrapped prose in nine of the previously screened hi
 
 The two independently ordered sheets retain all 54 observations with blank decisions. The custodian witness SHA-256 is `5e046ab61b63317397a1cde04717d5675af0f18292219211d0d6d184adf6a6f5`. This identifies the inputs supplied for review. No human decisions have been returned, and the prospective gate remains `INDETERMINATE`. Eighteen further independent MERGE cases are needed to present the full sample, before accounting for any exclusions during review. [Current aggregate](lexinorm-paired-intake-status.json)
 
+### Complete source intake, 2 December 2026
+
+The fourth packet retains the original 54 observations and adds 18 verified, provisional MERGE cases. Its 72 windows occupy the planned 48 blocks. All review cells are blank. The custodian's report records the source-selection method, applicable notice evidence, file commitments and the outstanding human decisions. [Version 4 intake](LEXINORM-INTAKE-V4.md) · [Packet builder](extend_review_intake.py)
+
 ## Estimands and decision rule
 
 ### Independent review intake

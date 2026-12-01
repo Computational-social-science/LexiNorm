@@ -53,6 +53,8 @@ PAIRED_PROTOCOL = Path("validation/LEXINORM-PAIRED-PROTOCOL.md")
 DECISION_REVIEW = Path("validation/LEXINORM-DECISION-REVIEW.md")
 DICTIONARY_REPLAY = Path("validation/LEXINORM-DICTIONARY-REPLAY.md")
 INTAKE_STATUS = Path("validation/lexinorm-paired-intake-status.json")
+INTAKE_V4_REPORT = Path("validation/LEXINORM-INTAKE-V4.md")
+INTAKE_EXTENSION = Path("validation/extend_review_intake.py")
 SIM_FEASIBILITY = Path("validation/LEXINORM-SIM-FEASIBILITY.md")
 SIM_SOURCE = Path("validation/LEXINORM-CRSI-SOURCE.md")
 SIM_SEED = Path("validation/lexinorm-sim-development.json")
@@ -77,6 +79,8 @@ OPTIONAL_DOWNLOADS = (
     Path("validation/lexinorm-decision-review-smoke.json"),
     DICTIONARY_REPLAY,
     INTAKE_STATUS,
+    INTAKE_V4_REPORT,
+    INTAKE_EXTENSION,
     SIM_FEASIBILITY,
     SIM_SOURCE,
     SIM_SEED,
@@ -1309,11 +1313,45 @@ def intake_panels(source, available):
     ):
         raise ValueError("Invalid local dictionary replay status")
     strip = f'<dl class="intake-strip">{"".join(stats)}</dl>'
+    screened = 2 * counts["keep_split_screened"] + counts["merge_eligible"]
+    next_step = "Fill the planned strata and record two independent human judgments before sealing."
+    if screened == counts["human_target"]:
+        next_step = "Source screening reached the planned quotas."
+        if counts["human_adjudicated"] < counts["human_target"]:
+            next_step += (
+                " Complete two independent human judgments per case before sealing."
+            )
+    term_note = ""
+    if "source_terms" in data:
+        terms = data["source_terms"]
+        term_keys = ("complete", "declaration_only", "unresolved")
+        if (
+            not isinstance(terms, dict)
+            or set(terms) != set(term_keys)
+            or any(type(terms[k]) is not int or terms[k] < 0 for k in term_keys)
+            or sum(terms.values()) != screened
+        ):
+            raise ValueError("Invalid source reuse terms counts")
+        term_note = (
+            f'<p>Source reuse terms have complete evidence for {terms["complete"]}/{screened} cases. '
+            f'Cases with a declaration only ({terms["declaration_only"]}) and unresolved cases '
+            f'({terms["unresolved"]}) still need verification.</p>'
+        )
+    batch_links = " · ".join(
+        f'<a href="evidence/{path.as_posix()}">{label}</a>'
+        for path, label in (
+            (INTAKE_V4_REPORT, "Source intake report"),
+            (INTAKE_EXTENSION, "Intake extension verifier"),
+        )
+        if path in available
+    )
+    batch_links_paragraph = f"<p>{batch_links}</p>" if batch_links else ""
     index = (
         '<section class="index-intake"><h2>Reference intake</h2>'
         f'<p>Source-screening status on <time datetime="{recorded}">{recorded}</time></p>{strip}'
+        f"<p>{next_step}</p>{term_note}"
         '<p><a href="dashboard.html#evidence-gaps">See the evidence gaps and next tests</a></p>'
-        "</section>"
+        f"{batch_links_paragraph}</section>"
     )
     links = " · ".join(
         f'<a href="evidence/{path.as_posix()}">{label}</a>'
@@ -1329,14 +1367,13 @@ def intake_panels(source, available):
     dashboard = (
         '<section class="study-roadmap panel" id="evidence-gaps"><h2>Evidence gaps</h2>'
         f'<p>Prospective reference intake {badge(status)}</p>{strip}<div class="gap-grid">'
-        "<div><h3>Independent references</h3><p>Fill the planned strata and record two independent "
-        "human judgments before sealing.</p></div>"
+        f"<div><h3>Independent references</h3><p>{next_step}</p>{term_note}</div>"
         "<div><h3>Text preservation and retention</h3><p>Prevent at least one false KEEP edit, "
         "introduce none, and retain every previously exact split and merge.</p></div>"
         "<div><h3>External replay</h3>"
         f'<p>Local dictionary rebuild verified against a {replay["cases"]}-case replay. '
         "Independent access still requires the exact inputs and authorization.</p></div></div>"
-        f'<p class="gap-links">{links}</p></section>'
+        f'<p class="gap-links">{" · ".join(filter(None, (links, batch_links)))}</p></section>'
     )
     return index, dashboard
 

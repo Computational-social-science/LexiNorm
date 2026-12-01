@@ -769,6 +769,39 @@ def test_full_site_keeps_frozen_gate_and_prospective_intake_distinct():
         assert Path("evidence") / path in pages
 
 
+def test_completed_source_screening_keeps_human_review_open(checkout):
+    data = json.loads((ROOT / site.INTAKE_STATUS).read_bytes())
+    data.update(recorded_on="2026-12-02", status="INDETERMINATE")
+    data["counts"].update(merge_eligible=24, human_adjudicated=0)
+    data["source_terms"] = {"complete": 70, "declaration_only": 1, "unresolved": 1}
+    status_path = checkout / site.INTAKE_STATUS
+    status_path.write_text(json.dumps(data), encoding="utf-8")
+    links = (site.INTAKE_V4_REPORT, site.INTAKE_EXTENSION)
+    for path in links:
+        (checkout / path).write_text("Public intake evidence", encoding="utf-8")
+    pages = site.pages(checkout)
+    for name in ("index.html", "dashboard.html"):
+        page = pages[Path(name)].decode()
+        assert "Source screening reached the planned quotas." in page
+        assert "Complete two independent human judgments per case" in page
+        assert "<dt>Human-adjudicated cases</dt><dd>0<small>/72</small>" in page
+        assert "complete evidence for 70/72 cases" in page
+        assert "Cases with a declaration only (1) and unresolved cases (1)" in page
+        for path in links:
+            assert f'href="evidence/{path.as_posix()}"' in page
+            assert (Path("evidence") / path) in pages
+    data["source_terms"]["complete"] = 71
+    status_path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(ValueError, match="Invalid source reuse terms counts"):
+        site.pages(checkout)
+    del data["source_terms"]
+    data["counts"]["merge_eligible"] = 6
+    status_path.write_text(json.dumps(data), encoding="utf-8")
+    partial = site.pages(checkout)[Path("dashboard.html")].decode()
+    assert "Fill the planned strata" in partial
+    assert "complete evidence for" not in partial
+
+
 def test_full_explorer_uses_case_pair_outcomes_without_inventing_merge_cases():
     dashboard = site.pages(ROOT)[Path("dashboard.html")].decode()
     payload = json.loads(
