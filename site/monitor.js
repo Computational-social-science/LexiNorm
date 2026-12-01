@@ -3,14 +3,24 @@
   const observed = document.getElementById("monitor-observed");
   const events = document.getElementById("monitor-events");
   const empty = document.getElementById("monitor-empty");
+  const refresh = document.getElementById("monitor-refresh");
+  const filter = document.getElementById("monitor-filter");
+  const filterWrap = document.getElementById("monitor-filter-wrap");
+  const logTitle = document.getElementById("monitor-log-title");
+  const stageLinks = document.querySelectorAll("[data-event-stage]");
   const stages = Array.from(document.querySelectorAll("[data-check]"));
+  const labels = new Map(Array.from(filter.options, (option) => [option.value, option.textContent]));
   const statuses = new Set(["PASS", "FAIL", "SKIP", "INDETERMINATE", "HEALED"]);
   const validTime = (value) => typeof value === "string" && Number.isFinite(Date.parse(value));
   const displayTime = (value) => new Date(value).toLocaleString();
   let latest = null;
   let interval = 8;
+  let history = [];
+  let timer;
+  let polling = false;
 
   function mark(label, tone, message) {
+    if (state.textContent === label && observed.textContent === message) return;
     state.textContent = label;
     state.className = "status " + tone;
     observed.textContent = message;
@@ -22,6 +32,17 @@
     return;
   }
   mark("CONNECTING", "unrun", "Looking for the same-origin monitor.");
+  refresh.hidden = false;
+  refresh.addEventListener("click", poll);
+  filter.addEventListener("change", renderEvents);
+  for (const link of stageLinks) {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      filter.value = link.dataset.eventStage;
+      renderEvents();
+      logTitle.focus();
+    });
+  }
 
   function render(data) {
     if (!data || !validTime(data.observed_at) ||
@@ -47,10 +68,23 @@
       detail.textContent = entry.detail;
       detail.hidden = !entry.detail;
     }
-    const visibleEvents = data.events.slice().reverse().filter((entry) =>
-      entry && validTime(entry.at) && typeof entry.chain === "string" &&
+    history = data.events.filter((entry) =>
+      entry && validTime(entry.at) && labels.has(entry.chain) &&
       statuses.has(entry.status) && typeof entry.detail === "string"
-    ).slice(0, 8);
+    );
+    filterWrap.hidden = false;
+    for (const link of stageLinks) link.hidden = false;
+    renderEvents();
+    const age = Date.now() - Date.parse(latest);
+    if (age > Math.max(25000, 3 * interval * 1000)) {
+      mark("STALE", "pending", "Showing an older observation from " + displayTime(latest) + ".");
+    } else {
+      mark("LIVE", "pass", "Observed " + displayTime(latest) + ". Refreshing every " + interval + " seconds.");
+    }
+  }
+
+  function renderEvents() {
+    const visibleEvents = history.filter((entry) => !filter.value || entry.chain === filter.value).slice(-8);
     events.replaceChildren();
     for (const entry of visibleEvents) {
       const item = document.createElement("li");
@@ -61,21 +95,21 @@
       time.textContent = displayTime(entry.at);
       badge.className = "status " + entry.status.toLowerCase();
       badge.textContent = entry.status;
-      detail.textContent = entry.chain + " · " + entry.detail;
+      detail.textContent = labels.get(entry.chain) + " · " + entry.detail;
       item.append(time, badge, detail);
       events.append(item);
     }
     empty.hidden = visibleEvents.length > 0;
-    empty.textContent = "No events recorded in this observation.";
-    const age = Date.now() - Date.parse(latest);
-    if (age > Math.max(25000, 3 * interval * 1000)) {
-      mark("STALE", "pending", "The monitor returned an older observation from " + displayTime(latest) + ".");
-    } else {
-      mark("LIVE", "pass", "Observed " + displayTime(latest) + ". Refreshing every " + interval + " seconds.");
-    }
+    empty.textContent = filter.value
+      ? "No recorded events for this stage."
+      : "No events recorded in this observation.";
   }
 
   async function poll() {
+    if (polling) return;
+    clearTimeout(timer);
+    polling = true;
+    refresh.setAttribute("aria-disabled", "true");
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 5000);
     try {
@@ -85,7 +119,12 @@
         signal: controller.signal,
       });
       if (!response.ok) throw new Error("Monitor unavailable");
-      render(await response.json());
+      const data = await response.json();
+      if (!latest && data && data.observed_at === null) {
+        mark("CONNECTING", "unrun", "Monitor connected. Waiting for the first completed observation.");
+      } else {
+        render(data);
+      }
     } catch {
       if (latest) {
         mark("DISCONNECTED", "pending", "Monitor unavailable. Showing the last observation from " + displayTime(latest) + ".");
@@ -95,7 +134,9 @@
       }
     } finally {
       clearTimeout(timeout);
-      setTimeout(poll, interval * 1000);
+      polling = false;
+      refresh.removeAttribute("aria-disabled");
+      timer = setTimeout(poll, interval * 1000);
     }
   }
 

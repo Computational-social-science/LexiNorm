@@ -52,14 +52,20 @@ COMPOUND_REPORT = Path("validation/LEXINORM-COMPOUND-RESULTS.md")
 PAIRED_PROTOCOL = Path("validation/LEXINORM-PAIRED-PROTOCOL.md")
 DICTIONARY_REPLAY = Path("validation/LEXINORM-DICTIONARY-REPLAY.md")
 INTAKE_STATUS = Path("validation/lexinorm-paired-intake-status.json")
+SIM_FEASIBILITY = Path("validation/LEXINORM-SIM-FEASIBILITY.md")
+SIM_SOURCE = Path("validation/LEXINORM-CRSI-SOURCE.md")
 OPTIONAL_DOWNLOADS = (
     COMPOUND_RESULT,
     COMPOUND_REPORT,
     PAIRED_PROTOCOL,
     DICTIONARY_REPLAY,
     INTAKE_STATUS,
+    SIM_FEASIBILITY,
+    SIM_SOURCE,
 )
-ASSETS = tuple(map(Path, ("site.css", "monitor.js", "replay-explorer.js")))
+ASSETS = tuple(
+    map(Path, ("site.css", "pipeline.css", "monitor.js", "replay-explorer.js"))
+)
 EXPLORER_TEMPLATE = Path("site/replay-explorer.html")
 SECTIONS = ("Research question", "Method at a glance", "Scope", "Next milestone")
 METRICS = (
@@ -523,10 +529,30 @@ def intake_panels(source, available):
     ):
         raise ValueError("Invalid local dictionary replay status")
     strip = f'<dl class="intake-strip">{"".join(stats)}</dl>'
+    memory_link = (
+        f'<p><a href="evidence/{SIM_FEASIBILITY.as_posix()}">'
+        "Proposed study of self-improvement memory</a>"
+        ' · <a href="https://github.com/Computational-social-science/LexiNorm/tree/'
+        '35b83bb92cb2a9f54b1ecc6647890356ea2fae33/research/agents/yu-2026-sim-paper">'
+        "Paper reading agent on GitHub</a></p>"
+        if SIM_FEASIBILITY in available
+        else ""
+    )
+    memory_details = ""
+    if memory_link and SIM_SOURCE in available:
+        memory_details = (
+            '<details id="policy-memory"><summary>Can past experiments improve the next policy?</summary>'
+            "<p>Proposed development trial. Start three policy developers from the same checker. "
+            "Give one ordinary run history, one the previous diagnoses, and one the full record "
+            "of interventions and outcomes. Compare the final policies on separate, unseen cases "
+            "at the same budget. The planned 72-case sample is reserved for a separate evaluation.</p>"
+            f'{memory_link}<p><a href="evidence/{SIM_SOURCE.as_posix()}">CRSI/SIM source evidence</a></p></details>'
+        )
     index = (
         '<section class="index-intake"><h2>Reference intake</h2>'
         f'<p>Source-screening status on <time datetime="{recorded}">{recorded}</time></p>{strip}'
-        '<p><a href="dashboard.html#evidence-gaps">See the evidence gaps and next tests</a></p></section>'
+        '<p><a href="dashboard.html#evidence-gaps">See the evidence gaps and next tests</a></p>'
+        f"{memory_link}</section>"
     )
     links = " · ".join(
         f'<a href="evidence/{path.as_posix()}">{label}</a>'
@@ -548,41 +574,110 @@ def intake_panels(source, available):
         "<div><h3>External replay</h3>"
         f'<p>Local dictionary rebuild verified against a {replay["cases"]}-case replay. '
         "Independent access still requires the exact inputs and authorization.</p></div></div>"
-        f'<p class="gap-links">{links}</p></section>'
+        f'<p class="gap-links">{links}</p>{memory_details or memory_link}</section>'
     )
     return index, dashboard
 
 
 def pipeline():
     stages = (
-        ("dictionaries", "Dictionary integrity", "Historical inputs and fingerprints"),
-        ("engine", "Engine check", "Executable and correction smoke tests"),
-        ("controls", "Scorer controls", "Planted pass, fail and missing-data cases"),
-        ("science", "Research evidence", "Recorded boundary gate and consistency"),
-        ("site", "Site integrity", "Generated output and evidence freshness"),
-        ("recovery", "Recovery", "Rebuild and verify generated site output"),
+        (
+            "science",
+            "Frozen evidence",
+            "Boundary protocol, reservation and results",
+            "Validates the recorded boundary gate and supplies the dictionary fingerprints. "
+            "A missing or inconsistent bundle blocks regeneration.",
+            "Inspect the benchmark bundle in Full results.",
+        ),
+        (
+            "dictionaries",
+            "Dictionary integrity",
+            "Frozen fingerprints and local files",
+            "Compares SHA-256 values for the three historical dictionary inputs.",
+            "Supply the pinned files using the dictionary replay recipe.",
+        ),
+        (
+            "engine",
+            "Engine smoke test",
+            "Installed engine and in-memory fixtures",
+            "Probes correction, combined edits, split vetoes and input integrity.",
+            "Check the local dependencies and rerun the monitor.",
+        ),
+        (
+            "controls",
+            "Scorer controls",
+            "Planted replay cases",
+            "Runs the scorer with expected pass, fail and missing-evidence outcomes. "
+            "Recovery requires these controls to pass.",
+            "Run the scorer controls and inspect the failing case.",
+        ),
+        (
+            "site",
+            "Site integrity",
+            "Source templates, assets and evidence bundle",
+            "Compares the generated site to its sources. A failure can trigger regeneration.",
+            "Rebuild and verify the generated site once its inputs are consistent.",
+        ),
+        (
+            "recovery",
+            "Site recovery",
+            "Failed site check, valid bundle and passing controls",
+            "When enabled, rebuilds generated output and repeats the site check. "
+            "A validated scientific FAIL still permits site recovery.",
+            "Review the event sequence and resolve any failed recovery precondition.",
+        ),
     )
     items = "".join(
-        f'<li data-check="{key}"><div class="chain-head"><h3>{label}</h3>'
-        '<span class="status unrun" data-status>Not observed</span></div>'
-        f'<p>{trait}</p><p class="chain-detail" data-detail hidden></p></li>'
-        for key, label, trait in stages
+        f'<tr id="stage-{key}" data-check="{key}" role="row">'
+        f'<th scope="row" role="rowheader"><details><summary>{label}</summary>'
+        f"<p>{purpose}</p><p>{next_action}</p>"
+        f'<a href="#monitor-log" data-event-stage="{key}" hidden>Filter events for {label}</a>'
+        f'</details></th><td role="cell"><span class="mobile-stage-label" aria-hidden="true">Inputs</span>{inputs}</td>'
+        '<td role="cell"><span class="mobile-stage-label" aria-hidden="true">Observation</span>'
+        '<span class="status unrun" data-status>Not observed</span>'
+        '<p class="chain-detail" data-detail hidden></p></td></tr>'
+        for key, label, inputs, purpose, next_action in stages
+    )
+    options = "".join(
+        f'<option value="{key}">{label}</option>' for key, label, *_ in stages
     )
     return (
-        '<section id="pipeline" class="pipeline"><div class="pipeline-head">'
-        "<div><h2>Pipeline</h2><p>Operational checks and site recovery</p></div>"
-        '<strong class="status unrun" id="monitor-state" aria-live="polite">OFFLINE</strong></div>'
-        '<p id="monitor-observed" class="monitor-observed">Start the local monitor to see current checks. '
-        "The recorded scientific result remains available below.</p>"
-        f'<ol class="pipeline-grid">{items}</ol>'
-        '<div class="pipeline-bottom"><div><h3>Recent events</h3>'
+        '<section id="pipeline" class="pipeline" aria-labelledby="pipeline-heading">'
+        '<div class="pipeline-head"><div><h2 id="pipeline-heading">Pipeline</h2>'
+        "<p>Dependency map and current checks</p></div>"
+        '<button id="monitor-refresh" type="button" hidden>Refresh now</button></div>'
+        '<div class="monitor-connection" role="status">'
+        '<strong class="status unrun" id="monitor-state">OFFLINE</strong>'
+        '<p id="monitor-observed" class="monitor-observed">Start the local monitor to view observations.</p></div>'
+        '<figure class="recovery-flow"><figcaption>Recovery decision rule</figcaption>'
+        '<ol class="recovery-steps" role="list">'
+        '<li><strong>Require all</strong><ul role="list">'
+        '<li><a href="#stage-site">Site check fails</a></li>'
+        '<li><a href="#stage-science">Evidence bundle is valid</a></li>'
+        '<li><a href="#stage-controls">Scorer controls pass</a></li>'
+        "<li>Recovery is enabled</li></ul></li>"
+        '<li><a href="#stage-recovery">Rebuild generated output</a></li>'
+        '<li><a href="#stage-site">Repeat site check</a></li></ol>'
+        '<p><a href="#stage-engine">Engine</a> and <a href="#stage-dictionaries">dictionary</a> '
+        "checks run independently of the recovery decision.</p></figure>"
+        '<div class="pipeline-matrix"><table role="table" aria-label="Pipeline stages and dependencies">'
+        '<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Stage</th>'
+        '<th scope="col" role="columnheader">Inputs or prerequisites</th>'
+        '<th scope="col" role="columnheader">Last observation</th></tr></thead>'
+        f'<tbody role="rowgroup">{items}</tbody></table></div>'
+        '<div class="pipeline-bottom"><div id="monitor-log"><h3 id="monitor-log-title" tabindex="-1">Recent events</h3>'
+        '<div id="monitor-filter-wrap" hidden><label for="monitor-filter">Filter by stage</label>'
+        f'<select id="monitor-filter"><option value="">All stages</option>{options}</select></div>'
         '<p id="monitor-empty">Waiting for an observation from the local monitor.</p>'
         '<ol id="monitor-events" class="monitor-events"></ol></div>'
-        "<details><summary>Start the local monitor</summary><p>From the repository root, run</p>"
-        "<code>python scripts/monitor_site.py --port 8783 --interval 8 --data-dir PATH</code>"
+        '<div class="pipeline-guide"><h3>Local operation</h3>'
+        "<details><summary>Start the local monitor</summary><p>Run from the repository root.</p>"
+        '<code class="monitor-command">python scripts/monitor_site.py --port 8783 --interval 8 --data-dir PATH</code>'
         "<p>Replace <code>PATH</code> with the dictionary directory. Open "
         '<a href="http://127.0.0.1:8783/dashboard.html">the loopback dashboard</a> '
-        "to view checks and recovery events.</p></details></div></section>"
+        "to view checks and recovery events. Add <code>--no-heal</code> to observe the checks without regeneration.</p></details>"
+        "<p>After a rebuild, look for <strong>Site integrity FAIL</strong>, <strong>Site recovery HEALED</strong> "
+        "and <strong>Site integrity PASS</strong> in order.</p></div></div></section>"
     )
 
 
@@ -795,7 +890,24 @@ def page_contents(
     )
     hero_chart = comparison(latest, (arms[0], arms[-1]), chart_metrics[-1:])
     if boundary or joined:
-        hero_chart += comparison(latest, (arms[1], arms[-1]), chart_metrics[1:2])
+        hero_chart += comparison(
+            latest,
+            (arms[1], arms[-1]),
+            (("clean_changed", "Reference-corrected text altered", "Lower is better"),),
+        )
+    figure_note = ""
+    interpretation = ""
+    if boundary:
+        figure_note = (
+            "Boundary repair uses split and merge windows. "
+            "Preservation uses the paired reference-corrected windows. "
+            f'<a href="evidence/{BOUNDARY_PROTOCOL.as_posix()}">Frozen acceptance criteria</a>'
+        )
+        if boundary["status"] == "FAIL" and not boundary["gates"]["clean_changed"]:
+            interpretation = (
+                '<p class="figure-finding">The candidate exceeded the permitted number '
+                "of changes to reference-corrected windows.</p>"
+            )
     dashboard_charts = comparison(latest, arms, chart_metrics)
     next_step = (
         "Review the boundary gate and replay record above."
@@ -811,19 +923,30 @@ def page_contents(
         if progress
         else f"<section><h2>Next experiment</h2><p>{next_step}</p></section>"
     )
+    index_progress = (
+        f'<details class="index-history"><summary>Earlier experiment milestones</summary>{progress}</details>'
+        if intake[0] and progress
+        else progress
+    )
     index = (
         '<section class="hero"><div class="hero-copy">'
-        "<h1>Word-boundary correction and text preservation</h1>"
-        f'<p>{question}</p><div class="actions"><a class="button" href="dashboard.html">'
-        'Inspect acceptance evidence</a><a href="evidence/LexiNorm-Research-Plan.md">'
+        '<p class="cover-label">English spelling correction research</p>'
+        "<h1>Word boundaries and text preservation</h1>"
+        f'<p class="cover-question">{question}</p><div class="actions"><a class="button" href="dashboard.html">'
+        'Open the dashboard</a><a href="evidence/LexiNorm-Research-Plan.md">'
         "Read the research plan</a></div></div>"
-        f'<aside class="hero-evidence" aria-label="Latest benchmark"><div class="hero-evidence-head">'
-        f"<span>Latest frozen benchmark</span>{current_status}</div>{hero_chart}"
-        f'<p class="sample-line">{benchmark_name} · {sample_size} annotated cases</p></aside></section>'
-        '<div class="editorial-grid">'
-        f"<section><h2>Method</h2><p>{method}</p></section>"
-        f"<section><h2>Scope</h2><p>{scope}</p></section></div>"
-        f"{intake[0]}{progress}{roadmap}"
+        '<figure class="hero-evidence" aria-labelledby="cover-benchmark">'
+        '<div class="hero-evidence-head"><div><p>Frozen benchmark</p>'
+        f'<h2 id="cover-benchmark">{benchmark_name}</h2></div>'
+        f'<div class="figure-gate"><span>Gate</span>{current_status}</div></div>{hero_chart}'
+        f'<figcaption class="sample-line">{interpretation}'
+        f"{sample_size} annotated cases. {figure_note}</figcaption>"
+        "</figure></section>"
+        '<section class="editorial-grid" aria-labelledby="study-method">'
+        '<h2 id="study-method">How the study tests preservation</h2>'
+        f"<div><h3>Matched replays</h3><p>{method}</p></div>"
+        f"<div><h3>Evidence scope</h3><p>{scope}</p></div></section>"
+        f"{intake[0]}{index_progress}{roadmap}"
     )
     controls = "".join(
         f'<li>{label} {badge(record["controls"][key]["status"])}</li>'
@@ -858,8 +981,9 @@ def page_contents(
         )
     dashboard = (
         '<div class="dashboard-head"><div><h1>Acceptance dashboard</h1>'
-        f"<p>{sample_size} annotated cases in the latest frozen benchmark</p></div>"
-        f'<div class="verdict"><span>Recorded scientific gate</span>{current_status}</div></div>'
+        "<p>Monitor replay prerequisites, inspect recovery and trace the scientific record.</p></div>"
+        f'<div class="verdict"><span>Recorded scientific gate</span>{current_status}'
+        f"<small>{benchmark_name} · {sample_size} annotated cases</small></div></div>"
         '<nav class="section-nav" aria-label="Dashboard sections"><a href="#pipeline">Pipeline</a>'
         '<a href="#comparison">Comparison</a>'
         + ('<a href="#evidence-gaps">Evidence gaps</a>' if intake[1] else "")
@@ -967,6 +1091,11 @@ def pages(root):
             script=(
                 '<script src="monitor.js" defer></script>'
                 '<script src="replay-explorer.js" defer></script>'
+                if filename == "dashboard.html"
+                else ""
+            ),
+            stylesheet=(
+                '<link rel="stylesheet" href="pipeline.css">'
                 if filename == "dashboard.html"
                 else ""
             ),
