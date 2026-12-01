@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "scope": "development",
+  "entries": [
+    {
+      "problem": "The split policy alters valid closed compounds.",
+      "attempts": [
+        {
+          "round": "source-phrase",
+          "origin": "retrospective-development-observation",
+          "change": "Require attestation of the proposed open phrase.",
+          "rationale": "The two observed false splits lacked an attested phrase.",
+          "prediction": null,
+          "context": "Two known false splits and seven known exact repairs in exposed technical text.",
+          "observed": "Prevented both false splits and discarded all seven exact repairs.",
+          "evidence": "validation/LEXINORM-COMPOUND-RESULTS.md#development-replay"
+        },
+        {
+          "round": "source-context",
+          "origin": "retrospective-development-observation",
+          "change": "Use neighboring closed-form evidence from Django and Kubernetes.",
+          "rationale": "Keep the old split when the corpus gives too little evidence.",
+          "prediction": "Prevent at least one of two false splits and retain all seven repairs.",
+          "context": "Same exposed windows. Corpus of 164 distinct documents.",
+          "observed": "Prevented zero of two false splits, retained seven of seven repairs and vetoed none of 20 proposals.",
+          "evidence": "validation/LEXINORM-CONTEXT-DEVELOPMENT.md"
+        },
+        {
+          "round": "source-rfc",
+          "origin": "retrospective-development-observation",
+          "change": "Replace the context corpus with 990 RFC documents.",
+          "rationale": "Test corpus coverage while preserving the decision rule.",
+          "prediction": "Prevent at least one of two false splits and retain all seven repairs.",
+          "context": "Same exposed technical windows and same 20 proposals.",
+          "observed": "Prevented zero of two, retained seven of seven and issued zero vetoes. Neither target term occurred in the raw corpus.",
+          "evidence": "validation/LEXINORM-RFC-CONTEXT-RESULTS.md"
+        },
+        {
+          "round": "source-software",
+          "origin": "retrospective-development-observation",
+          "change": "Use versioned Git, Clang and CPython documentation.",
+          "rationale": "Test whether software terminology supplies the missing lexical support.",
+          "prediction": "Prevent at least one of two false splits and retain all seven repairs.",
+          "context": "Same exposed technical windows. Corpus of 508 distinct documents.",
+          "observed": "The contextual guard protected one of two closed windows and retained seven of seven repairs.",
+          "evidence": "validation/LEXINORM-SOFTWARE-CONTEXT-RESULTS.md#exposed-technical-windows"
+        }
+      ]
+    },
+    {
+      "problem": "Erroneous spacing remains after candidate selection.",
+      "attempts": [
+        {
+          "round": "source-ceiling",
+          "origin": "retrospective-development-observation",
+          "change": "Audit all raw proposals and enumerate exact repairs attainable before selection.",
+          "rationale": "A selector can repair a line only if its proposals include all required changes.",
+          "prediction": "More initially incorrect lines lack adequate candidate coverage than lose a possible repair during selection.",
+          "context": "Exposed ACL development partition. There were 203 initially incorrect lines out of 500.",
+          "observed": "Three of 203 were reachable and all three were repaired. The other 200 lacked at least one proposal.",
+          "evidence": "validation/LEXINORM-CANDIDATE-CEILING-RESULTS.md"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "history_sha256": "50b2125780c038f44cd5ab5579a3e71c76324ace44bd30aabfbd416702d9c8f9",
+  "packet_sha256": "553e2adc5eafb433eb1e74090bf5063406232e7e359c952a8b5e72b555e1cd78",
+  "arm": "full",
+  "proposal": {
+    "round": "ranked-gaps-development-1",
+    "problem": "Erroneous spacing remains after candidate selection.",
+    "change": "Replace token-level boundary proposals with independent character gaps ranked by software-corpus context odds.",
+    "rationale": "In the published development audit all three reachable lines were already restored. More positions must be proposed to repair additional lines. Protect initially correct lines by testing the blind output at a matched proposal budget.",
+    "prediction": "Pooled top-136 slots reach more than three initially incorrect lines and the blind pooled policy gains more exact lines than it loses against unchanged. Adopt for further development only if both strict predictions pass; otherwise retain the incumbent.",
+    "context": "ACL development only, 500 lines; initial strategy from documented engineering history. No independent optimizer arm. External ICDAR assessment withheld from this selection."
+  }
+}

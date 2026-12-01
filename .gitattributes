@@ -8,6 +8,9 @@ validation/lexinorm-boundary-results.json text eol=lf
 # The RFC replay verifies the exact public source-manifest bytes.
 validation/lexinorm-rfc-source-manifest.json text eol=lf
 validation/lexinorm-software-source-manifest.json text eol=lf
+# The development selector binds its proposal to the inherited memory bytes.
+validation/lexinorm-sim-development.json text eol=lf
+validation/lexinorm-sim-ranked-gap-plan.json text eol=lf
 # Keep the verified Paper2Skill bytes identical across checkout platforms.
 research/agents/yu-2026-sim-paper/** -text
 
