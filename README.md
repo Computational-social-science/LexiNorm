@@ -1,6 +1,6 @@
 # LexiNorm
 
-LexiNorm is a local tool for conservative English spelling correction built on this repository's SymSpell checker. Its opt-in boundary rules improve exact correction in the latest fixed comparison. Two additional edits to reference-corrected windows keep the migration gate open. [Independent evaluation](validation/LEXINORM-BOUNDARY-RESULTS.md)
+LexiNorm is a local tool for conservative English spelling correction built on SymSpell. Its opt-in boundary rules improved exact correction in the frozen migration benchmark. Two additional edits to reference-corrected windows keep the migration gate open. [Independent evaluation](validation/LEXINORM-BOUNDARY-RESULTS.md)
 
 Read the [LexiNorm Research Plan](LexiNorm-Research-Plan.md) for the question, evidence, scope, and next milestone.
 
@@ -9,7 +9,6 @@ For existing installations and repository history, see the [SpellingChecker migr
 ```bash
 git clone https://github.com/Computational-social-science/LexiNorm.git
 cd LexiNorm
-python -m pip install .
 ```
 
 ## Install and run
@@ -37,7 +36,7 @@ Use `lexinorm --experimental-join --data-dir PATH 'text'` to try the opt-in Engl
 
 Use `--experimental-split` in basic mode to try unique exact two-part splits with a custom unigram. It can be combined with `--experimental-join`. Both options preserve protected spans and abstain when their proposals overlap.
 
-With `--experimental-split`, `--split-policy compound-guard` vetoes a proposed split if the bundled English dictionary contains the whole word. `--split-policy positive-phrase` requires a positive exact count for the proposed pair in the custom phrase data. The default `unique` retains the original opt-in behavior. [Closed-compound protocol](validation/LEXINORM-COMPOUND-PROTOCOL.md)
+With `--experimental-split`, `--split-policy compound-guard` vetoes a proposed split if the bundled English dictionary contains the whole word. `--split-policy positive-phrase` requires a positive exact count for the proposed pair in the custom phrase data. The default `unique` retains the original opt-in behavior. [Closed-compound results](validation/LEXINORM-COMPOUND-RESULTS.md)
 
 Optional features can be installed separately.
 

@@ -34,6 +34,8 @@ The completed join replay reserved 72 natural pairs from 72 GitHub repositories.
 
 The combined boundary replay used 72 new repositories and excluded previously exposed edit families. The candidate improved exact boundary correction from 4/48 in the historical arm to 8/48. Reference distortions rose from 16/72 in the lightweight arm to 18/72. A more conservative decision for valid closed compounds is therefore the next development target. [Boundary protocol](validation/LEXINORM-BOUNDARY-PROTOCOL.md) · [Boundary result](validation/LEXINORM-BOUNDARY-RESULTS.md)
 
+The next sealed descriptive replay contained 24 split and 24 ordinary spelling cases. Word-list protection kept all twelve unique-cut split successes, while requiring positive phrase evidence kept three. Both policies left the same nine reference windows changed as unique cut. Reserve an independently adjudicated compound safety set and a fresh merge stratum before evaluating a contextual keep-or-split rule. [Compound protocol](validation/LEXINORM-COMPOUND-PROTOCOL.md) · [Compound results](validation/LEXINORM-COMPOUND-RESULTS.md)
+
 ### Phase 3 — future structured model research
 
 Only after the conservative baseline has independent evidence, compare a weighted edit DAG against a normalized semi-Markov conditional random field. Specify the span vocabulary, segmentation, candidate generation, path normalization, decoding, and training loss before evaluation. Pseudo-log-likelihood scores are contextual ranking features, not normalized sequence probabilities. A shortest-path or Viterbi decoder is justified only when the chosen score decomposes over edges and any normalization term is handled consistently. Test split, merge, substitution, and KEEP decisions as separate strata.

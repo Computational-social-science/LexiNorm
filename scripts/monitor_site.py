@@ -63,8 +63,12 @@ with TemporaryDirectory(prefix='lexinorm-monitor-') as directory:
     before = unigram.read_bytes(), bigram.read_bytes()
     basic = SpellingChecker(data)
     both = SpellingChecker(data, experimental_join=True, experimental_split=True)
+    guarded = SpellingChecker(data, experimental_split=True, split_policy='compound-guard')
+    phrased = SpellingChecker(data, experimental_split=True, split_policy='positive-phrase')
     assert basic.correct_text('goverment') == 'government'
     assert both.correct_text('blueberry, blue berryand') == 'blue berry, blueberryand'
+    assert guarded.correct_text('blueberry') == 'blueberry'
+    assert phrased.correct_text('blueberry') == 'blue berry'
     assert both.correct_text('blueberry and') == basic.correct_text('blueberry and')
     url = 'https://example.test/blueberry'
     assert both.correct_text(url) == url
@@ -239,7 +243,7 @@ def pipeline(root, data_dir, heal):
         root,
         "engine",
         ["-c", ENGINE_PROBE, str(root / "src")],
-        "Basic, combined edits, protection and unchanged inputs verified",
+        "Basic correction, combined edits, split vetoes and input integrity verified",
     )
     controls = check_process(
         root,
