@@ -1,9 +1,12 @@
 """Check the opt-in split using synthetic dictionary entries and offsets."""
 
+import json
+
 import pytest
 
 from spelling_checker import DictionaryError, SpellingChecker
 from spelling_checker import checker as checker_module
+from spelling_checker.boundary_context import build_boundary_context
 from spelling_checker.main import main
 
 UNIGRAM = "improved_symspell_dict.txt"
@@ -230,3 +233,106 @@ def test_split_policy_cli_and_api_validate_options(split_data, capsys):
     assert capsys.readouterr().out.strip() == SpellingChecker(split_data).correct_text(
         "blueberry"
     )
+
+
+@pytest.fixture
+def context_index(split_data):
+    corpus = split_data / "context.jsonl"
+    corpus.write_text(
+        "".join(
+            json.dumps({"id": str(index), "text": text}) + "\n"
+            for index, text in enumerate(
+                ("Note blueberry and red.", "note blueberry and wood.")
+            )
+        ),
+        encoding="utf-8",
+    )
+    index_path = split_data / "context.sqlite3"
+    build_boundary_context(corpus, index_path)
+    return index_path
+
+
+def test_context_guard_checks_original_offsets_and_abstains_without_evidence(
+    split_data, context_index
+):
+    guarded = SpellingChecker(
+        split_data,
+        experimental_split=True,
+        split_policy="context-guard",
+        context_index=context_index,
+    )
+    text = "🙂\tNote\tblueberry!\r\nnote, blueberry."
+    assert list(guarded._split_candidates(text)) == [
+        (7, 16, "blue berry"),
+        (25, 34, "blue berry"),
+    ]
+    assert guarded.correct_text(text) == "🙂\tNote\tblueberry!\r\nnote, blue berry."
+
+
+def test_context_veto_preserves_join_and_split_arbitration(split_data, context_index):
+    (split_data / BIGRAM).write_text("blue berry|100\n", encoding="utf-8")
+    guarded = SpellingChecker(
+        split_data,
+        experimental_join=True,
+        experimental_split=True,
+        split_policy="context-guard",
+        context_index=str(context_index),
+    )
+    assert guarded._nonoverlapping_boundary_edits("blueberry and", []) == {}
+    assert guarded._nonoverlapping_boundary_edits("abcdefghi", []) == {}
+    text = "note blueberry, blue berryand"
+    assert guarded.correct_text(text) == "note blueberry, blueberryand"
+
+
+def test_context_index_is_opened_only_for_context_guard(split_data, monkeypatch):
+    def unexpected_index_load(path):
+        pytest.fail(f"Unexpected context index load: {path}")
+
+    monkeypatch.setattr(checker_module, "BoundaryContext", unexpected_index_load)
+    SpellingChecker(split_data)
+    for policy in ("unique", "compound-guard", "positive-phrase"):
+        SpellingChecker(split_data, experimental_split=True, split_policy=policy)
+        with pytest.raises(ValueError, match="context_index requires split_policy"):
+            SpellingChecker(
+                split_data,
+                experimental_split=True,
+                split_policy=policy,
+                context_index=split_data / "missing.sqlite3",
+            )
+
+
+def test_context_guard_cli_and_api_validate_options(split_data, context_index, capsys):
+    with pytest.raises(ValueError, match="experimental_split=True"):
+        SpellingChecker(
+            split_data, split_policy="context-guard", context_index=context_index
+        )
+    with pytest.raises(ValueError, match="context-guard requires context_index"):
+        SpellingChecker(
+            split_data, experimental_split=True, split_policy="context-guard"
+        )
+
+    options = ["--data-dir", str(split_data), "--experimental-split"]
+    policy = ["--split-policy", "context-guard"]
+    index = ["--context-index", str(context_index)]
+    for invalid, message in (
+        (policy, "requires --experimental-split"),
+        (options + policy, "requires --context-index"),
+        (options + index, "requires --split-policy context-guard"),
+        (["--mode", "intelligent"] + options + policy + index, "requires --mode basic"),
+    ):
+        with pytest.raises(SystemExit) as exc:
+            main([*invalid, "blueberry"])
+        assert exc.value.code == 2
+        assert message in capsys.readouterr().err
+
+    assert main([*options, *policy, *index, "note blueberry"]) == 0
+    assert capsys.readouterr().out == "note blueberry\n"
+    assert main([*options, *policy, *index, "blueberry"]) == 0
+    assert capsys.readouterr().out == "blue berry\n"
+
+    missing = split_data / "missing.sqlite3"
+    with pytest.raises(SystemExit) as exc:
+        main([*options, *policy, "--context-index", str(missing), "blueberry"])
+    assert exc.value.code == 2
+    assert str(missing) in capsys.readouterr().err
+    assert not missing.exists()

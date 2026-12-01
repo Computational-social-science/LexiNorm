@@ -40,6 +40,13 @@ Use `--experimental-split` in basic mode to try unique exact two-part splits wit
 
 With `--experimental-split`, `--split-policy compound-guard` vetoes a proposed split if the bundled English dictionary contains the whole word. `--split-policy positive-phrase` requires a positive exact count for the proposed pair in the custom phrase data. The default `unique` retains the original opt-in behavior. [Closed-compound results](validation/LEXINORM-COMPOUND-RESULTS.md)
 
+The experimental `context-guard` compares the closed and open spellings next to the same neighboring words. Build its index from a UTF-8 JSONL file with a unique `id` and a `text` string on each line. The index records document frequencies and the corpus fingerprint. The guard keeps the baseline decision when the surrounding words provide insufficient evidence. [Policy and development comparison](validation/LEXINORM-CONTEXT-DEVELOPMENT.md)
+
+```bash
+python scripts/build_boundary_context.py --corpus corpus.jsonl --output context.sqlite3
+lexinorm --experimental-split --split-policy context-guard --context-index context.sqlite3 --data-dir PATH 'text to check'
+```
+
 Optional features can be installed separately.
 
 ```bash

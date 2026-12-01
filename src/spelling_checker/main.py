@@ -11,6 +11,7 @@ if not __package__:
     __package__ = "spelling_checker"
 
 from . import DictionaryError, IntelligentChecker, SpellingChecker
+from .boundary_context import BoundaryContextError
 from .checker import SPLIT_POLICIES
 
 DEMO = ("Goverment", "offical", "thw", "United Stats", "High Scool", "using iPhone")
@@ -43,6 +44,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         default="unique",
         help="choose how experimental splits are restricted (default: %(default)s)",
     )
+    parser.add_argument(
+        "--context-index",
+        type=Path,
+        help="path to the local evidence index for --split-policy context-guard",
+    )
     parser.add_argument("text", nargs="*", help="text to correct")
     args = parser.parse_args(argv)
     if args.experimental_join and args.mode != "basic":
@@ -51,6 +57,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         parser.error("--experimental-split requires --mode basic")
     if args.split_policy != "unique" and not args.experimental_split:
         parser.error("non-default --split-policy requires --experimental-split")
+    if args.split_policy == "context-guard" and args.context_index is None:
+        parser.error("--split-policy context-guard requires --context-index")
+    if args.context_index is not None and args.split_policy != "context-guard":
+        parser.error("--context-index requires --split-policy context-guard")
     try:
         checker: SpellingChecker
         if args.mode == "intelligent":
@@ -64,6 +74,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 experimental_join=args.experimental_join,
                 experimental_split=args.experimental_split,
                 split_policy=args.split_policy,
+                context_index=args.context_index,
             )
         if args.text:
             print(checker.correct_text(" ".join(args.text)))
@@ -79,7 +90,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 if not text.strip():
                     break
                 print(checker.correct_text(text))
-    except DictionaryError as error:
+    except (DictionaryError, BoundaryContextError) as error:
         parser.exit(2, f"spelling-checker: {error}\n")
     return 0
 

@@ -62,7 +62,11 @@ OPTIONAL_DOWNLOADS = (
     INTAKE_STATUS,
     SIM_FEASIBILITY,
     SIM_SOURCE,
+    Path("validation/lexinorm-context-development-results.json"),
+    Path("validation/LEXINORM-CONTEXT-DEVELOPMENT.md"),
 )
+CONTEXT_RESULT = Path("validation/lexinorm-context-development-results.json")
+CONTEXT_REPORT = Path("validation/LEXINORM-CONTEXT-DEVELOPMENT.md")
 ASSETS = tuple(
     map(Path, ("site.css", "pipeline.css", "monitor.js", "replay-explorer.js"))
 )
@@ -364,6 +368,81 @@ def plain(value):
     if not isinstance(value, str) or not value.strip():
         raise ValueError("Expected non-empty evidence text")
     return escape(value)
+
+
+def context_development(source):
+    result = json.loads(source)
+    if result["version"] != "lexinorm-context-development-v1":
+        raise ValueError("Invalid context development result version")
+    replay, verification = result["replay"], result["verification"]
+    primary = replay["primary"]
+    for arm in ("unique", "candidate"):
+        counts = primary[arm]
+        if (
+            type(counts["preserved_closed"]) is not int
+            or not 0 <= counts["preserved_closed"] <= 2
+            or type(counts["retained_split_exact"]) is not int
+            or not 0 <= counts["retained_split_exact"] <= 7
+        ):
+            raise ValueError("Invalid context development primary counts")
+    query_count = replay["query_count"]
+    if type(query_count) is not int or query_count < 0:
+        raise ValueError("Invalid context development query count")
+    queries, cells, vetoed, scored = (
+        verification[key]
+        for key in ("queries", "count_cells", "vetoed", "scored_cases")
+    )
+    if (
+        any(
+            type(value) is not int or value < 0
+            for value in (queries, cells, vetoed, scored)
+        )
+        or queries != query_count
+        or cells > 4 * queries
+        or vetoed > queries
+        or vetoed != replay["vetoes"]
+        or scored != 72
+        or replay["baseline_parity"] != {"checked": 72, "mismatch_ids": []}
+    ):
+        raise ValueError("Context verification totals disagree with replay")
+    expected = (
+        "PASS"
+        if primary["candidate"]["preserved_closed"] >= 1
+        and primary["candidate"]["retained_split_exact"] == 7
+        else "FAIL"
+    )
+    if replay["status"] != expected:
+        raise ValueError(
+            "Context development status disagrees with registered threshold"
+        )
+    return result
+
+
+def context_panel(result):
+    primary = result["replay"]["primary"]
+    verification = result["verification"]
+    rows = "".join(
+        f'<tr><th scope="row">{label}</th><td>{primary[arm]["preserved_closed"]}<small>/2</small></td>'
+        f'<td>{primary[arm]["retained_split_exact"]}<small>/7</small></td></tr>'
+        for arm, label in (
+            ("unique", "Unique-cut baseline"),
+            ("candidate", "Context veto"),
+        )
+    )
+    status = badge(result["replay"]["status"])
+    return (
+        '<section class="panel context-development"><h2>Context-veto development check</h2>'
+        f"<p>{status} · Development result only; it does not promote the policy.</p>"
+        "<table><caption>Reference outcomes on two known closed forms and seven prior repairs</caption>"
+        '<thead><tr><th scope="col">Arm</th><th scope="col">Closed forms preserved</th>'
+        '<th scope="col">Prior repairs retained exactly</th></tr></thead>'
+        f"<tbody>{rows}</tbody></table>"
+        f'<p>Independent corpus scan: {verification["queries"]} queries, '
+        f'{verification["count_cells"]} count cells, {verification["vetoed"]} vetoed, '
+        f'{verification["scored_cases"]} scored cases.</p>'
+        f'<p><a href="evidence/{CONTEXT_RESULT.as_posix()}">Machine-readable result</a> · '
+        f'<a href="evidence/{CONTEXT_REPORT.as_posix()}">Development protocol</a></p></section>'
+    )
 
 
 def comparison(record, arms, metrics):
@@ -830,6 +909,7 @@ def page_contents(
     boundary_report=False,
     explorer="",
     intake=("", ""),
+    context="",
 ):
     question, method, scope, milestone = (
         first_paragraph(markdown, heading) for heading in SECTIONS
@@ -946,7 +1026,7 @@ def page_contents(
         '<h2 id="study-method">How the study tests preservation</h2>'
         f"<div><h3>Matched replays</h3><p>{method}</p></div>"
         f"<div><h3>Evidence scope</h3><p>{scope}</p></div></section>"
-        f"{intake[0]}{index_progress}{roadmap}"
+        f"{intake[0]}{context}{index_progress}{roadmap}"
     )
     controls = "".join(
         f'<li>{label} {badge(record["controls"][key]["status"])}</li>'
@@ -992,6 +1072,7 @@ def page_contents(
         f'<section id="comparison"><h2>Benchmark comparison</h2>{explorer}'
         f'<div class="metrics" id="replay-fallback">{dashboard_charts}</div></section>'
         f"{intake[1]}"
+        f"{context}"
         f'<div id="record">{current_panel if (boundary or joined) else holbrook_panel}</div>'
         f"{progress}"
         '<div class="audit-grid">'
@@ -1022,7 +1103,16 @@ def pages(root):
             for path in BOUNDARY_DOWNLOADS
             if path != BOUNDARY_REPORT or (root / path).exists()
         )
-    downloads += tuple(path for path in OPTIONAL_DOWNLOADS if (root / path).is_file())
+    context_available = (root / CONTEXT_RESULT).is_file() and (
+        root / CONTEXT_REPORT
+    ).is_file()
+    downloads += tuple(
+        path
+        for path in OPTIONAL_DOWNLOADS
+        if path not in {CONTEXT_RESULT, CONTEXT_REPORT} and (root / path).is_file()
+    )
+    if context_available:
+        downloads += (CONTEXT_RESULT, CONTEXT_REPORT)
     files = {path: (root / path).read_bytes() for path in downloads}
     text = {
         path: "\n".join(data.decode("utf-8-sig").splitlines())
@@ -1048,6 +1138,11 @@ def pages(root):
     intake = (
         intake_panels(text[INTAKE_STATUS], files) if INTAKE_STATUS in text else ("", "")
     )
+    context = (
+        context_panel(context_development(text[CONTEXT_RESULT]))
+        if context_available
+        else ""
+    )
     progress_path = root / BOUNDARY_WORK
     progress = (
         work_summary(
@@ -1069,6 +1164,7 @@ def pages(root):
         BOUNDARY_REPORT in files,
         explorer,
         intake,
+        context,
     )
     template = Template((root / "site/page.html").read_text(encoding="utf-8-sig"))
     result = {Path("evidence") / path: data for path, data in files.items()}

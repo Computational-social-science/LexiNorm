@@ -11,6 +11,7 @@ from unicodedata import category
 
 from symspellpy import SymSpell, Verbosity
 
+from .boundary_context import BoundaryContext
 from .config import DataDir, selected_data_dir
 
 WORD = re.compile(r"\w+(?:['’]\w+)*")
@@ -23,7 +24,7 @@ NEARBY = re.compile(r"[^\S\r\n]+")
 UNIGRAM_FILE = "improved_symspell_dict.txt"
 BIGRAM_FILE = "improved_bigram_dict.txt"
 BUNDLED_UNIGRAM = "frequency_dictionary_en_82_765.txt"
-SPLIT_POLICIES = ("unique", "compound-guard", "positive-phrase")
+SPLIT_POLICIES = ("unique", "compound-guard", "positive-phrase", "context-guard")
 
 
 class DictionaryError(ValueError):
@@ -110,6 +111,7 @@ class SpellingChecker:
         experimental_join: bool = False,
         experimental_split: bool = False,
         split_policy: str = "unique",
+        context_index: Optional[DataDir] = None,
     ):
         if split_policy not in SPLIT_POLICIES:
             raise ValueError(f"split_policy must be one of {', '.join(SPLIT_POLICIES)}")
@@ -117,6 +119,10 @@ class SpellingChecker:
             raise ValueError(
                 "non-default split_policy requires experimental_split=True"
             )
+        if split_policy == "context-guard" and context_index is None:
+            raise ValueError("context-guard requires context_index")
+        if context_index is not None and split_policy != "context-guard":
+            raise ValueError("context_index requires split_policy='context-guard'")
         self.data_dir = selected_data_dir(data_dir)
         self._experimental_join = experimental_join
         self._experimental_split = experimental_split
@@ -143,6 +149,11 @@ class SpellingChecker:
         self._split_policy = split_policy
         self._compound_words = (
             _bundled_words() if split_policy == "compound-guard" else frozenset()
+        )
+        self._boundary_context = (
+            BoundaryContext(Path(context_index).expanduser())
+            if context_index is not None
+            else None
         )
         whitelist = _whitelist(self.data_dir)
         names = (
@@ -270,14 +281,18 @@ class SpellingChecker:
                 if first in words and second in words:
                     yield start, end, f"{first} {second}"
 
-    def _allows_boundary_edit(self, source: str, replacement: str) -> bool:
+    def _allows_boundary_edit(
+        self, text: str, start: int, end: int, replacement: str
+    ) -> bool:
         first, separator, second = replacement.partition(" ")
         if not separator:
             return True
         if self._split_policy == "compound-guard":
-            return source not in self._compound_words
+            return text[start:end] not in self._compound_words
         if self._split_policy == "positive-phrase":
             return self._phrases.get((first,), {}).get(second, 0) > 0
+        if self._boundary_context is not None:
+            return not self._boundary_context.veto(text, start, end, first, second)
         return True
 
     def _nonoverlapping_boundary_edits(
@@ -297,7 +312,7 @@ class SpellingChecker:
             ):
                 # Only veto a split after resolving overlaps among all proposals.
                 # A veto preserves the legacy overlap decisions for other edits.
-                if self._allows_boundary_edit(text[start:end], replacement):
+                if self._allows_boundary_edit(text, start, end, replacement):
                     edits[start] = end, replacement
             furthest_end = max(furthest_end, end)
         return edits

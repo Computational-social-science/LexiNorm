@@ -3,6 +3,8 @@
 ###############################################################################
 * text=auto
 *.sh text eol=lf
+# The historical development replay verifies these exact bytes before scoring.
+validation/lexinorm-boundary-results.json text eol=lf
 # Keep the verified Paper2Skill bytes identical across checkout platforms.
 research/agents/yu-2026-sim-paper/** -text
 

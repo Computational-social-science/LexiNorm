@@ -109,6 +109,51 @@ def test_bad_evidence_fails_before_rendering(checkout):
         site.build(checkout)
 
 
+def test_context_development_is_optional_and_threshold_checked(checkout):
+    result = {
+        "version": "lexinorm-context-development-v1",
+        "replay": {
+            "status": "PASS",
+            "primary": {
+                "unique": {"preserved_closed": 0, "retained_split_exact": 7},
+                "candidate": {"preserved_closed": 1, "retained_split_exact": 7},
+            },
+            "query_count": 3,
+            "vetoes": 1,
+            "baseline_parity": {"checked": 72, "mismatch_ids": []},
+        },
+        "verification": {
+            "queries": 3,
+            "count_cells": 12,
+            "vetoed": 1,
+            "scored_cases": 72,
+        },
+    }
+    (checkout / site.CONTEXT_RESULT).write_text(json.dumps(result), encoding="utf-8")
+    (checkout / site.CONTEXT_REPORT).write_text(
+        "Development protocol", encoding="utf-8"
+    )
+    pages = site.pages(checkout)
+    for name in ("index.html", "dashboard.html"):
+        page = pages[Path(name)].decode()
+        assert "Context-veto development check" in page
+        assert "Development result only; it does not promote the policy." in page
+        assert "two known closed forms and seven prior repairs" in page
+        assert "3 queries, 12 count cells, 1 vetoed, 72 scored cases" in page
+        assert f"evidence/{site.CONTEXT_RESULT.as_posix()}" in page
+        assert f"evidence/{site.CONTEXT_REPORT.as_posix()}" in page
+    assert Path("evidence") / site.CONTEXT_RESULT in pages
+    result["verification"]["scored_cases"] = 9
+    with pytest.raises(ValueError, match="verification totals"):
+        site.context_development(json.dumps(result))
+    result["verification"]["scored_cases"] = 72
+    result["replay"]["status"] = "PASS"
+    result["replay"]["primary"]["candidate"]["retained_split_exact"] = 6
+    (checkout / site.CONTEXT_RESULT).write_text(json.dumps(result), encoding="utf-8")
+    with pytest.raises(ValueError, match="registered threshold"):
+        site.pages(checkout)
+
+
 def test_join_record_updates_both_pages_and_rejects_bad_gate(checkout):
     for path in site.JOIN_DOWNLOADS:
         (checkout / path).write_bytes((ROOT / path).read_bytes())
