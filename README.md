@@ -6,7 +6,11 @@ A later software-document experiment prevented one of two known false splits and
 
 Read the [LexiNorm Research Plan](LexiNorm-Research-Plan.md) for the question, evidence, scope, and next milestone.
 
-For questions about continual recursive self-improvement, give your LLM the [CRSI/SIM reading skill](research/agents/yu-2026-sim-paper/SKILL.md) and access to its folder. It includes the reviewed paper, figures, equations and tables. The [LexiNorm pilot design](validation/LEXINORM-SIM-FEASIBILITY.md) explains how to test the idea on separate development data.
+To try the CRSI/SIM paper agent with the question below, give a file-reading LLM access to the [agent folder](research/agents/yu-2026-sim-paper/) and ask it to start at [SKILL.md](research/agents/yu-2026-sim-paper/SKILL.md).
+
+> When does an edit enter memory if it fails to fix the predicted case? Cite the update rule and a worked example. Then use Table 3 to identify one run where transferring memory lowered the score.
+
+The [paper text](research/agents/yu-2026-sim-paper/references/paper.md) includes appendices A–F. The [LexiNorm pilot design](validation/LEXINORM-SIM-FEASIBILITY.md) records which findings might transfer to spelling correction and how to test them on separate development data.
 
 For existing installations and repository history, see the [SpellingChecker migration guide](MIGRATION.md).
 
