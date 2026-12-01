@@ -14,7 +14,8 @@ from .config import DataDir, selected_data_dir
 
 WORD = re.compile(r"\w+(?:['’]\w+)*")
 ENGLISH_WORD = re.compile(r"[a-zA-Z]+(?:['’][a-zA-Z]+)*")
-JOIN_WORD = re.compile(r"[a-z]+")
+LOWERCASE_WORD = re.compile(r"[a-z]+")
+MIN_SPLIT_PART = 4
 VERBATIM = re.compile(r"(?:https?://|www\.)[^\s]+|[\w.+-]+@[\w.-]+\.\w+", re.I)
 NEARBY = re.compile(r"[^\S\r\n]+")
 
@@ -84,13 +85,22 @@ class SpellingChecker:
     """Correct English text while preserving the original layout."""
 
     def __init__(
-        self, data_dir: Optional[DataDir] = None, *, experimental_join: bool = False
+        self,
+        data_dir: Optional[DataDir] = None,
+        *,
+        experimental_join: bool = False,
+        experimental_split: bool = False,
     ):
         self.data_dir = selected_data_dir(data_dir)
         self._experimental_join = experimental_join
+        self._experimental_split = experimental_split
         if experimental_join and self.data_dir is None:
             raise DictionaryError(
                 "experimental join requires custom unigram and bigram dictionaries"
+            )
+        if experimental_split and self.data_dir is None:
+            raise DictionaryError(
+                "experimental split requires a custom unigram dictionary"
             )
         self.sym_spell = SymSpell(max_dictionary_edit_distance=2, prefix_length=7)
         self._phrases: dict[tuple[str, ...], dict[str, int]] = {}
@@ -101,6 +111,9 @@ class SpellingChecker:
                 self.sym_spell.load_dictionary(stream, term_index=0, count_index=1)
         else:
             self._load_custom(self.data_dir)
+        self._max_split_part = (
+            max(map(len, self.sym_spell.words)) if experimental_split else 0
+        )
         whitelist = _whitelist(self.data_dir)
         names = (
             r"[^\S\r\n]+".join(re.escape(part) for part in entry.split())
@@ -163,8 +176,8 @@ class SpellingChecker:
             start, end = left.start(), right.end()
             if not (
                 text[left.end() : right.start()] == " "
-                and JOIN_WORD.fullmatch(first)
-                and JOIN_WORD.fullmatch(second)
+                and LOWERCASE_WORD.fullmatch(first)
+                and LOWERCASE_WORD.fullmatch(second)
                 and not (start > 0 and category(text[start - 1]).startswith("M"))
                 and not (end < len(text) and category(text[end]).startswith("M"))
             ):
@@ -187,16 +200,64 @@ class SpellingChecker:
             ):
                 yield start, end, joined
 
-    def _nonoverlapping_joins(
+    def _split_candidates(self, text: str) -> Iterable[tuple[int, int, str]]:
+        """Yield each eligible split at original offsets before arbitration."""
+        return self._eligible_splits(text, sorted(self._protected_spans(text)))
+
+    def _eligible_splits(
+        self, text: str, protected: list[tuple[int, int]]
+    ) -> Iterable[tuple[int, int, str]]:
+        if not self._experimental_split:
+            return
+        protection_index = 0
+        words = self.sym_spell.words
+        for match in WORD.finditer(text):
+            word = match.group()
+            start, end = match.span()
+            if (
+                len(word) < 2 * MIN_SPLIT_PART
+                or len(word) > 2 * self._max_split_part
+                or word in words
+                or not LOWERCASE_WORD.fullmatch(word)
+                or (start > 0 and category(text[start - 1]).startswith("M"))
+                or (end < len(text) and category(text[end]).startswith("M"))
+            ):
+                continue
+            while (
+                protection_index < len(protected)
+                and protected[protection_index][1] <= start
+            ):
+                protection_index += 1
+            if (
+                protection_index < len(protected)
+                and protected[protection_index][0] < end
+            ):
+                continue
+            first_cut = max(MIN_SPLIT_PART, len(word) - self._max_split_part)
+            last_cut = min(self._max_split_part, len(word) - MIN_SPLIT_PART)
+            for cut in range(first_cut, last_cut + 1):
+                first, second = word[:cut], word[cut:]
+                if first in words and second in words:
+                    yield start, end, f"{first} {second}"
+
+    def _nonoverlapping_boundary_edits(
         self, text: str, protected: list[tuple[int, int]]
     ) -> dict[int, tuple[int, str]]:
-        proposals = list(self._eligible_joins(text, protected))
-        return {
-            start: (end, joined)
-            for index, (start, end, joined) in enumerate(proposals)
-            if (index == 0 or proposals[index - 1][1] <= start)
-            and (index + 1 == len(proposals) or end <= proposals[index + 1][0])
-        }
+        proposals = sorted(
+            [
+                *self._eligible_joins(text, protected),
+                *self._eligible_splits(text, protected),
+            ]
+        )
+        edits = {}
+        furthest_end = 0
+        for index, (start, end, replacement) in enumerate(proposals):
+            if furthest_end <= start and (
+                index + 1 == len(proposals) or end <= proposals[index + 1][0]
+            ):
+                edits[start] = end, replacement
+            furthest_end = max(furthest_end, end)
+        return edits
 
     def _best_word(self, word: str) -> str:
         # In running text a two-edit guess is noisy for short words.
@@ -247,8 +308,10 @@ class SpellingChecker:
         choose: Optional[Callable[[str, int, int, str, str], str]] = None,
     ) -> str:
         spans = sorted([*protected] + self._protected_spans(text))
-        joins = (
-            self._nonoverlapping_joins(text, spans) if self._experimental_join else {}
+        boundary_edits = (
+            self._nonoverlapping_boundary_edits(text, spans)
+            if self._experimental_join or self._experimental_split
+            else {}
         )
         pieces = []
         cursor = 0
@@ -264,10 +327,12 @@ class SpellingChecker:
             overlaps = span_index < len(spans) and spans[span_index][0] < end
             if not NEARBY.fullmatch(text[cursor:start]):
                 previous.clear()
-            if start in joins:
-                end, joined = joins[start]
-                pieces.append(joined)
-                next(matches)
+            if start in boundary_edits:
+                boundary_end, replacement = boundary_edits[start]
+                pieces.append(replacement)
+                if boundary_end > end:
+                    next(matches)
+                end = boundary_end
                 previous.clear()
             elif overlaps or not _is_editable(word):
                 pieces.append(word)

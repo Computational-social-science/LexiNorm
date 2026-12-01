@@ -31,10 +31,17 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         action="store_true",
         help="try conservative two-word joins with custom dictionaries in basic mode",
     )
+    parser.add_argument(
+        "--experimental-split",
+        action="store_true",
+        help="try conservative two-word splits with a custom dictionary in basic mode",
+    )
     parser.add_argument("text", nargs="*", help="text to correct")
     args = parser.parse_args(argv)
     if args.experimental_join and args.mode != "basic":
         parser.error("--experimental-join requires --mode basic")
+    if args.experimental_split and args.mode != "basic":
+        parser.error("--experimental-split requires --mode basic")
     try:
         checker: SpellingChecker
         if args.mode == "intelligent":
@@ -44,7 +51,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             checker = intelligent
         else:
             checker = SpellingChecker(
-                args.data_dir, experimental_join=args.experimental_join
+                args.data_dir,
+                experimental_join=args.experimental_join,
+                experimental_split=args.experimental_split,
             )
         if args.text:
             print(checker.correct_text(" ".join(args.text)))
