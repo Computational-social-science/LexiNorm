@@ -9,10 +9,12 @@ DEFAULT_DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 
 
 def selected_data_dir(data_dir: Optional[DataDir] = None) -> Optional[Path]:
-    configured = (
-        data_dir if data_dir is not None else os.environ.get("SPELLING_DATA_DIR")
+    if data_dir is not None:
+        return Path(data_dir).expanduser()
+    configured = os.environ.get("LEXINORM_DATA_DIR") or os.environ.get(
+        "SPELLING_DATA_DIR"
     )
-    return Path(configured).expanduser() if configured is not None else None
+    return Path(configured).expanduser() if configured else None
 
 
 def get_data_dir() -> Path:

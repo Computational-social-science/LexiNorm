@@ -26,6 +26,7 @@ dev = [
 ]
 
 [project.scripts]
+lexinorm = "spelling_checker.main:main"
 spelling-checker = "spelling_checker.main:main"
 
 [tool.setuptools]

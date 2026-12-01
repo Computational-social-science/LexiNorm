@@ -22,10 +22,10 @@ jobs:
       - run: python -m pip install --upgrade pip
       - run: python -m pip install '.[dev]'
       - run: python -m build
-      - name: Install built wheel and verify console command
+      - name: Install built wheel and verify both console commands
         run: |
           python -c "from pathlib import Path; import subprocess, sys; wheel = next(Path('dist').glob('*.whl')); subprocess.check_call([sys.executable, '-m', 'pip', 'install', '--force-reinstall', '--no-deps', str(wheel)])"
-          python -c "import subprocess; assert subprocess.check_output(['spelling-checker', 'Goverment'], text=True).strip() == 'Government'"
+          python -c "import subprocess; assert all(subprocess.check_output([command, 'Goverment'], text=True).strip() == 'Government' for command in ('lexinorm', 'spelling-checker'))"
       - run: python -m pytest -q
       - if: matrix.python-version == '3.12'
         run: |

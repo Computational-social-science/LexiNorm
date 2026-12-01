@@ -19,7 +19,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Correct English spelling.")
     parser.add_argument("--mode", choices=("basic", "intelligent"), default="basic")
     parser.add_argument(
-        "--data-dir", type=Path, help="directory containing custom dictionaries"
+        "--data-dir",
+        type=Path,
+        help=(
+            "directory containing custom dictionaries "
+            "(overrides LEXINORM_DATA_DIR and SPELLING_DATA_DIR)"
+        ),
     )
     parser.add_argument("text", nargs="*", help="text to correct")
     args = parser.parse_args(argv)
