@@ -4,6 +4,8 @@ LexiNorm is a local tool for conservative English spelling correction built on S
 
 A software-document experiment prevented one of two known false splits and retained all seven previously exact repairs. On 446 OCR test lines from documents absent in development, disabling ordinary spelling preserved 116 more exact lines than the combined checker. Boundary edits alone repaired three lines and damaged four compared with leaving the input unchanged. [Software terminology](validation/LEXINORM-SOFTWARE-CONTEXT-RESULTS.md) · [Four-arm OCR study](validation/LEXINORM-SPACING-FACTORIAL-RESULTS.md)
 
+On the exposed ACL development set, even a selector given the reference could repair only 3 of 203 inexact lines with the existing proposals. All three were already repaired. At least one necessary edit was absent on every other inexact line. [Candidate ceiling and replay](validation/LEXINORM-CANDIDATE-CEILING-RESULTS.md)
+
 Read the [LexiNorm Research Plan](LexiNorm-Research-Plan.md) for the question, evidence, scope, and next milestone.
 
 To try the CRSI/SIM paper agent with the question below, give a file-reading LLM access to the [agent folder](research/agents/yu-2026-sim-paper/) and ask it to start at [SKILL.md](research/agents/yu-2026-sim-paper/SKILL.md).

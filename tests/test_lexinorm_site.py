@@ -266,8 +266,12 @@ def test_acl_spacing_factorial_separates_development_and_source_disjoint_test(ch
     development = {
         "version": "lexinorm-spacing-factorial-verified-v1",
         "combined_equals_prior_unique": True,
+        "reservation_sha256_lf": "a" * 64,
+        "trace_sha256": "b" * 64,
         **scores(500, 478, (9, 3, 10, 4), (7, 1), (2, 1)),
     }
+    development["totals"]["clean"] = {"boundary": {"exact": 460}}
+    development["totals"]["corrupt"]["boundary"]["initially_inexact_repaired"] = 2
     directions = {
         "boundary_vs_combined": {
             "gains": 8,
@@ -306,6 +310,58 @@ def test_acl_spacing_factorial_separates_development_and_source_disjoint_test(ch
         assert "8 gains and 1 loss versus Combined (net +7)" in page
         assert "1 gain and 2 losses versus Unchanged (net -1)" in page
         assert f'href="evidence/{site.SPACING_REPORT.as_posix()}"' in page
+        assert "Where spacing repairs were lost in development" not in page
+
+    wrong = {
+        "rows": 491,
+        "unreachable_raw": 485,
+        "lost_at_arbitration": 2,
+        "lost_at_application": 2,
+        "actual_repairs": 2,
+        "actual_exact": 2,
+        "raw_reachable": 6,
+        "selected_reachable": 4,
+    }
+    ceiling = {
+        "version": "lexinorm-candidate-ceiling-verified-v1",
+        "reservation_sha256_lf": development["reservation_sha256_lf"],
+        "prior_trace_sha256": development["trace_sha256"],
+        "rows": 500,
+        "source_files": 478,
+        "counts_by_input_side": {
+            "corrupt": {"initially_wrong": wrong},
+            "clean": {
+                "all": {"rows": 500, "initially_exact": 500, "actual_exact": 460}
+            },
+        },
+    }
+    (checkout / site.CEILING_RESULT).write_text(json.dumps(ceiling))
+    (checkout / site.CEILING_REPORT).write_text("# Candidate ceiling report\n")
+    pages = site.pages(checkout)
+    assert Path("evidence") / site.CEILING_RESULT in pages
+    assert Path("evidence") / site.CEILING_REPORT in pages
+    for filename in ("index.html", "dashboard.html"):
+        page = pages[Path(filename)].decode()
+        spacing = page.split('id="ocr-spacing"', 1)[1].split("</section>", 1)[0]
+        assert (
+            "The boundary-only arm repaired 2 of 491 initially inexact lines" in spacing
+        )
+        assert "kept 460 of 500 clean reference inputs intact" in spacing
+        assert "recover 6 of 491 lines from all proposals and 4 of 491" in spacing
+        assert "U · Unreachable from all proposals</th><td>485</td>" in spacing
+        assert f'href="evidence/{site.CEILING_REPORT.as_posix()}"' in spacing
+
+    wrong["selected_reachable"] = 5
+    (checkout / site.CEILING_RESULT).write_text(json.dumps(ceiling))
+    with pytest.raises(ValueError, match="Candidate ceiling counts disagree"):
+        site.pages(checkout)
+    wrong["selected_reachable"] = 4
+    ceiling["prior_trace_sha256"] = "c" * 64
+    (checkout / site.CEILING_RESULT).write_text(json.dumps(ceiling))
+    with pytest.raises(ValueError, match="ACL development partition"):
+        site.pages(checkout)
+    ceiling["prior_trace_sha256"] = development["trace_sha256"]
+    (checkout / site.CEILING_RESULT).write_text(json.dumps(ceiling))
 
     directions["boundary_vs_noop"]["net"] = 1
     (checkout / site.SPACING_TEST).write_text(json.dumps(test))

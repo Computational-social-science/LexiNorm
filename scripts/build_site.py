@@ -58,6 +58,8 @@ SPACING_DEVELOPMENT = Path("validation/lexinorm-acl-spacing-factorial-developmen
 SPACING_TEST = Path("validation/lexinorm-acl-spacing-factorial-test.json")
 SPACING_REPORT = Path("validation/LEXINORM-SPACING-FACTORIAL-RESULTS.md")
 SPACING_PROTOCOL = Path("validation/LEXINORM-SPACING-FACTORIAL-PROTOCOL.md")
+CEILING_RESULT = Path("validation/lexinorm-candidate-ceiling-results.json")
+CEILING_REPORT = Path("validation/LEXINORM-CANDIDATE-CEILING-RESULTS.md")
 OPTIONAL_DOWNLOADS = (
     COMPOUND_RESULT,
     COMPOUND_REPORT,
@@ -70,6 +72,22 @@ OPTIONAL_DOWNLOADS = (
     SPACING_TEST,
     SPACING_REPORT,
     SPACING_PROTOCOL,
+    CEILING_RESULT,
+    CEILING_REPORT,
+    Path("validation/LEXINORM-CANDIDATE-CEILING-PROTOCOL.md"),
+    Path("validation/CandidateCeiling.lean"),
+    Path("validation/lexinorm_candidate_ceiling.py"),
+    Path("validation/verify_candidate_ceiling.py"),
+    Path("validation/audit_candidate_stream.py"),
+    Path("validation/lexinorm-icdar-english-reservation.json"),
+    Path("validation/LEXINORM-HIPE-2026-SOURCE.md"),
+    Path("validation/lexinorm-acl-development-reservation.json"),
+    Path("validation/PairedBoundaryGate.lean"),
+    Path("validation/CompoundProtection.lean"),
+    Path("validation/verify_spacing_factorial.py"),
+    Path("validation/lexinorm_spacing_factorial.py"),
+    Path("validation/lexinorm_acl_test_factorial.py"),
+    Path("validation/LEXINORM-SOFTWARE-CONTEXT-RESULTS.md"),
     Path("validation/lexinorm-context-development-results.json"),
     Path("validation/LEXINORM-CONTEXT-DEVELOPMENT.md"),
 )
@@ -755,6 +773,80 @@ def acl_software_panel(source):
     )
 
 
+def spacing_candidate_ceiling(evidence, development):
+    if CEILING_RESULT not in evidence:
+        return ""
+    result = json.loads(evidence[CEILING_RESULT])
+    if (
+        result["version"] != "lexinorm-candidate-ceiling-verified-v1"
+        or any(
+            result[key] != development[key]
+            for key in ("rows", "source_files", "reservation_sha256_lf")
+        )
+        or result["prior_trace_sha256"] != development["trace_sha256"]
+    ):
+        raise ValueError(
+            "Candidate ceiling does not match the ACL development partition"
+        )
+
+    stages = (
+        ("unreachable_raw", "U · Unreachable from all proposals"),
+        ("lost_at_arbitration", "A · Reachable only before arbitration"),
+        ("lost_at_application", "S · Reachable from accepted edits, but missed"),
+        ("actual_repairs", "R · Actually repaired"),
+    )
+    counts = result["counts_by_input_side"]
+    wrong = counts["corrupt"]["initially_wrong"]
+    clean = counts["clean"]["all"]
+    n = result["rows"]
+    total = wrong["rows"]
+    unreachable, arbitration, application, repaired = (wrong[key] for key, _ in stages)
+    intact = clean["actual_exact"]
+    totals = development["totals"]
+    if (
+        not bounded_count(total, n)
+        or total != n - totals["corrupt"]["noop"]["exact"]
+        or any(not bounded_count(wrong[key], total) for key, _ in stages)
+        or unreachable + arbitration + application + repaired != total
+        or wrong["raw_reachable"] != arbitration + application + repaired
+        or wrong["selected_reachable"] != application + repaired
+        or wrong["actual_exact"] != repaired
+        or repaired != totals["corrupt"]["boundary"]["initially_inexact_repaired"]
+        or clean["rows"] != n
+        or clean["initially_exact"] != n
+        or not bounded_count(intact, n)
+        or intact != totals["clean"]["boundary"]["exact"]
+    ):
+        raise ValueError(
+            "Candidate ceiling counts disagree with ACL development outcomes"
+        )
+
+    rows = "".join(
+        f'<tr><th scope="row">{label}</th><td>{wrong[key]}</td></tr>'
+        for key, label in stages
+    )
+    links = " · ".join(
+        f'<a href="evidence/{path.as_posix()}">{label}</a>'
+        for path, label in (
+            (CEILING_REPORT, "Candidate ceiling report"),
+            (CEILING_RESULT, "Verified counts"),
+        )
+        if path in evidence
+    )
+    return (
+        "<details><summary>Where spacing repairs were lost in development</summary>"
+        f"<p>The boundary-only arm repaired {repaired} of {total} initially inexact lines and kept "
+        f"{intact} of {n} clean reference inputs intact.</p>"
+        f'<p>An oracle using the reference could recover {wrong["raw_reachable"]} of {total} '
+        f'lines from all proposals and {wrong["selected_reachable"]} of {total} from '
+        "accepted edits. Those counts are upper bounds for the two candidate pools.</p>"
+        '<div class="table-wrap" role="region" aria-label="Candidate ceiling outcomes" tabindex="0">'
+        f'<table class="pair-table"><caption>Outcomes for {total} initially inexact development lines</caption>'
+        '<thead><tr><th scope="col">Outcome</th><th scope="col">Lines</th></tr></thead>'
+        f"<tbody>{rows}</tbody></table></div><p>{links}</p></details>"
+    )
+
+
 def spacing_factorial_panel(evidence):
     arms = (
         ("noop", "Unchanged"),
@@ -763,6 +855,7 @@ def spacing_factorial_panel(evidence):
         ("combined", "Combined"),
     )
     datasets = []
+    ceiling = ""
     if SPACING_DEVELOPMENT in evidence:
         result = json.loads(evidence[SPACING_DEVELOPMENT])
         if (
@@ -772,6 +865,7 @@ def spacing_factorial_panel(evidence):
         ):
             raise ValueError("Invalid ACL spacing development replay")
         datasets.append(("Development", result, None))
+        ceiling = spacing_candidate_ceiling(evidence, result)
     if SPACING_TEST in evidence:
         result = json.loads(evidence[SPACING_TEST])
         if result["version"] != "lexinorm-acl-test-factorial-v1":
@@ -871,7 +965,7 @@ def spacing_factorial_panel(evidence):
         '<table class="pair-table"><caption>Whole lines matching the spacing reference</caption>'
         f'<thead><tr><th scope="col">Arm</th>{headings}</tr></thead>'
         f'<tbody>{"".join(rows)}</tbody></table></div>'
-        f'{"".join(comparisons)}<p>{links}</p></section>'
+        f'{"".join(comparisons)}<p>{links}</p>{ceiling}</section>'
     )
 
 
