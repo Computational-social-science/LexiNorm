@@ -11,6 +11,7 @@ if not __package__:
     __package__ = "spelling_checker"
 
 from . import DictionaryError, IntelligentChecker, SpellingChecker
+from .checker import SPLIT_POLICIES
 
 DEMO = ("Goverment", "offical", "thw", "United Stats", "High Scool", "using iPhone")
 
@@ -36,12 +37,20 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         action="store_true",
         help="try conservative two-word splits with a custom dictionary in basic mode",
     )
+    parser.add_argument(
+        "--split-policy",
+        choices=SPLIT_POLICIES,
+        default="unique",
+        help="choose how experimental splits are restricted (default: %(default)s)",
+    )
     parser.add_argument("text", nargs="*", help="text to correct")
     args = parser.parse_args(argv)
     if args.experimental_join and args.mode != "basic":
         parser.error("--experimental-join requires --mode basic")
     if args.experimental_split and args.mode != "basic":
         parser.error("--experimental-split requires --mode basic")
+    if args.split_policy != "unique" and not args.experimental_split:
+        parser.error("non-default --split-policy requires --experimental-split")
     try:
         checker: SpellingChecker
         if args.mode == "intelligent":
@@ -54,6 +63,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 args.data_dir,
                 experimental_join=args.experimental_join,
                 experimental_split=args.experimental_split,
+                split_policy=args.split_policy,
             )
         if args.text:
             print(checker.correct_text(" ".join(args.text)))

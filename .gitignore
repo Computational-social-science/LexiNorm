@@ -42,6 +42,7 @@ coverage.xml
 .vs/
 
 # Data files (generated/downloaded)
+/.local-data/
 *.csv
 improved_*.txt
 my_*.txt

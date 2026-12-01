@@ -2,6 +2,7 @@
 
 import re
 from collections import deque
+from functools import lru_cache
 from importlib.resources import files
 from itertools import pairwise
 from pathlib import Path
@@ -22,10 +23,28 @@ NEARBY = re.compile(r"[^\S\r\n]+")
 UNIGRAM_FILE = "improved_symspell_dict.txt"
 BIGRAM_FILE = "improved_bigram_dict.txt"
 BUNDLED_UNIGRAM = "frequency_dictionary_en_82_765.txt"
+SPLIT_POLICIES = ("unique", "compound-guard", "positive-phrase")
 
 
 class DictionaryError(ValueError):
     """A required dictionary is missing, unreadable, or malformed."""
+
+
+@lru_cache(maxsize=1)
+def _bundled_words() -> frozenset[str]:
+    unigram = files("symspellpy").joinpath(BUNDLED_UNIGRAM)
+    try:
+        with unigram.open(encoding="utf-8") as stream:
+            words = frozenset(
+                line.split(maxsplit=1)[0] for line in stream if line.strip()
+            )
+    except (OSError, UnicodeError) as error:
+        raise DictionaryError(f"{unigram}: could not load compound guard") from error
+    if not words:
+        raise DictionaryError(
+            f"{unigram}: compound guard requires a nonempty dictionary"
+        )
+    return words
 
 
 def _pipe_entries(path: Path) -> Iterable[tuple[str, int]]:
@@ -90,7 +109,14 @@ class SpellingChecker:
         *,
         experimental_join: bool = False,
         experimental_split: bool = False,
+        split_policy: str = "unique",
     ):
+        if split_policy not in SPLIT_POLICIES:
+            raise ValueError(f"split_policy must be one of {', '.join(SPLIT_POLICIES)}")
+        if split_policy != "unique" and not experimental_split:
+            raise ValueError(
+                "non-default split_policy requires experimental_split=True"
+            )
         self.data_dir = selected_data_dir(data_dir)
         self._experimental_join = experimental_join
         self._experimental_split = experimental_split
@@ -113,6 +139,10 @@ class SpellingChecker:
             self._load_custom(self.data_dir)
         self._max_split_part = (
             max(map(len, self.sym_spell.words)) if experimental_split else 0
+        )
+        self._split_policy = split_policy
+        self._compound_words = (
+            _bundled_words() if split_policy == "compound-guard" else frozenset()
         )
         whitelist = _whitelist(self.data_dir)
         names = (
@@ -201,7 +231,7 @@ class SpellingChecker:
                 yield start, end, joined
 
     def _split_candidates(self, text: str) -> Iterable[tuple[int, int, str]]:
-        """Yield each eligible split at original offsets before arbitration."""
+        """Yield structural split proposals before overlap and policy vetoes."""
         return self._eligible_splits(text, sorted(self._protected_spans(text)))
 
     def _eligible_splits(
@@ -240,6 +270,16 @@ class SpellingChecker:
                 if first in words and second in words:
                     yield start, end, f"{first} {second}"
 
+    def _allows_boundary_edit(self, source: str, replacement: str) -> bool:
+        first, separator, second = replacement.partition(" ")
+        if not separator:
+            return True
+        if self._split_policy == "compound-guard":
+            return source not in self._compound_words
+        if self._split_policy == "positive-phrase":
+            return self._phrases.get((first,), {}).get(second, 0) > 0
+        return True
+
     def _nonoverlapping_boundary_edits(
         self, text: str, protected: list[tuple[int, int]]
     ) -> dict[int, tuple[int, str]]:
@@ -255,7 +295,10 @@ class SpellingChecker:
             if furthest_end <= start and (
                 index + 1 == len(proposals) or end <= proposals[index + 1][0]
             ):
-                edits[start] = end, replacement
+                # Only veto a split after resolving overlaps among all proposals.
+                # A veto preserves the legacy overlap decisions for other edits.
+                if self._allows_boundary_edit(text[start:end], replacement):
+                    edits[start] = end, replacement
             furthest_end = max(furthest_end, end)
         return edits
 

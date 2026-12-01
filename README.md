@@ -6,6 +6,12 @@ Read the [LexiNorm Research Plan](LexiNorm-Research-Plan.md) for the question, e
 
 For existing installations and repository history, see the [SpellingChecker migration guide](MIGRATION.md).
 
+```bash
+git clone https://github.com/Computational-social-science/LexiNorm.git
+cd LexiNorm
+python -m pip install .
+```
+
 ## Install and run
 
 Python 3.10 or newer is required.
@@ -30,6 +36,8 @@ python -m spelling_checker 'Goverment'
 Use `lexinorm --experimental-join --data-dir PATH 'text'` to try the opt-in English join rule in basic mode. It requires a custom unigram and a usable custom bigram dictionary.
 
 Use `--experimental-split` in basic mode to try unique exact two-part splits with a custom unigram. It can be combined with `--experimental-join`. Both options preserve protected spans and abstain when their proposals overlap.
+
+With `--experimental-split`, `--split-policy compound-guard` vetoes a proposed split if the bundled English dictionary contains the whole word. `--split-policy positive-phrase` requires a positive exact count for the proposed pair in the custom phrase data. The default `unique` retains the original opt-in behavior. [Closed-compound protocol](validation/LEXINORM-COMPOUND-PROTOCOL.md)
 
 Optional features can be installed separately.
 

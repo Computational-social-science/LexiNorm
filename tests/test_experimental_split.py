@@ -3,6 +3,7 @@
 import pytest
 
 from spelling_checker import DictionaryError, SpellingChecker
+from spelling_checker import checker as checker_module
 from spelling_checker.main import main
 
 UNIGRAM = "improved_symspell_dict.txt"
@@ -137,3 +138,95 @@ def test_cli_flags_are_composable_and_basic_only(split_data, capsys):
         main(["--mode", "intelligent", "--experimental-split", "blueberry"])
     assert exc.value.code == 2
     assert "--experimental-split requires --mode basic" in capsys.readouterr().err
+
+
+def test_compound_guard_uses_exact_membership_only_when_selected(
+    split_data, monkeypatch
+):
+    loads = []
+
+    def known_words():
+        loads.append(True)
+        return frozenset({"blueberry", "noteblueberries"})
+
+    monkeypatch.setattr(checker_module, "_bundled_words", known_words)
+    legacy = SpellingChecker(split_data, experimental_split=True)
+    phrase = SpellingChecker(
+        split_data, experimental_split=True, split_policy="positive-phrase"
+    )
+    assert not loads
+    guard = SpellingChecker(
+        split_data, experimental_split=True, split_policy="compound-guard"
+    )
+    assert loads == [True]
+    assert list(guard._split_candidates("blueberry")) == [(0, 9, "blue berry")]
+    assert legacy.correct_text("blueberry") == "blue berry"
+    assert guard.correct_text("blueberry") == phrase.correct_text("blueberry")
+    assert guard.correct_text("blueberry") != "blue berry"
+    assert guard.correct_text("noteberry") == "note berry"
+
+
+def test_real_bundled_word_vetoes_split(split_data):
+    legacy = SpellingChecker(split_data, experimental_split=True)
+    guard = SpellingChecker(
+        split_data, experimental_split=True, split_policy="compound-guard"
+    )
+    assert legacy.correct_text("blueberry") == "blue berry"
+    assert guard.correct_text("blueberry") == SpellingChecker(split_data).correct_text(
+        "blueberry"
+    )
+
+
+def test_positive_phrase_requires_an_exact_positive_bigram(split_data):
+    (split_data / BIGRAM).write_text(
+        "blue berry|1\nnote berry|0\nblue note berry|10\n", encoding="utf-8"
+    )
+    phrase = SpellingChecker(
+        split_data, experimental_split=True, split_policy="positive-phrase"
+    )
+    basic = SpellingChecker(split_data)
+    assert phrase.correct_text("blueberry") == "blue berry"
+    assert phrase.correct_text("noteberry") == basic.correct_text("noteberry")
+    assert phrase.correct_text("berryblue") == basic.correct_text("berryblue")
+
+
+@pytest.mark.parametrize("policy", ["compound-guard", "positive-phrase"])
+def test_split_guards_never_unlock_an_ambiguous_split_or_overlapping_join(
+    split_data, monkeypatch, policy
+):
+    monkeypatch.setattr(
+        checker_module, "_bundled_words", lambda: frozenset({"blueberry"})
+    )
+    (split_data / BIGRAM).write_text("abcd efghi|10\n", encoding="utf-8")
+    guarded = SpellingChecker(
+        split_data, experimental_split=True, experimental_join=True, split_policy=policy
+    )
+    for text in ("abcdefghi", "blueberry and"):
+        assert guarded._nonoverlapping_boundary_edits(text, []) == {}
+
+
+def test_split_policy_cli_and_api_validate_options(split_data, capsys):
+    with pytest.raises(ValueError, match="split_policy must be one of"):
+        SpellingChecker(split_data, experimental_split=True, split_policy="invalid")
+    with pytest.raises(ValueError, match="requires experimental_split=True"):
+        SpellingChecker(split_data, split_policy="positive-phrase")
+    with pytest.raises(SystemExit) as exc:
+        main(["--split-policy", "positive-phrase", "blueberry"])
+    assert exc.value.code == 2
+    assert "requires --experimental-split" in capsys.readouterr().err
+    assert (
+        main(
+            [
+                "--data-dir",
+                str(split_data),
+                "--experimental-split",
+                "--split-policy",
+                "compound-guard",
+                "blueberry",
+            ]
+        )
+        == 0
+    )
+    assert capsys.readouterr().out.strip() == SpellingChecker(split_data).correct_text(
+        "blueberry"
+    )
