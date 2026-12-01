@@ -132,6 +132,14 @@ def test_monitor_serves_and_recovers_real_pipeline_states(tmp_path):
         assert b"Acceptance dashboard" in dashboard
         assert b"Recorded scientific gate" in dashboard
         assert b"FAIL" in dashboard
+        assert b'id="replay-data"' in dashboard
+        assert b'id="evidence-gaps"' in dashboard
+        assert b"replay-explorer.js" in dashboard
+        assert request(f"{base_url}/replay-explorer.js") == (
+            200,
+            (checkout / "site/replay-explorer.js").read_bytes(),
+        )
+        assert b"custodian-key" not in dashboard and b"manuscript/" not in dashboard
 
         original_site = (checkout / INDEX).read_bytes()
         (checkout / INDEX).write_bytes(b"stale generated homepage")

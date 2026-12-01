@@ -10,7 +10,7 @@ Matched replays isolate spelling, joining and splitting on frozen source revisio
 
 ## Scope
 
-The evidence applies to fixed sets of normalized English documentation windows evaluated with the recorded historical custom dictionaries.
+The evidence applies to fixed sets of normalized English school-writing and technical-prose windows evaluated with the recorded historical custom dictionaries.
 
 ## Next milestone
 

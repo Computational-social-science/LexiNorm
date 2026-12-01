@@ -83,7 +83,7 @@ Build the static site from the repository root with:
 python scripts/build_site.py
 ```
 
-Open `dist/lexinorm-site/index.html` for the research homepage or `dist/lexinorm-site/dashboard.html` for the recorded acceptance gates. Both pages work offline. Run `python scripts/build_site.py --check` to verify that the generated pages match their sources.
+Open `dist/lexinorm-site/index.html` for the research overview or `dist/lexinorm-site/dashboard.html` to compare paired outcomes and inspect the evidence gaps. The result explorer and recorded gates work offline. Run `python scripts/build_site.py --check` to verify that the generated pages match their sources.
 
 ## Live pipeline monitor
 

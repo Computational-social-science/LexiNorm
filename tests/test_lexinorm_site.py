@@ -18,8 +18,8 @@ def checkout(tmp_path):
     for relative in (
         *site.DOWNLOADS[1:],
         Path("site/page.html"),
-        Path("site/site.css"),
-        Path("site/monitor.js"),
+        site.EXPLORER_TEMPLATE,
+        *(Path("site") / asset for asset in site.ASSETS),
     ):
         target = tmp_path / relative
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -40,8 +40,7 @@ def test_build_links_and_stale_check(checkout):
         {
             Path("index.html"),
             Path("dashboard.html"),
-            Path("site.css"),
-            Path("monitor.js"),
+            *site.ASSETS,
         }
         | {Path("evidence") / path for path in site.DOWNLOADS}
     )
@@ -51,12 +50,14 @@ def test_build_links_and_stale_check(checkout):
         if name == "index.html":
             assert 'class="hero"' in page
             assert 'src="monitor.js"' not in page
+            assert 'src="replay-explorer.js"' not in page
             assert "0<small>/28</small>" in page
             assert 'class="bar old" style="width:7.143%"' in page
         else:
             assert 'class="metrics"' in page
             assert 'class="section-nav"' in page
             assert 'id="pipeline"' in page and 'src="monitor.js"' in page
+            assert 'id="replay-fallback"' in page and 'src="replay-explorer.js"' in page
             assert set(re.findall(r'data-check="([^"]+)"', page)) == {
                 "dictionaries",
                 "engine",
@@ -244,3 +245,54 @@ def test_boundary_record_drives_latest_gate_and_detects_inconsistency(checkout, 
     result_path.write_text(json.dumps(record), encoding="utf-8")
     with pytest.raises(ValueError, match="counts"):
         site.pages(checkout)
+
+
+def test_full_site_keeps_frozen_gate_and_prospective_intake_distinct():
+    pages = site.pages(ROOT)
+    index = pages[Path("index.html")].decode()
+    dashboard = pages[Path("dashboard.html")].decode()
+    assert "<dt>Screened KEEP/SPLIT pairs</dt><dd>16<small>/24</small>" in index
+    assert "<dt>Eligible natural MERGE cases</dt><dd>0<small>/24</small>" in dashboard
+    assert "<dt>Human-adjudicated cases</dt><dd>0<small>/72</small>" in dashboard
+    risk = index.split('data-metric="clean_changed"', 1)[1].split("</ul>", 1)[0]
+    assert "Lightweight" in risk and "Historical" not in risk
+    assert "16<small>/72</small>" in risk and "18<small>/72</small>" in risk
+    assert "4<small>/48</small>" in index and "8<small>/48</small>" in index
+    assert re.search(
+        r'Recorded scientific gate</span>[^<]*<strong class="status fail"', dashboard
+    )
+    assert (
+        'Prospective reference intake <strong class="status indeterminate">'
+        in dashboard
+    )
+    assert dashboard.index('id="pipeline"') < dashboard.index('id="comparison"')
+    assert 'href="dashboard.html#evidence-gaps"' in index
+    for path in (site.COMPOUND_RESULT, site.PAIRED_PROTOCOL, site.DICTIONARY_REPLAY):
+        assert Path("evidence") / path in pages
+
+
+def test_full_explorer_uses_case_pair_outcomes_without_inventing_merge_cases():
+    dashboard = site.pages(ROOT)[Path("dashboard.html")].decode()
+    payload = json.loads(
+        re.search(r'id="replay-data">(.*?)</script>', dashboard).group(1)
+    )
+    assert [len(replay["rows"]) for replay in payload.values()] == [108, 72, 72, 48]
+    assert {row["kind"] for row in payload["veto"]["rows"]} == {"ordinary", "split"}
+    assert all(
+        set(row) == {"kind", "outcomes"}
+        for replay in payload.values()
+        for row in replay["rows"]
+    )
+    for replay, baseline, candidate, field, kind, expected in (
+        ("combined", "lightweight", "candidate", 1, None, (2, 0)),
+        ("veto", "unique", "positive-phrase", 0, "split", (0, 9)),
+    ):
+        rows = [
+            row["outcomes"]
+            for row in payload[replay]["rows"]
+            if kind in (None, row["kind"])
+        ]
+        assert (
+            sum(row[candidate][field] and not row[baseline][field] for row in rows),
+            sum(row[baseline][field] and not row[candidate][field] for row in rows),
+        ) == expected

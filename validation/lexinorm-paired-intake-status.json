@@ -1,0 +1,18 @@
+{
+  "version": "lexinorm-paired-intake-v1",
+  "recorded_on": "2026-12-01",
+  "status": "INDETERMINATE",
+  "counts": {
+    "keep_split_screened": 16,
+    "keep_split_target": 24,
+    "merge_eligible": 0,
+    "merge_target": 24,
+    "human_adjudicated": 0,
+    "human_target": 72
+  },
+  "dictionary_replay": {
+    "status": "VERIFIED_LOCALLY",
+    "cases": 48,
+    "sha256": "b839375b2562861f74d539a5adfef4a4c74dd88a47f3a03e6967488d94011b2c"
+  }
+}

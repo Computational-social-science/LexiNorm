@@ -47,6 +47,20 @@ BOUNDARY_DOWNLOADS = (
     Path("validation/lexinorm-boundary-reservation.json"),
     Path("validation/BoundaryReachability.lean"),
 )
+COMPOUND_RESULT = Path("validation/lexinorm-compound-results.json")
+COMPOUND_REPORT = Path("validation/LEXINORM-COMPOUND-RESULTS.md")
+PAIRED_PROTOCOL = Path("validation/LEXINORM-PAIRED-PROTOCOL.md")
+DICTIONARY_REPLAY = Path("validation/LEXINORM-DICTIONARY-REPLAY.md")
+INTAKE_STATUS = Path("validation/lexinorm-paired-intake-status.json")
+OPTIONAL_DOWNLOADS = (
+    COMPOUND_RESULT,
+    COMPOUND_REPORT,
+    PAIRED_PROTOCOL,
+    DICTIONARY_REPLAY,
+    INTAKE_STATUS,
+)
+ASSETS = tuple(map(Path, ("site.css", "monitor.js", "replay-explorer.js")))
+EXPLORER_TEMPLATE = Path("site/replay-explorer.html")
 SECTIONS = ("Research question", "Method at a glance", "Scope", "Next milestone")
 METRICS = (
     ("typo_exact", "Exact correction", "At least as many as historical"),
@@ -308,7 +322,7 @@ def badge(status):
     return f'<strong class="status {status.lower()}">{status}</strong>'
 
 
-def work_summary(source):
+def work_summary(source, archived=False):
     work = json.loads(source)
     states = {
         "COMPLETE": "Complete",
@@ -331,9 +345,11 @@ def work_summary(source):
             f'<span class="status {state.lower()}">{states[state]}</span>'
             f'<p>{plain(entry["summary"])}</p></li>'
         )
+    title = "Earlier boundary experiment" if archived else "Boundary repair progress"
+    follow_up = "Follow-up recorded at close" if archived else "Next action"
     return (
-        '<section class="panel"><h2>Boundary repair progress</h2>'
-        f'<p><strong>Next action</strong> {plain(work["next"])}</p>'
+        f'<section class="panel"><h2>{title}</h2>'
+        f'<p><strong>{follow_up}</strong> {plain(work["next"])}</p>'
         f'<ol class="milestones">{"".join(entries)}</ol></section>'
     )
 
@@ -362,9 +378,179 @@ def comparison(record, arms, metrics):
                 f"<strong>{value}<small>/{limit}</small></strong></li>"
             )
         cards.append(
-            f'<div class="metric"><h3>{label}</h3><p>{direction}</p><ul>{"".join(rows)}</ul></div>'
+            f'<div class="metric" data-metric="{key}"><h3>{label}</h3><p>{direction}</p><ul>{"".join(rows)}</ul></div>'
         )
     return "".join(cards)
+
+
+def explorer_data(records):
+    specs = (
+        (
+            "holbrook",
+            RESULTS,
+            "Holbrook migration",
+            ("old", "new"),
+            ("Historical", "Lightweight"),
+            ("old", "new"),
+            "School writing. The released record pools the boundary strata.",
+        ),
+        (
+            "join",
+            JOIN_RESULT,
+            "Join-only replay",
+            JOIN_ARMS,
+            ("Historical", "Lightweight", "Join only"),
+            ("historical", "join"),
+            "English technical prose. Scope is the frozen revision windows.",
+        ),
+        (
+            "combined",
+            BOUNDARY_RESULT,
+            "Four-arm boundary replay",
+            BOUNDARY_ARMS,
+            ("Historical", "Lightweight", "Join only", "Join and split"),
+            ("historical", "candidate"),
+            "English technical prose. The full gate failed on changes to corrected text.",
+        ),
+        (
+            "veto",
+            COMPOUND_RESULT,
+            "Split-veto replay",
+            (
+                "historical",
+                "lightweight",
+                "join",
+                "unique",
+                "compound-guard",
+                "positive-phrase",
+            ),
+            (
+                "Historical",
+                "Lightweight",
+                "Join only",
+                "Unique cut",
+                "Whole-word guard",
+                "Positive phrase",
+            ),
+            ("unique", "positive-phrase"),
+            "Descriptive replay. It has no merge stratum or independently adjudicated KEEP challenge.",
+        ),
+    )
+    payload = {}
+    for key, path, title, arms, labels, defaults, scope in specs:
+        if path not in records:
+            continue
+        record = records[path]
+        rows = []
+        for case in record["records"]:
+            kind = case["kind"]
+            if kind not in {*KINDS, *JOIN_KINDS}:
+                raise ValueError("Invalid replay case stratum")
+            outcomes = {}
+            for arm in arms:
+                outcome = case[arm]
+                values = (
+                    [None, None]
+                    if outcome is None
+                    else [outcome["typo_exact"], outcome["clean_changed"]]
+                )
+                if outcome is not None and any(
+                    type(value) is not bool for value in values
+                ):
+                    raise ValueError("Replay outcomes must be Boolean")
+                outcomes[arm] = values
+            rows.append({"kind": kind, "outcomes": outcomes})
+        if not rows:
+            raise ValueError("Replay requires at least one reserved case")
+        payload[key] = {
+            "label": f"{title} · {len(rows)} cases",
+            "arms": dict(zip(arms, labels)),
+            "default": defaults,
+            "scope": scope,
+            "record": f"evidence/{path.as_posix()}",
+            "rows": rows,
+        }
+    return json.dumps(payload, separators=(",", ":")).replace("<", "\\u003c")
+
+
+def intake_panels(source, available):
+    data = json.loads(source)
+    status = data["status"]
+    if data["version"] != "lexinorm-paired-intake-v1" or status not in STATUSES:
+        raise ValueError("Invalid paired intake status")
+    recorded = data["recorded_on"]
+    if not isinstance(recorded, str) or not re.fullmatch(
+        r"\d{4}-\d{2}-\d{2}", recorded
+    ):
+        raise ValueError("Invalid paired intake date")
+    counts = data["counts"]
+    stats = []
+    for count_key, target_key, label in (
+        ("keep_split_screened", "keep_split_target", "Screened KEEP/SPLIT pairs"),
+        ("merge_eligible", "merge_target", "Eligible natural MERGE cases"),
+        ("human_adjudicated", "human_target", "Human-adjudicated cases"),
+    ):
+        count, target = counts[count_key], counts[target_key]
+        if (
+            type(count) is not int
+            or type(target) is not int
+            or not 0 <= count <= target
+            or target == 0
+        ):
+            raise ValueError("Invalid paired intake counts")
+        stats.append(
+            f'<div class="intake-stat"><dt>{label}</dt><dd>{count}<small>/{target}</small></dd></div>'
+        )
+    if (
+        counts["human_target"]
+        != 2 * counts["keep_split_target"] + counts["merge_target"]
+        or counts["human_adjudicated"]
+        > 2 * counts["keep_split_screened"] + counts["merge_eligible"]
+    ):
+        raise ValueError("Paired intake totals disagree with the eligible strata")
+    if status == "PASS" and (
+        counts["keep_split_screened"] != counts["keep_split_target"]
+        or counts["merge_eligible"] != counts["merge_target"]
+        or counts["human_adjudicated"] != counts["human_target"]
+    ):
+        raise ValueError("Incomplete reference coverage cannot pass paired intake")
+    replay = data["dictionary_replay"]
+    if (
+        replay["status"] != "VERIFIED_LOCALLY"
+        or type(replay["cases"]) is not int
+        or replay["cases"] <= 0
+        or not re.fullmatch("[a-f0-9]{64}", replay["sha256"])
+    ):
+        raise ValueError("Invalid local dictionary replay status")
+    strip = f'<dl class="intake-strip">{"".join(stats)}</dl>'
+    index = (
+        '<section class="index-intake"><h2>Reference intake</h2>'
+        f'<p>Source-screening status on <time datetime="{recorded}">{recorded}</time></p>{strip}'
+        '<p><a href="dashboard.html#evidence-gaps">See the evidence gaps and next tests</a></p></section>'
+    )
+    links = " · ".join(
+        f'<a href="evidence/{path.as_posix()}">{label}</a>'
+        for path, label in (
+            (INTAKE_STATUS, "Intake record"),
+            (PAIRED_PROTOCOL, "Matched boundary protocol"),
+            (COMPOUND_REPORT, "Split-veto report"),
+            (DICTIONARY_REPLAY, "Dictionary replay and hashes"),
+        )
+        if path in available
+    )
+    dashboard = (
+        '<section class="study-roadmap panel" id="evidence-gaps"><h2>Evidence gaps</h2>'
+        f'<p>Prospective reference intake {badge(status)}</p>{strip}<div class="gap-grid">'
+        "<div><h3>Independent references</h3><p>Fill the planned strata and record two independent "
+        "human judgments before sealing.</p></div>"
+        "<div><h3>Text preservation and retention</h3><p>Prevent at least one false KEEP edit, "
+        "introduce none, and retain every previously exact split and merge.</p></div>"
+        "<div><h3>External replay</h3>"
+        f'<p>Local dictionary rebuild verified against a {replay["cases"]}-case replay. '
+        "Independent access still requires the exact inputs and authorization.</p></div></div>"
+        f'<p class="gap-links">{links}</p></section>'
+    )
+    return index, dashboard
 
 
 def pipeline():
@@ -547,6 +733,8 @@ def page_contents(
     progress="",
     boundary=None,
     boundary_report=False,
+    explorer="",
+    intake=("", ""),
 ):
     question, method, scope, milestone = (
         first_paragraph(markdown, heading) for heading in SECTIONS
@@ -606,6 +794,8 @@ def page_contents(
         ("boundary_exact", "Exact boundary correction", "Higher is better"),
     )
     hero_chart = comparison(latest, (arms[0], arms[-1]), chart_metrics[-1:])
+    if boundary or joined:
+        hero_chart += comparison(latest, (arms[1], arms[-1]), chart_metrics[1:2])
     dashboard_charts = comparison(latest, arms, chart_metrics)
     next_step = (
         "Review the boundary gate and replay record above."
@@ -623,7 +813,7 @@ def page_contents(
     )
     index = (
         '<section class="hero"><div class="hero-copy">'
-        "<h1>Spelling correction that preserves the text</h1>"
+        "<h1>Word-boundary correction and text preservation</h1>"
         f'<p>{question}</p><div class="actions"><a class="button" href="dashboard.html">'
         'Inspect acceptance evidence</a><a href="evidence/LexiNorm-Research-Plan.md">'
         "Read the research plan</a></div></div>"
@@ -633,7 +823,7 @@ def page_contents(
         '<div class="editorial-grid">'
         f"<section><h2>Method</h2><p>{method}</p></section>"
         f"<section><h2>Scope</h2><p>{scope}</p></section></div>"
-        f"{progress}{roadmap}"
+        f"{intake[0]}{progress}{roadmap}"
     )
     controls = "".join(
         f'<li>{label} {badge(record["controls"][key]["status"])}</li>'
@@ -672,9 +862,12 @@ def page_contents(
         f'<div class="verdict"><span>Recorded scientific gate</span>{current_status}</div></div>'
         '<nav class="section-nav" aria-label="Dashboard sections"><a href="#pipeline">Pipeline</a>'
         '<a href="#comparison">Comparison</a>'
-        '<a href="#record">Full results</a><a href="#history">History</a></nav>'
+        + ('<a href="#evidence-gaps">Evidence gaps</a>' if intake[1] else "")
+        + '<a href="#record">Full results</a><a href="#history">History</a></nav>'
         f"{pipeline()}"
-        f'<section id="comparison"><h2>Benchmark comparison</h2><div class="metrics">{dashboard_charts}</div></section>'
+        f'<section id="comparison"><h2>Benchmark comparison</h2>{explorer}'
+        f'<div class="metrics" id="replay-fallback">{dashboard_charts}</div></section>'
+        f"{intake[1]}"
         f'<div id="record">{current_panel if (boundary or joined) else holbrook_panel}</div>'
         f"{progress}"
         '<div class="audit-grid">'
@@ -705,6 +898,7 @@ def pages(root):
             for path in BOUNDARY_DOWNLOADS
             if path != BOUNDARY_REPORT or (root / path).exists()
         )
+    downloads += tuple(path for path in OPTIONAL_DOWNLOADS if (root / path).is_file())
     files = {path: (root / path).read_bytes() for path in downloads}
     text = {
         path: "\n".join(data.decode("utf-8-sig").splitlines())
@@ -715,9 +909,27 @@ def pages(root):
     boundary = (
         load_boundary_record(text[BOUNDARY_RESULT]) if BOUNDARY_RESULT in text else None
     )
+    records = {RESULTS: record}
+    if joined is not None:
+        records[JOIN_RESULT] = joined
+    if boundary is not None:
+        records[BOUNDARY_RESULT] = boundary
+    if COMPOUND_RESULT in text:
+        compound = json.loads(text[COMPOUND_RESULT])
+        if compound["descriptive_only"] is not True:
+            raise ValueError("Split-veto record must be descriptive")
+        records[COMPOUND_RESULT] = compound
+    explorer = (root / EXPLORER_TEMPLATE).read_text(encoding="utf-8-sig")
+    explorer += f'<script type="application/json" id="replay-data">{explorer_data(records)}</script>'
+    intake = (
+        intake_panels(text[INTAKE_STATUS], files) if INTAKE_STATUS in text else ("", "")
+    )
     progress_path = root / BOUNDARY_WORK
     progress = (
-        work_summary(progress_path.read_text(encoding="utf-8-sig"))
+        work_summary(
+            progress_path.read_text(encoding="utf-8-sig"),
+            archived=INTAKE_STATUS in files,
+        )
         if progress_path.exists()
         else ""
     )
@@ -731,11 +943,13 @@ def pages(root):
         progress,
         boundary,
         BOUNDARY_REPORT in files,
+        explorer,
+        intake,
     )
     template = Template((root / "site/page.html").read_text(encoding="utf-8-sig"))
     result = {Path("evidence") / path: data for path, data in files.items()}
-    result[Path("site.css")] = (root / "site/site.css").read_bytes()
-    result[Path("monitor.js")] = (root / "site/monitor.js").read_bytes()
+    for asset in ASSETS:
+        result[asset] = (root / "site" / asset).read_bytes()
     entries = (
         ("index.html", "Research and evidence"),
         ("dashboard.html", "Acceptance dashboard"),
@@ -752,6 +966,7 @@ def pages(root):
             kind="research" if filename == "index.html" else "dashboard",
             script=(
                 '<script src="monitor.js" defer></script>'
+                '<script src="replay-explorer.js" defer></script>'
                 if filename == "dashboard.html"
                 else ""
             ),

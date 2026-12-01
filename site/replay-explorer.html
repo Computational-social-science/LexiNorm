@@ -1,0 +1,41 @@
+<figure class="explorer" id="replay-explorer" hidden aria-labelledby="explorer-title">
+<figcaption class="explorer-intro">
+<h3 id="explorer-title">Inspect the paired results</h3>
+<p id="scope-note"></p>
+</figcaption>
+<form class="plot-controls" aria-label="Chart filters">
+<label>Replay <select name="study"></select></label>
+<label>Measure <select name="metric"></select></label>
+<label>Baseline arm <select name="baseline"></select></label>
+<label>Comparison arm <select name="candidate"></select></label>
+</form>
+<div class="presets" aria-label="Recorded comparisons">
+<button type="button" data-example="boundary">Boundary gains</button>
+<button type="button" data-example="clean">Corrected-text changes</button>
+<button type="button" data-example="veto">Phrase-veto losses</button>
+</div>
+<div class="plot-content">
+<div class="plot-title"><h4 id="metric-title"></h4><p id="plot-message" aria-live="polite"></p></div>
+<div class="plot-grid">
+<div class="bar-plot">
+<div id="plot-axis" class="plot-axis" aria-hidden="true">
+<span></span><div><span>0%</span><span>50%</span><span>100%</span></div><span></span>
+</div>
+<div id="plot-rows"></div>
+</div>
+<div id="discordance" class="discordance">
+<p class="pair-gains" id="pair-gains" aria-live="polite"></p>
+<table class="pair-table" aria-describedby="pair-missing">
+<caption id="pair-caption"></caption>
+<thead><tr><th scope="col">Baseline ↓<br>Comparison →</th><th scope="col" id="candidate-no"></th><th scope="col" id="candidate-yes"></th></tr></thead>
+<tbody>
+<tr><th scope="row" id="base-no"></th><td id="neither"></td><td id="candidate-only"></td></tr>
+<tr><th scope="row" id="base-yes"></th><td id="base-only"></td><td id="both"></td></tr>
+</tbody>
+</table>
+<p id="pair-missing"></p>
+</div>
+</div>
+<p class="plot-source"><a id="plate-evidence" href="#replay-explorer">Case-level evidence for this replay</a></p>
+</div>
+</figure>

@@ -35,14 +35,13 @@ DICTIONARIES = (
     "improved_bigram_dict.txt",
     "whitelist.txt",
 )
-STATIC_FILES = {
-    Path(name) for name in ("index.html", "dashboard.html", "monitor.js", "site.css")
-} | {
+STATIC_FILES = {Path("index.html"), Path("dashboard.html"), *build_site.ASSETS} | {
     Path("evidence") / path
     for path in (
         *build_site.DOWNLOADS,
         *build_site.JOIN_DOWNLOADS,
         *build_site.BOUNDARY_DOWNLOADS,
+        *build_site.OPTIONAL_DOWNLOADS,
     )
 }
 TIMEOUT = 12
