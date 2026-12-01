@@ -6,7 +6,7 @@ Can a conservative English spelling corrector repair word boundaries while prese
 
 ## Method at a glance
 
-Four matched arms isolate spelling, joining and splitting on frozen human-authored revisions. The analysis tracks candidate reachability and exact outcomes separately for each edit shape.
+Matched replays isolate spelling, joining and splitting on frozen source revisions. The next study will pair attested technical compounds with genuine missing-space errors and separately test repair of erroneous internal spaces.
 
 ## Scope
 
@@ -14,7 +14,7 @@ The evidence applies to fixed sets of normalized English documentation windows e
 
 ## Next milestone
 
-Protect valid closed compounds while maintaining the observed split gains, then verify both goals on fresh independent references.
+Seal independently reviewed keep, split and merge references. Then test one contextual split veto against the current unique-cut policy using per-case retention and zero new changes to correct text.
 
 ## Evidence and limits
 
@@ -36,17 +36,31 @@ The combined boundary replay used 72 new repositories and excluded previously ex
 
 The next sealed descriptive replay contained 24 split and 24 ordinary spelling cases. Word-list protection kept all twelve unique-cut split successes, while requiring positive phrase evidence kept three. Both policies left the same nine reference windows changed as unique cut. Reserve an independently adjudicated compound safety set and a fresh merge stratum before evaluating a contextual keep-or-split rule. [Compound protocol](validation/LEXINORM-COMPOUND-PROTOCOL.md) · [Compound results](validation/LEXINORM-COMPOUND-RESULTS.md)
 
-### Phase 3 — future structured model research
+### Phase 3 — contextual restraint on independently adjudicated cases
+
+Use the matched boundary protocol to recruit references from sources outside the previous exposed repositories and symmetric edit families. Label KEEP, SPLIT and MERGE using independent reviewers blinded to policy outputs. Match KEEP and SPLIT by source genre and span length, with one observation of each type per block. Assign each additional MERGE to a separate block. Freeze references, revisions, the budget and all operational veto thresholds before predictions. Keep source screening and the annotation pilot out of the final set. [Prospective paired protocol](validation/LEXINORM-PAIRED-PROTOCOL.md)
+
+Develop one contextual veto on development evidence. Estimate directional support for the closed form and its split form from a common, deduplicated set of development contexts. Abstain from contextual override when the scoped lexical or contextual evidence is sparse. Report the reason for any abstention, raw candidate reachability and the outcome after overlap arbitration. Compare a contextual veto with the existing unique-cut baseline, and use the two earlier veto variants as preregistered mechanism checks if they are run. [Closed-compound results](validation/LEXINORM-COMPOUND-RESULTS.md)
+
+The fixed-set gate requires at least one prevented alteration and zero newly altered KEEP cases, with no loss of previously exact SPLIT or MERGE corrections. Missing or insufficient evidence yields `INDETERMINATE`. A passing finite gate supports a claim only on the sealed set. Confirmation of improvement outside it requires a separately powered sampling design and a defined target population. [Paired protocol](validation/LEXINORM-PAIRED-PROTOCOL.md)
+
+### Phase 4 — future structured model research
 
 Only after the conservative baseline has independent evidence, compare a weighted edit DAG against a normalized semi-Markov conditional random field. Specify the span vocabulary, segmentation, candidate generation, path normalization, decoding, and training loss before evaluation. Pseudo-log-likelihood scores are contextual ranking features, not normalized sequence probabilities. A shortest-path or Viterbi decoder is justified only when the chosen score decomposes over edges and any normalization term is handled consistently. Test split, merge, substitution, and KEEP decisions as separate strata.
 
-### Phase 4 — bounded abstention hypothesis
+### Phase 5 — bounded abstention hypothesis
 
 Evaluate a whole-document KEEP-or-fixed-candidate gate. Define the loss on each annotated clean document as one if the selected output makes any false alteration and zero otherwise. For a fixed, nested family of candidate thresholds, this loss is bounded and non-increasing as the gate becomes more conservative. Apply conformal risk control only when calibration and future documents satisfy the stated exchangeability assumptions. For target alpha 0.002, 499 calibration documents per claimed exchangeable group is only the arithmetic floor implied by the finite-sample correction; it is not a guarantee of adequate power or group coverage. Predeclare what happens when a group has too few calibration examples. Do not claim guarantees across unseen languages, domains, or source groups.
 
 ## Later hypotheses
 
 Entity grounding, an optional language-model backend, and an evolving lexicon remain hypotheses. Evaluate each behind an independently measured ablation. Entity detection may help protect known names but does not establish typo repair. A reranker may improve contextual choices but may also increase false alterations. Lexicon updates may improve coverage while admitting recurring errors. Do not promote any of these to an accepted contribution without independent references, controls, and source-level leakage analysis.
+
+## Manuscript and evidence standard
+
+Use the Nature Machine Intelligence Article requirements as the writing baseline. Structure the manuscript around the distinction between reachable edits and reliable selections. Report paired failures, discordance, resource versions, sample selection and reviewers' access to the evidence. Maintain distinct Data availability and Code availability statements. Document substantive use of language models in Methods. [Article format](https://www.nature.com/natmachintell/content) · [Submission materials](https://www.nature.com/natmachintell/submission-guidelines/preparing-your-submission) · [Reporting standards](https://www.nature.com/nature/editorial-policies/reporting-standards)
+
+Tie each quantitative claim to a frozen run and each mathematical claim to an explicit property and proof. A manuscript update can include a negative or descriptive result with its denominator and limitations. Before submission, verify independent annotation, available dictionaries or a reviewer-access route, code and data redistribution terms, runtime reconstruction and a second check of all reported counts. Confirm authorship and declarations with the human contributors. A claim of general utility requires comparisons against suitable contemporary systems and evidence beyond the current fixed English samples.
 
 ## Literature grounding
 
