@@ -1,0 +1,44 @@
+:root {
+  color-scheme: light;
+  --ink: #1d302b;
+  --muted: #455952;
+  --line: #c9d7d1;
+  --paper: #f4f7f5;
+  --accent: #075d49;
+  font: 100%/1.6 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.frame { width: min(68rem, 100%); margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
+header { border-bottom: 1px solid var(--line); }
+.header, nav, footer { display: flex; gap: .9rem 1.5rem; align-items: center; flex-wrap: wrap; }
+.header { justify-content: space-between; padding-block: .95rem; }
+.wordmark { color: var(--ink); font-size: 1.4rem; font-weight: 750; text-decoration: none; letter-spacing: -.04em; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a[aria-current="page"] { font-weight: 700; }
+a:focus-visible { outline: .18rem solid var(--accent); outline-offset: .28rem; }
+.skip { position: absolute; left: .75rem; top: .5rem; padding: .5rem; background: white; transform: translateY(-150%); }
+.skip:focus { transform: none; }
+main { padding-block: clamp(1.5rem, 5vw, 4rem); }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 6vw, 3.8rem); letter-spacing: -.045em; margin: 0 0 .85rem; }
+h2 { font-size: 1.45rem; margin: 0 0 .65rem; }
+p { max-width: 70ch; }
+section { margin-top: 2rem; }
+.panel { background: white; border: 1px solid var(--line); border-radius: .6rem; padding: clamp(.8rem, 4vw, 1.65rem); }
+.meta { color: var(--muted); overflow-wrap: anywhere; }
+.status { display: inline-block; font-size: .875rem; font-weight: 750; border-radius: .25rem; padding: .1rem .4rem; }
+.pass { background: #dceee4; color: #185138; }
+.fail { background: #fae6e1; color: #8b2616; }
+.indeterminate, .unrun { background: #e6e9ec; color: #354755; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { border-bottom: 1px solid var(--line); padding: .65rem .5rem; text-align: left; vertical-align: top; }
+th { color: var(--ink); }
+footer { border-top: 1px solid var(--line); padding-block: 1rem; margin-bottom: 1rem; }
+@media (max-width: 34rem) {
+  .header { gap: .45rem 1rem; }
+  th, td { padding-inline: .25rem; }
+}
