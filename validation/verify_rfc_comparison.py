@@ -105,7 +105,8 @@ def main():
         )["replay"]
         reference = load_bytes(args.reference, HISTORICAL)
         cases = json.loads(reference)["cases"]
-        freeze = json.loads(args.freeze.read_bytes())
+        freeze_raw = args.freeze.read_bytes().replace(b"\r\n", b"\n")
+        freeze = json.loads(freeze_raw)
         corpus = load_bytes(args.corpus, freeze["corpus_sha256"])
         overlap = scan_windows(
             cases,
@@ -127,6 +128,17 @@ def main():
                 raise ValueError("Index differs from freeze")
             current_raw = load_bytes(args.trace, result["trace_sha256"])
             current = json.loads(current_raw)
+            if (
+                current["freeze_sha256_lf"] != hashlib.sha256(freeze_raw).hexdigest()
+                or result["freeze_sha256_lf"] != current["freeze_sha256_lf"]
+                or result["plan_sha256_lf"] != freeze["plan_sha256"]
+                or result["corpus_provenance_sha256"]
+                != freeze["corpus_provenance_sha256"]
+                or result["baseline_parity"] != {"checked": 72, "mismatch_ids": []}
+            ):
+                raise ValueError(
+                    "Trace, baseline or report differs from the RFC freeze"
+                )
             old = json.loads(load_bytes(args.prior_trace, prior["trace_sha256"]))
             by_id = {case["id"]: case for case in cases}
             parity = proposal_parity(by_id, old, current)

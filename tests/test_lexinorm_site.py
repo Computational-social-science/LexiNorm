@@ -169,6 +169,68 @@ def test_context_development_is_optional_and_threshold_checked(checkout):
         site.pages(checkout)
 
 
+@pytest.mark.parametrize("rfc_vetoes", (0, 1))
+def test_context_comparison_uses_verified_proposals_on_both_pages(checkout, rfc_vetoes):
+    def verified_result(version, documents, vetoes):
+        baseline = {"preserved_closed": 0, "retained_split_exact": 7}
+        doc_counts = {"input_documents": documents, "unique_documents": documents}
+        return {
+            "version": version,
+            "replay": {
+                "status": "PASS" if vetoes else "FAIL",
+                "primary": {
+                    "closed_ids": ["a", "b"],
+                    "split_ids": list("cdefghi"),
+                    "unique": baseline,
+                    "candidate": {**baseline, "preserved_closed": vetoes},
+                },
+                "corpus": doc_counts,
+                "query_count": 20,
+                "vetoes": vetoes,
+                "baseline_parity": {"checked": 72, "mismatch_ids": []},
+            },
+            "verification": {
+                "queries": 20,
+                "count_cells": 64,
+                "vetoed": vetoes,
+                "scored_cases": 72,
+                **doc_counts,
+            },
+        }
+
+    first = verified_result("lexinorm-context-development-v1", 164, 0)
+    rfc = verified_result(site.RFC_CONTEXT_VERSION, 988, rfc_vetoes)
+    rfc["matched_ordered_proposals"] = 20
+    rfc["exact_split_inputs"] = {
+        "cases": 7,
+        "eligible_cases": 7,
+        "eligible_proposals": 7,
+        "vetoed_proposals": 0,
+    }
+    (checkout / site.CONTEXT_RESULT).write_text(json.dumps(first), encoding="utf-8")
+    (checkout / site.CONTEXT_REPORT).write_text("Original protocol", encoding="utf-8")
+    rfc_path = checkout / site.RFC_CONTEXT_RESULT
+    rfc_path.write_text(json.dumps(rfc), encoding="utf-8")
+    pages = site.pages(checkout)
+
+    for filename in ("index.html", "dashboard.html"):
+        page = pages[Path(filename)].decode()
+        assert page.count("Context-veto development check") == 1
+        assert "The prospective acceptance test is separate." in page
+        assert "Django and Kubernetes</th><td>164</td>" in page
+        assert f"RFC Editor</th><td>988</td><td>{rfc_vetoes}<small>/2</small>" in page
+        assert f"{rfc_vetoes}<small>/20</small>" in page
+        assert ("Neither corpus triggered a veto" in page) == (rfc_vetoes == 0)
+        assert f"{site.GITHUB_BLOB}{site.RFC_CONTEXT_RESULT.as_posix()}" in page
+        assert f"{site.GITHUB_BLOB}{site.RFC_CONTEXT_PROTOCOL.as_posix()}" in page
+    assert Path("evidence") / site.RFC_CONTEXT_RESULT not in pages
+
+    rfc["matched_ordered_proposals"] = 19
+    rfc_path.write_text(json.dumps(rfc), encoding="utf-8")
+    with pytest.raises(ValueError, match="matched context comparison"):
+        site.pages(checkout)
+
+
 def test_join_record_updates_both_pages_and_rejects_bad_gate(checkout):
     for path in site.JOIN_DOWNLOADS:
         (checkout / path).write_bytes((ROOT / path).read_bytes())

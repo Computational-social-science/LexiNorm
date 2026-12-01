@@ -67,6 +67,10 @@ OPTIONAL_DOWNLOADS = (
 )
 CONTEXT_RESULT = Path("validation/lexinorm-context-development-results.json")
 CONTEXT_REPORT = Path("validation/LEXINORM-CONTEXT-DEVELOPMENT.md")
+RFC_CONTEXT_RESULT = Path("validation/lexinorm-rfc-context-results.json")
+RFC_CONTEXT_PROTOCOL = Path("validation/LEXINORM-RFC-CONTEXT-PROTOCOL.md")
+RFC_CONTEXT_VERSION = "lexinorm-rfc-context-development-v1"
+GITHUB_BLOB = "https://github.com/Computational-social-science/LexiNorm/blob/main/"
 ASSETS = tuple(
     map(Path, ("site.css", "pipeline.css", "monitor.js", "replay-explorer.js"))
 )
@@ -370,9 +374,9 @@ def plain(value):
     return escape(value)
 
 
-def context_development(source):
+def context_development(source, version="lexinorm-context-development-v1"):
     result = json.loads(source)
-    if result["version"] != "lexinorm-context-development-v1":
+    if result["version"] != version:
         raise ValueError("Invalid context development result version")
     replay, verification = result["replay"], result["verification"]
     primary = replay["primary"]
@@ -455,6 +459,86 @@ def context_panel(result):
         f"{coverage_note}"
         f'<p><a href="evidence/{CONTEXT_RESULT.as_posix()}">Machine-readable result</a> · '
         f'<a href="evidence/{CONTEXT_REPORT.as_posix()}">Development protocol</a></p></section>'
+    )
+
+
+def context_corpus_panel(first, rfc):
+    first_replay, rfc_replay = first["replay"], rfc["replay"]
+    matched = rfc["matched_ordered_proposals"]
+    opportunities = rfc["exact_split_inputs"]
+    if (
+        type(matched) is not int
+        or matched <= 0
+        or matched != first_replay["query_count"]
+        or matched != rfc_replay["query_count"]
+        or rfc_replay["primary"]["unique"] != first_replay["primary"]["unique"]
+        or rfc_replay["primary"]["closed_ids"] != first_replay["primary"]["closed_ids"]
+        or rfc_replay["primary"]["split_ids"] != first_replay["primary"]["split_ids"]
+        or any(type(v) is not int for v in opportunities.values())
+        or opportunities["cases"] != 7
+        or not 0 <= opportunities["eligible_cases"] <= 7
+        or not opportunities["eligible_cases"]
+        <= opportunities["eligible_proposals"]
+        <= matched
+        or not 0
+        <= opportunities["vetoed_proposals"]
+        <= min(opportunities["eligible_proposals"], rfc_replay["vetoes"])
+    ):
+        raise ValueError("RFC evidence disagrees with the matched context comparison")
+
+    rows = []
+    abstained = []
+    for label, result in (("Django and Kubernetes", first), ("RFC Editor", rfc)):
+        replay, verification = result["replay"], result["verification"]
+        primary = replay["primary"]["candidate"]
+        docs = verification["unique_documents"]
+        inputs = verification["input_documents"]
+        vetoes = verification["vetoed"]
+        if (
+            type(docs) is not int
+            or type(inputs) is not int
+            or not 1 <= docs <= inputs
+            or replay["corpus"]["unique_documents"] != docs
+            or replay["corpus"]["input_documents"] != inputs
+            or (vetoes == 0 and primary != replay["primary"]["unique"])
+        ):
+            raise ValueError(
+                "Context intervention counts disagree with verified documents or vetoes"
+            )
+        if vetoes == 0:
+            abstained.append(label)
+        rows.append(
+            f'<tr><th scope="row">{label}</th><td>{docs}</td>'
+            f'<td>{primary["preserved_closed"]}<small>/2</small></td>'
+            f'<td>{primary["retained_split_exact"]}<small>/7</small></td>'
+            f"<td>{vetoes}<small>/{matched}</small></td>"
+            f'<td>{badge(replay["status"])}</td></tr>'
+        )
+    coverage_note = ""
+    if len(abstained) == 2:
+        coverage_note = (
+            "<p>Neither corpus triggered a veto, so this comparison provides no evidence "
+            "about preservation or repair when a veto fires.</p>"
+        )
+    elif abstained:
+        coverage_note = (
+            f"<p>The {abstained[0]} corpus triggered zero vetoes and provides no evidence "
+            "about preservation or repair when a veto fires.</p>"
+        )
+    return (
+        '<section class="panel context-development"><h2>Context-veto development check</h2>'
+        f"<p>The same {matched} eligible proposals were compared across both development "
+        "corpora. The prospective acceptance test is separate.</p>"
+        '<div class="table-wrap" role="region" aria-label="Development corpora" tabindex="0">'
+        "<table><caption>Corpus comparison on two known false splits and seven prior repairs</caption>"
+        '<thead><tr><th scope="col">Corpus</th><th scope="col">Distinct documents</th>'
+        '<th scope="col">False splits prevented</th><th scope="col">Prior repairs retained</th>'
+        '<th scope="col">Vetoes / eligible proposals</th><th scope="col">Development gate</th>'
+        f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+        f"{coverage_note}"
+        f'<p><a href="evidence/{CONTEXT_RESULT.as_posix()}">First corpus result</a> · '
+        f'<a href="{GITHUB_BLOB}{RFC_CONTEXT_RESULT.as_posix()}">RFC corpus result</a> · '
+        f'<a href="{GITHUB_BLOB}{RFC_CONTEXT_PROTOCOL.as_posix()}">RFC protocol</a></p></section>'
     )
 
 
@@ -1151,11 +1235,17 @@ def pages(root):
     intake = (
         intake_panels(text[INTAKE_STATUS], files) if INTAKE_STATUS in text else ("", "")
     )
-    context = (
-        context_panel(context_development(text[CONTEXT_RESULT]))
-        if context_available
-        else ""
-    )
+    context = ""
+    if context_available:
+        first_context = context_development(text[CONTEXT_RESULT])
+        rfc_result = root / RFC_CONTEXT_RESULT
+        if rfc_result.is_file():
+            context = context_corpus_panel(
+                first_context,
+                context_development(rfc_result.read_bytes(), RFC_CONTEXT_VERSION),
+            )
+        else:
+            context = context_panel(first_context)
     progress_path = root / BOUNDARY_WORK
     progress = (
         work_summary(

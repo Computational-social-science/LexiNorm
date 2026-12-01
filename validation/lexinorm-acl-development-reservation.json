@@ -1,0 +1,104 @@
+{
+  "alignment": {
+    "interpretation": "These are ACL Anthology excerpts originating from scanned scientific articles with OCR. The authors report manually correcting tokenization and spelling for the development sequences. In the four pinned files, clean/corrupt rows align and have identical non-whitespace character sequences across all 500 lines. This indicates the compared clean/corrupt representation differs only in whitespace on these rows; it does not establish that the original article text was free of OCR errors.",
+    "nonwhitespace_character_sequence_mismatches": {
+      "correct_vs_corrupt": 0,
+      "correct_vs_spelling": 193,
+      "corrupt_vs_spelling": 193
+    },
+    "row_content_characteristics": {
+      "all_rows_ascii": true,
+      "final_newline": true,
+      "line_ending": "LF"
+    },
+    "row_count_each": 500,
+    "rows_align_by_position": true,
+    "space_comparison": {
+      "meaning": "These tests happen to agree on the three file pairs: every row is ASCII single-line text. No Unicode normalization is applied.",
+      "method": "Per aligned row compare strings after (a) removing U+0020 only, and (b) removing all Python Unicode whitespace.",
+      "strip_all_whitespace_mismatches": {
+        "correct.txt_vs_corrupt.txt": 0,
+        "correct.txt_vs_spelling.txt": 193,
+        "corrupt.txt_vs_spelling.txt": 193
+      },
+      "strip_ascii_space_u0020_mismatches": {
+        "correct.txt_vs_corrupt.txt": 0,
+        "correct.txt_vs_spelling.txt": 193,
+        "corrupt.txt_vs_spelling.txt": 193
+      }
+    }
+  },
+  "evidence_limits": [
+    "The files prove author-hosted line alignment and aggregates only.",
+    "No content-overlap audit against RFC or the sealed LexiNorm examples was performed.",
+    "No semantic judgment was performed.",
+    "The ACL examples originate from scanned/OCR academic articles and were manually corrected by the authors. This is an independently sourced OCR-domain diagnostic, not evidence about naturally occurring technical GitHub edits."
+  ],
+  "files": {
+    "correct.txt": {
+      "blank_rows": 0,
+      "bytes": 102752,
+      "final_newline": true,
+      "git_blob_sha1": "a0e0e259724fb0d28ae77d69df813a1be93c75d8",
+      "physical_rows": 500,
+      "sha256": "c1d5a07ca37e9172f61b6ca8a5b4f16873e8b826130e4a1ead3dce0f5bb564dd"
+    },
+    "corrupt.txt": {
+      "blank_rows": 0,
+      "bytes": 103740,
+      "final_newline": true,
+      "git_blob_sha1": "a40084c2db5f0835fd905c7f88a92bdba0107590",
+      "physical_rows": 500,
+      "sha256": "b12650ac83610596ac4b493ecee42f1f198dd4aa74de0c3639e360065e089247"
+    },
+    "source_files.txt": {
+      "blank_rows": 0,
+      "bytes": 23000,
+      "final_newline": true,
+      "git_blob_sha1": "31889c317edcf8f2fd411e52321bb5c47ef67f26",
+      "physical_rows": 500,
+      "sha256": "171920c98cc9c6b463f9af80f2b30cd420b88dc0a65e0f38a8960a8988d15ba5"
+    },
+    "spelling.txt": {
+      "blank_rows": 0,
+      "bytes": 102547,
+      "final_newline": true,
+      "git_blob_sha1": "bf22c1f8ab3fa54ac9fdd16ff11b51699a426e1a",
+      "physical_rows": 500,
+      "sha256": "c736439508c782fc0b5c4655c1166a8514b8ebd55dfc3a2fa6f245ed63620b6d"
+    }
+  },
+  "schema": "lexinorm-acl-development-reservation-v1",
+  "source": {
+    "commit": "78ad77e411c05bd294cd3fd58cc8b3288e8984d9",
+    "paths": {
+      "correct.txt": "benchmarks/ACL/development/correct.txt",
+      "corrupt.txt": "benchmarks/ACL/development/corrupt.txt",
+      "source_files.txt": "benchmarks/ACL/development/source_files.txt",
+      "spelling.txt": "benchmarks/ACL/development/spelling.txt"
+    },
+    "primary_locators": [
+      "Bast, Hertel and Mohamed, CoNLL 2021, \u00a74.1: ACL Anthology articles were scanned and OCR parsed; authors manually corrected tokenization and spelling in 500 development/penalty-optimization sequences and a separate 500-sequence test set. https://aclanthology.org/2021.conll-1.22/",
+      "Same paper, \u00a75.1: the ACL test benchmark uses the published ACL sequences and is described as containing tokenization and OCR errors. https://aclanthology.org/2021.conll-1.22/",
+      "Author repository at pinned commit 78ad77e411c05bd294cd3fd58cc8b3288e8984d9: benchmarks/ACL/development/{correct.txt,corrupt.txt,spelling.txt,source_files.txt}; common/handlers/benchmark.py associates correct and corrupt text with a source-file key."
+    ],
+    "repository": "https://github.com/ad-freiburg/tokenization-repair",
+    "tree_sha1": "08d505835cddc06fd2ae62e72b5265c9956419dc",
+    "tree_sha256_notice": "Git tree uses SHA-1 object identifiers",
+    "upstream_licenses": {
+      "benchmark_text_and_source_corpus": "Not independently established from the repository license alone; confirm ACL Anthology/source-document terms before redistribution.",
+      "repository_license": "Apache-2.0"
+    }
+  },
+  "source_groups": {
+    "distinct_source_file_uris": 478,
+    "largest_rows_per_source_file": 3,
+    "minimum_rows_per_source_file": 1,
+    "note": "The source_files.txt lines are URLs identifying source files. The reservation records counts and a hash of sorted unique URLs, without copying URLs into the public manifest. Any repeated-source lines must remain in one assessment group.",
+    "number_of_repeated_source_files": 20,
+    "rows": 500,
+    "rows_from_repeated_source_files": 42,
+    "source_file_uri_sha256": "6cc771e3da1b76963bde7b1760d0f134260d1a6571567cd6a6e189ba2def417d"
+  },
+  "use": "Reserved in full as a distinct author-provided ACL OCR development assessment. It is a distinct domain/source route from the technical GitHub revision criterion, although overlap with RFC documents or the sealed LexiNorm cases has not been audited. Do not train, tune thresholds, or count it as the LexiNorm prospective 72-window natural benchmark. Confirm annotator independence and applicable source-document terms before drawing a scientific claim."
+}
