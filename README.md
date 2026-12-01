@@ -6,6 +6,8 @@ A software-document experiment prevented one of two known false splits and retai
 
 On the exposed ACL development set, even a selector given the reference could repair only 3 of 203 inexact lines with the existing proposals. All three were already repaired. At least one necessary edit was absent on every other inexact line. [Candidate ceiling and replay](validation/LEXINORM-CANDIDATE-CEILING-RESULTS.md)
 
+A developer used the recorded failure to test character-level spacing candidates. Under the same pooled budget the new model gained three exact lines and lost three against unchanged, so the incumbent was retained. Its unrestricted decoder subsequently repaired 60 historical OCR gaps and damaged 550. This is one memory-assisted development decision. The causal benefit of giving the developer memory remains unmeasured. [Candidate results](validation/LEXINORM-RANKED-GAPS-RESULTS.md) · [Replay the memory handoff](validation/LEXINORM-SIM-FEASIBILITY.md#what-has-actually-run)
+
 Read the [LexiNorm Research Plan](LexiNorm-Research-Plan.md) for the question, evidence, scope, and next milestone.
 
 To try the CRSI/SIM paper agent with the question below, give a file-reading LLM access to the [agent folder](research/agents/yu-2026-sim-paper/) and ask it to start at [SKILL.md](research/agents/yu-2026-sim-paper/SKILL.md).

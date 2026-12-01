@@ -14,7 +14,17 @@ The evidence covers fixed English school-writing and technical-prose windows and
 
 ## Next milestone
 
-The two blind review sheets cover all 24 planned KEEP/SPLIT pairs and six natural MERGE cases. Obtain independent judgments on these 54 observations and source the remaining 18 MERGE cases from distinct document lineages. Replace any cases excluded during review before sealing the benchmark. Freeze a single policy before prospective evaluation. On exposed OCR development text, generate additional gap locations and compare attainable repairs at a matched proposal budget. Measure a reference-blind selector's new repairs and its damage to initially exact lines. Before external transfer, establish a defensible source grouping and spacing reference for the reserved ICDAR English members. [Prospective intake](validation/LEXINORM-PAIRED-PROTOCOL.md) · [Candidate limits](validation/LEXINORM-CANDIDATE-CEILING-RESULTS.md) · [External source reservation](validation/lexinorm-icdar-english-reservation.json)
+The two blind review sheets cover all 24 planned KEEP/SPLIT pairs and six natural MERGE cases. Obtain independent judgments on these 54 observations and source the remaining 18 MERGE cases from distinct document lineages. Replace excluded cases before sealing the benchmark. On the OCR track the fixed-budget candidate tied unchanged input, and the unrestricted decoder introduced more errors than it repaired on the external ICDAR reference. The next development comparison must address damage on initially correct text. [Prospective intake](validation/LEXINORM-PAIRED-PROTOCOL.md) · [External result](validation/LEXINORM-RANKED-GAPS-RESULTS.md)
+
+## BootLoops project planning
+
+| Project decision | Evidence at this revision | Next decision criterion |
+| --- | --- | --- |
+| Can a spacing policy improve on leaving text unchanged? | The pooled proposal repaired three ACL development lines and damaged three. The unrestricted decoder damaged 550 scorable external gaps while repairing 60. | Keep this candidate out of the default pipeline. Compare protection of correct text and complete repairs at matched positive coverage on development data before reserving another external source. |
+| Can a local DECISION reviewer safely reduce human work? | The human reference has 0/72 adjudications, with 18 natural MERGE cases still to source. | On a separate blind sample, compare exact edits, coverage and false decisions against independent judgments at a prespecified harm margin. Preserve reviewer provenance. |
+| Does access to improvement memory benefit the optimizer? | One developer-operated handoff rejected a candidate. Zero matched memory comparisons have been completed. | Reserve independent source-policy runs and a separate assessment, then compare ordinary, diagnosis-only and full history under the same budgets. |
+
+At each milestone, update the decision with its observed result, provenance, remaining uncertainty and the reason for continuing or stopping. Operational self-healing, a successful replay and scientific acceptance are reported separately. [Spacing evidence](validation/LEXINORM-RANKED-GAPS-RESULTS.md) · [Reviewer qualification](validation/LEXINORM-DECISION-REVIEW.md) · [Memory protocol](validation/LEXINORM-SIM-FEASIBILITY.md)
 
 ## Evidence and limits
 
@@ -66,7 +76,13 @@ Evaluate a whole-document KEEP-or-fixed-candidate gate. Define the loss on each 
 
 ## Later hypotheses
 
+### Machine-assisted reference review
+
+The proposed local DECISION reviewer has a distinct evaluation question. After the human panel has sealed its reference, compare exact edits and harmful overrides at matched coverage on a separate sample of source families. Track machine suggestions separately from verified human adjudications. [Reviewer feasibility and qualification](validation/LEXINORM-DECISION-REVIEW.md)
+
 ### Memory for policy development
+
+One full-memory development continuation has now exercised a pre-evaluation proposal and a bound selection. The pooled gap candidate matched the old 3/203 coverage ceiling and gained three exact lines while losing three against unchanged. This triggered the registered decision to retain the incumbent. On a subsequent external evaluation, its unrestricted decoder repaired 60 scorable gaps and damaged 550 across 48 historical OCR files. A policy can be rejected on these results. An estimate of memory's effect needs independent matched continuations and a separate assessment sealed from the optimizer. No such matched pair is complete. [Development selection and replay](validation/LEXINORM-SIM-FEASIBILITY.md#what-has-actually-run) · [Ranked-gap result](validation/LEXINORM-RANKED-GAPS-RESULTS.md)
 
 Test whether a developer proposing boundary-policy revisions benefits from a history of earlier interventions. On nine exposed cases, requiring positive phrase evidence protected both known closed terms and discarded all seven known exact splits. This tradeoff supplies an example with known outcomes and a missing prospective prediction. A proposed three-arm comparison isolates continuation with ordinary run history, with root-cause names and with full self-improvement memory. It needs its own development assessment, independent source-policy runs and an isolated local optimizer. The prospective paired boundary set remains reserved for its single frozen comparison. [Feasibility assessment and experimental decision](validation/LEXINORM-SIM-FEASIBILITY.md) · [Original CRSI/SIM study, v2](https://arxiv.org/abs/2611.18856v2)
 

@@ -1,0 +1,28 @@
+# Can a local decision model review technical spacing?
+
+The proposed role is a blinded additional reviewer. A typed local DECISION model can choose among supplied alternatives, flag ambiguity or abstain. Provenance checks can verify revision identifiers, quoted substrings and offsets independently. Neither a well-formed answer nor a historical change establishes whether the original text was wrong in context. The registered 72-case study requires two independent human judgments and adjudication of their disagreements. Machine output has its own provenance and contributes zero to the human-adjudicated count. [Registered reference rules](LEXINORM-PAIRED-PROTOCOL.md) · [Intake counts](lexinorm-paired-intake-status.json)
+
+## What a machine decision would contain
+
+In a local engineering probe we actually served StartLux-Decision v1.1 27B AutoThink Q4_K_M. It was the largest verified StartLux checkpoint found on the workstation. Its GGUF SHA-256 matched the pinned local model record. Four invented sentences and expected responses were frozen before querying the loopback service. The neutral focal span and comparator were supplied to the model. All four requests completed and both temporary listeners closed. The default shared service was offline before and after the probe. [Four requests and returned probabilities](lexinorm-decision-review-smoke.json)
+
+| Focal spelling | Planted expectation | Returned choice | Confidence | None probability |
+| --- | --- | --- | ---: | ---: |
+| into | KEEP | KEEP | 0.8960 | 0.0065 |
+| alittle | SPLIT | SPLIT | 0.9563 | 0.0057 |
+| flash light | MERGE | MERGE | 0.6447 | 0.0223 |
+| sometime | AMBIGUOUS | KEEP | 0.5022 | 0.0129 |
+
+The last sentence was “Meet me sometime next week.” The designers assigned it to the ambiguity control. The model left the text alone and picked a definite label. Its explicit ambiguity option received probability 0.2561. The separate none probability refers to the listed options collectively. One planted expectation per class supplies no estimate of accuracy, abstention calibration or human agreement. The requests included the proposed alternatives. Discovering a missing edit and independently verifying source intentions remain untested.
+
+Give the model the original natural-language context, a neutral focal location and plausible literal spellings in randomized order. Supply an explicit ambiguity option and retain the model's probability that none of the choices applies. Do not reveal the stratum, later source revision, checker outputs, other reviewers' decisions or expected answer. Record the chosen replacement or abstention, original offsets, confidence, none probability, model and quantization digest, request version and latency. A separate deterministic check can confirm that the replacement addresses the designated span and preserves all non-space characters. Missing correct alternatives limit any choice model. Certainty about a presented choice does not certify source provenance. [StartLux-Decision technical report](https://arxiv.org/abs/2610.17309)
+
+Two reviewers seeing the same model suggestion can inherit the same error. Preserve their initial blind decisions and the adjudicated reference before releasing model output. A later machine-assisted workflow can be evaluated separately on annotation time, errors and reversals. In the current study, 24 KEEP/SPLIT blocks have been screened, six of the 24 required natural MERGE cases have been sourced and zero of 72 cases have completed human adjudication. Adding model labels cannot source the missing natural edits. [Intake validator](lexinorm_review.py)
+
+## Evidence needed to delegate a review role
+
+Use a new sample isolated by upstream source and edit family. Include natural KEEP, SPLIT, MERGE, and genuine ambiguous or unsuitable examples. Have independent human reviewers label it without the model and keep original disagreements. To compare against individual human performance, use a disjoint adjudicated reference or a held-out human panel so that the human comparator does not grade its own decisions. Two human opinions also give a descriptive agreement benchmark. Freeze local weights, candidate generation, prompts, thresholds, human reference and decision criteria before opening the assessment. Choose model size and abstention thresholds on separate development data. The current 72 cases remain reserved for their registered checker comparison.
+
+Report exact positioned edits, source-based agreement and abstentions by stratum, with the human-human agreement as context. Prespecify tolerable harm on correct technical terms and ambiguous examples, a minimum decision coverage and a practically acceptable margin against an independent human comparator. Compare model sizes and a simple baseline at matched positive coverage as well as at their natural coverage. Record time spent verifying outputs and reviewing referrals. If most examples are deferred, high accuracy among issued labels may have little operational value. A superficially confident false correction is an adverse outcome.
+
+For scale, under an independent binomial model zero errors in 24 decided cases gives a one-sided 95% upper error bound of about 11.7%. Getting below 5% with zero errors would require at least 59 independent decisions for a single stratum. These illustrative bounds do not generalize a purposive challenge set to a population. Size a prospective study for its chosen harm margin, coverage and source clustering. The Alternative Annotator Test provides one published framework for comparing a candidate annotator with human variation. [Calderon, Reichart and Dror, ACL 2025](https://aclanthology.org/2025.acl-long.782/)

@@ -109,6 +109,117 @@ def test_bad_evidence_fails_before_rendering(checkout):
         site.build(checkout)
 
 
+def test_memory_status_appears_on_both_pages(checkout):
+    links = (site.SIM_FEASIBILITY, site.SIM_SOURCE, site.SIM_SELECTION)
+    evidence = (*links, site.SIM_SEED, site.SIM_PLAN, site.SIM_CLI)
+    for path in evidence:
+        (checkout / path).write_text("# Evidence\n", encoding="utf-8")
+    pages = site.pages(checkout)
+    assert all(Path("evidence") / path in pages for path in evidence)
+    for name in ("index.html", "dashboard.html"):
+        page = pages[Path(name)].decode()
+        assert 'id="policy-memory"' in page
+        assert "0 completed matched memory comparisons" in page
+        assert "remains unmeasured" in page
+        assert "prevented 1 of 2 known false splits and retained all 7" in page
+        assert "446 source-disjoint ACL test lines" in page
+        assert "gained 116 exact lines and lost 0 versus combined" in page
+        assert "gained 3 and lost 4 versus unchanged input" in page
+        for path in links:
+            assert f'href="evidence/{path.as_posix()}"' in page
+
+
+def test_ranked_gap_panels_use_valid_results_and_flag_missing_or_inconsistent(checkout):
+    for path in (site.RANKED_GAP_PROTOCOL, site.RANKED_GAP_REPORT):
+        (checkout / path).write_text("# Evidence\n", encoding="utf-8")
+    pages = site.pages(checkout)
+    for name in ("index.html", "dashboard.html"):
+        page = pages[Path(name)].decode()
+        assert "ACL development results are unavailable" in page
+        assert "ICDAR English transfer results are unavailable" in page
+        assert f'href="evidence/{site.RANKED_GAP_REPORT.as_posix()}"' in page
+    assert Path("evidence") / site.RANKED_GAP_REPORT in pages
+
+    pooled = {
+        "budget": {"requested": 136, "filled": 136, "applied": 37},
+        "outcomes": {"wrong_reachable": 5, "actual_exact": 299},
+        "vs_unchanged": {"gains": 4, "losses": 2},
+    }
+    development = {
+        "version": "lexinorm-ranked-gaps-verified-v1",
+        "sides": {
+            "corrupt": {
+                "rows": 500,
+                "source_files": 478,
+                "initially_wrong": 203,
+                "initially_right": 297,
+                "historical": {"raw_candidates": 136, "wrong_reachable": 3},
+                "arms": {"pooled": pooled},
+            }
+        },
+    }
+    icdar = {
+        "version": 1,
+        "status": "refuted",
+        "reserved_members": 48,
+        "verified_members": 48,
+        "scored_members": 48,
+        "eligible_subset_totals": {
+            "insert_space": {
+                "gaps": 17,
+                "scorable": 17,
+                "initial_errors": 2,
+                "gains": 1,
+                "losses": 2,
+            },
+            "delete_space": {
+                "gaps": 10,
+                "scorable": 8,
+                "initial_errors": 3,
+                "gains": 1,
+                "losses": 3,
+            },
+        },
+        "gains": 2,
+        "losses": 5,
+        "initial_errors": 5,
+        "member_net_counts": {
+            "indeterminate": 0,
+            "positive": 1,
+            "tied": 44,
+            "negative": 3,
+        },
+    }
+    paths = (site.RANKED_GAP_DEVELOPMENT, site.RANKED_GAP_ICDAR)
+    for path, result in zip(paths, (development, icdar), strict=True):
+        (checkout / path).write_text(json.dumps(result), encoding="utf-8")
+    pages = site.pages(checkout)
+    for name in ("index.html", "dashboard.html"):
+        page = pages[Path(name)].decode()
+        assert "could repair 5 of 203 initially inexact lines" in page
+        assert "37 edits, with 4 exact-line gains and 2 losses" in page
+        assert "scored 48 of 48 reserved members" in page
+        assert "25 scorable aligned gaps (5 initially wrong)" in page
+        assert "repaired 2 gaps and broke 5 previously correct gaps" in page
+        assert "prediction of more gains than losses was refuted" in page
+        for path in paths:
+            assert f'href="evidence/{path.as_posix()}"' in page
+            assert Path("evidence") / path in pages
+
+    pooled["outcomes"]["actual_exact"] = 300
+    (checkout / paths[0]).write_text(json.dumps(development), encoding="utf-8")
+    (checkout / paths[1]).write_bytes(b"{\xff}")
+    pages = site.pages(checkout)
+    for name in ("index.html", "dashboard.html"):
+        page = pages[Path(name)].decode()
+        assert "ACL development results could not be verified for display" in page
+        assert (
+            "ICDAR English transfer results could not be verified for display" in page
+        )
+        assert "37 edits" not in page and "25 scorable aligned gaps" not in page
+    assert all(Path("evidence") / path not in pages for path in paths)
+
+
 def test_software_context_comparison_rejects_inconsistent_verdict(checkout):
     primary_unique = {"preserved_closed": 0, "retained_split_exact": 7}
     full_unique = {"typo_exact": 23, "clean_changed": 18}

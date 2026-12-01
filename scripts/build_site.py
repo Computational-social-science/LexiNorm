@@ -50,10 +50,19 @@ BOUNDARY_DOWNLOADS = (
 COMPOUND_RESULT = Path("validation/lexinorm-compound-results.json")
 COMPOUND_REPORT = Path("validation/LEXINORM-COMPOUND-RESULTS.md")
 PAIRED_PROTOCOL = Path("validation/LEXINORM-PAIRED-PROTOCOL.md")
+DECISION_REVIEW = Path("validation/LEXINORM-DECISION-REVIEW.md")
 DICTIONARY_REPLAY = Path("validation/LEXINORM-DICTIONARY-REPLAY.md")
 INTAKE_STATUS = Path("validation/lexinorm-paired-intake-status.json")
 SIM_FEASIBILITY = Path("validation/LEXINORM-SIM-FEASIBILITY.md")
 SIM_SOURCE = Path("validation/LEXINORM-CRSI-SOURCE.md")
+SIM_SEED = Path("validation/lexinorm-sim-development.json")
+SIM_PLAN = Path("validation/lexinorm-sim-ranked-gap-plan.json")
+SIM_SELECTION = Path("validation/lexinorm-sim-ranked-gap-selection.json")
+SIM_CLI = Path("validation/lexinorm_sim.py")
+RANKED_GAP_PROTOCOL = Path("validation/LEXINORM-RANKED-GAPS-PROTOCOL.md")
+RANKED_GAP_REPORT = Path("validation/LEXINORM-RANKED-GAPS-RESULTS.md")
+RANKED_GAP_DEVELOPMENT = Path("validation/lexinorm-ranked-gaps-development.json")
+RANKED_GAP_ICDAR = Path("validation/lexinorm-icdar-ranked-gaps.json")
 SPACING_DEVELOPMENT = Path("validation/lexinorm-acl-spacing-factorial-development.json")
 SPACING_TEST = Path("validation/lexinorm-acl-spacing-factorial-test.json")
 SPACING_REPORT = Path("validation/LEXINORM-SPACING-FACTORIAL-RESULTS.md")
@@ -64,10 +73,18 @@ OPTIONAL_DOWNLOADS = (
     COMPOUND_RESULT,
     COMPOUND_REPORT,
     PAIRED_PROTOCOL,
+    DECISION_REVIEW,
+    Path("validation/lexinorm-decision-review-smoke.json"),
     DICTIONARY_REPLAY,
     INTAKE_STATUS,
     SIM_FEASIBILITY,
     SIM_SOURCE,
+    SIM_SEED,
+    SIM_PLAN,
+    SIM_SELECTION,
+    SIM_CLI,
+    RANKED_GAP_PROTOCOL,
+    RANKED_GAP_REPORT,
     SPACING_DEVELOPMENT,
     SPACING_TEST,
     SPACING_REPORT,
@@ -1082,6 +1099,166 @@ def explorer_data(records):
     return json.dumps(payload, separators=(",", ":")).replace("<", "\\u003c")
 
 
+def memory_panel(available):
+    if SIM_FEASIBILITY not in available:
+        return ""
+    links = " · ".join(
+        f'<a href="evidence/{path.as_posix()}">{label}</a>'
+        for path, label in (
+            (SIM_FEASIBILITY, "Feasibility and handoff"),
+            (SIM_SOURCE, "SIM literature assessment"),
+            (SIM_SELECTION, "Frozen developer decision"),
+        )
+        if path in available
+    )
+    return (
+        '<section class="panel" id="policy-memory"><h2>Self-improvement memory</h2>'
+        "<p>0 completed matched memory comparisons. The effect of giving a policy "
+        "developer this history remains unmeasured.</p>"
+        "<p>The developer reused earlier failed cases to guide the next policy. "
+        "The software-document guard prevented 1 of 2 known false splits and retained "
+        "all 7 exposed repairs. On 446 source-disjoint ACL test lines, the boundary-only "
+        "policy gained 116 exact lines and lost 0 versus combined spelling and spacing. "
+        "It gained 3 and lost 4 versus unchanged input.</p>"
+        f"<p>{links}</p></section>"
+    )
+
+
+def ranked_gap_development(record):
+    corrupt = record["sides"]["corrupt"]
+    pooled = corrupt["arms"]["pooled"]
+    budget = pooled["budget"]
+    old = corrupt["historical"]
+    wrong = corrupt["initially_wrong"]
+    old_reachable = old["wrong_reachable"]
+    reachable = pooled["outcomes"]["wrong_reachable"]
+    gains = pooled["vs_unchanged"]["gains"]
+    losses = pooled["vs_unchanged"]["losses"]
+    if (
+        record["version"] != "lexinorm-ranked-gaps-verified-v1"
+        or corrupt["rows"] != 500
+        or corrupt["source_files"] != 478
+        or wrong != 203
+        or corrupt["initially_right"] != 500 - wrong
+        or not all(
+            bounded_count(value, wrong) for value in (old_reachable, reachable, gains)
+        )
+        or not bounded_count(losses, 500 - wrong)
+        or gains > reachable
+        or old["raw_candidates"] != 136
+        or budget["requested"] != old["raw_candidates"]
+        or not bounded_count(budget["filled"], budget["requested"])
+        or not bounded_count(budget["applied"], budget["filled"])
+        or pooled["outcomes"]["actual_exact"] != 500 - wrong + gains - losses
+    ):
+        raise ValueError("Inconsistent ranked-gap development results")
+    return (
+        f"<p>On 500 ACL development lines, the pooled ranking filled {budget['filled']} "
+        f"of {budget['requested']} historical proposal slots. With the reference to select edits, "
+        f"those slots could repair {reachable} of {wrong} initially inexact lines. "
+        f"The historical proposals could repair {old_reachable} of {wrong}. The blind decoder "
+        f"applied {budget['applied']} edits, with {gains} exact-line gains and {losses} losses "
+        "versus unchanged input.</p>"
+    )
+
+
+def ranked_gap_icdar(record):
+    reserved, verified, scored = (
+        record[key]
+        for key in ("reserved_members", "verified_members", "scored_members")
+    )
+    totals = record["eligible_subset_totals"]
+    outcomes = record["member_net_counts"]
+    gains, losses, errors = (
+        record[key] for key in ("gains", "losses", "initial_errors")
+    )
+    scorable = 0
+    for direction in ("insert_space", "delete_space"):
+        counts = totals[direction]
+        if (
+            type(counts["gaps"]) is not int
+            or not bounded_count(counts["scorable"], counts["gaps"])
+            or not bounded_count(counts["initial_errors"], counts["scorable"])
+            or not bounded_count(counts["gains"], counts["initial_errors"])
+            or not bounded_count(
+                counts["losses"], counts["scorable"] - counts["initial_errors"]
+            )
+        ):
+            raise ValueError("Inconsistent ICDAR gap counts")
+        scorable += counts["scorable"]
+    if scored != reserved or errors == 0:
+        status = "indeterminate"
+    else:
+        status = "supported" if gains > losses else "refuted"
+    if (
+        type(record["version"]) is not int
+        or record["version"] != 1
+        or reserved != 48
+        or not bounded_count(verified, reserved)
+        or not bounded_count(scored, verified)
+        or set(outcomes) != {"positive", "tied", "negative", "indeterminate"}
+        or not all(bounded_count(value, reserved) for value in outcomes.values())
+        or sum(outcomes.values()) != reserved
+        or outcomes["indeterminate"] != reserved - scored
+        or any(
+            type(record[key]) is not int
+            or record[key] != sum(c[key] for c in totals.values())
+            for key in ("gains", "losses", "initial_errors")
+        )
+        or record["status"] != status
+    ):
+        raise ValueError("Inconsistent ICDAR results")
+    verdict = {
+        "indeterminate": "The transfer comparison is indeterminate.",
+        "supported": "The predicted advantage was observed.",
+        "refuted": "The prediction of more gains than losses was refuted.",
+    }[status]
+    return (
+        f"<p>ICDAR 2019 English transfer scored {scored} of {reserved} reserved members. "
+        f"Across {scorable:,} scorable aligned gaps ({errors:,} initially wrong), the blind "
+        f"decoder repaired {gains:,} gaps and broke {losses:,} previously correct gaps. "
+        f"{verdict}</p>"
+    )
+
+
+def ranked_gap_panel(root, available):
+    sources = (
+        (RANKED_GAP_DEVELOPMENT, "ACL development", ranked_gap_development),
+        (RANKED_GAP_ICDAR, "ICDAR English transfer", ranked_gap_icdar),
+    )
+    references = (
+        (RANKED_GAP_REPORT, "Results and replay"),
+        (RANKED_GAP_PROTOCOL, "Frozen protocol"),
+    )
+    if not any(path in available for path, _ in references) and not any(
+        (root / path).exists() for path, _, _ in sources
+    ):
+        return ""
+    body = []
+    links = [
+        f'<a href="evidence/{path.as_posix()}">{label}</a>'
+        for path, label in references
+        if path in available
+    ]
+    for path, label, render in sources:
+        try:
+            raw = (root / path).read_bytes()
+            summary = render(json.loads(raw))
+        except FileNotFoundError:
+            body.append(f"<p>{label} results are unavailable.</p>")
+        except (OSError, KeyError, TypeError, ValueError, AttributeError):
+            body.append(f"<p>{label} results could not be verified for display.</p>")
+        else:
+            body.append(summary)
+            available[path] = raw
+            links.append(f'<a href="evidence/{path.as_posix()}">{label} results</a>')
+    link_html = f'<p>{" · ".join(links)}</p>' if links else ""
+    return (
+        '<section class="panel" id="ranked-gaps"><h2>Ranked spacing gaps</h2>'
+        f'{"".join(body)}{link_html}</section>'
+    )
+
+
 def intake_panels(source, available):
     data = json.loads(source)
     status = data["status"]
@@ -1132,36 +1309,18 @@ def intake_panels(source, available):
     ):
         raise ValueError("Invalid local dictionary replay status")
     strip = f'<dl class="intake-strip">{"".join(stats)}</dl>'
-    memory_link = (
-        f'<p><a href="evidence/{SIM_FEASIBILITY.as_posix()}">'
-        "Proposed study of self-improvement memory</a>"
-        ' · <a href="https://github.com/Computational-social-science/LexiNorm/tree/'
-        '35b83bb92cb2a9f54b1ecc6647890356ea2fae33/research/agents/yu-2026-sim-paper">'
-        "Paper reading agent on GitHub</a></p>"
-        if SIM_FEASIBILITY in available
-        else ""
-    )
-    memory_details = ""
-    if memory_link and SIM_SOURCE in available:
-        memory_details = (
-            '<details id="policy-memory"><summary>Can past experiments improve the next policy?</summary>'
-            "<p>Proposed development trial. Start three policy developers from the same checker. "
-            "Give one ordinary run history, one the previous diagnoses, and one the full record "
-            "of interventions and outcomes. Compare the final policies on separate, unseen cases "
-            "at the same budget. The planned 72-case sample is reserved for a separate evaluation.</p>"
-            f'{memory_link}<p><a href="evidence/{SIM_SOURCE.as_posix()}">CRSI/SIM source evidence</a></p></details>'
-        )
     index = (
         '<section class="index-intake"><h2>Reference intake</h2>'
         f'<p>Source-screening status on <time datetime="{recorded}">{recorded}</time></p>{strip}'
         '<p><a href="dashboard.html#evidence-gaps">See the evidence gaps and next tests</a></p>'
-        f"{memory_link}</section>"
+        "</section>"
     )
     links = " · ".join(
         f'<a href="evidence/{path.as_posix()}">{label}</a>'
         for path, label in (
             (INTAKE_STATUS, "Intake record"),
             (PAIRED_PROTOCOL, "Matched boundary protocol"),
+            (DECISION_REVIEW, "Can a local model review these cases?"),
             (COMPOUND_REPORT, "Split-veto report"),
             (DICTIONARY_REPLAY, "Dictionary replay and hashes"),
         )
@@ -1177,7 +1336,7 @@ def intake_panels(source, available):
         "<div><h3>External replay</h3>"
         f'<p>Local dictionary rebuild verified against a {replay["cases"]}-case replay. '
         "Independent access still requires the exact inputs and authorization.</p></div></div>"
-        f'<p class="gap-links">{links}</p>{memory_details or memory_link}</section>'
+        f'<p class="gap-links">{links}</p></section>'
     )
     return index, dashboard
 
@@ -1680,6 +1839,7 @@ def pages(root):
         if (root / path).is_file():
             context += render((root / path).read_bytes())
     context += spacing_factorial_panel(text)
+    context = memory_panel(files) + ranked_gap_panel(root, files) + context
     progress_path = root / BOUNDARY_WORK
     progress = (
         work_summary(

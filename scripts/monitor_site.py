@@ -42,6 +42,8 @@ STATIC_FILES = {Path("index.html"), Path("dashboard.html"), *build_site.ASSETS} 
         *build_site.JOIN_DOWNLOADS,
         *build_site.BOUNDARY_DOWNLOADS,
         *build_site.OPTIONAL_DOWNLOADS,
+        build_site.RANKED_GAP_DEVELOPMENT,
+        build_site.RANKED_GAP_ICDAR,
     )
 }
 TIMEOUT = 12

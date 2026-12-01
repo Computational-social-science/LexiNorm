@@ -1,0 +1,157 @@
+{
+  "scope": "Four planted interface controls, no human labels",
+  "model": "StartLux-Decision-v1.1-27B-AutoThink",
+  "quantization": "Q4_K_M",
+  "model_sha256": "245f89a8fbd95d0fccae02aba1a1a63448bab41c308920ad6de247e3b3752588",
+  "weight_revision": "93dd8274c64c118f01258388eb580aed2dcd2c4c",
+  "frozen_fixtures_sha256": "2f150f2bf4675db2f3fb1afb3f1ee345800799e2ddbc91716238674f651bc9a6",
+  "context_tokens": 2048,
+  "gpu_layers": 18,
+  "health": "ok",
+  "rows": [
+    {
+      "id": "keep",
+      "expected": "keep",
+      "request": {
+        "state": {
+          "sentence": "The locksmith slid the key [into] the lock.",
+          "focal_span": "into"
+        },
+        "questions": {
+          "action": {
+            "type": "choice",
+            "criteria": {
+              "split": "SPLIT: render the bracketed span as 'in to'.",
+              "keep": "KEEP: render the bracketed span as 'into'.",
+              "ambiguous": "Both forms are acceptable in this sentence or the context cannot settle the choice; leave the source unchanged."
+            },
+            "instructions": "Choose only the best handling of the bracketed English span. Use AMBIGUOUS when both variants are acceptable or context is insufficient. Keep if the supplied spelling is acceptable and the change is not. Split or merge only if the alternate is clearly required."
+          }
+        },
+        "allow_none": true,
+        "none_check": true,
+        "think_mode": "auto",
+        "think_budget": 48
+      },
+      "answer": {
+        "choice": "keep",
+        "confidence": 0.8960066579071353,
+        "none_probability": 0.00650327666928663,
+        "probabilities": {
+          "split": 0.014231853674547627,
+          "keep": 0.9306711052714235,
+          "ambiguous": 0.055097041054028795
+        }
+      },
+      "wall_ms": 1734
+    },
+    {
+      "id": "split",
+      "expected": "split",
+      "request": {
+        "state": {
+          "sentence": "In heavy rain, the hikers walked [alittle] slower.",
+          "focal_span": "alittle"
+        },
+        "questions": {
+          "action": {
+            "type": "choice",
+            "criteria": {
+              "keep": "KEEP: render the bracketed span as 'alittle'.",
+              "split": "SPLIT: render the bracketed span as 'a little'.",
+              "ambiguous": "Both forms are acceptable in this sentence or the context cannot settle the choice; leave the source unchanged."
+            },
+            "instructions": "Choose only the best handling of the bracketed English span. Use AMBIGUOUS when both variants are acceptable or context is insufficient. Keep if the supplied spelling is acceptable and the change is not. Split or merge only if the alternate is clearly required."
+          }
+        },
+        "allow_none": true,
+        "none_check": true,
+        "think_mode": "auto",
+        "think_budget": 48
+      },
+      "answer": {
+        "choice": "split",
+        "confidence": 0.9562983951717581,
+        "none_probability": 0.005739902430196873,
+        "probabilities": {
+          "keep": 0.008792253541210285,
+          "split": 0.970865596781172,
+          "ambiguous": 0.02034214967761777
+        }
+      },
+      "wall_ms": 1657
+    },
+    {
+      "id": "merge",
+      "expected": "merge",
+      "request": {
+        "state": {
+          "sentence": "The mechanic lit the garage with a [flash light].",
+          "focal_span": "flash light"
+        },
+        "questions": {
+          "action": {
+            "type": "choice",
+            "criteria": {
+              "merge": "MERGE: render the bracketed span as 'flashlight'.",
+              "keep": "KEEP: render the bracketed span as 'flash light'.",
+              "ambiguous": "Both forms are acceptable in this sentence or the context cannot settle the choice; leave the source unchanged."
+            },
+            "instructions": "Choose only the best handling of the bracketed English span. Use AMBIGUOUS when both variants are acceptable or context is insufficient. Keep if the supplied spelling is acceptable and the change is not. Split or merge only if the alternate is clearly required."
+          }
+        },
+        "allow_none": true,
+        "none_check": true,
+        "think_mode": "auto",
+        "think_budget": 48
+      },
+      "answer": {
+        "choice": "merge",
+        "confidence": 0.6447246907172408,
+        "none_probability": 0.02227303565004059,
+        "probabilities": {
+          "merge": 0.763149793811494,
+          "keep": 0.041705514794268886,
+          "ambiguous": 0.19514469139423707
+        }
+      },
+      "wall_ms": 1610
+    },
+    {
+      "id": "ambiguous",
+      "expected": "ambiguous",
+      "request": {
+        "state": {
+          "sentence": "The message said, \"Meet me [sometime] next week.\"",
+          "focal_span": "sometime"
+        },
+        "questions": {
+          "action": {
+            "type": "choice",
+            "criteria": {
+              "split": "SPLIT: render the bracketed span as 'some time'.",
+              "ambiguous": "Both forms are acceptable in this sentence; leave the source unchanged.",
+              "keep": "KEEP: render the bracketed span as 'sometime'."
+            },
+            "instructions": "Choose only the best handling of the bracketed English span. Use AMBIGUOUS when both variants are acceptable or context is insufficient. Keep if the supplied spelling is acceptable and the change is not. Split or merge only if the alternate is clearly required."
+          }
+        },
+        "allow_none": true,
+        "none_check": true,
+        "think_mode": "auto",
+        "think_budget": 48
+      },
+      "answer": {
+        "choice": "keep",
+        "confidence": 0.5022340294999399,
+        "none_probability": 0.012869647389348775,
+        "probabilities": {
+          "split": 0.07577465049596804,
+          "ambiguous": 0.2560693298374053,
+          "keep": 0.6681560196666266
+        }
+      },
+      "wall_ms": 1578
+    }
+  ]
+}

@@ -2,6 +2,24 @@
 
 **Design decision, 1 December 2026.** A development-only trial of self-improvement memory (SIM) is feasible in principle. The available evidence supplies a useful first memory entry. LexiNorm has yet to demonstrate that memory improves the next policy. The operational dashboard's automatic repair of generated files addresses a separate engineering task.
 
+## What has actually run
+
+LexiNorm has one developer-operated continuation with an executable memory handoff and zero completed matched memory comparisons. The earlier engineering history was reconstructed into two diagnoses with five development observations. One missing prediction is explicitly null. The seed contains only exposed development observations. The paper reader and this handoff serve different readers: the first helps an LLM understand a publication and the second supplies project experience to a policy developer. [Development memory seed](lexinorm-sim-development.json) · [Paper reading entry](../research/agents/yu-2026-sim-paper/SKILL.md)
+
+The first bound proposal expanded the spacing candidates after the earlier coverage audit. The full development packet and proposal were bound by digest before scoring. Accepting the candidate for further development required both increased reachable lines at 136 proposal slots and a positive net gain in actual exact lines against unchanged input. It reached 3/203 initially wrong lines, exactly the historical ceiling, and gained three lines while losing three. The selection retained the incumbent. Its failure remains in the selection record. Consistent with the paper's incumbent-retention rule, no new selected edit was added to inherited memory. Both selection and its inputs were published before external scoring. This establishes one functioning developer handoff and one failed candidate prediction. The originating proposal had already been motivated by the narrative engineering history. The causal effect of the exported packet on a proposer, a selector or final performance is unknown. [Bound proposal](lexinorm-sim-ranked-gap-plan.json) · [Selection](lexinorm-sim-ranked-gap-selection.json) · [Evidence and external transfer](LEXINORM-RANKED-GAPS-RESULTS.md)
+
+An experiment coordinator can export a packet to each isolated optimizer using the following commands. Only the exported packet for that arm belongs in its workspace. Ordinary target-round traces can be supplied on the same terms to all three arms. The same coordinator can bind a new proposal before scoring, then bind the selected outcome to that plan. New files use exclusive creation. A selected edit records observed outcomes even when the prediction was missed. Development feedback is the only permitted input. A file label cannot certify that a process has no other access to assessment feedback.
+
+```bash
+python validation/lexinorm_sim.py view --arm ordinary
+python validation/lexinorm_sim.py view --arm diagnoses
+python validation/lexinorm_sim.py view --arm full
+python validation/lexinorm_sim.py plan --arm full --proposal proposal.json --output plan.json
+python validation/lexinorm_sim.py select --plan plan.json --outcome outcome.json --output next-history.json
+```
+
+The proposal takes the six fields illustrated in the bound proposal's `proposal` object. The outcome takes the five fields in the published selection. Pass `--history next-history.json` to use a continued history. The coordinator retains the history, plan and outcome outside the arm's workspace. The current planted CLI tests verify packet differences with a canary, rejection of wrong hashes and declared assessment feedback, selected-edit updates after a missed prediction, and incumbent retention. They do not establish process isolation, independent source-policy runs, or the quality of a locally served optimizer. Those are requirements for the matched experiment below. [CLI](lexinorm_sim.py) · [Planted handoff controls](../tests/test_sim_handoff.py)
+
 ## What would transfer
 
 In continual recursive self-improvement (CRSI), an optimizer continues changing a task harness after a compatible task environment or model changes. In SIM, it can consult a chronological record of earlier diagnoses, interventions, predictions, outcomes and their context. The proposer and selector see development feedback. The benchmark evaluator holds back the assessment feedback. The authors' most informative comparison paired ten independently obtained coding harnesses. With the same starting harness in each pair, full SIM won nine pairs and gained a mean 2.36 score points (reported 95% CI 1.05 to 3.68). Other domains had one run per condition. The improvement combines inherited memory with updates on the new task. [Yu et al., v2, §§3–4, Table 3 and Limitations](https://arxiv.org/html/2611.18856v2#S4.T3)
