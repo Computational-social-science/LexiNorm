@@ -1,0 +1,1020 @@
+{
+  "corpus_sha256": "db389a911b011aa82fb194352965226a14548310c1a028f6041b1619c7f2dc65",
+  "prior_trace_sha256": "d699dccd785ad5bbbf5a1175bbbc89823e5308cb9bb7a5f04cb9f531ac94e414",
+  "reservation_sha256_lf": "86c582014b2d0b46cb8d635c9fc4da36606e176000b6c7cc35f788dea4cb4f14",
+  "scope": "ACL development rows",
+  "sides": {
+    "clean": {
+      "arms": {
+        "per_line": {
+          "budget": {
+            "applied": 35,
+            "filled": 43,
+            "n_applied": 35,
+            "n_proposed": 43,
+            "requested": 43,
+            "rows_with_applied_edits": 27,
+            "rows_with_filled_slots": 34,
+            "unfilled": 0
+          },
+          "gap_changes": {
+            "excess_gap_units": 10,
+            "introduced_gaps": 35,
+            "missing_gap_units": 25,
+            "resolved_gaps": 0
+          },
+          "outcomes": {
+            "actual_exact": 473,
+            "mixed_rows": 0,
+            "preserved_initially_right": 473,
+            "strict_positive_rows": 0,
+            "wrong_reachable": 0,
+            "wrong_reachable_with_applied_edits": 0
+          },
+          "position_control": {
+            "filled": 43,
+            "only_position_wrong_reachable": 0,
+            "only_ranked_wrong_reachable": 0,
+            "wrong_reachable": 0
+          },
+          "source_outcome_histogram": [
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 1,
+              "source_files": 434,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 1,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 1,
+              "source_files": 24,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 2,
+              "source_files": 16,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 1,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 2,
+              "source_files": 1,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 2,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 2,
+              "source_files": 1,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 3,
+              "source_files": 2,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            }
+          ],
+          "vs_historical_blind": {
+            "gains": 7,
+            "losses": 0
+          },
+          "vs_unchanged": {
+            "gains": 0,
+            "losses": 27
+          },
+          "wrong_reachable_vs_historical_raw": {
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "pooled": {
+          "budget": {
+            "applied": 43,
+            "filled": 43,
+            "n_applied": 43,
+            "n_proposed": 43,
+            "requested": 43,
+            "rows_with_applied_edits": 37,
+            "rows_with_filled_slots": 37,
+            "unfilled": 0
+          },
+          "gap_changes": {
+            "excess_gap_units": 8,
+            "introduced_gaps": 43,
+            "missing_gap_units": 35,
+            "resolved_gaps": 0
+          },
+          "outcomes": {
+            "actual_exact": 463,
+            "mixed_rows": 0,
+            "preserved_initially_right": 463,
+            "strict_positive_rows": 0,
+            "wrong_reachable": 0,
+            "wrong_reachable_with_applied_edits": 0
+          },
+          "position_control": {
+            "filled": 43,
+            "only_position_wrong_reachable": 0,
+            "only_ranked_wrong_reachable": 0,
+            "wrong_reachable": 0
+          },
+          "source_outcome_histogram": [
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 1,
+              "source_files": 425,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 1,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 1,
+              "source_files": 4,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 1,
+              "actual_losses_vs_unchanged": 1,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 1,
+              "source_files": 29,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 2,
+              "source_files": 16,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 1,
+              "actual_losses_vs_unchanged": 1,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 2,
+              "source_files": 2,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 3,
+              "source_files": 1,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 2,
+              "actual_losses_vs_unchanged": 2,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 3,
+              "source_files": 1,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            }
+          ],
+          "vs_historical_blind": {
+            "gains": 30,
+            "losses": 33
+          },
+          "vs_unchanged": {
+            "gains": 0,
+            "losses": 37
+          },
+          "wrong_reachable_vs_historical_raw": {
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "threshold": {
+          "budget": {
+            "applied": 781,
+            "filled": 76465,
+            "n_applied": 781,
+            "n_proposed": 76465,
+            "requested": null,
+            "rows_with_applied_edits": 263,
+            "rows_with_filled_slots": 496
+          },
+          "gap_changes": {
+            "excess_gap_units": 249,
+            "introduced_gaps": 781,
+            "missing_gap_units": 532,
+            "resolved_gaps": 0
+          },
+          "outcomes": {
+            "actual_exact": 237,
+            "mixed_rows": 0,
+            "preserved_initially_right": 237,
+            "strict_positive_rows": 0,
+            "wrong_reachable": 0,
+            "wrong_reachable_with_applied_edits": 0
+          },
+          "source_outcome_histogram": [
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 1,
+              "source_files": 220,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 1,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 1,
+              "source_files": 24,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 1,
+              "actual_losses_vs_unchanged": 1,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 1,
+              "source_files": 214,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 2,
+              "source_files": 3,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 1,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 2,
+              "source_files": 1,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 2,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 2,
+              "source_files": 1,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 1,
+              "actual_losses_vs_unchanged": 1,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 2,
+              "source_files": 9,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 2,
+              "actual_losses_vs_unchanged": 2,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 2,
+              "source_files": 4,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 2,
+              "actual_losses_vs_unchanged": 2,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 3,
+              "source_files": 1,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 3,
+              "actual_losses_vs_unchanged": 3,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 3,
+              "source_files": 1,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            }
+          ],
+          "vs_historical_blind": {
+            "gains": 7,
+            "losses": 236
+          },
+          "vs_unchanged": {
+            "gains": 0,
+            "losses": 263
+          },
+          "wrong_reachable_vs_historical_raw": {
+            "gains": 0,
+            "losses": 0
+          }
+        }
+      },
+      "eligible_gaps": 76465,
+      "historical": {
+        "exact": 466,
+        "gap_changes": {
+          "excess_gap_units": 43,
+          "introduced_gaps": 43,
+          "missing_gap_units": 0,
+          "resolved_gaps": 0
+        },
+        "raw_candidates": 43,
+        "unchanged_output": 466,
+        "vs_unchanged": {
+          "gains": 0,
+          "losses": 34
+        },
+        "wrong_reachable": 0
+      },
+      "initially_right": 500,
+      "initially_wrong": 0,
+      "rows": 500,
+      "source_files": 478,
+      "unchanged": {
+        "exact": 500,
+        "gap_changes": {
+          "excess_gap_units": 0,
+          "introduced_gaps": 0,
+          "missing_gap_units": 0,
+          "resolved_gaps": 0
+        }
+      }
+    },
+    "corrupt": {
+      "arms": {
+        "per_line": {
+          "budget": {
+            "applied": 130,
+            "filled": 136,
+            "n_applied": 130,
+            "n_proposed": 136,
+            "requested": 136,
+            "rows_with_applied_edits": 67,
+            "rows_with_filled_slots": 72,
+            "unfilled": 0
+          },
+          "gap_changes": {
+            "excess_gap_units": 1229,
+            "introduced_gaps": 45,
+            "missing_gap_units": 291,
+            "resolved_gaps": 85
+          },
+          "outcomes": {
+            "actual_exact": 288,
+            "mixed_rows": 11,
+            "preserved_initially_right": 287,
+            "strict_positive_rows": 1,
+            "wrong_reachable": 2,
+            "wrong_reachable_with_applied_edits": 1
+          },
+          "position_control": {
+            "filled": 136,
+            "only_position_wrong_reachable": 0,
+            "only_ranked_wrong_reachable": 2,
+            "wrong_reachable": 0
+          },
+          "source_outcome_histogram": [
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 1,
+              "source_files": 264,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 1,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 1,
+              "source_files": 8,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 1,
+              "mixed_rows": 0,
+              "rows": 1,
+              "source_files": 173,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 1,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 1,
+              "mixed_rows": 0,
+              "rows": 1,
+              "source_files": 2,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 1,
+              "mixed_rows": 1,
+              "rows": 1,
+              "source_files": 10,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 1,
+              "mixed_rows": 0,
+              "rows": 1,
+              "source_files": 1,
+              "strict_positive_rows": 1,
+              "wrong_reachable": 1
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 2,
+              "source_files": 6,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 2,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 2,
+              "source_files": 1,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 1,
+              "mixed_rows": 0,
+              "rows": 2,
+              "source_files": 9,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 1,
+              "mixed_rows": 0,
+              "rows": 2,
+              "source_files": 1,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 1
+            },
+            {
+              "actual_losses_vs_historical": 1,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 2,
+              "mixed_rows": 0,
+              "rows": 2,
+              "source_files": 1,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 2,
+              "mixed_rows": 1,
+              "rows": 3,
+              "source_files": 1,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 3,
+              "mixed_rows": 0,
+              "rows": 3,
+              "source_files": 1,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            }
+          ],
+          "vs_historical_blind": {
+            "gains": 1,
+            "losses": 3
+          },
+          "vs_unchanged": {
+            "gains": 1,
+            "losses": 10
+          },
+          "wrong_reachable_vs_historical_raw": {
+            "gains": 2,
+            "losses": 3
+          }
+        },
+        "pooled": {
+          "budget": {
+            "applied": 136,
+            "filled": 136,
+            "n_applied": 136,
+            "n_proposed": 136,
+            "requested": 136,
+            "rows_with_applied_edits": 41,
+            "rows_with_filled_slots": 41,
+            "unfilled": 0
+          },
+          "gap_changes": {
+            "excess_gap_units": 1158,
+            "introduced_gaps": 15,
+            "missing_gap_units": 296,
+            "resolved_gaps": 121
+          },
+          "outcomes": {
+            "actual_exact": 297,
+            "mixed_rows": 3,
+            "preserved_initially_right": 294,
+            "strict_positive_rows": 3,
+            "wrong_reachable": 3,
+            "wrong_reachable_with_applied_edits": 3
+          },
+          "position_control": {
+            "filled": 136,
+            "only_position_wrong_reachable": 0,
+            "only_ranked_wrong_reachable": 3,
+            "wrong_reachable": 0
+          },
+          "source_outcome_histogram": [
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 1,
+              "source_files": 269,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 1,
+              "actual_losses_vs_unchanged": 1,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 1,
+              "source_files": 3,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 1,
+              "mixed_rows": 0,
+              "rows": 1,
+              "source_files": 179,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 1,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 1,
+              "mixed_rows": 0,
+              "rows": 1,
+              "source_files": 2,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 1,
+              "mixed_rows": 1,
+              "rows": 1,
+              "source_files": 2,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 1,
+              "mixed_rows": 0,
+              "rows": 1,
+              "source_files": 3,
+              "strict_positive_rows": 1,
+              "wrong_reachable": 1
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 2,
+              "source_files": 7,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 1,
+              "mixed_rows": 0,
+              "rows": 2,
+              "source_files": 10,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 1,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 2,
+              "mixed_rows": 0,
+              "rows": 2,
+              "source_files": 1,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 2,
+              "mixed_rows": 1,
+              "rows": 3,
+              "source_files": 1,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 3,
+              "mixed_rows": 0,
+              "rows": 3,
+              "source_files": 1,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            }
+          ],
+          "vs_historical_blind": {
+            "gains": 13,
+            "losses": 6
+          },
+          "vs_unchanged": {
+            "gains": 3,
+            "losses": 3
+          },
+          "wrong_reachable_vs_historical_raw": {
+            "gains": 3,
+            "losses": 3
+          }
+        },
+        "threshold": {
+          "budget": {
+            "applied": 1581,
+            "filled": 76550,
+            "n_applied": 1581,
+            "n_proposed": 76550,
+            "requested": null,
+            "rows_with_applied_edits": 295,
+            "rows_with_filled_slots": 498
+          },
+          "gap_changes": {
+            "excess_gap_units": 782,
+            "introduced_gaps": 771,
+            "missing_gap_units": 739,
+            "resolved_gaps": 810
+          },
+          "outcomes": {
+            "actual_exact": 189,
+            "mixed_rows": 66,
+            "preserved_initially_right": 171,
+            "strict_positive_rows": 18,
+            "wrong_reachable": 79,
+            "wrong_reachable_with_applied_edits": 26
+          },
+          "source_outcome_histogram": [
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 1,
+              "source_files": 159,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 1,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 1,
+              "source_files": 8,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 1,
+              "actual_losses_vs_unchanged": 1,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 1,
+              "source_files": 105,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 1,
+              "mixed_rows": 0,
+              "rows": 1,
+              "source_files": 82,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 1,
+              "mixed_rows": 1,
+              "rows": 1,
+              "source_files": 32,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 1,
+              "mixed_rows": 0,
+              "rows": 1,
+              "source_files": 28,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 1
+            },
+            {
+              "actual_losses_vs_historical": 1,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 1,
+              "mixed_rows": 0,
+              "rows": 1,
+              "source_files": 2,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 1
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 1,
+              "mixed_rows": 1,
+              "rows": 1,
+              "source_files": 24,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 1
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 1,
+              "mixed_rows": 0,
+              "rows": 1,
+              "source_files": 18,
+              "strict_positive_rows": 1,
+              "wrong_reachable": 1
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 2,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 2,
+              "source_files": 1,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 1,
+              "actual_losses_vs_unchanged": 1,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 2,
+              "source_files": 3,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 2,
+              "actual_losses_vs_unchanged": 2,
+              "initially_wrong": 0,
+              "mixed_rows": 0,
+              "rows": 2,
+              "source_files": 3,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 1,
+              "mixed_rows": 0,
+              "rows": 2,
+              "source_files": 3,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 1,
+              "mixed_rows": 1,
+              "rows": 2,
+              "source_files": 2,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 1,
+              "actual_losses_vs_unchanged": 1,
+              "initially_wrong": 1,
+              "mixed_rows": 1,
+              "rows": 2,
+              "source_files": 1,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 0
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 1,
+              "mixed_rows": 0,
+              "rows": 2,
+              "source_files": 2,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 1
+            },
+            {
+              "actual_losses_vs_historical": 1,
+              "actual_losses_vs_unchanged": 1,
+              "initially_wrong": 1,
+              "mixed_rows": 0,
+              "rows": 2,
+              "source_files": 1,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 1
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 1,
+              "mixed_rows": 1,
+              "rows": 2,
+              "source_files": 1,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 1
+            },
+            {
+              "actual_losses_vs_historical": 1,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 2,
+              "mixed_rows": 1,
+              "rows": 2,
+              "source_files": 1,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 1
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 2,
+              "mixed_rows": 2,
+              "rows": 3,
+              "source_files": 1,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 1
+            },
+            {
+              "actual_losses_vs_historical": 0,
+              "actual_losses_vs_unchanged": 0,
+              "initially_wrong": 3,
+              "mixed_rows": 3,
+              "rows": 3,
+              "source_files": 1,
+              "strict_positive_rows": 0,
+              "wrong_reachable": 1
+            }
+          ],
+          "vs_historical_blind": {
+            "gains": 18,
+            "losses": 119
+          },
+          "vs_unchanged": {
+            "gains": 18,
+            "losses": 126
+          },
+          "wrong_reachable_vs_historical_raw": {
+            "gains": 76,
+            "losses": 0
+          }
+        }
+      },
+      "eligible_gaps": 76550,
+      "historical": {
+        "exact": 290,
+        "gap_changes": {
+          "excess_gap_units": 1266,
+          "introduced_gaps": 43,
+          "missing_gap_units": 244,
+          "resolved_gaps": 93
+        },
+        "raw_candidates": 136,
+        "unchanged_output": 428,
+        "vs_unchanged": {
+          "gains": 3,
+          "losses": 10
+        },
+        "wrong_reachable": 3
+      },
+      "initially_right": 297,
+      "initially_wrong": 203,
+      "rows": 500,
+      "source_files": 478,
+      "unchanged": {
+        "exact": 297,
+        "gap_changes": {
+          "excess_gap_units": 1274,
+          "introduced_gaps": 0,
+          "missing_gap_units": 286,
+          "resolved_gaps": 0
+        }
+      }
+    }
+  },
+  "trace_sha256": "a181f172bab5f658d2971ff33b07ffb93cf19bc191e0545dd476c637802c136d",
+  "version": "lexinorm-ranked-gaps-verified-v1"
+}

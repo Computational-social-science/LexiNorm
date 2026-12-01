@@ -1,0 +1,7 @@
+{
+  "plan_sha256": "af8c9231e76c0439710475dfab950f12db54bbd4f336f83cdd11dbe19a8df3b2",
+  "decision": "retain-incumbent",
+  "observed": "The pooled 136 slots admitted 3 of 203 initially incorrect lines, equalling the old ceiling. Against unchanged input the blind decoder repaired 3 and damaged 3. Both strict development predictions failed.",
+  "evidence": "validation/lexinorm-ranked-gaps-development.json",
+  "feedback_scope": "development"
+}
