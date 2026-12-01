@@ -2,6 +2,8 @@
 
 LexiNorm is a local tool for conservative English spelling correction built on SymSpell. Its opt-in boundary rules improved exact correction in the frozen migration benchmark. Two additional edits to reference-corrected windows keep the migration gate open. [Independent evaluation](validation/LEXINORM-BOUNDARY-RESULTS.md)
 
+A later software-document experiment prevented one of two known false splits and retained all seven previously exact repairs. On a separate 500-line OCR spacing benchmark, both guards and the unguarded checker produced identical outputs. [Development and external results](validation/LEXINORM-SOFTWARE-CONTEXT-RESULTS.md)
+
 Read the [LexiNorm Research Plan](LexiNorm-Research-Plan.md) for the question, evidence, scope, and next milestone.
 
 For questions about continual recursive self-improvement, give your LLM the [CRSI/SIM reading skill](research/agents/yu-2026-sim-paper/SKILL.md) and access to its folder. It includes the reviewed paper, figures, equations and tables. The [LexiNorm pilot design](validation/LEXINORM-SIM-FEASIBILITY.md) explains how to test the idea on separate development data.

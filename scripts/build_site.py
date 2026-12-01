@@ -713,6 +713,23 @@ def acl_software_panel(source):
             f'<td>{values["typo_nonspace_changed"]} / {values["clean_nonspace_changed"]}</td>'
             f"<td>{difference}</td></tr>"
         )
+    transition = verified["input_transition"]["unique"]
+    kept, lost, gained, missed = (
+        transition[k]
+        for k in (
+            "initially_exact_stayed_exact",
+            "initially_exact_lost",
+            "initially_wrong_became_exact",
+            "initially_wrong_stayed_wrong",
+        )
+    )
+    if (
+        not all(bounded_count(v, rows) for v in (kept, lost, gained, missed))
+        or kept + lost != totals["unchanged"]["typo_exact"]
+        or kept + gained != totals["unique"]["typo_exact"]
+        or kept + lost + gained + missed != rows
+    ):
+        raise ValueError("ACL OCR input transitions disagree with exactness totals")
     return (
         '<section class="panel"><h2>ACL OCR development assessment</h2>'
         f"<p>{rows} published OCR sequences from {files} source files. This measures "
@@ -723,6 +740,8 @@ def acl_software_panel(source):
         '<th scope="col">Clean inputs changed</th><th scope="col">Non-space changes (corrupt / clean)</th>'
         f'<th scope="col">Outputs differing from unique cut (corrupt / clean)</th></tr></thead>'
         f'<tbody>{"".join(html_rows)}</tbody></table></div>'
+        f"<p>Unique cut restored {gained} of {gained + missed} initially non-matching lines. "
+        f"It changed {lost} of {kept + lost} lines that already matched the spacing reference.</p>"
         f'<p><a href="{GITHUB_BLOB}{ACL_SOFTWARE_RESULT.as_posix()}">Verified ACL OCR result</a> · '
         f'<a href="{GITHUB_BLOB}{SOFTWARE_CONTEXT_PROTOCOL.as_posix()}">Protocol</a></p></section>'
     )

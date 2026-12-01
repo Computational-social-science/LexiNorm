@@ -187,6 +187,34 @@ def calculate(rows, trace):
     }
 
 
+def input_transitions(rows, trace, score):
+    """Compare exactness of each corrupt-side input and its actual output."""
+    transitions = {}
+    initial_exact = score["totals"]["unchanged"]["typo_exact"]
+    for arm in ARMS:
+        counts = Counter(
+            (corrupt == target, witness["outputs"][arm][0] == target)
+            for (corrupt, target, _), witness in zip(rows, trace, strict=True)
+        )
+        stayed_exact = counts[True, True]
+        lost = counts[True, False]
+        repaired = counts[False, True]
+        stayed_wrong = counts[False, False]
+        if (
+            counts.total() != score["rows"]
+            or stayed_exact + lost != initial_exact
+            or stayed_exact + repaired != score["totals"][arm]["typo_exact"]
+        ):
+            raise ValueError("ACL input transitions disagree with exactness totals")
+        transitions[arm] = {
+            "initially_exact_stayed_exact": stayed_exact,
+            "initially_exact_lost": lost,
+            "initially_wrong_became_exact": repaired,
+            "initially_wrong_stayed_wrong": stayed_wrong,
+        }
+    return transitions
+
+
 def verify(rows, freeze_raw, screen, trace_raw, result):
     freeze = json.loads(freeze_raw)
     if (
@@ -201,7 +229,8 @@ def verify(rows, freeze_raw, screen, trace_raw, result):
         or sha(trace_raw) != result["trace_sha256"]
     ):
         raise ValueError("ACL freeze, trace, or earlier overlap screen differs")
-    score = calculate(rows, json.loads(trace_raw))
+    trace = json.loads(trace_raw)
+    score = calculate(rows, trace)
     overlap = screen["overlap"]
     if overlap["row_sides"] != 2 * score["rows"]:
         raise ValueError("ACL overlap screen is incomplete")
@@ -226,6 +255,7 @@ def verify(rows, freeze_raw, screen, trace_raw, result):
         "arm_outputs": 2 * len(ARMS) * score["rows"],
         "verified_pairs": len(ARMS) - 1,
         "spacing_error_metric": "L1 distance between U+0020 counts at non-space offsets",
+        "input_transition": input_transitions(rows, trace, score),
     }
 
 

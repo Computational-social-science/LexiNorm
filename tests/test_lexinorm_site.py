@@ -208,6 +208,14 @@ def test_acl_ocr_panel_validates_paired_counts(checkout):
             "source_files": 478,
             "arm_outputs": 3000,
             "verified_pairs": 2,
+            "input_transition": {
+                "unique": {
+                    "initially_exact_stayed_exact": 77,
+                    "initially_exact_lost": 3,
+                    "initially_wrong_became_exact": 3,
+                    "initially_wrong_stayed_wrong": 417,
+                }
+            },
         },
     }
     result = checkout / site.ACL_SOFTWARE_RESULT
@@ -218,8 +226,13 @@ def test_acl_ocr_panel_validates_paired_counts(checkout):
         page = pages[Path(name)].decode()
         assert "ACL OCR development assessment" in page
         assert "500 published OCR sequences from 478 source files" in page
+        assert "restored 3 of 420" in page
         assert "<td>80/500</td>" in page
         assert f"{site.GITHUB_BLOB}{site.ACL_SOFTWARE_RESULT.as_posix()}" in page
+    acl["verification"]["input_transition"]["unique"]["initially_exact_lost"] += 1
+    with pytest.raises(ValueError, match="input transitions"):
+        site.acl_software_panel(json.dumps(acl))
+    acl["verification"]["input_transition"]["unique"]["initially_exact_lost"] -= 1
     scores["paired_vs_unique"]["term"]["corrupt_exact_gained"] = 1
     result.write_text(json.dumps(acl), encoding="utf-8")
     with pytest.raises(ValueError, match="ACL OCR paired counts"):

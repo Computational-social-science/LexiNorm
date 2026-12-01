@@ -92,6 +92,7 @@ def test_bad_trace_or_summary_rejected(oracle, sample):
     }
     check = oracle.verify(rows, freeze, screen, trace_raw, result)
     assert check["arm_outputs"] == 18
+    assert check["input_transition"]["candidate"]["initially_wrong_became_exact"] == 3
     with pytest.raises(ValueError, match="earlier overlap screen"):
         oracle.verify(rows, freeze, screen, trace_raw + b"\n", result)
     term = result["scores"]["paired_vs_unique"]["term"]
@@ -112,3 +113,34 @@ def test_spacing_metric_keeps_gaps_and_space_multiplicity(oracle):
     assert oracle.spacing_errors(" much ado ", target) == 3
     assert oracle.spacing_errors("much\t ado", oracle.gaps("much\tado")) == 1
     assert oracle.spacing_errors("mu ch  ado", target) == 1
+
+
+def test_transition_tracks_true_repair_and_loss_of_an_exact_input(oracle):
+    rows = [
+        ("a b", "a b", "A"),
+        ("a b", "a b", "B"),
+        ("ab", "a b", "C"),
+        ("ab", "a b", "D"),
+    ]
+    trace = []
+    for i, output in enumerate(("a b", "ab", "a b", "ab")):
+        trace.append(
+            {
+                "row": i,
+                "input_sha256": oracle.row_sha(rows[i]),
+                "outputs": {arm: [output, "a b"] for arm in oracle.ARMS},
+            }
+        )
+    score = oracle.calculate(rows, trace)
+    expected = {
+        "initially_exact_stayed_exact": 1,
+        "initially_exact_lost": 1,
+        "initially_wrong_became_exact": 1,
+        "initially_wrong_stayed_wrong": 1,
+    }
+    assert oracle.input_transitions(rows, trace, score) == dict.fromkeys(
+        oracle.ARMS, expected
+    )
+    score["totals"]["term"]["typo_exact"] = 3
+    with pytest.raises(ValueError, match="transitions disagree"):
+        oracle.input_transitions(rows, trace, score)

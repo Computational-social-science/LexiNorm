@@ -1,0 +1,247 @@
+{
+  "exact_split_inputs": {
+    "cases": 7,
+    "eligible_cases": 7,
+    "eligible_proposals": 7,
+    "vetoed_proposals": {
+      "anchored": 0,
+      "term": 0
+    }
+  },
+  "overlap": {
+    "input_documents": 615,
+    "matched_cases": 0,
+    "matched_documents": 0,
+    "matched_sides": [],
+    "primary_possible_quotation_ids": [],
+    "windows_checked": 144
+  },
+  "replay": {
+    "baseline_parity": {
+      "checked": 72,
+      "mismatch_ids": []
+    },
+    "context_index_sha256": "ac71c423ddbcb6702aa04ae619ce93bb8aa3572b4f1cb6c50ccb0ee5df41f4f5",
+    "corpus": {
+      "corpus_sha256": "db389a911b011aa82fb194352965226a14548310c1a028f6041b1619c7f2dc65",
+      "input_documents": 615,
+      "unique_documents": 508
+    },
+    "corpus_provenance_sha256": "289ab45782c581d50e46100712a4c09d78e145bbcc12b16b9664e92f3cb5d6e8",
+    "data_sha256": {
+      "improved_bigram_dict.txt": "04d3c4d773f7125847065be3b8308e94278c9c389c74a642c7973d02e447b3ed",
+      "improved_symspell_dict.txt": "82b313f28d10abc16d456df0354f55e02692768e287242b469463fa02105cbd4",
+      "whitelist.txt": "8409a37d8f81785592e70da1169e2687a1421336fdf79adaf2beae8e5356f70c"
+    },
+    "dependencies": {
+      "editdistpy": "0.1.6",
+      "symspellpy": "6.9.0"
+    },
+    "engine_sha256_lf": {
+      "boundary_context.py": "35ad56567206c4e6c55d3b3ec3484dffe7927d51c601340fd0647f6ce271a179",
+      "checker.py": "9497538f61690c2c1ff644d669c01d437ad5cccafcf86fbb7b3274a90108b466",
+      "lexinorm_context_development.py": "8060bd4bf16e2a4abadb8f66f7350d389e0a424829764588c7fb32bb90ba8502"
+    },
+    "freeze_sha256_lf": "f0a78c31d045eb99183592fc29a1a75db90e3476e1ae714814d0ec60ec487cf6",
+    "full": {
+      "candidate": {
+        "clean_changed": 17,
+        "typo_exact": 23
+      },
+      "unique": {
+        "clean_changed": 18,
+        "typo_exact": 23
+      }
+    },
+    "independent_attestation": "NOT_CHECKED_BY_REPLAY",
+    "paired": {
+      "clean_changed": {
+        "candidate_only": 0,
+        "unique_only": 1
+      },
+      "typo_exact": {
+        "candidate_only": 0,
+        "unique_only": 0
+      }
+    },
+    "plan_sha256_lf": "23b4c3b64ffd5d67f4a450c25bd32138f187613ea17d010ebc63d975aaf90200",
+    "primary": {
+      "candidate": {
+        "preserved_closed": 1,
+        "retained_split_exact": 7
+      },
+      "closed_attestation": [
+        {
+          "id": "3ad74e51a779e34f",
+          "proposals": [
+            {
+              "closed_attested": true,
+              "left_closed_df": 2,
+              "left_open_df": 0,
+              "open_unattested": true,
+              "right_closed_df": 0,
+              "right_open_df": 0,
+              "veto": true
+            }
+          ]
+        },
+        {
+          "id": "5b0500232dc4c9b8",
+          "proposals": [
+            {
+              "closed_attested": false,
+              "left_closed_df": 0,
+              "left_open_df": 0,
+              "open_unattested": true,
+              "right_closed_df": 0,
+              "right_open_df": 0,
+              "veto": false
+            }
+          ]
+        }
+      ],
+      "closed_ids": [
+        "3ad74e51a779e34f",
+        "5b0500232dc4c9b8"
+      ],
+      "split_ids": [
+        "00c584247ad15bf1",
+        "00ff3d064247ca8d",
+        "08d5aa6b5713317f",
+        "0984bb351fb211e5",
+        "0abc771d57535746",
+        "0afc2740d9d7bab3",
+        "1057785e2e764893"
+      ],
+      "unique": {
+        "preserved_closed": 0,
+        "retained_split_exact": 7
+      }
+    },
+    "prior_result_sha256_lf": "8df6dd318f4734a4da4eb4685dd3998ddd71bf94a6e00632744c0b133b049e98",
+    "published_sha256": "e495483759e440ab54e2f79776bb26986aa7c83615ad08580857330ed5419fa4",
+    "python": "3.14.2",
+    "query_count": 20,
+    "reference_sha256": "dddbe8c30fc7c249448c68b2bc0b82a5f10d1a06018073613bfc40a3db49ea02",
+    "replay_sha256_lf": "a9e17a622ce59de1a38d7b1bd015597d99d1ba9a9df5603e51f7c9ffb8de236b",
+    "status": "PASS",
+    "study": "lexinorm-software-context-freeze-v1",
+    "term": {
+      "full": {
+        "clean_changed": 17,
+        "typo_exact": 23
+      },
+      "paired": {
+        "clean_changed": {
+          "candidate_only": 0,
+          "unique_only": 1
+        },
+        "typo_exact": {
+          "candidate_only": 0,
+          "unique_only": 0
+        }
+      },
+      "primary": {
+        "preserved_closed": 1,
+        "retained_split_exact": 7
+      },
+      "status": "PASS",
+      "vetoes": 2
+    },
+    "trace_sha256": "b1d05213d2269da1490c3a873a5f260f0cd82667a7c2ec1f06d705d74c627a12",
+    "vetoes": 1
+  },
+  "verification": {
+    "anchored": {
+      "count_cells": 64,
+      "distinct_ngrams": 52,
+      "input_documents": 615,
+      "posthoc_closed_token_coverage": [
+        {
+          "closed_token_documents": 19,
+          "id": "3ad74e51a779e34f"
+        },
+        {
+          "closed_token_documents": 0,
+          "id": "5b0500232dc4c9b8"
+        }
+      ],
+      "queries": 20,
+      "scored_cases": 72,
+      "unique_documents": 508,
+      "vetoed": 1
+    },
+    "anchored_veto_subset_verified": true,
+    "matched_ordered_proposals": 20,
+    "paired_case_ids": {
+      "anchored": {
+        "clean_changed": {
+          "candidate_only": [],
+          "unique_only": [
+            "3ad74e51a779e34f"
+          ]
+        },
+        "typo_exact": {
+          "candidate_only": [],
+          "unique_only": []
+        }
+      },
+      "term": {
+        "clean_changed": {
+          "candidate_only": [],
+          "unique_only": [
+            "3ad74e51a779e34f"
+          ]
+        },
+        "typo_exact": {
+          "candidate_only": [],
+          "unique_only": []
+        }
+      }
+    },
+    "term": {
+      "closed_cases": [
+        {
+          "anchored_closed_documents": {
+            "left": 2
+          },
+          "anchored_open_documents": {
+            "left": 0
+          },
+          "anchored_veto": true,
+          "available_anchors": [
+            "left"
+          ],
+          "closed_token_documents": 19,
+          "id": "3ad74e51a779e34f",
+          "proposal": 2,
+          "term_veto": true
+        },
+        {
+          "anchored_closed_documents": {
+            "left": 0,
+            "right": 0
+          },
+          "anchored_open_documents": {
+            "left": 0,
+            "right": 0
+          },
+          "anchored_veto": false,
+          "available_anchors": [
+            "left",
+            "right"
+          ],
+          "closed_token_documents": 0,
+          "id": "5b0500232dc4c9b8",
+          "proposal": 4,
+          "term_veto": false
+        }
+      ],
+      "distinct_tokens": 16,
+      "document_count": 508,
+      "scored_cases": 72,
+      "vetoed": 2
+    }
+  },
+  "version": "lexinorm-software-context-development-v1"
+}

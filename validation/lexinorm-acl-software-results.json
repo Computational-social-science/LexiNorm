@@ -1,0 +1,138 @@
+{
+  "assessment": {
+    "freeze_sha256_lf": "f0a78c31d045eb99183592fc29a1a75db90e3476e1ae714814d0ec60ec487cf6",
+    "overlap": {
+      "exposed_github_either_direction": {
+        "rows": 1,
+        "sides": 2,
+        "source_files": 1
+      },
+      "matched_software_documents": 325,
+      "row_sides": 1000,
+      "software": {
+        "rows": 27,
+        "sides": 48,
+        "source_files": 27
+      }
+    },
+    "reservation_sha256_lf": "86c582014b2d0b46cb8d635c9fc4da36606e176000b6c7cc35f788dea4cb4f14",
+    "scores": {
+      "paired_vs_unique": {
+        "candidate": {
+          "clean_exact_gained": 0,
+          "clean_exact_lost": 0,
+          "clean_outputs_differ": 0,
+          "clean_source_files_differ": 0,
+          "corrupt_exact_gained": 0,
+          "corrupt_exact_lost": 0,
+          "corrupt_outputs_differ": 0,
+          "corrupt_source_files_differ": 0,
+          "spacing": {
+            "clean": {
+              "arm_space_errors": 8,
+              "closer_rows": 0,
+              "eligible_rows": 248,
+              "further_rows": 0,
+              "tied_rows": 248,
+              "unique_space_errors": 8
+            },
+            "corrupt": {
+              "arm_space_errors": 360,
+              "closer_rows": 0,
+              "eligible_rows": 217,
+              "further_rows": 0,
+              "tied_rows": 217,
+              "unique_space_errors": 360
+            }
+          }
+        },
+        "term": {
+          "clean_exact_gained": 0,
+          "clean_exact_lost": 0,
+          "clean_outputs_differ": 0,
+          "clean_source_files_differ": 0,
+          "corrupt_exact_gained": 0,
+          "corrupt_exact_lost": 0,
+          "corrupt_outputs_differ": 0,
+          "corrupt_source_files_differ": 0,
+          "spacing": {
+            "clean": {
+              "arm_space_errors": 8,
+              "closer_rows": 0,
+              "eligible_rows": 248,
+              "further_rows": 0,
+              "tied_rows": 248,
+              "unique_space_errors": 8
+            },
+            "corrupt": {
+              "arm_space_errors": 360,
+              "closer_rows": 0,
+              "eligible_rows": 217,
+              "further_rows": 0,
+              "tied_rows": 217,
+              "unique_space_errors": 360
+            }
+          }
+        }
+      },
+      "rows": 500,
+      "source_files": 478,
+      "totals": {
+        "candidate": {
+          "clean_changed": 260,
+          "clean_nonspace_changed": 252,
+          "typo_exact": 180,
+          "typo_nonspace_changed": 283
+        },
+        "term": {
+          "clean_changed": 260,
+          "clean_nonspace_changed": 252,
+          "typo_exact": 180,
+          "typo_nonspace_changed": 283
+        },
+        "unchanged": {
+          "clean_changed": 0,
+          "clean_nonspace_changed": 0,
+          "typo_exact": 297,
+          "typo_nonspace_changed": 0
+        },
+        "unique": {
+          "clean_changed": 260,
+          "clean_nonspace_changed": 252,
+          "typo_exact": 180,
+          "typo_nonspace_changed": 283
+        }
+      }
+    },
+    "trace_sha256": "c4b59718cf6769c1674ff834a2dfa013623efe581498cdc3bcf36430bf7a6683",
+    "version": "lexinorm-acl-software-assessment-v1"
+  },
+  "verification": {
+    "arm_outputs": 3000,
+    "input_transition": {
+      "candidate": {
+        "initially_exact_lost": 118,
+        "initially_exact_stayed_exact": 179,
+        "initially_wrong_became_exact": 1,
+        "initially_wrong_stayed_wrong": 202
+      },
+      "term": {
+        "initially_exact_lost": 118,
+        "initially_exact_stayed_exact": 179,
+        "initially_wrong_became_exact": 1,
+        "initially_wrong_stayed_wrong": 202
+      },
+      "unique": {
+        "initially_exact_lost": 118,
+        "initially_exact_stayed_exact": 179,
+        "initially_wrong_became_exact": 1,
+        "initially_wrong_stayed_wrong": 202
+      }
+    },
+    "rows": 500,
+    "source_files": 478,
+    "spacing_error_metric": "L1 distance between U+0020 counts at non-space offsets",
+    "verified_pairs": 2
+  },
+  "version": "lexinorm-acl-software-verified-v1"
+}
