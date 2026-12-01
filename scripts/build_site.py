@@ -34,6 +34,19 @@ JOIN_DOWNLOADS = (
 )
 JOIN_ARMS = ("historical", "current", "join")
 JOIN_KINDS = ("ordinary", "split", "merge")
+BOUNDARY_ARMS = ("historical", "lightweight", "join", "candidate")
+BOUNDARY_RESULT = Path("validation/lexinorm-boundary-results.json")
+BOUNDARY_PROTOCOL = Path("validation/LEXINORM-BOUNDARY-PROTOCOL.md")
+BOUNDARY_WORK = Path("validation/lexinorm-boundary-work.json")
+BOUNDARY_REPORT = Path("validation/LEXINORM-BOUNDARY-RESULTS.md")
+BOUNDARY_DOWNLOADS = (
+    BOUNDARY_RESULT,
+    BOUNDARY_PROTOCOL,
+    BOUNDARY_REPORT,
+    Path("validation/lexinorm_boundary.py"),
+    Path("validation/lexinorm-boundary-reservation.json"),
+    Path("validation/BoundaryReachability.lean"),
+)
 SECTIONS = ("Research question", "Method at a glance", "Scope", "Next milestone")
 METRICS = (
     ("typo_exact", "Exact correction", "At least as many as historical"),
@@ -207,6 +220,78 @@ def load_join_record(source):
     return record
 
 
+def load_boundary_record(source):
+    record = json.loads(source)
+    rows = record["records"]
+    if not isinstance(rows, list) or any(row["kind"] not in JOIN_KINDS for row in rows):
+        raise ValueError("Invalid boundary case list")
+    collapsed = [
+        dict(row, kind="ordinary" if row["kind"] == "ordinary" else "boundary")
+        for row in rows
+    ]
+    counts = {
+        arm: tally([dict(row, old=row[arm], new=row[arm]) for row in collapsed])[
+            "counts"
+        ]["old"]
+        for arm in BOUNDARY_ARMS
+    }
+    sample = dict(Counter(row["kind"] for row in rows))
+    by_kind = {kind: dict.fromkeys(BOUNDARY_ARMS, 0) for kind in JOIN_KINDS}
+    reachable = dict.fromkeys(("merge", "split"), 0)
+    invalid = set()
+    for row in rows:
+        kind = row["kind"]
+        if kind in reachable:
+            flag = row["reference_reachable"]
+            if type(flag) is not bool:
+                raise ValueError("Invalid boundary reachability")
+            reachable[kind] += flag
+        for arm in BOUNDARY_ARMS:
+            outcome = row[arm]
+            if outcome is None:
+                invalid.add(row["id"])
+                continue
+            exact = outcome["typo_exact"]
+            by_kind[kind][arm] += exact
+            if arm == "candidate" and kind in reachable and exact and not flag:
+                invalid.add(row["id"])
+    problems = record["problems"]
+    if not isinstance(problems, list) or not invalid.issubset(
+        problem["id"] for problem in problems
+    ):
+        raise ValueError("Boundary problems disagree with case outcomes")
+    gates = {
+        "typo_exact": counts["candidate"]["typo_exact"]
+        >= counts["historical"]["typo_exact"],
+        "boundary_exact": counts["candidate"]["boundary_exact"]
+        >= counts["historical"]["boundary_exact"],
+        "clean_changed": counts["candidate"]["clean_changed"]
+        <= counts["lightweight"]["clean_changed"],
+        "split_exact": (
+            by_kind["split"]["candidate"] >= by_kind["split"]["historical"]
+            and by_kind["split"]["candidate"] > by_kind["split"]["join"]
+        ),
+        "merge_exact": by_kind["merge"]["candidate"] >= by_kind["merge"]["join"],
+    }
+    status = "PASS" if all(gates.values()) else "FAIL"
+    if problems or any(not sample.get(kind) for kind in JOIN_KINDS):
+        status = "INDETERMINATE"
+    expected = {
+        "sample": sample,
+        "counts": counts,
+        "counts_by_kind": by_kind,
+        "reachable_by_kind": reachable,
+        "gates": gates,
+        "status": status,
+    }
+    for key, calculated in expected.items():
+        if not same_record(record[key], calculated):
+            raise ValueError(
+                f"Boundary evidence field {key} disagrees with case outcomes"
+            )
+    return record
+
+
 def match(pattern, text):
     found = re.search(pattern, text, re.MULTILINE)
     if found is None:
@@ -223,18 +308,130 @@ def badge(status):
     return f'<strong class="status {status.lower()}">{status}</strong>'
 
 
-def evidence_table(record, joined=False):
+def work_summary(source):
+    work = json.loads(source)
+    states = {
+        "COMPLETE": "Complete",
+        "IN_PROGRESS": "In progress",
+        "PENDING": "Pending",
+    }
+    if work["version"] != "lexinorm-boundary-v2" or not isinstance(
+        work["milestones"], list
+    ):
+        raise ValueError("Invalid boundary work record")
+    if not work["milestones"]:
+        raise ValueError("Boundary work needs at least one milestone")
+    entries = []
+    for entry in work["milestones"]:
+        state = entry["state"]
+        if state not in states:
+            raise ValueError("Invalid milestone state")
+        entries.append(
+            f'<li><strong>{plain(entry["label"])}</strong> '
+            f'<span class="status {state.lower()}">{states[state]}</span>'
+            f'<p>{plain(entry["summary"])}</p></li>'
+        )
+    return (
+        '<section class="panel"><h2>Boundary repair progress</h2>'
+        f'<p><strong>Next action</strong> {plain(work["next"])}</p>'
+        f'<ol class="milestones">{"".join(entries)}</ol></section>'
+    )
+
+
+def plain(value):
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError("Expected non-empty evidence text")
+    return escape(value)
+
+
+def comparison(record, arms, metrics):
+    total = sum(record["sample"].values())
+    cards = []
+    for key, label, direction in metrics:
+        limit = total
+        if key == "boundary_exact":
+            limit -= record["sample"].get("ordinary", 0)
+        rows = []
+        for arm, name in arms:
+            value = record["counts"][arm][key]
+            width = f"{100 * value / limit:.3f}%" if limit else "0%"
+            highlight = " highlight" if arm == arms[-1][0] else ""
+            rows.append(
+                f'<li><span>{name}</span><div class="track" aria-hidden="true">'
+                f'<div class="bar {arm}{highlight}" style="width:{width}"></div></div>'
+                f"<strong>{value}<small>/{limit}</small></strong></li>"
+            )
+        cards.append(
+            f'<div class="metric"><h3>{label}</h3><p>{direction}</p><ul>{"".join(rows)}</ul></div>'
+        )
+    return "".join(cards)
+
+
+def pipeline():
+    stages = (
+        ("dictionaries", "Dictionary integrity", "Historical inputs and fingerprints"),
+        ("engine", "Engine check", "Executable and correction smoke tests"),
+        ("controls", "Scorer controls", "Planted pass, fail and missing-data cases"),
+        ("science", "Research evidence", "Recorded boundary gate and consistency"),
+        ("site", "Site integrity", "Generated output and evidence freshness"),
+        ("recovery", "Recovery", "Rebuild and verify generated site output"),
+    )
+    items = "".join(
+        f'<li data-check="{key}"><div class="chain-head"><h3>{label}</h3>'
+        '<span class="status unrun" data-status>Not observed</span></div>'
+        f'<p>{trait}</p><p class="chain-detail" data-detail hidden></p></li>'
+        for key, label, trait in stages
+    )
+    return (
+        '<section id="pipeline" class="pipeline"><div class="pipeline-head">'
+        "<div><h2>Pipeline</h2><p>Operational checks and site recovery</p></div>"
+        '<strong class="status unrun" id="monitor-state" aria-live="polite">OFFLINE</strong></div>'
+        '<p id="monitor-observed" class="monitor-observed">Start the local monitor to see current checks. '
+        "The recorded scientific result remains available below.</p>"
+        f'<ol class="pipeline-grid">{items}</ol>'
+        '<div class="pipeline-bottom"><div><h3>Recent events</h3>'
+        '<p id="monitor-empty">Waiting for an observation from the local monitor.</p>'
+        '<ol id="monitor-events" class="monitor-events"></ol></div>'
+        "<details><summary>Start the local monitor</summary><p>From the repository root, run</p>"
+        "<code>python scripts/monitor_site.py --port 8783 --interval 8 --data-dir PATH</code>"
+        "<p>Replace <code>PATH</code> with the dictionary directory. Open "
+        '<a href="http://127.0.0.1:8783/dashboard.html">the loopback dashboard</a> '
+        "to view checks and recovery events.</p></details></div></section>"
+    )
+
+
+def evidence_table(record, joined=False, boundary_trial=False):
     total = sum(record["sample"].values())
     rows = []
-    for key, label, rule in METRICS:
-        samples = record["sample"]
+    samples = record["sample"]
+    metrics = METRICS
+    if boundary_trial:
+        metrics += (
+            (
+                "split_exact",
+                "Exact split correction",
+                "Match historical and improve on join-only",
+            ),
+            ("merge_exact", "Exact merge correction", "Match or improve on join-only"),
+        )
+    arms = BOUNDARY_ARMS if boundary_trial else JOIN_ARMS if joined else ARMS
+    headings = ["Historical", "Candidate"]
+    if boundary_trial:
+        headings = ["Historical", "Lightweight", "Join-only", "Candidate"]
+    elif joined:
+        headings.insert(1, "Incumbent")
+    for key, label, rule in metrics:
         boundary = total - samples.get("ordinary", 0)
         denominator = boundary if key == "boundary_exact" else total
-        arms = JOIN_ARMS if joined else ARMS
-        cells = "".join(
-            f"<td>{record['counts'][arm][key]}/{denominator}</td>" for arm in arms
-        )
-        if joined and key == "clean_changed":
+        counts = record["counts"]
+        if key in ("split_exact", "merge_exact"):
+            kind = key.split("_")[0]
+            denominator = samples.get(kind, 0)
+            counts = {arm: {key: record["counts_by_kind"][kind][arm]} for arm in arms}
+        cells = "".join(f"<td>{counts[arm][key]}/{denominator}</td>" for arm in arms)
+        if boundary_trial and key == "clean_changed":
+            rule = "At most as many as lightweight"
+        elif joined and key == "clean_changed":
             rule = "At most as many as incumbent"
         gate = "PASS" if record["gates"][key] else "FAIL"
         if record["status"] == "INDETERMINATE":
@@ -245,9 +442,9 @@ def evidence_table(record, joined=False):
         )
     return (
         '<div class="table-wrap" tabindex="0" role="region" aria-label="Migration gate results">'
-        '<table><thead><tr><th scope="col">Measure</th><th scope="col">Historical</th>'
-        + ('<th scope="col">Incumbent</th>' if joined else "")
-        + '<th scope="col">Candidate</th><th scope="col">Acceptance rule</th>'
+        '<table><thead><tr><th scope="col">Measure</th>'
+        + "".join(f'<th scope="col">{name}</th>' for name in headings)
+        + '<th scope="col">Acceptance rule</th>'
         '<th scope="col">Gate</th></tr></thead><tbody>'
         + "".join(rows)
         + "</tbody></table></div>"
@@ -293,7 +490,64 @@ def join_summary(joined, protocol):
     return heading, summary
 
 
-def page_contents(markdown, protocol, report, record, joined=None, join_protocol=None):
+def boundary_summary(record, report_available):
+    date = record["recorded_date"]
+    if not isinstance(date, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
+        raise ValueError("Invalid boundary record date")
+    heading = (
+        f'<time datetime="{date}">{date}</time> · {plain(record["version"])} · '
+        f'{badge(record["status"])}'
+    )
+    commits = (
+        ("Historical", record["baseline"]["commit"]),
+        ("Join-only", record["incumbent_commit"]),
+        ("Candidate", record["candidate_commit"]),
+    )
+    revisions = " · ".join(
+        f"{label} <code>{plain(commit[:7])}</code>" for label, commit in commits
+    )
+    diagnostic = " ".join(
+        f'{kind.capitalize()} references reachable {record["reachable_by_kind"][kind]}/'
+        f'{record["sample"].get(kind, 0)}.'
+        for kind in ("merge", "split")
+    )
+    paths = zip(
+        (*BOUNDARY_DOWNLOADS, Path("validation/SpellingMigration.lean")),
+        (
+            "Row outcomes",
+            "Frozen protocol",
+            "Recorded interpretation",
+            "Replay script",
+            "Reservation",
+            "Reachability proof",
+            "Paired count proof",
+        ),
+    )
+    links = " · ".join(
+        f'<a href="evidence/{path.as_posix()}">{label}</a>'
+        for path, label in paths
+        if path != BOUNDARY_REPORT or report_available
+    )
+    summary = (
+        '<section class="panel"><h2>Independent English boundary gate</h2>'
+        f'<p class="meta">{heading}</p><p class="meta">{revisions}</p>'
+        f"{evidence_table(record, boundary_trial=True)}<p>{diagnostic}</p>"
+        f"<p>{links}</p></section>"
+    )
+    return heading, summary
+
+
+def page_contents(
+    markdown,
+    protocol,
+    report,
+    record,
+    joined=None,
+    join_protocol=None,
+    progress="",
+    boundary=None,
+    boundary_report=False,
+):
     question, method, scope, milestone = (
         first_paragraph(markdown, heading) for heading in SECTIONS
     )
@@ -306,25 +560,80 @@ def page_contents(markdown, protocol, report, record, joined=None, join_protocol
         raise ValueError("Protocol and result name different historical revisions")
     status = badge(record["status"])
     table = evidence_table(record)
-    latest_heading, latest_panel = (
+    join_heading, join_panel = (
         join_summary(joined, join_protocol) if joined else ("", "")
     )
-    front_evidence = latest_panel or (
-        '<section class="panel"><h2>Recorded evidence</h2>'
-        f"<p>Historical migration gate {status}</p>{table}</section>"
+    boundary_heading, boundary_panel = (
+        boundary_summary(boundary, boundary_report) if boundary else ("", "")
     )
+    current_panel = (
+        boundary_panel
+        or join_panel
+        or (
+            '<section class="panel"><h2>Recorded evidence</h2>'
+            f"<p>Historical migration gate {status}</p>{table}</section>"
+        )
+    )
+    latest = boundary or joined or record
+    arms = (
+        (
+            ("historical", "Historical"),
+            ("lightweight", "Lightweight"),
+            ("join", "Join-only"),
+            ("candidate", "Candidate"),
+        )
+        if boundary
+        else (
+            (
+                ("historical", "Historical"),
+                ("current", "Lightweight"),
+                ("join", "Candidate"),
+            )
+            if joined
+            else (("old", "Historical"), ("new", "Candidate"))
+        )
+    )
+    sample_size = sum(latest["sample"].values())
+    current_status = badge(latest["status"])
+    benchmark_name = (
+        "Independent English boundary gate"
+        if boundary
+        else "Independent English join gate" if joined else "Holbrook migration gate"
+    )
+    chart_metrics = (
+        ("typo_exact", "Exact correction", "Higher is better"),
+        ("clean_changed", "Changes to corrected text", "Lower is better"),
+        ("boundary_exact", "Exact boundary correction", "Higher is better"),
+    )
+    hero_chart = comparison(latest, (arms[0], arms[-1]), chart_metrics[-1:])
+    dashboard_charts = comparison(latest, arms, chart_metrics)
     next_step = (
-        "The join experiment is recorded above. Split repair remains unrun."
-        if joined
-        else milestone
+        "Review the boundary gate and replay record above."
+        if boundary
+        else (
+            "The join experiment is recorded above. Split repair remains unrun."
+            if joined
+            else milestone
+        )
+    )
+    roadmap = (
+        ""
+        if progress
+        else f"<section><h2>Next experiment</h2><p>{next_step}</p></section>"
     )
     index = (
+        '<section class="hero"><div class="hero-copy">'
         "<h1>Spelling correction that preserves the text</h1>"
-        f"<p>{question}</p>{front_evidence}"
-        '<p><a href="dashboard.html">Inspect acceptance evidence</a></p>'
+        f'<p>{question}</p><div class="actions"><a class="button" href="dashboard.html">'
+        'Inspect acceptance evidence</a><a href="evidence/LexiNorm-Research-Plan.md">'
+        "Read the research plan</a></div></div>"
+        f'<aside class="hero-evidence" aria-label="Latest benchmark"><div class="hero-evidence-head">'
+        f"<span>Latest frozen benchmark</span>{current_status}</div>{hero_chart}"
+        f'<p class="sample-line">{benchmark_name} · {sample_size} annotated cases</p></aside></section>'
+        '<div class="editorial-grid">'
         f"<section><h2>Method</h2><p>{method}</p></section>"
-        f"<section><h2>Scope</h2><p>{scope}</p></section>"
-        f"<section><h2>Next experiment</h2><p>{next_step}</p></section>"
+        f"<section><h2>Scope</h2><p>{scope}</p></section></div>"
+        f"{progress}{roadmap}"
     )
     controls = "".join(
         f'<li>{label} {badge(record["controls"][key]["status"])}</li>'
@@ -338,30 +647,64 @@ def page_contents(markdown, protocol, report, record, joined=None, join_protocol
         )
     summary = escape(record["reference"]["version"])
     total = sum(record["sample"].values())
-    dashboard = (
-        "<h1>Acceptance dashboard</h1>"
-        f"{latest_panel}"
+    holbrook_panel = (
         f'<p class="meta">Frozen record <time datetime="{date}">{date}</time> · {summary}</p>'
         f'<section class="panel"><h2>Holbrook migration gate</h2><p>{status} · {total} cases</p>'
         f'<p class="meta">Historical <code>{historical[:7]}</code> · Candidate <code>{candidate[:7]}</code></p>'
         f"{table}</section>"
+    )
+    historical_tables = ""
+    if boundary or joined:
+        historical_tables += (
+            "<details><summary>Holbrook migration evidence</summary>"
+            + holbrook_panel
+            + "</details>"
+        )
+    if boundary and joined:
+        historical_tables += (
+            "<details><summary>Join-only experiment evidence</summary>"
+            + join_panel
+            + "</details>"
+        )
+    dashboard = (
+        '<div class="dashboard-head"><div><h1>Acceptance dashboard</h1>'
+        f"<p>{sample_size} annotated cases in the latest frozen benchmark</p></div>"
+        f'<div class="verdict"><span>Recorded scientific gate</span>{current_status}</div></div>'
+        '<nav class="section-nav" aria-label="Dashboard sections"><a href="#pipeline">Pipeline</a>'
+        '<a href="#comparison">Comparison</a>'
+        '<a href="#record">Full results</a><a href="#history">History</a></nav>'
+        f"{pipeline()}"
+        f'<section id="comparison"><h2>Benchmark comparison</h2><div class="metrics">{dashboard_charts}</div></section>'
+        f'<div id="record">{current_panel if (boundary or joined) else holbrook_panel}</div>'
+        f"{progress}"
+        '<div class="audit-grid">'
         "<section><h2>Scorer controls</h2><p>Each status shows the expected response to a planted case.</p>"
-        f"<ul>{controls}</ul></section>"
+        f'<ul class="controls">{controls}</ul></section>'
         "<section><h2>Engineering evidence</h2><ul>"
         f'<li>The historical adapter matched {record["baseline"]["demo_cases"]} demo cases.</li>{lean}</ul>'
         '<p><a href="evidence/validation/PROTOCOL.md">Frozen protocol</a> · '
         '<a href="evidence/validation/holbrook-v2-results.json">Row outcomes</a> · '
-        '<a href="evidence/validation/spelling_migration.py">Replay script</a></p></section>'
-        f"<section><h2>History</h2><p>{date} · {summary} · {status}</p>"
-        + (f"<p>{latest_heading}</p>" if latest_heading else "")
-        + '<p><a href="evidence/validation/RESULTS.md">Read the recorded interpretation</a></p></section>'
-        f"<section><h2>Research roadmap</h2><p>{next_step}</p></section>"
+        '<a href="evidence/validation/spelling_migration.py">Replay script</a></p></section></div>'
+        f'<section id="history" class="panel"><h2>History</h2><p>{date} · {summary} · {status}</p>'
+        + "".join(
+            f"<p>{entry}</p>" for entry in (join_heading, boundary_heading) if entry
+        )
+        + '<p><a href="evidence/validation/RESULTS.md">Read the recorded interpretation</a></p>'
+        + historical_tables
+        + "</section>"
+        f"{roadmap}"
     )
     return index, dashboard
 
 
 def pages(root):
     downloads = DOWNLOADS + (JOIN_DOWNLOADS if (root / JOIN_RESULT).exists() else ())
+    if (root / BOUNDARY_RESULT).exists():
+        downloads += tuple(
+            path
+            for path in BOUNDARY_DOWNLOADS
+            if path != BOUNDARY_REPORT or (root / path).exists()
+        )
     files = {path: (root / path).read_bytes() for path in downloads}
     text = {
         path: "\n".join(data.decode("utf-8-sig").splitlines())
@@ -369,6 +712,15 @@ def pages(root):
     }
     record = load_record(text[RESULTS])
     joined = load_join_record(text[JOIN_RESULT]) if JOIN_RESULT in text else None
+    boundary = (
+        load_boundary_record(text[BOUNDARY_RESULT]) if BOUNDARY_RESULT in text else None
+    )
+    progress_path = root / BOUNDARY_WORK
+    progress = (
+        work_summary(progress_path.read_text(encoding="utf-8-sig"))
+        if progress_path.exists()
+        else ""
+    )
     contents = page_contents(
         text[PLAN],
         text[PROTOCOL],
@@ -376,10 +728,14 @@ def pages(root):
         record,
         joined,
         text.get(JOIN_PROTOCOL),
+        progress,
+        boundary,
+        BOUNDARY_REPORT in files,
     )
     template = Template((root / "site/page.html").read_text(encoding="utf-8-sig"))
     result = {Path("evidence") / path: data for path, data in files.items()}
     result[Path("site.css")] = (root / "site/site.css").read_bytes()
+    result[Path("monitor.js")] = (root / "site/monitor.js").read_bytes()
     entries = (
         ("index.html", "Research and evidence"),
         ("dashboard.html", "Acceptance dashboard"),
@@ -390,7 +746,15 @@ def pages(root):
             current = ' aria-current="page"' if href == filename else ""
             navigation.append(f'<a href="{href}"{current}>{label}</a>')
         result[Path(filename)] = template.substitute(
-            title=title, navigation="".join(navigation), content=content
+            title=title,
+            navigation="".join(navigation),
+            content=content,
+            kind="research" if filename == "index.html" else "dashboard",
+            script=(
+                '<script src="monitor.js" defer></script>'
+                if filename == "dashboard.html"
+                else ""
+            ),
         ).encode("utf-8")
     return result
 

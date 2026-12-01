@@ -1,0 +1,26 @@
+{
+  "version": "lexinorm-boundary-v2",
+  "milestones": [
+    {
+      "label": "Review prior split misses",
+      "state": "COMPLETE",
+      "summary": "All three development misses have one exact dictionary cut with two parts of at least four letters."
+    },
+    {
+      "label": "Implement opt-in splitting",
+      "state": "COMPLETE",
+      "summary": "The opt-in rule recovered all three development misses and preserved the paired corrected windows."
+    },
+    {
+      "label": "Reserve independent windows",
+      "state": "COMPLETE",
+      "summary": "The frozen reference contains 72 reviewed windows from 72 repositories and excludes prior edit families."
+    },
+    {
+      "label": "Check the combined migration gate",
+      "state": "COMPLETE",
+      "summary": "All four arms ran on 72 reserved windows. Four gates passed and the reference-alteration gate failed."
+    }
+  ],
+  "next": "Test a no-edit decision for valid closed compounds, then use fresh references to recheck the false-alteration gate."
+}

@@ -2,19 +2,19 @@
 
 ## Research question
 
-Can a conservative English spelling corrector recover validated adjacent-word joins while preserving correct text, and can a later abstention rule bound changes to clean documents under explicit calibration assumptions?
+Can a conservative English spelling corrector repair word boundaries while preserving valid closed compounds and other correct text?
 
 ## Method at a glance
 
-The Holbrook replay identified a boundary regression. A frozen comparison of human-authored GitHub Typo Corpus v1 revisions measured conservative joins against the historical and lightweight checkers and tracked which reference joins were reachable.
+Four matched arms isolate spelling, joining and splitting on frozen human-authored revisions. The analysis tracks candidate reachability and exact outcomes separately for each edit shape.
 
 ## Scope
 
-The current evidence covers a small, paired set of normalized English windows evaluated with historical custom dictionaries, so this plan makes no multilingual, general-domain, or state-of-the-art performance claim.
+The evidence applies to fixed sets of normalized English documentation windows evaluated with the recorded historical custom dictionaries.
 
 ## Next milestone
 
-Prototype conservative word splitting and reserve a fresh comparison to check whether it restores boundary correction while preserving the lightweight checker’s behavior on corrected text.
+Protect valid closed compounds while maintaining the observed split gains, then verify both goals on fresh independent references.
 
 ## Evidence and limits
 
@@ -31,6 +31,8 @@ Use the two observed misses as development regressions. Add an optional adjacent
 Prepare GitHub Typo Corpus v1 from a pinned source snapshot with annotation instructions written before system outputs are inspected. Annotators independently label intended corrections and clean examples. Group related examples by originating document, author, or repository before splitting so examples from one source cannot cross development, calibration, and test partitions. Record disagreements and adjudication separately. Keep candidate generation and ranking capped at a declared maximum, include an unchanged candidate, and report the ceiling and abstentions. Run the BootLoops protocol before empirical evaluation, including its falsifiable comparison, Lean proof of the material mathematical property, reserved independent references, and known-good and deliberately wrong measurement controls. Preserve protocol and replay evidence with the project.
 
 The completed join replay reserved 72 natural pairs from 72 GitHub repositories. On the 24 merge cases, two reference spans were reachable and both were corrected. The historical baseline's three split corrections account for its boundary advantage. Treat the 72 observations as a fixed-set gate. Later sampling-based comparisons should predeclare precision, recall, false alterations and uncertainty by source. [Independent protocol](validation/LEXINORM-JOIN-PROTOCOL.md) · [Independent result](validation/LEXINORM-JOIN-RESULTS.md)
+
+The combined boundary replay used 72 new repositories and excluded previously exposed edit families. The candidate improved exact boundary correction from 4/48 in the historical arm to 8/48. Reference distortions rose from 16/72 in the lightweight arm to 18/72. A more conservative decision for valid closed compounds is therefore the next development target. [Boundary protocol](validation/LEXINORM-BOUNDARY-PROTOCOL.md) · [Boundary result](validation/LEXINORM-BOUNDARY-RESULTS.md)
 
 ### Phase 3 — future structured model research
 

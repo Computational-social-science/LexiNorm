@@ -1,6 +1,6 @@
 # LexiNorm
 
-LexiNorm is a local tool for conservative English spelling correction built on this repository's SymSpell checker. Its opt-in join rule repaired two merges in an independent comparison. Word splitting remains the blocker for full migration. [Independent evaluation](validation/LEXINORM-JOIN-RESULTS.md)
+LexiNorm is a local tool for conservative English spelling correction built on this repository's SymSpell checker. Its opt-in boundary rules improve exact correction in the latest fixed comparison. Two additional edits to reference-corrected windows keep the migration gate open. [Independent evaluation](validation/LEXINORM-BOUNDARY-RESULTS.md)
 
 Read the [LexiNorm Research Plan](LexiNorm-Research-Plan.md) for the question, evidence, scope, and next milestone.
 
@@ -28,6 +28,8 @@ python -m spelling_checker 'Goverment'
 ```
 
 Use `lexinorm --experimental-join --data-dir PATH 'text'` to try the opt-in English join rule in basic mode. It requires a custom unigram and a usable custom bigram dictionary.
+
+Use `--experimental-split` in basic mode to try unique exact two-part splits with a custom unigram. It can be combined with `--experimental-join`. Both options preserve protected spans and abstain when their proposals overlap.
 
 Optional features can be installed separately.
 
@@ -75,3 +77,13 @@ python scripts/build_site.py
 ```
 
 Open `dist/lexinorm-site/index.html` for the research homepage or `dist/lexinorm-site/dashboard.html` for the recorded acceptance gates. Both pages work offline. Run `python scripts/build_site.py --check` to verify that the generated pages match their sources.
+
+## Live pipeline monitor
+
+Run the local monitor from the project root after installing the core package.
+
+```bash
+python scripts/monitor_site.py --port 8783 --interval 8 --data-dir PATH
+```
+
+Open the live dashboard while the process runs. The monitor records detection, recovery, and verification as separate events. It rebuilds generated site files only when the scorer controls pass and the scientific evidence validates. It leaves the evidence and runtime inputs for human review if they require repair. Use `--once --no-heal` to collect a single read-only status snapshot. [Live dashboard](http://127.0.0.1:8783/dashboard.html) · [End-to-end verification](validation/PIPELINE-E2E.md)

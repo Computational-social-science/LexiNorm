@@ -19,6 +19,7 @@ def checkout(tmp_path):
         *site.DOWNLOADS[1:],
         Path("site/page.html"),
         Path("site/site.css"),
+        Path("site/monitor.js"),
     ):
         target = tmp_path / relative
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -36,17 +37,41 @@ def test_build_links_and_stale_check(checkout):
     site.build(checkout, check=True)
     output = checkout / site.OUTPUT
     assert {p.relative_to(output) for p in output.rglob("*") if p.is_file()} == (
-        {Path("index.html"), Path("dashboard.html"), Path("site.css")}
+        {
+            Path("index.html"),
+            Path("dashboard.html"),
+            Path("site.css"),
+            Path("monitor.js"),
+        }
         | {Path("evidence") / path for path in site.DOWNLOADS}
     )
     for name in ("index.html", "dashboard.html"):
         page = (output / name).read_text(encoding="utf-8")
         assert "Sample research &amp; evidence." in page
-        assert "14/108" in page and "7/108" in page and "0/28" in page
+        if name == "index.html":
+            assert 'class="hero"' in page
+            assert 'src="monitor.js"' not in page
+            assert "0<small>/28</small>" in page
+            assert 'class="bar old" style="width:7.143%"' in page
+        else:
+            assert 'class="metrics"' in page
+            assert 'class="section-nav"' in page
+            assert 'id="pipeline"' in page and 'src="monitor.js"' in page
+            assert set(re.findall(r'data-check="([^"]+)"', page)) == {
+                "dictionaries",
+                "engine",
+                "controls",
+                "science",
+                "site",
+                "recovery",
+            }
+            assert "14/108" in page and "7/108" in page and "0/28" in page
         assert 'class="status fail">FAIL' in page
         for link in re.findall(r'(?:href|src)="([^"]+)"', page):
             if link.startswith("#"):
                 assert f'id="{link[1:]}"' in page
+            elif link == "http://127.0.0.1:8783/dashboard.html":
+                assert name == "dashboard.html"
             else:
                 assert ":" not in link and (output / link).is_file()
     (output / "index.html").write_text("stale")
@@ -90,13 +115,132 @@ def test_join_record_updates_both_pages_and_rejects_bad_gate(checkout):
     for name in ("index.html", "dashboard.html"):
         page = pages[Path(name)].decode()
         assert "Independent English join gate" in page
-        assert "19/72" in page and "2/48" in page
-        assert "Candidate merge references reachable 2/24" in page
-        assert "Exact splits 0/24" in page
+        if name == "index.html":
+            assert "2<small>/48</small>" in page
+        else:
+            assert "19/72" in page and "2/48" in page
+            assert "Candidate merge references reachable 2/24" in page
+            assert "Exact splits 0/24" in page
         assert 'class="status fail">FAIL' in page
     assert "holbrook-migration-v2" in pages[Path("dashboard.html")].decode()
     bad = json.loads((checkout / site.JOIN_RESULT).read_bytes())
     bad["gates"]["boundary_exact"] = True
     (checkout / site.JOIN_RESULT).write_text(json.dumps(bad), encoding="utf-8")
     with pytest.raises(ValueError, match="Join evidence field gates"):
+        site.pages(checkout)
+
+
+def test_progress_updates_both_pages_without_an_outcome(checkout):
+    work_path = checkout / site.BOUNDARY_WORK
+    work = {
+        "version": "lexinorm-boundary-v2",
+        "milestones": [
+            {"label": "Frozen", "state": "COMPLETE", "summary": "Cases locked."}
+        ],
+        "next": "Review <held-out> labels.",
+    }
+    work_path.write_text(json.dumps(work), encoding="utf-8")
+    for name in ("index.html", "dashboard.html"):
+        assert (
+            "Review &lt;held-out&gt; labels."
+            in site.pages(checkout)[Path(name)].decode()
+        )
+    site.build(checkout)
+    work["milestones"][0]["state"] = "IN_PROGRESS"
+    work_path.write_text(json.dumps(work), encoding="utf-8")
+    with pytest.raises(ValueError, match="stale"):
+        site.build(checkout, check=True)
+    site.build(checkout)
+    assert "In progress" in (checkout / site.OUTPUT / "index.html").read_text(
+        encoding="utf-8"
+    )
+
+
+@pytest.mark.parametrize("status", ["PASS", "FAIL", "INDETERMINATE"])
+def test_boundary_record_drives_latest_gate_and_detects_inconsistency(checkout, status):
+    corrected = {"typo_exact": True, "clean_changed": False}
+    untouched = dict(corrected, typo_exact=False)
+    split_candidate = corrected if status != "FAIL" else untouched
+    if status == "INDETERMINATE":
+        split_candidate = None
+    rows = [
+        dict(
+            id="m",
+            kind="merge",
+            historical=untouched,
+            lightweight=untouched,
+            join=corrected,
+            candidate=corrected,
+            reference_reachable=True,
+        ),
+        dict(
+            id="o",
+            kind="ordinary",
+            historical=corrected,
+            lightweight=corrected,
+            join=corrected,
+            candidate=corrected,
+        ),
+        dict(
+            id="s",
+            kind="split",
+            historical=corrected,
+            lightweight=untouched,
+            join=untouched,
+            candidate=split_candidate,
+            reference_reachable=True,
+        ),
+    ]
+    hit = int(status == "PASS")
+    record = {
+        "records": rows,
+        "sample": dict.fromkeys(site.JOIN_KINDS, 1),
+        "version": "test-boundary",
+        "recorded_date": "2026-12-01",
+        "incumbent_commit": "a" * 40,
+        "candidate_commit": "b" * 40,
+        "baseline": {"commit": "c" * 40},
+        "status": status,
+        "problems": (
+            [{"id": "s", "arm": "candidate", "reason": "missing"}]
+            if status == "INDETERMINATE"
+            else []
+        ),
+        "reachable_by_kind": {"merge": 1, "split": 1},
+        "gates": {
+            "typo_exact": True,
+            "boundary_exact": True,
+            "clean_changed": True,
+            "split_exact": bool(hit),
+            "merge_exact": True,
+        },
+        "counts_by_kind": {
+            "ordinary": dict.fromkeys(site.BOUNDARY_ARMS, 1),
+            "merge": {"historical": 0, "lightweight": 0, "join": 1, "candidate": 1},
+            "split": {"historical": 1, "lightweight": 0, "join": 0, "candidate": hit},
+        },
+        "counts": {
+            arm: {
+                "typo_exact": 1 + boundary,
+                "boundary_exact": boundary,
+                "clean_changed": 0,
+            }
+            for arm, boundary in zip(site.BOUNDARY_ARMS, (1, 0, 1, 1 + hit))
+        },
+    }
+    for path in site.BOUNDARY_DOWNLOADS:
+        (checkout / path).write_text("fixture", encoding="utf-8")
+    result_path = checkout / site.BOUNDARY_RESULT
+    result_path.write_text(json.dumps(record), encoding="utf-8")
+    pages = site.pages(checkout)
+    for name in ("index.html", "dashboard.html"):
+        page = pages[Path(name)].decode()
+        assert "Independent English boundary gate" in page
+        assert f'class="status {status.lower()}">{status}' in page
+        if name == "dashboard.html":
+            assert "Merge references reachable 1/1" in page
+    assert "holbrook-migration-v2" in pages[Path("dashboard.html")].decode()
+    record["counts"]["candidate"]["typo_exact"] = 23
+    result_path.write_text(json.dumps(record), encoding="utf-8")
+    with pytest.raises(ValueError, match="counts"):
         site.pages(checkout)
