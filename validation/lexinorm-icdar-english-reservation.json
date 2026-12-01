@@ -1,0 +1,28 @@
+{
+  "version": "lexinorm-icdar-english-reservation-v1",
+  "purpose": "Reserve an external historical OCR source for a future spacing transfer study before inspecting text or fitting a redesigned candidate generator.",
+  "source_record": "https://zenodo.org/records/3515403",
+  "source_doi": "10.5281/zenodo.3515403",
+  "source_description": "https://sites.google.com/view/icdar2019-postcorrectionocr/dataset",
+  "archive": {
+    "name": "ICDAR2019-POCR-ground-truth.zip",
+    "bytes": 54341904,
+    "publisher_md5": "c34482d0ee4d15c13e38fc58c0f7e1fa",
+    "central_directory_offset": 50963258,
+    "central_directory_bytes": 3378624,
+    "central_directory_sha256": "61513f67d505ba00f317986087e21577738f85944ee7edbb65b1fcb3b375b6e0",
+    "archive_directory_entries": 28297
+  },
+  "reserved_members": {
+    "prefix": "evaluation_4M_without_Finnish/EN/",
+    "rule": "Every regular .txt member under this prefix, ordered by case-sensitive path.",
+    "group": "EN1",
+    "count": 48,
+    "total_uncompressed_bytes": 198684,
+    "listing_sha256": "e6136246ad2afaebd9a9ba295265780481e25ff0bcb5602b38ffc6c7a890a5b6",
+    "listing_serialization": "UTF-8 bytes of a compact JSON array followed by LF. Each sorted record has keys bytes, crc32 (eight lowercase hexadecimal digits), path, in that order. No inter-token spaces."
+  },
+  "witness": "Only the end-of-central-directory record and central-directory byte ranges were fetched. Their signatures and HTTP Content-Range boundaries were checked. The stated archive MD5 is publisher metadata. The archive payload has not been hashed here, no English member has been opened and no checker scores were produced.",
+  "lineage_screen": "All 48 EN1 relative filenames also occur in the training partition. No evaluation and training member shared a size/CRC32 pair. Different payloads can be excerpts of the same source. The split name alone cannot establish document independence.",
+  "prerequisites_for_scoring": "Before reading evaluation payloads, freeze the decoder, a source-specific alignment parser and known/adverse controls. Specify handling of alignment markers, unreadable regions, whitespace and mixed character errors. Report eligible/excluded units and validate provenance and source lineage. The 48 archive members are not yet established as 48 independent documents. Keep these materials out of training and tuning. This source is separate from the natural technical-text study."
+}
