@@ -1,0 +1,1717 @@
+{
+  "baseline": {
+    "commit": "82b19164cb46319cd559e672eb17677282016b98",
+    "demo_cases": 11,
+    "status": "PASS"
+  },
+  "candidate_commit": "31099af1a12a5bfb45105687fb14ac27616c4e98",
+  "controls": {
+    "correct": {
+      "reachable": 1,
+      "status": "PASS"
+    },
+    "ignored_join": {
+      "reachable": 1,
+      "status": "FAIL"
+    },
+    "incorrect_clean_edit": {
+      "reachable": 1,
+      "status": "FAIL"
+    },
+    "missing_arm": {
+      "reachable": 1,
+      "status": "INDETERMINATE"
+    },
+    "unreachable_join": {
+      "reachable": 0,
+      "status": "FAIL"
+    }
+  },
+  "corpus_sha256": "98219d275a49ad28fca832891876c255581b890d893b6d9c974ceb454ba2909d",
+  "counts": {
+    "current": {
+      "boundary_exact": 0,
+      "clean_changed": 14,
+      "typo_exact": 17
+    },
+    "historical": {
+      "boundary_exact": 3,
+      "clean_changed": 31,
+      "typo_exact": 18
+    },
+    "join": {
+      "boundary_exact": 2,
+      "clean_changed": 14,
+      "typo_exact": 19
+    }
+  },
+  "counts_by_kind": {
+    "merge": {
+      "current": 0,
+      "historical": 0,
+      "join": 2
+    },
+    "ordinary": {
+      "current": 17,
+      "historical": 15,
+      "join": 17
+    },
+    "split": {
+      "current": 0,
+      "historical": 3,
+      "join": 0
+    }
+  },
+  "data_sha256": {
+    "improved_bigram_dict.txt": "04d3c4d773f7125847065be3b8308e94278c9c389c74a642c7973d02e447b3ed",
+    "improved_symspell_dict.txt": "82b313f28d10abc16d456df0354f55e02692768e287242b469463fa02105cbd4",
+    "whitelist.txt": "8409a37d8f81785592e70da1169e2687a1421336fdf79adaf2beae8e5356f70c"
+  },
+  "dependencies": {
+    "editdistpy": "0.1.6",
+    "symspellpy": "6.9.0"
+  },
+  "discordant": {
+    "boundary_exact": {
+      "baseline": "historical",
+      "baseline_only": 3,
+      "join_only": 2
+    },
+    "clean_changed": {
+      "baseline": "current",
+      "baseline_only": 0,
+      "join_only": 0
+    },
+    "typo_exact": {
+      "baseline": "historical",
+      "baseline_only": 3,
+      "join_only": 4
+    }
+  },
+  "gates": {
+    "boundary_exact": false,
+    "clean_changed": true,
+    "typo_exact": true
+  },
+  "incumbent_commit": "aa84bf138a90720c8c63ebf38948022f2e161f51",
+  "join_reference_reachable": 2,
+  "manifest_sha256": "dcc2772e49a080c9678a26f0017dcbdfcff82b88d26146ff53c351daa86a7e76",
+  "problems": [],
+  "records": [
+    {
+      "commit": "ee8716166ef543091b48980df209c98a09955247",
+      "current": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "edit": 2,
+      "historical": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "id": "00c24e5547196694",
+      "join": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "join_reference_reachable": false,
+      "kind": "merge",
+      "line": 152217,
+      "path": "content/docs/optimizing-performance.md",
+      "repo": "https://github.com/reactjs/es.reactjs.org",
+      "typo_sha256": "f1b20c1acd6c4865ffb8c98550ad8af8e24e201f0928c4f5f14f9e80fdfd2833"
+    },
+    {
+      "commit": "cad50490f4b03721c68d8c37118e898956baab53",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 8,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "id": "018c84a870d17fa8",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "join_reference_reachable": false,
+      "kind": "merge",
+      "line": 115667,
+      "path": "docs/integrate-esm.md",
+      "repo": "https://github.com/microsoft/monaco-editor",
+      "typo_sha256": "0e3c89f19fee4f30144d2d93432cb050014f38bac185e41ee215d37fc99696e5"
+    },
+    {
+      "commit": "21cfb74f6db265708d194ff995e6bfcc608e07ef",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "id": "033ed0a77d141a65",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "join_reference_reachable": false,
+      "kind": "merge",
+      "line": 65024,
+      "path": "README.md",
+      "repo": "https://github.com/foundatiofx/foundatio",
+      "typo_sha256": "2384409bd36ec9b31e340b47c38c59a6ce9fa45e759a64309e2df107d9fd4b4a"
+    },
+    {
+      "commit": "57398ab3abc5de0010d0e5716572a518424b8ff8",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 1,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "id": "04435d7309dc6bc2",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "join_reference_reachable": false,
+      "kind": "merge",
+      "line": 183026,
+      "path": "README.md",
+      "repo": "https://github.com/tng/jgiven",
+      "typo_sha256": "3f1a34948f988518f6793a5bae793b0e9250645c082fdb01bcfc6c615b16ca87"
+    },
+    {
+      "commit": "17be4651109d0914dd4447f54355a1a8dd549bcc",
+      "current": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "edit": 2,
+      "historical": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "id": "0729b3e97ca8551d",
+      "join": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "join_reference_reachable": false,
+      "kind": "merge",
+      "line": 36233,
+      "path": "docs/designs/ci-cd.md",
+      "repo": "https://github.com/cloudera/hue",
+      "typo_sha256": "cb546c178c9bd735670778324c6d4310e48f679e44d328ed5a95b2f57a30a83d"
+    },
+    {
+      "commit": "61c24ed4cef59aee144a62961fee54ef9e255b9e",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "id": "09afb89acfc81ba6",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "join_reference_reachable": false,
+      "kind": "merge",
+      "line": 21382,
+      "path": "exercises/whats_in_query/problem.md",
+      "repo": "https://github.com/azat-co/expressworks",
+      "typo_sha256": "8d31657d673f798ac646a3c9736c6188bbda31d7d70a2cacf3ba77c1409d6d6a"
+    },
+    {
+      "commit": "7998fe108697c8207c5196ed128a828ab9f0e56c",
+      "current": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "id": "0a6a4921b246675e",
+      "join": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "join_reference_reachable": false,
+      "kind": "merge",
+      "line": 176986,
+      "path": "www/FAQ.rst",
+      "repo": "https://github.com/swiftwasm/swift",
+      "typo_sha256": "c6aececebe196094d24116f02fba0b31ef213bd723f1646e99308667157516f9"
+    },
+    {
+      "commit": "8c3a1cb07e6c04c91b6f0e58f20d59dec579e11e",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 2,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "id": "0f7c3349baf93430",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "join_reference_reachable": false,
+      "kind": "merge",
+      "line": 45487,
+      "path": "1.9/administration/storage/mount-disk-resources.md",
+      "repo": "https://github.com/dcos/dcos-docs",
+      "typo_sha256": "970e0f645fb90d22b3991ded3b1e435ff8021091edac39f100a69dc8b43363cd"
+    },
+    {
+      "commit": "96456e8211278087ac133f0d856cf750dd5b0647",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "id": "13404d399fcee538",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "join_reference_reachable": false,
+      "kind": "merge",
+      "line": 104764,
+      "path": "README.MD",
+      "repo": "https://github.com/leo-editor/leo-editor",
+      "typo_sha256": "4fe7509264a507f7fe5c43286635051dc349ade14f519e90d742387491b0918b"
+    },
+    {
+      "commit": "f959a7acafcb1529c754d251350d9ad84e096b38",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 3,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "id": "17362016b183b4c0",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "join_reference_reachable": false,
+      "kind": "merge",
+      "line": 28028,
+      "path": "app/extensions/Socialite/readme.md",
+      "repo": "https://github.com/bolt/bolt",
+      "typo_sha256": "8c5abd44d6bd1994390a1498640cc8c7045aa4b9aeaa3fc8396b4b177d60800f"
+    },
+    {
+      "commit": "38bfcf7c60af4ab37409660c798662d04eff5dc8",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "id": "1accc696e310604f",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "join_reference_reachable": false,
+      "kind": "merge",
+      "line": 117981,
+      "path": "docs/custom_filters.rst",
+      "repo": "https://github.com/miracle2k/webassets",
+      "typo_sha256": "b84e8ccc23f5781f29c44a3d909b4603d246683abe33b7bd0355b8e17f537f32"
+    },
+    {
+      "commit": "2900855061244bf65a66f062c2423ff674e16444",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 2,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "id": "1af71e90be571f2e",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "join_reference_reachable": false,
+      "kind": "merge",
+      "line": 81763,
+      "path": "README.rst",
+      "repo": "https://github.com/home-assistant/home-assistant",
+      "typo_sha256": "bcbe8ed88f549d875580bece42dc63f117f4ac45d688198527eaa116186ed292"
+    },
+    {
+      "commit": "0d6f3799fdefe9068bb4429de9f9a1024f4b37ba",
+      "current": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "edit": 1,
+      "historical": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "id": "1c852fa59d4986aa",
+      "join": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "join_reference_reachable": false,
+      "kind": "merge",
+      "line": 87657,
+      "path": "docsrc/xed-doc-top.txt",
+      "repo": "https://github.com/intelxed/xed",
+      "typo_sha256": "fb7d8f8a3783fe131d19b7be96fae824631f45fcd56dccb3aa53b3135bde0c7e"
+    },
+    {
+      "commit": "f56c7b3e9f2f4d1176de315c861e687002def9be",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 1,
+      "historical": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "id": "1f78562b24537bc8",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "join_reference_reachable": true,
+      "kind": "merge",
+      "line": 178412,
+      "path": "docs/development/integrating-core.md",
+      "repo": "https://github.com/tandemcode/tandem",
+      "typo_sha256": "33525aa964b384040ed33fe719e2b417a3371e3751ad6f6c2b82bb94a3b052cd"
+    },
+    {
+      "commit": "bde1707bd2748fa244c52e7a11b68f16a371c140",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 7,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "id": "1f9e1b1a796a27e1",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "join_reference_reachable": false,
+      "kind": "merge",
+      "line": 64026,
+      "path": "doc/guide.md",
+      "repo": "https://github.com/folio-org/okapi",
+      "typo_sha256": "59867b3fceba7dea28072750cc5cd1d894623ff54fb9e79658624e67458fe903"
+    },
+    {
+      "commit": "8055fd961c5f241ce2664de60866bbb9dfe7049e",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "id": "27096ef8c6dbc0d1",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "join_reference_reachable": true,
+      "kind": "merge",
+      "line": 180164,
+      "path": "tensorflow/python/autograph/LIMITATIONS.md",
+      "repo": "https://github.com/tensorflow/tensorflow",
+      "typo_sha256": "00a71500efb7b09f9b6fb803ae39ca805d29af23959ed009e53b84339ee21591"
+    },
+    {
+      "commit": "201aa0294b4b879dd08e458c28a76afd0ed34093",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "id": "28aa78746b7bfed7",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "join_reference_reachable": false,
+      "kind": "merge",
+      "line": 105057,
+      "path": "docs/references/conventions.rst",
+      "repo": "https://github.com/learningequality/kolibri",
+      "typo_sha256": "4143b681809ef3110cc84e2e4e86f2cea4b3a303aafe30aa0505f8a6a782c47f"
+    },
+    {
+      "commit": "ce0175c0d5e7ae4ee963e5c21579ad31588ffcd0",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 7,
+      "historical": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "id": "2a697d0db5d332e5",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "join_reference_reachable": false,
+      "kind": "merge",
+      "line": 186584,
+      "path": "Umbraco-Cloud/Set-Up/SMTP-settings/index.md",
+      "repo": "https://github.com/umbraco/umbracodocs",
+      "typo_sha256": "3f8e7cf2d1d7fa00c8c5dfb96bb76ff71a407a80de843a04a016738eca002864"
+    },
+    {
+      "commit": "2ba01d3678e95b737103fd11128febb034abf136",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "id": "2b64d580455b903d",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "join_reference_reachable": false,
+      "kind": "merge",
+      "line": 17769,
+      "path": "aspnet/mvc/overview/getting-started/introduction/adding-search.md",
+      "repo": "https://github.com/aspnet/docs",
+      "typo_sha256": "325da72cbbf7b4672f44a648e0a0e45c62af33cfb9c869d21d9b29f170febf06"
+    },
+    {
+      "commit": "0e6814a8517e04afe9ee156cb0f1d301711587cd",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "id": "30ebcda1a222e01c",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "join_reference_reachable": false,
+      "kind": "merge",
+      "line": 195755,
+      "path": "README.md",
+      "repo": "https://github.com/woohoolabs/yin",
+      "typo_sha256": "c37743ab1f80bfa6fb2fc0f6ed624d308c47a7019edd60855c80edd08d8ae931"
+    },
+    {
+      "commit": "f7ac23f759c7d4cca64135772bb6c10bc4718c5d",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 7,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "id": "32d97761f8af6e54",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "join_reference_reachable": false,
+      "kind": "merge",
+      "line": 33075,
+      "path": "packages/overmind-website/guides/beginner/06_typescript.md",
+      "repo": "https://github.com/cerebral/overmind",
+      "typo_sha256": "4782b2fa793cc5775bb0eeeb85b79a1ec4cbf05bf1884b5783224e8a9692fc84"
+    },
+    {
+      "commit": "d2a798eb3d9eb67463f104ef969a018f2f99c575",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "id": "3881b9c74c89d15d",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "join_reference_reachable": false,
+      "kind": "merge",
+      "line": 75626,
+      "path": "README.md",
+      "repo": "https://github.com/grafana/grafana",
+      "typo_sha256": "406c6f2a3c82589c9c37f50cb8a21f1bf9df85076273239810c6d9691adce47b"
+    },
+    {
+      "commit": "401d6026cc8ab7117e2b6572644865416d5db7be",
+      "current": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "edit": 2,
+      "historical": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "id": "3aa01649fb3da276",
+      "join": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "join_reference_reachable": false,
+      "kind": "merge",
+      "line": 102607,
+      "path": "docs/tools/kompose/user-guide.md",
+      "repo": "https://github.com/kubernetes/website",
+      "typo_sha256": "94b9c11b427edf3499a98eec1dcae44d18803a9dca59201574026006eb739d5f"
+    },
+    {
+      "commit": "714f725ef4728a97363d5370a5fbb72fbb12c4fb",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "id": "3d1bba2842284bc9",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "join_reference_reachable": false,
+      "kind": "merge",
+      "line": 89168,
+      "path": "README.md",
+      "repo": "https://github.com/izettle/form",
+      "typo_sha256": "ad0d5252196569aac0ba2957113f32802e65e64d005ad92899cd13cc2f43af2b"
+    },
+    {
+      "commit": "c1b813f9ae8ae3016e9d53e36f10f79b925de8bf",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "id": "0147581c34f87c7e",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "kind": "split",
+      "line": 39436,
+      "path": "README.md",
+      "repo": "https://github.com/consensys/mythril-classic",
+      "typo_sha256": "8b88e854830071e2a5a871da9c8ad8b37fe6984f14fdc1c8afd0dcb6f32970be"
+    },
+    {
+      "commit": "5d1035a2c25e71a0dc1412923eb106fe4826f6e4",
+      "current": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "id": "019c0e754bdad2dd",
+      "join": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "kind": "split",
+      "line": 78700,
+      "path": "src/doc/The_Configuration_File.md",
+      "repo": "https://github.com/hammerlab/ketrew",
+      "typo_sha256": "ac3cc2773f4a317e1f6420415fa4e34121e67d2effc9098a2cad7772d649b4ef"
+    },
+    {
+      "commit": "b269b85f3e63c8b1393a915d5f3fda7bc7abfda0",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 2,
+      "historical": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "id": "01fe426b5884df56",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "kind": "split",
+      "line": 14735,
+      "path": "design/backup.md",
+      "repo": "https://github.com/apple/foundationdb",
+      "typo_sha256": "f57087849e25e07ce2a80235fa3a11bf6daea64696ecf2804473ae7bf2efe57e"
+    },
+    {
+      "commit": "74572b96cacdef9899a3945dc766926fcd4e41bf",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 4,
+      "historical": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "id": "02691b303c921e15",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "kind": "split",
+      "line": 15236,
+      "path": "docs/OptimizerDesign.md",
+      "repo": "https://github.com/apple/swift",
+      "typo_sha256": "2e42b6af36a7836286d67aa8993d2d1e88c5464f55a2da4e588b6c140a98ef5c"
+    },
+    {
+      "commit": "36164faa338d387177c6328496f63ac11eda3b78",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 7,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "id": "033d46678066314a",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "kind": "split",
+      "line": 54417,
+      "path": "doc/zmq.md",
+      "repo": "https://github.com/elementsproject/elements",
+      "typo_sha256": "54a04572164a42531928d7c9792fa816589e46dfb4f7f218f1337d62449f7e2d"
+    },
+    {
+      "commit": "2d5a33225a284d5999beaa80b8ae4c229b00aaa1",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "id": "03b54e2ddd7f8419",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "kind": "split",
+      "line": 202380,
+      "path": "templates/zerver/help/getting-your-organization-started-with-zulip.md",
+      "repo": "https://github.com/zulip/zulip",
+      "typo_sha256": "b6e2f44b800867cebe414f8d27815d62aa7949eaec81987ee3a4a00bcaddcef3"
+    },
+    {
+      "commit": "b02aa2e7451975dbe801d232b7bd8d4388a001a4",
+      "current": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "id": "03e44417ff8d5020",
+      "join": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "kind": "split",
+      "line": 37682,
+      "path": "CHANGELOG.md",
+      "repo": "https://github.com/composer/composer",
+      "typo_sha256": "5d885ed6e3ec2b0935b362e6015c6fdad72a1de4f7e314a4e04ae7d12438f406"
+    },
+    {
+      "commit": "897cdf900dbfed7b1dd7b7fdd4d2e2a02b49eb21",
+      "current": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "edit": 3,
+      "historical": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "id": "058f952efa2d682a",
+      "join": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "kind": "split",
+      "line": 133125,
+      "path": "doc/cinder-guide.rst",
+      "repo": "https://github.com/openstack/kolla",
+      "typo_sha256": "b89d1823030bd8fb77a9900787e72995781da65ca388cb341b3b3fac8d9f8cc8"
+    },
+    {
+      "commit": "ee7abc2fe548455269d2c69e18be0b6e37015f33",
+      "current": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "id": "059515a4e0ac4ee0",
+      "join": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "kind": "split",
+      "line": 143800,
+      "path": "docs/1.0/01-Quickstart/02-Fullstack/01-React/01-Apollo.md",
+      "repo": "https://github.com/prisma/prisma",
+      "typo_sha256": "ae0fc3add2b3c5917c4f0eb9476b9af4e28fb395bf7804ab844cae856c679a46"
+    },
+    {
+      "commit": "90ff84013d2919b660599aa8277e154117b44dfe",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 1,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "id": "072410f01796e249",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "kind": "split",
+      "line": 133582,
+      "path": "doc/source/devref/port_crd_usage.rst",
+      "repo": "https://github.com/openstack/kuryr-kubernetes",
+      "typo_sha256": "aba0991011bbd4a59c8dd8ee3f7c7606666101451590b6b7c85b94c99b4016c0"
+    },
+    {
+      "commit": "4a9f064ea10e58220dce114e0fafa90ff8f1fcdf",
+      "current": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "edit": 3,
+      "historical": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "id": "0724f2fb2a1e26f6",
+      "join": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "kind": "split",
+      "line": 137717,
+      "path": "doc/init.md",
+      "repo": "https://github.com/particl/particl-core",
+      "typo_sha256": "8acaa022f3276d9f29383f733ddfa37c71fec27de2ce01716de09d9c822e6836"
+    },
+    {
+      "commit": "5d2439d7041b92388a789dae6a0d2218e16d78c5",
+      "current": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "id": "075b0b221a1b8b71",
+      "join": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "kind": "split",
+      "line": 18772,
+      "path": "docs/whatsnew/0.4.rst",
+      "repo": "https://github.com/astropy/astropy",
+      "typo_sha256": "fc3ca0de800bbbbfeca2c48be179308e0f86c6632e79be21abab85605a697117"
+    },
+    {
+      "commit": "ef3f2033572af87e84bcbacb994d3bf6e55114de",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "id": "07a10c2774a80f61",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "kind": "split",
+      "line": 164905,
+      "path": "doc/source/tutorial/fftpack.rst",
+      "repo": "https://github.com/scipy/scipy",
+      "typo_sha256": "7483755a83458a17e4253b1b34551b7932465eadda29ed06b50a75a0513c73f8"
+    },
+    {
+      "commit": "d47758a5407b212d588463cee185cc0783c6cf12",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "id": "088489475ef4d64e",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "kind": "split",
+      "line": 157233,
+      "path": "doc/Manual.md",
+      "repo": "https://github.com/restic/restic",
+      "typo_sha256": "de97628aec1704c9a91c391cb9028925def6fa334611310a444b0fe5e45d75dc"
+    },
+    {
+      "commit": "83358a447d0d5fe7a70fa5f1032d3499d16df85d",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "id": "08c8a654ba3bd756",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "kind": "split",
+      "line": 55287,
+      "path": "README.md",
+      "repo": "https://github.com/emailjs/emailjs-imap-client",
+      "typo_sha256": "4cda9a8745317270d742d43701b3418a0202d968998916d07b193720cf622236"
+    },
+    {
+      "commit": "770e8bf43006242b034145191df08e16c25e2d18",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "id": "08c8c7e990206a3f",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "kind": "split",
+      "line": 20139,
+      "path": "articles/protocols/saml/saml-configuration/logout.md",
+      "repo": "https://github.com/auth0/docs",
+      "typo_sha256": "b1728fa59b2c1efa24c914a8a48333b7c95cb64fa61e65bba241e9ae04828d1d"
+    },
+    {
+      "commit": "68b987cd351e34e195551ad49f2f44bc9847f992",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 1,
+      "historical": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "id": "0957f9547a575fa3",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "kind": "split",
+      "line": 58777,
+      "path": "docs/FAQs.md",
+      "repo": "https://github.com/evshiron/nwjs-builder-phoenix",
+      "typo_sha256": "f1ad406d76de8c9aec4255bf53ce7cc392b151ed5a0a15a9a06facedeffa83a2"
+    },
+    {
+      "commit": "f0ef4977ead28d0b44bf533b6a63a0aa1b476f42",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "id": "0987fb49af9ae990",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "kind": "split",
+      "line": 28269,
+      "path": "README.md",
+      "repo": "https://github.com/bootstrap-ruby/bootstrap_form",
+      "typo_sha256": "55c23538237f1f58a7b2eb671f06a38b1bb3c166325ac19e21030f6415cbc90d"
+    },
+    {
+      "commit": "1aa27e4c7daef078530e2e1c95bddd239dd5635e",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "id": "0e72aabc8a88ee95",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "kind": "split",
+      "line": 61322,
+      "path": "README.md",
+      "repo": "https://github.com/fanduel-oss/refract",
+      "typo_sha256": "bab4c32f9b0cd55e77304095de633e6212d90b3ac87398d62069bd44c9083704"
+    },
+    {
+      "commit": "11fa859b1caea0acc6af1276dca019a918b162ab",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 5,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "id": "0f4b74d84155565d",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "kind": "split",
+      "line": 159746,
+      "path": "README.md",
+      "repo": "https://github.com/rotonde/rotonde-client",
+      "typo_sha256": "04ac87a60c917981cc9bee47483702874bf561568f233fa98ce4dba8a0068ec5"
+    },
+    {
+      "commit": "63c970c5ce29b0971cdc6409d9c0e156321ea32a",
+      "current": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "edit": 5,
+      "historical": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "id": "100ac46a44c689f8",
+      "join": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "kind": "split",
+      "line": 80764,
+      "path": "docs/charts_tips_and_tricks.md",
+      "repo": "https://github.com/helm/helm",
+      "typo_sha256": "6887c1480a22e0ba948e2b9cc5acc44e6974365d6ff8d55de405d485dd011df4"
+    },
+    {
+      "commit": "b5188672208c3166a4444423996af62f76d0afb3",
+      "current": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "edit": 2,
+      "historical": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "id": "125166d0498c1fb0",
+      "join": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "kind": "split",
+      "line": 161499,
+      "path": "README.md",
+      "repo": "https://github.com/rustpython/rustpython",
+      "typo_sha256": "84297a6f70b8b185d909b96ff062af0f9193a63d31f689795945cd532c41dc49"
+    },
+    {
+      "commit": "b9189e1ac1ef25bd2e5bee9cb1bbfbe0aedc2aee",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 1,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "id": "12cbdb535256d513",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "kind": "split",
+      "line": 120574,
+      "path": "README.md",
+      "repo": "https://github.com/monounity/karma-typescript",
+      "typo_sha256": "ef675d831c16fbfed0b1e4ab4cfb3fc63c28d0c47f8e570421b2c70787d975d5"
+    },
+    {
+      "commit": "916306533a1d8a097be08db90f224ebd81001ab6",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "id": "1328a9bff9f9e63f",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "kind": "split",
+      "line": 4649,
+      "path": "guide.md",
+      "repo": "https://github.com/amphp/amp",
+      "typo_sha256": "ecbeeadd14a3b1f8ac3b1c4060359aa187019076fb9cbb3729e1ab806dd60413"
+    },
+    {
+      "commit": "7ec7834d5dd1831ff88ba58a4a67ac2a2faf2710",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "id": "000047f45c4df14b",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "kind": "ordinary",
+      "line": 189250,
+      "path": "README.md",
+      "repo": "https://github.com/valyala/fasthttp",
+      "typo_sha256": "46da6096da56eed33792f84677a4a9627de86cedc130af2c5f2807850a9a7b16"
+    },
+    {
+      "commit": "6641e898b750219e73d3d7126c5b172b1f284716",
+      "current": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "edit": 2,
+      "historical": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "id": "000482d6a5094985",
+      "join": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "kind": "ordinary",
+      "line": 141342,
+      "path": "documentation/compatibility.rst",
+      "repo": "https://github.com/pixaranimationstudios/opensubdiv",
+      "typo_sha256": "ea3036098222b81d8229c3818e257e469268b00dbc3448b26830eee444de5d46"
+    },
+    {
+      "commit": "a6a0db708a606a6d4246cde1aa66488486a20bf8",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "id": "0008baf7202d2e63",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "kind": "ordinary",
+      "line": 117955,
+      "path": "docs/index.rst",
+      "repo": "https://github.com/miserlou/zappa",
+      "typo_sha256": "6f403e8569297c8aa221a90f9aba23e3a2c06a73480abf3e20531e8456c0791b"
+    },
+    {
+      "commit": "ed5f6982167272cd47d6dc6db964ee6416504d82",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "id": "000c069be8689901",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "kind": "ordinary",
+      "line": 164250,
+      "path": "README.md",
+      "repo": "https://github.com/sameersbn/docker-redmine",
+      "typo_sha256": "df86ae104f91bfcd1288524b2859985e1bc9a0b82ab4d06f5b8f1aa00dc70ac4"
+    },
+    {
+      "commit": "a0096535a630489a787491b1d802f368251e936d",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "id": "000c08c300b0a68f",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "kind": "ordinary",
+      "line": 130897,
+      "path": "libcontainer/nsenter/README.md",
+      "repo": "https://github.com/opencontainers/runc",
+      "typo_sha256": "391eedbd1a16d61da8fe98ecf57cfa25f6f50fe2492e58ac05ffcb97fe5b6297"
+    },
+    {
+      "commit": "460bd5af244f18db2d2e44348ebf81d02489af65",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 3,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "id": "000f97ceaa035802",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "kind": "ordinary",
+      "line": 102415,
+      "path": "test/integration/linux/readme.md",
+      "repo": "https://github.com/kubostech/kubos",
+      "typo_sha256": "0f55e2e1a82066ddb0a12fff78c13da2c16122856a16f0304e762c3ab8d8c6fa"
+    },
+    {
+      "commit": "58681031ef374f805350be402375a4183e3f4e83",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "id": "001ee51e0779a858",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "kind": "ordinary",
+      "line": 54024,
+      "path": "doc/help/GET.md",
+      "repo": "https://github.com/elektrainitiative/libelektra",
+      "typo_sha256": "2df1c0af8c06ac6247d4e1fd71ba36fa54026f6ccc61f27569638d70adea1545"
+    },
+    {
+      "commit": "abe441933427b88a0bb9f72309e82e134f80ec24",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 2,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "id": "001fb26cdc907986",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "kind": "ordinary",
+      "line": 48492,
+      "path": "docs/install-on-aks.md",
+      "repo": "https://github.com/docker/compose-on-kubernetes",
+      "typo_sha256": "a0360825d6b4995285214a44184ff3f71ad62532607a936d0503d7c2de979a1f"
+    },
+    {
+      "commit": "17ba0ae1b1fff1d1f373ad9c05c0218af4532632",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "id": "0022497067fbbe16",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "kind": "ordinary",
+      "line": 62001,
+      "path": "lucet-builtins/wasmonkey/README.md",
+      "repo": "https://github.com/fastly/lucet",
+      "typo_sha256": "dcd4233daa6a58bf2eed9e9f15617137f71171cb17c44aab6e22227406d09e8a"
+    },
+    {
+      "commit": "a354c393aed6d87ad62369cca046f0aff70254c1",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "id": "0024348190716f39",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "kind": "ordinary",
+      "line": 136897,
+      "path": "docs/upgrading.rst",
+      "repo": "https://github.com/pallets/flask",
+      "typo_sha256": "6dc8db3bc75011cf394a6b3064e5496fe98833ddef57362eae4ba37d490fe7c1"
+    },
+    {
+      "commit": "a1c375a7854e0fef7dcf6671cc6d274825f1a7e5",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "id": "002ab28d3e129e8d",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "kind": "ordinary",
+      "line": 26039,
+      "path": "README.md",
+      "repo": "https://github.com/bio2rdf/bio2rdf-scripts",
+      "typo_sha256": "5301cc2ebf1c1512995df60537d8affb5c5d9be806b0e43447afd7719006d272"
+    },
+    {
+      "commit": "db356856d7c7c442a1d9079113d4bee1c12e37c5",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "edit": 9,
+      "historical": {
+        "clean_changed": true,
+        "typo_exact": false
+      },
+      "id": "003286e1772d4acc",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": false
+      },
+      "kind": "ordinary",
+      "line": 157390,
+      "path": "protobuf_vs_text.md",
+      "repo": "https://github.com/richih/openmetrics",
+      "typo_sha256": "dfb710b540e5d911de7271c5f7282715e9c78245eecf87ba0c492d1f748da58b"
+    },
+    {
+      "commit": "43db89ce3e25e36387b6aaa2cc087efcc1688787",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "id": "0036eab1a6c93131",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "kind": "ordinary",
+      "line": 15879,
+      "path": "README.md",
+      "repo": "https://github.com/appsecco/dvna",
+      "typo_sha256": "c27309455c43cd8cfb177afcde41ebb6bcb6f7c0165efa9202dc97447064a488"
+    },
+    {
+      "commit": "e2487d03496d9d2914f0bfe507b0daf73ad7da62",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "id": "00373ef2d24f678d",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "kind": "ordinary",
+      "line": 106790,
+      "path": "README.md",
+      "repo": "https://github.com/lkzhao/hero",
+      "typo_sha256": "7d37ddcbfd5538d2fad2cc2a01705f695dd8619816ac7a5b77a5c00c05a05798"
+    },
+    {
+      "commit": "1df4049e17e4a3edf4487b072f2085bc2dd2ee0b",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "id": "003799f1efca36b2",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "kind": "ordinary",
+      "line": 38876,
+      "path": "daemon/graphdriver/devmapper/README.md",
+      "repo": "https://github.com/containers/storage",
+      "typo_sha256": "41fc1027d93ca4d1113560b18cb24185f71fd8fd3a3e0a98a7ee39d5edd26479"
+    },
+    {
+      "commit": "c6ca00970248a1d472312cb4a899dd6adbb7bd6b",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "edit": 1,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "id": "0039b0e4eb849833",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "kind": "ordinary",
+      "line": 147578,
+      "path": "readme.md",
+      "repo": "https://github.com/pzhaonet/bookdownplus",
+      "typo_sha256": "82e94514bc317a3632ed111933c4058f23313af4b8124280d414435da63a1f02"
+    },
+    {
+      "commit": "474c6b00becbc91b10b62da4570ac2a4ae288858",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "id": "003ad6d5644a93cf",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "kind": "ordinary",
+      "line": 1299,
+      "path": "docs/overview.rst",
+      "repo": "https://github.com/aarongarrett/inspyred",
+      "typo_sha256": "fa326eba049e86149691164449e47560a950925b1835be1039ce1f3bef5a57b8"
+    },
+    {
+      "commit": "08df0aa625ea2cd3778c32063e2900fa76950a2e",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "id": "003b5df3aa6e2efd",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "kind": "ordinary",
+      "line": 13582,
+      "path": "BUILDING.txt",
+      "repo": "https://github.com/apache/tomcat80",
+      "typo_sha256": "f953030ebb78f08ac005dc21d8043a9464a6812930d1e4e252d1c266f8a27a0b"
+    },
+    {
+      "commit": "3ca0eb652b2b84cbaa3a5bc5068886d51ae3003f",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "id": "003f2997e7106ba7",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "kind": "ordinary",
+      "line": 48332,
+      "path": "docs/sources/reference/run.md",
+      "repo": "https://github.com/docker/cli",
+      "typo_sha256": "4fce4f9dd236997e5e6406fac4815eabe2d41a49a8d0e64d1a983a9ad1ce6948"
+    },
+    {
+      "commit": "a687a651ca833008ee5306d268b2e0aca43153d2",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "id": "003f31f499c645dc",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "kind": "ordinary",
+      "line": 158155,
+      "path": "Documentation/running-fly-stage1.md",
+      "repo": "https://github.com/rkt/rkt",
+      "typo_sha256": "fa70fc8a8cb0774fb123a30c124d40bb17be54bf58f2e681a348054f6316c7d8"
+    },
+    {
+      "commit": "12cddad015af5824e66032a602838be53234e1c4",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "id": "003f823c8adbe77c",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "kind": "ordinary",
+      "line": 178903,
+      "path": "docs/pipelines.md",
+      "repo": "https://github.com/tektoncd/pipeline",
+      "typo_sha256": "ed00f229a572ee738b5d9a4b1fa80206c65e9b52de04075a6ba83f17f17e9ea7"
+    },
+    {
+      "commit": "f90cf392922ee31cd0b62abc46d535fada83d2f9",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "id": "00447e0bdc77b637",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "kind": "ordinary",
+      "line": 192094,
+      "path": "docs/en/essentials/named-views.md",
+      "repo": "https://github.com/vuejs/vue-router",
+      "typo_sha256": "2e7ded30e8ea5757cf35a8a3e4a4dbb53b090fe9114a9eb9a0967dcca913217b"
+    },
+    {
+      "commit": "81cddaaa7ddd09cd928529e988df28d17a180203",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "edit": 0,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "id": "004b3ba0f179e8db",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "kind": "ordinary",
+      "line": 156227,
+      "path": "docs/sources/installation/mac.md",
+      "repo": "https://github.com/resin-os/balena-engine",
+      "typo_sha256": "fd84d54410d98b94efea3dad1e7310f8e3fe86cefb5b2bcc5c9f3006607db26c"
+    },
+    {
+      "commit": "5b57f0fed9fe69ce9800904609335ffdab08b818",
+      "current": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "edit": 7,
+      "historical": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "id": "004e3c60f0e9cefc",
+      "join": {
+        "clean_changed": false,
+        "typo_exact": true
+      },
+      "kind": "ordinary",
+      "line": 56374,
+      "path": "source/docs/repokitteh.md",
+      "repo": "https://github.com/envoyproxy/envoy-wasm",
+      "typo_sha256": "4fa18fe5138912e6203255bc24e6e00ce79faef57b93a7d27bd3b44478a0d662"
+    }
+  ],
+  "sample": {
+    "merge": 24,
+    "ordinary": 24,
+    "split": 24
+  },
+  "status": "FAIL",
+  "version": "lexinorm-github-join-v1"
+}

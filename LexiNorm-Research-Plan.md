@@ -1,0 +1,53 @@
+# LexiNorm Research Plan
+
+## Research question
+
+Can a conservative English spelling corrector recover validated adjacent-word joins while preserving correct text, and can a later abstention rule bound changes to clean documents under explicit calibration assumptions?
+
+## Method at a glance
+
+The Holbrook replay identified a boundary regression. A frozen comparison of human-authored GitHub Typo Corpus v1 revisions measured conservative joins against the historical and lightweight checkers and tracked which reference joins were reachable.
+
+## Scope
+
+The current evidence covers a small, paired set of normalized English windows evaluated with historical custom dictionaries, so this plan makes no multilingual, general-domain, or state-of-the-art performance claim.
+
+## Next milestone
+
+Prototype conservative word splitting and reserve a fresh comparison to check whether it restores boundary correction while preserving the lightweight checker’s behavior on corrected text.
+
+## Evidence and limits
+
+The completed Holbrook replay compared the historical checker with the refactor on 108 paired windows. Exact tagged-window corrections were 14/108 for both systems, changes to annotation-corrected windows fell from 7/108 to 3/108, and exact corrections in the boundary subset fell from 2/28 to 0/28. The overall migration gate therefore **failed** because the boundary condition failed, even though the other two conditions passed. The reserved sample contained seven proper-name occurrences across six names, with exact-token preservation of six by each system. Both missed boundary corrections belong to the same normalized edit family but appear in two different contexts. These are fixed-sample counts, not population estimates. The evidence covers normalized short English windows from one source and its supplied annotations, the historical custom-dictionary mode, and the recorded engine versions. It does not establish performance with the bundled default dictionary, optional NLP models, punctuation, other genres, or other languages. See [the recorded result](validation/RESULTS.md), [the frozen protocol](validation/PROTOCOL.md), and [Holbrook's source description](https://titan.dcs.bbk.ac.uk/~roger/corpora.html#holbrook).
+
+## Study phases
+
+### Phase 1 — conservative optional English joins
+
+Use the two observed misses as development regressions. Add an optional adjacent-token join candidate that can only join neighboring tokens, keeps the original text as a candidate, and abstains when evidence is ambiguous. Do not silently enable the behavior for existing users. Measure exact corrections, false edits on clean controls, changed-token count, and the candidate ceiling. Keep historical single-token behavior as a comparator.
+
+### Phase 2 — frozen independent evaluation
+
+Prepare GitHub Typo Corpus v1 from a pinned source snapshot with annotation instructions written before system outputs are inspected. Annotators independently label intended corrections and clean examples. Group related examples by originating document, author, or repository before splitting so examples from one source cannot cross development, calibration, and test partitions. Record disagreements and adjudication separately. Keep candidate generation and ranking capped at a declared maximum, include an unchanged candidate, and report the ceiling and abstentions. Run the BootLoops protocol before empirical evaluation, including its falsifiable comparison, Lean proof of the material mathematical property, reserved independent references, and known-good and deliberately wrong measurement controls. Preserve protocol and replay evidence with the project.
+
+The completed join replay reserved 72 natural pairs from 72 GitHub repositories. On the 24 merge cases, two reference spans were reachable and both were corrected. The historical baseline's three split corrections account for its boundary advantage. Treat the 72 observations as a fixed-set gate. Later sampling-based comparisons should predeclare precision, recall, false alterations and uncertainty by source. [Independent protocol](validation/LEXINORM-JOIN-PROTOCOL.md) · [Independent result](validation/LEXINORM-JOIN-RESULTS.md)
+
+### Phase 3 — future structured model research
+
+Only after the conservative baseline has independent evidence, compare a weighted edit DAG against a normalized semi-Markov conditional random field. Specify the span vocabulary, segmentation, candidate generation, path normalization, decoding, and training loss before evaluation. Pseudo-log-likelihood scores are contextual ranking features, not normalized sequence probabilities. A shortest-path or Viterbi decoder is justified only when the chosen score decomposes over edges and any normalization term is handled consistently. Test split, merge, substitution, and KEEP decisions as separate strata.
+
+### Phase 4 — bounded abstention hypothesis
+
+Evaluate a whole-document KEEP-or-fixed-candidate gate. Define the loss on each annotated clean document as one if the selected output makes any false alteration and zero otherwise. For a fixed, nested family of candidate thresholds, this loss is bounded and non-increasing as the gate becomes more conservative. Apply conformal risk control only when calibration and future documents satisfy the stated exchangeability assumptions. For target alpha 0.002, 499 calibration documents per claimed exchangeable group is only the arithmetic floor implied by the finite-sample correction; it is not a guarantee of adequate power or group coverage. Predeclare what happens when a group has too few calibration examples. Do not claim guarantees across unseen languages, domains, or source groups.
+
+## Later hypotheses
+
+Entity grounding, an optional language-model backend, and an evolving lexicon remain hypotheses. Evaluate each behind an independently measured ablation. Entity detection may help protect known names but does not establish typo repair. A reranker may improve contextual choices but may also increase false alterations. Lexicon updates may improve coverage while admitting recurring errors. Do not promote any of these to an accepted contribution without independent references, controls, and source-level leakage analysis.
+
+## Literature grounding
+
+GECToR is a token-level sequence tagger with custom token transformations. Its paper includes operations that can insert or delete material, so it supports a careful comparison about split and merge capability rather than a claim that it is restricted to one-to-one substitutions. [Omelianchuk et al., BEA 2020](https://aclanthology.org/2020.bea-1.16/)
+
+Conformal Risk Control controls the expectation of an explicitly specified bounded monotone loss under its calibration assumptions. It does not by itself establish the loss definition or distribution shift guarantees required here. [Angelopoulos et al., ICLR 2024](https://proceedings.iclr.cc/paper_files/paper/2024/hash/f3549ef9b5ff520a7e41ff3cc306ab2b-Abstract-Conference.html)
+
+MultiGEC-2025 is a 12-language European multilingual GEC shared task with minimal-edit and fluency tracks. OmniGEC is a related silver-standard corpus collection for 11 languages and includes MultiGEC-derived material, so the two are not independent language-generalization benchmarks. Keep train, calibration, and test lineage explicit. [MultiGEC-2025 shared-task paper](https://aclanthology.org/2025.nlp4call-1.1/), [OmniGEC dataset paper](https://aclanthology.org/2025.unlp-1.17/)
