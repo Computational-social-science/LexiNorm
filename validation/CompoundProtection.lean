@@ -86,4 +86,29 @@ theorem anchoredProtectionImpliesTermProtection (lc rc lo ro tokenDF : Nat)
 example : 2 ≤ (2 : Nat) ∧ ¬ contextVeto 0 0 0 0 :=
   ⟨by decide, sparseContextsPreserveDecision 0 0 0 0 (by decide) (by decide)⟩
 
+/-- Pairs give output and reference space-run lengths at aligned offsets
+    of a common non-space sequence, including the leading and trailing gap. -/
+def spaceError : List (Nat × Nat) → Nat
+  | [] => 0
+  | (a, b) :: rest => (a - b) + (b - a) + spaceError rest
+
+theorem zeroSpaceError (gaps : List (Nat × Nat)) :
+    spaceError gaps = 0 ↔ ∀ p ∈ gaps, p.1 = p.2 := by
+  induction gaps with
+  | nil => simp [spaceError]
+  | cons head rest ih =>
+    obtain ⟨a, b⟩ := head
+    constructor
+    · intro hz p hp
+      simp only [spaceError] at hz
+      rcases List.mem_cons.mp hp with h | h
+      · subst p
+        change a = b
+        omega
+      · exact ih.mp (by omega) p h
+    · intro h
+      have hab : a = b := h (a, b) (by simp)
+      have tail : spaceError rest = 0 := ih.mpr (fun p hp => h p (List.mem_cons_of_mem _ hp))
+      simp [spaceError, hab, tail]
+
 end LexiNorm

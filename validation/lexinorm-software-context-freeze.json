@@ -1,0 +1,9 @@
+{
+  "context_index_sha256": "ac71c423ddbcb6702aa04ae619ce93bb8aa3572b4f1cb6c50ccb0ee5df41f4f5",
+  "corpus_provenance_sha256": "289ab45782c581d50e46100712a4c09d78e145bbcc12b16b9664e92f3cb5d6e8",
+  "corpus_sha256": "db389a911b011aa82fb194352965226a14548310c1a028f6041b1619c7f2dc65",
+  "input_documents": 615,
+  "plan_sha256": "23b4c3b64ffd5d67f4a450c25bd32138f187613ea17d010ebc63d975aaf90200",
+  "schema": "lexinorm-software-context-freeze-v1",
+  "unique_documents": 508
+}

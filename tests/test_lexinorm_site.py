@@ -109,6 +109,123 @@ def test_bad_evidence_fails_before_rendering(checkout):
         site.build(checkout)
 
 
+def test_software_context_comparison_rejects_inconsistent_verdict(checkout):
+    primary_unique = {"preserved_closed": 0, "retained_split_exact": 7}
+    full_unique = {"typo_exact": 23, "clean_changed": 18}
+    unchanged = {"candidate_only": 0, "unique_only": 0}
+    software = {
+        "version": "lexinorm-software-context-development-v1",
+        "replay": {
+            "baseline_parity": {"checked": 72, "mismatch_ids": []},
+            "primary": {"unique": primary_unique, "candidate": primary_unique},
+            "full": {"unique": full_unique, "candidate": full_unique},
+            "paired": dict.fromkeys(full_unique, unchanged),
+            "corpus": {"input_documents": 700, "unique_documents": 699},
+            "query_count": 20,
+            "vetoes": 0,
+            "status": "FAIL",
+            "term": {
+                "primary": {"preserved_closed": 1, "retained_split_exact": 7},
+                "full": {"typo_exact": 23, "clean_changed": 17},
+                "paired": {
+                    "typo_exact": unchanged,
+                    "clean_changed": {"candidate_only": 0, "unique_only": 1},
+                },
+                "vetoes": 1,
+                "status": "PASS",
+            },
+        },
+        "verification": {
+            "anchored": {
+                "scored_cases": 72,
+                "queries": 20,
+                "vetoed": 0,
+                "unique_documents": 699,
+                "input_documents": 700,
+            },
+            "term": {"scored_cases": 72, "vetoed": 1, "document_count": 699},
+            "anchored_veto_subset_verified": True,
+            "matched_ordered_proposals": 20,
+            "paired_case_ids": {
+                "anchored": dict.fromkeys(
+                    full_unique, {"candidate_only": [], "unique_only": []}
+                ),
+                "term": {
+                    "typo_exact": {"candidate_only": [], "unique_only": []},
+                    "clean_changed": {"candidate_only": [], "unique_only": ["a"]},
+                },
+            },
+        },
+    }
+    result = checkout / site.SOFTWARE_CONTEXT_RESULT
+    result.write_text(json.dumps(software), encoding="utf-8")
+    pages = site.pages(checkout)
+    assert Path("evidence") / site.SOFTWARE_CONTEXT_RESULT not in pages
+    for name in ("index.html", "dashboard.html"):
+        page = pages[Path(name)].decode()
+        assert "Software-document development check" in page
+        assert "699 distinct documents" in page
+        assert "<td>17/72</td>" in page
+        assert f"{site.GITHUB_BLOB}{site.SOFTWARE_CONTEXT_RESULT.as_posix()}" in page
+    software["replay"]["term"]["status"] = "FAIL"
+    result.write_text(json.dumps(software), encoding="utf-8")
+    with pytest.raises(ValueError, match="development gate"):
+        site.pages(checkout)
+
+
+def test_acl_ocr_panel_validates_paired_counts(checkout):
+    scores = {
+        "rows": 500,
+        "source_files": 478,
+        "totals": dict.fromkeys(
+            ("unchanged", "unique", "candidate", "term"),
+            {
+                "typo_exact": 80,
+                "clean_changed": 0,
+                "typo_nonspace_changed": 0,
+                "clean_nonspace_changed": 0,
+            },
+        ),
+        "paired_vs_unique": {
+            key: {
+                f"{side}_{field}": 0
+                for side in ("corrupt", "clean")
+                for field in (
+                    "exact_gained",
+                    "exact_lost",
+                    "outputs_differ",
+                    "source_files_differ",
+                )
+            }
+            for key in ("candidate", "term")
+        },
+    }
+    acl = {
+        "version": "lexinorm-acl-software-verified-v1",
+        "assessment": {"scores": scores},
+        "verification": {
+            "rows": 500,
+            "source_files": 478,
+            "arm_outputs": 3000,
+            "verified_pairs": 2,
+        },
+    }
+    result = checkout / site.ACL_SOFTWARE_RESULT
+    result.write_text(json.dumps(acl), encoding="utf-8")
+    pages = site.pages(checkout)
+    assert Path("evidence") / site.ACL_SOFTWARE_RESULT not in pages
+    for name in ("index.html", "dashboard.html"):
+        page = pages[Path(name)].decode()
+        assert "ACL OCR development assessment" in page
+        assert "500 published OCR sequences from 478 source files" in page
+        assert "<td>80/500</td>" in page
+        assert f"{site.GITHUB_BLOB}{site.ACL_SOFTWARE_RESULT.as_posix()}" in page
+    scores["paired_vs_unique"]["term"]["corrupt_exact_gained"] = 1
+    result.write_text(json.dumps(acl), encoding="utf-8")
+    with pytest.raises(ValueError, match="ACL OCR paired counts"):
+        site.pages(checkout)
+
+
 def test_context_development_is_optional_and_threshold_checked(checkout):
     result = {
         "version": "lexinorm-context-development-v1",

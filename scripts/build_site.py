@@ -70,6 +70,9 @@ CONTEXT_REPORT = Path("validation/LEXINORM-CONTEXT-DEVELOPMENT.md")
 RFC_CONTEXT_RESULT = Path("validation/lexinorm-rfc-context-results.json")
 RFC_CONTEXT_PROTOCOL = Path("validation/LEXINORM-RFC-CONTEXT-PROTOCOL.md")
 RFC_CONTEXT_VERSION = "lexinorm-rfc-context-development-v1"
+SOFTWARE_CONTEXT_RESULT = Path("validation/lexinorm-software-context-results.json")
+ACL_SOFTWARE_RESULT = Path("validation/lexinorm-acl-software-results.json")
+SOFTWARE_CONTEXT_PROTOCOL = Path("validation/LEXINORM-SOFTWARE-CONTEXT-PROTOCOL.md")
 GITHUB_BLOB = "https://github.com/Computational-social-science/LexiNorm/blob/main/"
 ASSETS = tuple(
     map(Path, ("site.css", "pipeline.css", "monitor.js", "replay-explorer.js"))
@@ -539,6 +542,189 @@ def context_corpus_panel(first, rfc):
         f'<p><a href="evidence/{CONTEXT_RESULT.as_posix()}">First corpus result</a> · '
         f'<a href="{GITHUB_BLOB}{RFC_CONTEXT_RESULT.as_posix()}">RFC corpus result</a> · '
         f'<a href="{GITHUB_BLOB}{RFC_CONTEXT_PROTOCOL.as_posix()}">RFC protocol</a></p></section>'
+    )
+
+
+def bounded_count(value, limit):
+    return type(value) is int and 0 <= value <= limit
+
+
+def software_context_panel(source):
+    result = json.loads(source)
+    if result["version"] != "lexinorm-software-context-development-v1":
+        raise ValueError("Invalid software context result version")
+    replay, verification = result["replay"], result["verification"]
+    anchored = verification["anchored"]
+    term_check = verification["term"]
+    docs = replay["corpus"]["unique_documents"]
+    inputs = replay["corpus"]["input_documents"]
+    proposals = replay["query_count"]
+    baseline = replay["primary"]["unique"]
+    if (
+        replay["baseline_parity"] != {"checked": 72, "mismatch_ids": []}
+        or baseline != {"preserved_closed": 0, "retained_split_exact": 7}
+        or replay["full"]["unique"] != {"typo_exact": 23, "clean_changed": 18}
+        or proposals != 20
+        or anchored["queries"] != proposals
+        or verification["matched_ordered_proposals"] != proposals
+        or verification["anchored_veto_subset_verified"] is not True
+        or anchored["scored_cases"] != 72
+        or term_check["scored_cases"] != 72
+        or docs != anchored["unique_documents"]
+        or inputs != anchored["input_documents"]
+        or docs != term_check["document_count"]
+        or type(inputs) is not int
+        or not bounded_count(docs, inputs)
+        or docs == 0
+    ):
+        raise ValueError("Software context denominators disagree with verification")
+    whole = replay["term"]
+    arms = (
+        (
+            "Anchored",
+            "anchored",
+            replay["primary"]["candidate"],
+            replay["full"]["candidate"],
+            replay,
+            anchored,
+        ),
+        ("Whole term", "term", whole["primary"], whole["full"], whole, term_check),
+    )
+    rows = []
+    for name, key, primary, full, record, check in arms:
+        kept, retained = primary["preserved_closed"], primary["retained_split_exact"]
+        vetoes = record["vetoes"]
+        if not (
+            bounded_count(kept, 2)
+            and bounded_count(retained, 7)
+            and bounded_count(vetoes, proposals)
+            and vetoes == check["vetoed"]
+            and (vetoes or primary == baseline)
+            and record["status"] == ("PASS" if kept >= 1 and retained == 7 else "FAIL")
+        ):
+            raise ValueError("Software context counts or development gate disagree")
+        for measure, before in replay["full"]["unique"].items():
+            flips = record["paired"][measure]
+            gain, loss = flips["candidate_only"], flips["unique_only"]
+            flipped_ids = verification["paired_case_ids"][key][measure]
+            if not (
+                bounded_count(gain, 72 - before)
+                and bounded_count(loss, before)
+                and before + gain - loss == full[measure]
+                and bounded_count(full[measure], 72)
+                and len(flipped_ids["candidate_only"]) == gain
+                and len(flipped_ids["unique_only"]) == loss
+                and len(set(flipped_ids["candidate_only"] + flipped_ids["unique_only"]))
+                == gain + loss
+                and (vetoes or gain == loss == 0)
+            ):
+                raise ValueError("Software context paired counts disagree")
+        rows.append(
+            f'<tr><th scope="row">{name}</th><td>{kept}/2</td><td>{retained}/7</td>'
+            f'<td>{vetoes}/{proposals}</td><td>{full["typo_exact"]}/72</td>'
+            f'<td>{full["clean_changed"]}/72</td><td>{badge(record["status"])}</td></tr>'
+        )
+    if replay["vetoes"] > whole["vetoes"]:
+        raise ValueError("Anchored veto count exceeds whole-term veto count")
+    return (
+        '<section class="panel"><h2>Software-document development check</h2>'
+        f"<p>Both rules used {docs} distinct documents and the same {proposals} eligible proposals.</p>"
+        '<div class="table-wrap" role="region" aria-label="Software document comparison" tabindex="0">'
+        "<table><caption>Historical technical-prose outcomes</caption><thead><tr>"
+        '<th scope="col">Veto rule</th><th scope="col">Known false splits prevented</th>'
+        '<th scope="col">Prior repairs retained</th><th scope="col">Vetoes / proposals</th>'
+        '<th scope="col">Exact repairs</th><th scope="col">Clean inputs changed</th>'
+        f'<th scope="col">Development gate</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+        f'<p><a href="{GITHUB_BLOB}{SOFTWARE_CONTEXT_RESULT.as_posix()}">Verified result</a> · '
+        f'<a href="{GITHUB_BLOB}{SOFTWARE_CONTEXT_PROTOCOL.as_posix()}">Protocol</a></p></section>'
+    )
+
+
+def acl_software_panel(source):
+    result = json.loads(source)
+    if result["version"] != "lexinorm-acl-software-verified-v1":
+        raise ValueError("Invalid ACL OCR result version")
+    scores, verified = result["assessment"]["scores"], result["verification"]
+    rows, files = scores["rows"], scores["source_files"]
+    if (
+        (rows, files) != (500, 478)
+        or (rows, files) != (verified["rows"], verified["source_files"])
+        or verified["arm_outputs"] != 6 * rows
+        or verified["verified_pairs"] != 2
+    ):
+        raise ValueError("ACL OCR denominators disagree with verification")
+    totals = scores["totals"]
+    html_rows = []
+    for key, name in (
+        ("unchanged", "Unchanged input"),
+        ("unique", "Unique cut"),
+        ("candidate", "Anchored"),
+        ("term", "Whole term"),
+    ):
+        values = totals[key]
+        exact, changed = values["typo_exact"], values["clean_changed"]
+        if (
+            not all(bounded_count(value, rows) for value in values.values())
+            or values["typo_nonspace_changed"] + exact > rows
+            or values["clean_nonspace_changed"] > changed
+            or (
+                key == "unchanged"
+                and any(
+                    (
+                        changed,
+                        values["typo_nonspace_changed"],
+                        values["clean_nonspace_changed"],
+                    )
+                )
+            )
+        ):
+            raise ValueError("ACL OCR outcome totals disagree")
+        difference = "—"
+        if key in ("candidate", "term"):
+            pair = scores["paired_vs_unique"][key]
+            for side, old, new in (
+                ("corrupt", totals["unique"]["typo_exact"], exact),
+                ("clean", rows - totals["unique"]["clean_changed"], rows - changed),
+            ):
+                gain, loss, differ, groups = (
+                    pair[f"{side}_{field}"]
+                    for field in (
+                        "exact_gained",
+                        "exact_lost",
+                        "outputs_differ",
+                        "source_files_differ",
+                    )
+                )
+                if not (
+                    bounded_count(gain, rows - old)
+                    and bounded_count(loss, old)
+                    and bounded_count(differ, rows)
+                    and gain + loss <= differ
+                    and gain - loss == new - old
+                    and bounded_count(groups, min(files, differ))
+                    and bool(groups) == bool(differ)
+                ):
+                    raise ValueError("ACL OCR paired counts disagree")
+            difference = (
+                f'{pair["corrupt_outputs_differ"]} / {pair["clean_outputs_differ"]}'
+            )
+        html_rows.append(
+            f'<tr><th scope="row">{name}</th><td>{exact}/{rows}</td><td>{changed}/{rows}</td>'
+            f'<td>{values["typo_nonspace_changed"]} / {values["clean_nonspace_changed"]}</td>'
+            f"<td>{difference}</td></tr>"
+        )
+    return (
+        '<section class="panel"><h2>ACL OCR development assessment</h2>'
+        f"<p>{rows} published OCR sequences from {files} source files. This measures "
+        "transfer to spacing errors in scanned articles.</p>"
+        '<div class="table-wrap" role="region" aria-label="ACL OCR development outcomes" tabindex="0">'
+        "<table><caption>Whole-line outcomes for the unchanged input and three checker arms</caption>"
+        '<thead><tr><th scope="col">Arm</th><th scope="col">Exact restoration</th>'
+        '<th scope="col">Clean inputs changed</th><th scope="col">Non-space changes (corrupt / clean)</th>'
+        f'<th scope="col">Outputs differing from unique cut (corrupt / clean)</th></tr></thead>'
+        f'<tbody>{"".join(html_rows)}</tbody></table></div>'
+        f'<p><a href="{GITHUB_BLOB}{ACL_SOFTWARE_RESULT.as_posix()}">Verified ACL OCR result</a> · '
+        f'<a href="{GITHUB_BLOB}{SOFTWARE_CONTEXT_PROTOCOL.as_posix()}">Protocol</a></p></section>'
     )
 
 
@@ -1246,6 +1432,12 @@ def pages(root):
             )
         else:
             context = context_panel(first_context)
+    for path, render in (
+        (SOFTWARE_CONTEXT_RESULT, software_context_panel),
+        (ACL_SOFTWARE_RESULT, acl_software_panel),
+    ):
+        if (root / path).is_file():
+            context += render((root / path).read_bytes())
     progress_path = root / BOUNDARY_WORK
     progress = (
         work_summary(
