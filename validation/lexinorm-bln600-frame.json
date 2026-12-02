@@ -1,0 +1,149 @@
+{
+  "archive": {
+    "central_entries": 1806,
+    "provider_md5": "59fda268d1f13d38a1d17754670a3ae5",
+    "sha256": "1ed1d12959c1adfccab66a2b96a59eb219a7e73086f06f03a48d41c6a5825aad",
+    "size": 68051422
+  },
+  "figshare_file_id": 49365928,
+  "holdout": {
+    "paired_excerpts": 580,
+    "title_date_groups": 271,
+    "title_groups": 3
+  },
+  "inventory": {
+    "ambiguous_id_groups": 0,
+    "dates_shared_across_title_families": 0,
+    "distinct_short_ids": 600,
+    "member_counts": {
+      "image": {
+        "distinct_ids": 600,
+        "duplicate_ids": 0,
+        "files": 600
+      },
+      "metadata": {
+        "distinct_ids": 600,
+        "duplicate_ids": 0,
+        "files": 600
+      },
+      "ocr": {
+        "distinct_ids": 600,
+        "duplicate_ids": 0,
+        "files": 600
+      },
+      "reference": {
+        "distinct_ids": 600,
+        "duplicate_ids": 0,
+        "files": 600
+      }
+    },
+    "missing_ids_by_side": {
+      "image": 0,
+      "metadata": 0,
+      "ocr": 0,
+      "reference": 0
+    }
+  },
+  "lineage_locator_comparisons": {
+    "acl_development": {
+      "distinct_locators": 478,
+      "input_sha256_lf": "171920c98cc9c6b463f9af80f2b30cd420b88dc0a65e0f38a8960a8988d15ba5",
+      "matching_literal_gale_aliases": 0
+    },
+    "acl_test": {
+      "distinct_locators": 471,
+      "input_sha256_lf": "2f798e823f18c6297d4d1f60ef985d5729a45b043aab45d65c66eeba27e46cb0",
+      "matching_literal_gale_aliases": 0
+    },
+    "icdar_en1": {
+      "distinct_locators": 48,
+      "input_sha256_lf": "e6136246ad2afaebd9a9ba295265780481e25ff0bcb5602b38ffc6c7a890a5b6",
+      "matching_literal_gale_aliases": 0
+    }
+  },
+  "metadata_sha256": "73992f3c9902ef07f5b8a25556f325268eeadc52c254d28454275c69700c6ed8",
+  "source_crosswalk": "OPEN",
+  "source_doi": "10.15131/shef.data.25439023.v2",
+  "titles": [
+    {
+      "display_titles": [
+        "The Era"
+      ],
+      "earliest_issue_date": "1846-02-15",
+      "inventory_sha256": "b2a92fded1c0d9bbbfa37cf2172ef34bf8dfa87c5fd1a7b519353974cafd0d39",
+      "latest_issue_date": "1868-10-25",
+      "paired_excerpts": 8,
+      "partition": "holdout",
+      "title": "the era",
+      "title_date_groups": 4,
+      "title_dates_with_multiple_ids": 2
+    },
+    {
+      "display_titles": [
+        "The Illustrated Police News etc"
+      ],
+      "earliest_issue_date": "1882-05-27",
+      "inventory_sha256": "d33558780eda545b883d3901bbd5cb2806eeb4c5d58a97dd624101e8215a63d0",
+      "latest_issue_date": "1894-12-15",
+      "paired_excerpts": 212,
+      "partition": "holdout",
+      "title": "the illustrated police news etc",
+      "title_date_groups": 55,
+      "title_dates_with_multiple_ids": 48
+    },
+    {
+      "display_titles": [
+        "Lloyd's Weekly London Newspaper",
+        "Lloyd's Weekly Newspaper"
+      ],
+      "earliest_issue_date": "1844-06-23",
+      "inventory_sha256": "2a8e7f2976fd2477258e184e6c6942ed890e71a872ee4889ae4bb6593dee0475",
+      "latest_issue_date": "1891-09-27",
+      "paired_excerpts": 360,
+      "partition": "holdout",
+      "title": "lloyd s weekly newspaper",
+      "title_date_groups": 212,
+      "title_dates_with_multiple_ids": 91
+    },
+    {
+      "display_titles": [
+        "The Morning Chronicle"
+      ],
+      "earliest_issue_date": "1834-07-07",
+      "inventory_sha256": "e3851ab325be7ed33318330ec7b4e2b15edaddaee6932844ac54c046ea73e74b",
+      "latest_issue_date": "1837-01-20",
+      "paired_excerpts": 13,
+      "partition": "other",
+      "title": "the morning chronicle",
+      "title_date_groups": 13,
+      "title_dates_with_multiple_ids": 0
+    },
+    {
+      "display_titles": [
+        "Daily News"
+      ],
+      "earliest_issue_date": "1863-06-10",
+      "inventory_sha256": "8d479415447d4b46b1dd9f2d528575737efe5718e05592642e19a59b57e1a18d",
+      "latest_issue_date": "1863-06-10",
+      "paired_excerpts": 1,
+      "partition": "other",
+      "title": "daily news",
+      "title_date_groups": 1,
+      "title_dates_with_multiple_ids": 0
+    },
+    {
+      "display_titles": [
+        "The Charter"
+      ],
+      "earliest_issue_date": "1839-01-27",
+      "inventory_sha256": "b5406fe62be4ac653a33e92296bb42fddfcc1c1beac39fc9ffd7c0e79529c124",
+      "latest_issue_date": "1840-01-26",
+      "paired_excerpts": 6,
+      "partition": "other",
+      "title": "the charter",
+      "title_date_groups": 4,
+      "title_dates_with_multiple_ids": 1
+    }
+  ],
+  "version": "lexinorm-bln600-v2-title-reservation-v1"
+}
