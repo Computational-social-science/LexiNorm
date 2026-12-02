@@ -1,0 +1,22 @@
+{
+  "bindings": {
+    "line_inventory_sha256": "c23a7d814c10134d5124219a514b90d460d13f44c9ef4c919bf9470f3dd57125",
+    "lines_per_page": {
+      "cu31924087948174_0035": 49,
+      "cu31924087948174_0040": 49,
+      "cu31924087948174_0051": 74,
+      "cu31924087948174_0063": 88,
+      "sophoclesplaysa05campgoog_0014": 29,
+      "sophoclesplaysa05campgoog_0050": 40,
+      "sophoclesplaysa05campgoog_0146": 84
+    },
+    "ocr_commit": "d2c4b09d12c2f73f804860938a7259317dca603c",
+    "training_blob": "5bd6613da6f0a1a0e159012b6a484a51cf0ebdc8"
+  },
+  "checked_mentions": 231,
+  "checked_pages": 7,
+  "report_sha256_lf": "6b6664361a203004ff82cc8470073b94fb6390263024f7d9715702c568b9da3f",
+  "status": "PASS",
+  "verified": true,
+  "version": 1
+}

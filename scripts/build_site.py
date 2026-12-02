@@ -5,6 +5,7 @@ import hashlib
 import json
 import re
 import sys
+from base64 import b64encode
 from collections import Counter
 from html import escape
 from importlib.util import module_from_spec, spec_from_file_location
@@ -128,6 +129,24 @@ SPACING_REPORT = Path("validation/LEXINORM-SPACING-FACTORIAL-RESULTS.md")
 SPACING_PROTOCOL = Path("validation/LEXINORM-SPACING-FACTORIAL-PROTOCOL.md")
 CEILING_RESULT = Path("validation/lexinorm-candidate-ceiling-results.json")
 CEILING_REPORT = Path("validation/LEXINORM-CANDIDATE-CEILING-RESULTS.md")
+AJMC_SPAN_PROTOCOL = Path("validation/LEXINORM-ENTITY-SPAN-PROTOCOL.md")
+AJMC_SPAN_REPORT = Path("validation/LEXINORM-ENTITY-SPAN-RESULTS.md")
+AJMC_SPAN_RESULT = Path("validation/lexinorm-ajmc-span-location.json")
+AJMC_SPAN_VERIFICATION = Path("validation/lexinorm-ajmc-span-verification.json")
+AJMC_ENTITY_CHECKER = Path("validation/lexinorm-ajmc-entity-checker.json")
+AJMC_MAPPING = Path("validation/lexinorm-ajmc-mapping.json")
+AJMC_PERSON_ATTRITION = Path("validation/lexinorm-ajmc-person-attrition.json")
+AJMC_PHYSICAL_INTERVALS = Path("validation/lexinorm-ajmc-physical-intervals.json")
+AJMC_ILLUSTRATIONS = {
+    Path("validation/figures/ajmc/sophoclesplaysa05campgoog_0014_13.png"): (
+        "81edc098458576baf788b58d0cc025660a8d9a50",
+        2402,
+    ),
+    Path("validation/figures/ajmc/sophoclesplaysa05campgoog_0014_25.png"): (
+        "1cce4ef457cc73a9976ebd7da6ccebc039fc0bba",
+        2274,
+    ),
+}
 OPTIONAL_DOWNLOADS = (
     COMPOUND_RESULT,
     COMPOUND_REPORT,
@@ -147,6 +166,15 @@ OPTIONAL_DOWNLOADS = (
     Path("validation/LEXINORM-LEXICON-HISTORY-SOURCE.md"),
     Path("validation/LEXINORM-ENTITY-REFERENCE-SOURCE.md"),
     Path("validation/lexinorm-ajmc-train-pages.json"),
+    AJMC_SPAN_PROTOCOL,
+    AJMC_SPAN_REPORT,
+    AJMC_SPAN_RESULT,
+    AJMC_SPAN_VERIFICATION,
+    AJMC_ENTITY_CHECKER,
+    AJMC_MAPPING,
+    AJMC_PERSON_ATTRITION,
+    AJMC_PHYSICAL_INTERVALS,
+    *AJMC_ILLUSTRATIONS,
     SILVER_PROTOCOL,
     SIM_FEASIBILITY,
     SIM_SOURCE,
@@ -2865,6 +2893,387 @@ def setup_attrition(saved, href):
     )
 
 
+def ajmc_json(files, path):
+    raw = files[path].replace(b"\r\n", b"\n")
+    result = json.loads(raw)
+    if result["version"] != 1:
+        raise ValueError("Unknown AjMC record version")
+    return result, hashlib.sha256(raw).hexdigest()
+
+
+def ajmc_locator_counts(row):
+    total = row["mentions"]
+    statuses = {"insufficient", "no_match", "ambiguous", "unique"}
+    adjusted = row["provisional_equal"] + row["provisional_changed"]
+    if (
+        not bounded_count(total, 100_000)
+        or any(
+            not bounded_count(value, total)
+            for name, value in row.items()
+            if name not in ("correct", "wrong")
+        )
+        or any(
+            row[name].keys() != statuses
+            or not all(bounded_count(n, total) for n in row[name].values())
+            or sum(row[name].values()) != total
+            for name in ("correct", "wrong")
+        )
+        or row["correct"]["insufficient"] != row["wrong"]["insufficient"]
+        or row["unique_correct_equal"] + row["unique_correct_changed"]
+        != row["correct"]["unique"]
+        or adjusted + row["dual_unique"] != row["correct"]["unique"]
+        or row["dual_unique"] > row["wrong"]["unique"]
+        or row["provisional_equal"] > row["unique_correct_equal"]
+        or row["provisional_changed"] > row["unique_correct_changed"]
+        or row["provisional_single_literal_qid"]
+        > min(adjusted, row["single_literal_qid"])
+    ):
+        raise ValueError("AjMC location counts disagree")
+    return {
+        **{key: value for key, value in row.items() if key not in ("correct", "wrong")},
+        **{
+            f"{arm}_{status}": value
+            for arm in ("correct", "wrong")
+            for status, value in row[arm].items()
+        },
+    }
+
+
+def ajmc_checker_panel(files, totals, pages, report_sha, audit_sha):
+    result, _ = ajmc_json(files, AJMC_ENTITY_CHECKER)
+    counts = result["counts"]
+    exact = totals["provisional_equal"]
+    changed = totals["provisional_changed"]
+    groups = {
+        "provisional_equal": ("exact_preserved", "exact_damaged"),
+        "provisional_changed": (
+            "different_repaired",
+            "different_changed_inexact",
+            "different_unchanged",
+        ),
+    }
+    keys = set(key for group in groups.values() for key in group)
+    by_page = result["by_page"]
+    if (
+        result["locator_sha256_lf"] != report_sha
+        or result["locator_audit_sha256_lf"] != audit_sha
+        or result["initially_exact"] != exact
+        or result["initially_different"] != changed
+        or counts.keys() != keys
+        or by_page.keys() != pages.keys()
+        or any(
+            row.keys() != keys
+            or not all(bounded_count(n, 100_000) for n in row.values())
+            or any(
+                sum(row[key] for key in group) != pages[page][kind]
+                for kind, group in groups.items()
+            )
+            for page, row in by_page.items()
+        )
+        or counts != {key: sum(row[key] for row in by_page.values()) for key in keys}
+    ):
+        raise ValueError("AjMC checker counts disagree")
+    repairs, damage = counts["different_repaired"], counts["exact_damaged"]
+    status = "PASS" if exact and changed and repairs and not damage else "FAIL"
+    if result["status"] != status:
+        raise ValueError("AjMC checker gate differs")
+    return (
+        f"<p>Default checker surface benefit <strong>{status}</strong>. It fully repaired "
+        f"{repairs:,} of {changed:,} differing readings and damaged {damage:,} of "
+        f"{exact:,} matching readings when given the annotated spans in isolation.</p>"
+    )
+
+
+def ajmc_line_bytes(files, path):
+    raw = files.get(path, b"")
+    expected, _ = AJMC_ILLUSTRATIONS[path]
+    actual = hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
+    return raw if actual == expected else b""
+
+
+def ajmc_printed_examples(files):
+    pinned = (
+        "https://github.com/AjaxMultiCommentary/GT-commentaries-OCR/blob/"
+        "d2c4b09d12c2f73f804860938a7259317dca603c/"
+    )
+    captions = (
+        (
+            "Iliad",
+            "The page prints <em>Iliad</em>. OCR rendered <code>//iad</code> and the "
+            "checker emitted <code>//had</code>. The correction table records Q8275.",
+        ),
+        (
+            "Sophocles",
+            "The printed <em>Sophocles</em> agrees with the OCR. The AjMC annotation "
+            'points to a <a href="https://www.wikidata.org/w/index.php?oldid=2505064055">'
+            "Hellenistic namesake (Q11950683)</a>. The present passage concerns the "
+            '<a href="https://www.wikidata.org/w/index.php?oldid=2576377686">'
+            "classical author (Q7235)</a>. "
+            '<a href="https://doi.org/10.1017/CBO9780511696008.004">Jebb’s introduction</a> · '
+            '<a href="https://atlas.perseus.tufts.edu/library/urn:cts:greekLit:tlg0011.tlg003/">'
+            "Perseus TLG 0011</a>.",
+        ),
+    )
+    examples = []
+    for (path, (_, width)), (word, caption) in zip(
+        AJMC_ILLUSTRATIONS.items(), captions, strict=True
+    ):
+        raw = ajmc_line_bytes(files, path)
+        if not raw:
+            continue
+        scan = b64encode(raw).decode("ascii")
+        source = f"{pinned}data/sophoclesplaysa05campgoog/GT-pairs/{path.name}"
+        examples.append(
+            '<figure style="margin-inline:0;max-width:100%">'
+            f'<div role="region" tabindex="0" aria-label="Full-resolution line containing {word}" '
+            'style="overflow-x:auto;max-width:100%">'
+            f'<img src="data:image/png;base64,{scan}" width="{width}" height="86" '
+            f'loading="lazy" style="display:block;max-width:none" '
+            f'alt="Scanned printed line from Jebb’s Ajax containing {word}."></div>'
+            f'<figcaption>{caption} <a href="{source}">Pinned line image</a>.</figcaption>'
+            "</figure>"
+        )
+    if not examples:
+        return ""
+    return (
+        "<details><summary>Inspect printed lines from the preselected sample</summary>"
+        "<p>Scroll each line horizontally to read it at original resolution.</p>"
+        f'{"".join(examples)}'
+        "<p>Line scans from R. C. Jebb, <cite>The Ajax</cite>, AjMC GT4HistComment. "
+        f'<a href="{pinned}LICENSE">CC BY 4.0</a>.</p></details>'
+    )
+
+
+def ajmc_followup(files, link_root, report_sha, audit_sha, totals, people):
+    """Show the post hoc print checks only with both bound diagnostic reports."""
+    try:
+        leads, _ = ajmc_json(files, AJMC_PERSON_ATTRITION)
+        intervals, _ = ajmc_json(files, AJMC_PHYSICAL_INTERVALS)
+        lead_binding, interval_binding = leads["bindings"], intervals["bindings"]
+        printed = (
+            files[AJMC_SPAN_REPORT]
+            .partition(b"### Printed checks of all four leads")[2]
+            .partition(b"\n## ")[0]
+        )
+        if (
+            (
+                lead_binding["location_report_sha256_lf"],
+                lead_binding["location_verification_sha256_lf"],
+            )
+            != (report_sha, audit_sha)
+            or (
+                interval_binding["locator_sha256_lf"],
+                interval_binding["locator_verification_sha256_lf"],
+            )
+            != (report_sha, audit_sha)
+            or lead_binding["private_ledger_sha256"]
+            != interval_binding["ledger_sha256"]
+            or leads["person_occurrences"] != people["mentions"]
+            or sum(leads["totals"].values()) != people["mentions"]
+            or not all(
+                item in printed
+                for item in (b"Pinder", b"Pindar", b"Fer.", b"Ter.", b"Pind.")
+            )
+        ):
+            return ""
+        rows = {
+            (row["page"], row["document"], row["mention"]): row["correct_status"]
+            for row in leads["changed_leads"]
+        }
+        printed_leads = {
+            ("cu31924087948174_0035", 6, 8): "unique",
+            ("sophoclesplaysa05campgoog_0050", 19, 6): "insufficient",
+            ("sophoclesplaysa05campgoog_0146", 54, 19): "no_match",
+            ("sophoclesplaysa05campgoog_0146", 55, 19): "no_match",
+        }
+        candidates = leads["totals"]["changed_target"]
+        counts = intervals["counts"]
+        clean = counts["clean_damaged"] + counts["clean_preserved"]
+        noisy = sum(
+            counts[key]
+            for key in (
+                "different_repaired",
+                "different_changed_inexact",
+                "different_unchanged",
+            )
+        )
+        total = totals["provisional_equal"] + totals["provisional_changed"]
+        if (
+            rows != printed_leads
+            or len(leads["changed_leads"]) != len(rows)
+            or candidates != len(rows)
+            or intervals["occurrences"] != total
+            or intervals["primary_occurrences"] != total
+            or not all(bounded_count(n, total) for n in counts.values())
+            or clean > totals["provisional_equal"]
+            or noisy > totals["provisional_changed"]
+            or clean + noisy != counts["consistent_intervals"]
+            or counts["consistent_intervals"] != counts["physical_intervals"]
+            or counts["conflicting_intervals"] != 0
+            or intervals["sensitivity_gate"]
+            != {
+                "clean_damage": counts["clean_damaged"],
+                "different_repaired": counts["different_repaired"],
+                "no_conflicts": True,
+            }
+        ):
+            return ""
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return ""
+    root = escape(link_root, quote=True)
+    references = " · ".join(
+        f'<a href="{root}{path.as_posix()}">{label}</a>'
+        for path, label in (
+            (AJMC_SPAN_REPORT, "Printed checks and interpretation"),
+            (AJMC_PERSON_ATTRITION, "Person-name leads"),
+            (AJMC_PHYSICAL_INTERVALS, "Deduplicated checker counts"),
+        )
+    )
+    primary_changed = people["provisional_changed"]
+    primary_total = primary_changed + people["provisional_equal"]
+    return (
+        "<details><summary>Follow up on the missing person-name repairs</summary>"
+        f"<p>The primary analysis found {primary_changed} differing readings among "
+        f"{primary_total} provisional person-name readings. A post hoc print check "
+        f"examined all {candidates} pooled correction-table leads, representing three printed "
+        "occurrences. Two errors appeared at line starts. Jebb 0050, line 30, prints "
+        "<em>Pindar</em> where the OCR read <em>Pinder</em>. Jebb 0146, line 50, prints "
+        "<em>Ter.</em> where two records read <em>Fer.</em>. The third examined occurrence "
+        "prints <em>Pind.</em> and the proposed expansion would change the printed form.</p>"
+        "<p>A separate sensitivity analysis deduplicated line intervals within the "
+        f'primary checker frame. The checker repaired {counts["different_repaired"]} of '
+        f'{noisy} differing intervals and damaged {counts["clean_damaged"]} of {clean} '
+        f"matching intervals.</p><p>{references}</p></details>"
+    )
+
+
+def ajmc_entity_panel(files, link_root="evidence/"):
+    """Render the independently verified training span acquisition results."""
+    try:
+        report, report_sha = ajmc_json(files, AJMC_SPAN_RESULT)
+        audit, audit_sha = ajmc_json(files, AJMC_SPAN_VERIFICATION)
+        totals = report["total"]
+        mentions = totals["mentions"]
+        tally = ajmc_locator_counts(totals)
+        pages, types = report["pages"], report["types"]
+        flags = {
+            "correct_exceeds_wrong": totals["correct"]["unique"]
+            > totals["wrong"]["unique"],
+            "provisional_changed": totals["provisional_changed"] > 0,
+        }
+        status = "PASS" if all(flags.values()) else "FAIL"
+        if (
+            audit["verified"] is not True
+            or audit["report_sha256_lf"] != report_sha
+            or audit["bindings"] != report["bindings"]
+            or audit["checked_mentions"] != mentions
+            or len(report["mention_digests"]) != mentions
+            or audit["checked_pages"] != len(pages)
+            or pages.keys() != report["bindings"]["lines_per_page"].keys()
+            or audit["status"] != status
+            or report["gate"] != {**flags, "status": status}
+        ):
+            raise ValueError("AjMC location attestation differs")
+        for group in (pages, types):
+            rows = [ajmc_locator_counts(row) for row in group.values()]
+            if any(
+                sum(row[key] for row in rows) != value for key, value in tally.items()
+            ):
+                raise ValueError("AjMC strata do not sum to the verified report")
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return ""
+
+    links = [
+        (AJMC_SPAN_PROTOCOL, "Protocol"),
+        (AJMC_SPAN_REPORT, "Results and printed source checks"),
+        (AJMC_SPAN_RESULT, "Location counts"),
+        (AJMC_SPAN_VERIFICATION, "Independent recount"),
+    ]
+    checker = ""
+    try:
+        checker = ajmc_checker_panel(files, totals, pages, report_sha, audit_sha)
+        links.append((AJMC_ENTITY_CHECKER, "Checker outcomes"))
+    except (KeyError, TypeError, ValueError, AttributeError):
+        pass
+    try:
+        mapping, _ = ajmc_json(files, AJMC_MAPPING)
+        binding = mapping["bindings"]
+        if (
+            binding["location_report_sha256_lf"] == report_sha
+            and binding["location_verification_sha256_lf"] == audit_sha
+            and all(
+                sum(mapping["counts"][kind].values())
+                == mapping[f"qualified_{kind}"]
+                == totals[f"provisional_{kind}"]
+                and all(
+                    bounded_count(n, mentions) for n in mapping["counts"][kind].values()
+                )
+                for kind in ("equal", "changed")
+            )
+        ):
+            links.append((AJMC_MAPPING, "Correction-table cross-check"))
+    except (KeyError, TypeError, ValueError, AttributeError):
+        pass
+    references = " · ".join(
+        f'<a href="{escape(link_root, quote=True)}{path.as_posix()}">{label}</a>'
+        for path, label in links
+        if path in files
+    )
+    steps = (
+        ("Annotated occurrences", mentions),
+        ("Usable flanking context", mentions - totals["correct"]["insufficient"]),
+        ("Unique interval on the correct page", totals["correct"]["unique"]),
+        ("Unique interval on the wrong page", totals["wrong"]["unique"]),
+        ("Provisional readings matching OCR", totals["provisional_equal"]),
+        ("Provisional readings differing from OCR", totals["provisional_changed"]),
+    )
+    stages = "".join(
+        f'<dt>{label}</dt><dd>{n:,} <meter aria-hidden="true" min="0" '
+        f'max="{max(1, mentions)}" value="{n}"></meter></dd>'
+        for label, n in steps
+    )
+    labels = {
+        "date": "Dates",
+        "loc": "Locations",
+        "pers": "Person names",
+        "scope": "Scopes",
+        "work": "Works",
+    }
+    table = "".join(
+        f'<tr><th scope="row">{escape(labels.get(kind, kind))}</th>'
+        f'<td>{row["mentions"]:,}</td><td>{row["provisional_equal"]:,}</td>'
+        f'<td>{row["provisional_changed"]:,}</td></tr>'
+        for kind, row in sorted(types.items())
+    )
+    people = types.get("pers")
+    person_coverage = (
+        f'<p>Person names yielded {people["provisional_changed"]:,} differing readings '
+        f'and {people["provisional_equal"]:,} matching readings.</p>'
+        if people
+        else ""
+    )
+    followup = ajmc_followup(
+        files, link_root, report_sha, audit_sha, totals, people or {}
+    )
+    return (
+        '<div class="attrition" id="entity-span-evidence">'
+        "<h3>Can nearby text locate an entity on the printed line?</h3>"
+        f"<p>Source feasibility <strong>{status}</strong> on {len(pages)} AjMC English "
+        "training pages. The matcher sees two tokens on each side of the concealed name. "
+        "A unique interval on both pages disqualifies the reading.</p>"
+        f"<dl>{stages}</dl>{person_coverage}{checker}"
+        "<details><summary>Inspect coverage by entity type</summary>"
+        '<div class="table-wrap" role="region" aria-label="Entity reading coverage" tabindex="0">'
+        "<table><caption>Provisional manual readings by annotation type</caption>"
+        '<thead><tr><th scope="col">Type</th><th scope="col">Occurrences</th>'
+        '<th scope="col">Matching</th><th scope="col">Differing</th></tr></thead>'
+        f"<tbody>{table}</tbody></table></div>"
+        "<p>These counts measure surface readings on the training pages. "
+        "Entity identity and end-to-end detection require separate evaluation.</p></details>"
+        f"{ajmc_printed_examples(files)}{followup}<p>{references}</p></div>"
+    )
+
+
 def problem_setup_panel(available):
     entity_pages = Path("validation/lexinorm-ajmc-train-pages.json")
     entity_counts_verified = (
@@ -2886,7 +3295,7 @@ def problem_setup_panel(available):
             "SG2 · Can we repair wrong names and preserve rare ones?",
             "The policy sees a noisy passage and, in the grounding arm, a frozen authority catalogue. The evaluator holds both the characters attested on the page and the identity of the entity.",
             (
-                "Seven of 59 AjMC English training pages share work and scan identifiers with 413 manual line pairs. Entity spans on those lines still need verification."
+                "Seven of 59 AjMC English training pages share work and scan identifiers with 413 manual line pairs. The span study measures which individual readings can be located."
                 if entity_counts_verified
                 else "The AjMC source audit linked work identifiers. Alignment of named entities with the same image and corrected line remains open."
             ),
@@ -2984,6 +3393,7 @@ def problem_setup_panel(available):
         "</details></details>"
         f"{attrition}"
         f'<div class="problem-questions">{"".join(questions)}</div>'
+        f"{ajmc_entity_panel(available)}"
         '<p><a href="evidence/validation/LEXINORM-PROBLEM-SETUP.md">Input, reference, metrics and acceptance criteria</a></p>'
         "</section>"
     )
@@ -3451,9 +3861,13 @@ def pages(root):
     if context_available:
         downloads += (CONTEXT_RESULT, CONTEXT_REPORT)
     files = {path: (root / path).read_bytes() for path in downloads}
+    for path in AJMC_ILLUSTRATIONS:
+        if path in files and not ajmc_line_bytes(files, path):
+            del files[path]
     text = {
         path: "\n".join(data.decode("utf-8-sig").splitlines())
         for path, data in files.items()
+        if path not in AJMC_ILLUSTRATIONS
     }
     record = load_record(text[RESULTS])
     joined = load_join_record(text[JOIN_RESULT]) if JOIN_RESULT in text else None

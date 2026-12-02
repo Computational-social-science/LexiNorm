@@ -1,0 +1,71 @@
+{
+  "by_page": {
+    "cu31924087948174_0035": {
+      "different_changed_inexact": 0,
+      "different_repaired": 0,
+      "different_unchanged": 0,
+      "exact_damaged": 2,
+      "exact_preserved": 16
+    },
+    "cu31924087948174_0040": {
+      "different_changed_inexact": 0,
+      "different_repaired": 0,
+      "different_unchanged": 1,
+      "exact_damaged": 0,
+      "exact_preserved": 14
+    },
+    "cu31924087948174_0051": {
+      "different_changed_inexact": 0,
+      "different_repaired": 0,
+      "different_unchanged": 1,
+      "exact_damaged": 0,
+      "exact_preserved": 4
+    },
+    "cu31924087948174_0063": {
+      "different_changed_inexact": 0,
+      "different_repaired": 0,
+      "different_unchanged": 0,
+      "exact_damaged": 1,
+      "exact_preserved": 3
+    },
+    "sophoclesplaysa05campgoog_0014": {
+      "different_changed_inexact": 1,
+      "different_repaired": 0,
+      "different_unchanged": 0,
+      "exact_damaged": 3,
+      "exact_preserved": 4
+    },
+    "sophoclesplaysa05campgoog_0050": {
+      "different_changed_inexact": 0,
+      "different_repaired": 0,
+      "different_unchanged": 0,
+      "exact_damaged": 2,
+      "exact_preserved": 8
+    },
+    "sophoclesplaysa05campgoog_0146": {
+      "different_changed_inexact": 0,
+      "different_repaired": 0,
+      "different_unchanged": 2,
+      "exact_damaged": 4,
+      "exact_preserved": 4
+    }
+  },
+  "counts": {
+    "different_changed_inexact": 1,
+    "different_repaired": 0,
+    "different_unchanged": 4,
+    "exact_damaged": 12,
+    "exact_preserved": 53
+  },
+  "engine_sha256": {
+    "boundary_context.py": "35ad56567206c4e6c55d3b3ec3484dffe7927d51c601340fd0647f6ce271a179",
+    "checker.py": "9497538f61690c2c1ff644d669c01d437ad5cccafcf86fbb7b3274a90108b466",
+    "lexinorm_context_development.py": "8060bd4bf16e2a4abadb8f66f7350d389e0a424829764588c7fb32bb90ba8502"
+  },
+  "initially_different": 5,
+  "initially_exact": 65,
+  "locator_audit_sha256_lf": "4a36a9611e97f2ab5ee00131028d764c7c0e74b30c6f435b80706525e494d5c6",
+  "locator_sha256_lf": "6b6664361a203004ff82cc8470073b94fb6390263024f7d9715702c568b9da3f",
+  "status": "FAIL",
+  "version": 1
+}

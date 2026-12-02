@@ -1,0 +1,30 @@
+{
+  "bindings": {
+    "correction_table_git_blob": "9db3fa23b9c9077eba8e188f6823ecc8c2251f03",
+    "location_report_sha256_lf": "6b6664361a203004ff82cc8470073b94fb6390263024f7d9715702c568b9da3f",
+    "location_verification_sha256_lf": "4a36a9611e97f2ab5ee00131028d764c7c0e74b30c6f435b80706525e494d5c6"
+  },
+  "counts": {
+    "changed": {
+      "exact_pair_qid_agrees": 1,
+      "exact_pair_qid_disagrees": 0,
+      "exact_pair_qid_unresolved": 0,
+      "exact_pair_without_bound_qid": 0,
+      "no_observed_key": 2,
+      "observed_without_manual_target": 2
+    },
+    "equal": {
+      "exact_pair_qid_agrees": 0,
+      "exact_pair_qid_disagrees": 0,
+      "exact_pair_qid_unresolved": 0,
+      "exact_pair_without_bound_qid": 0,
+      "no_observed_key": 64,
+      "observed_without_manual_target": 1
+    }
+  },
+  "lookup_distinct_observed": 117,
+  "lookup_rows": 118,
+  "qualified_changed": 5,
+  "qualified_equal": 65,
+  "version": 1
+}

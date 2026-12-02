@@ -1,0 +1,144 @@
+{
+  "bindings": {
+    "correction_table_git_blob": "9db3fa23b9c9077eba8e188f6823ecc8c2251f03",
+    "location_report_sha256_lf": "6b6664361a203004ff82cc8470073b94fb6390263024f7d9715702c568b9da3f",
+    "location_verification_sha256_lf": "4a36a9611e97f2ab5ee00131028d764c7c0e74b30c6f435b80706525e494d5c6",
+    "private_ledger_sha256": "43f1ba78e2cad20179c1e7bbc8b3f338fdbe2a97e13ce8a1cf3a2368187122d5"
+  },
+  "by_correct_status": {
+    "changed_target": {
+      "ambiguous": 0,
+      "insufficient": 1,
+      "no_match": 2,
+      "unique": 1
+    },
+    "different_qid": {
+      "ambiguous": 0,
+      "insufficient": 0,
+      "no_match": 0,
+      "unique": 0
+    },
+    "no_observed_key": {
+      "ambiguous": 0,
+      "insufficient": 20,
+      "no_match": 27,
+      "unique": 42
+    },
+    "no_single_source_qid": {
+      "ambiguous": 0,
+      "insufficient": 1,
+      "no_match": 0,
+      "unique": 0
+    },
+    "no_unambiguous_pooled_target_qid": {
+      "ambiguous": 0,
+      "insufficient": 0,
+      "no_match": 0,
+      "unique": 0
+    },
+    "unchanged_target": {
+      "ambiguous": 0,
+      "insufficient": 0,
+      "no_match": 0,
+      "unique": 0
+    }
+  },
+  "by_wrong_status": {
+    "changed_target": {
+      "ambiguous": 0,
+      "insufficient": 1,
+      "no_match": 3,
+      "unique": 0
+    },
+    "different_qid": {
+      "ambiguous": 0,
+      "insufficient": 0,
+      "no_match": 0,
+      "unique": 0
+    },
+    "no_observed_key": {
+      "ambiguous": 1,
+      "insufficient": 20,
+      "no_match": 68,
+      "unique": 0
+    },
+    "no_single_source_qid": {
+      "ambiguous": 0,
+      "insufficient": 1,
+      "no_match": 0,
+      "unique": 0
+    },
+    "no_unambiguous_pooled_target_qid": {
+      "ambiguous": 0,
+      "insufficient": 0,
+      "no_match": 0,
+      "unique": 0
+    },
+    "unchanged_target": {
+      "ambiguous": 0,
+      "insufficient": 0,
+      "no_match": 0,
+      "unique": 0
+    }
+  },
+  "changed_lead_readings": {
+    "correct": {
+      "agrees": 0,
+      "disagrees": 1,
+      "unavailable": 3
+    },
+    "wrong": {
+      "agrees": 0,
+      "disagrees": 0,
+      "unavailable": 4
+    }
+  },
+  "changed_leads": [
+    {
+      "correct_reading_vs_mapping": "disagrees",
+      "correct_status": "unique",
+      "document": 6,
+      "mention": 8,
+      "page": "cu31924087948174_0035",
+      "wrong_reading_vs_mapping": "unavailable",
+      "wrong_status": "no_match"
+    },
+    {
+      "correct_reading_vs_mapping": "unavailable",
+      "correct_status": "insufficient",
+      "document": 19,
+      "mention": 6,
+      "page": "sophoclesplaysa05campgoog_0050",
+      "wrong_reading_vs_mapping": "unavailable",
+      "wrong_status": "insufficient"
+    },
+    {
+      "correct_reading_vs_mapping": "unavailable",
+      "correct_status": "no_match",
+      "document": 54,
+      "mention": 19,
+      "page": "sophoclesplaysa05campgoog_0146",
+      "wrong_reading_vs_mapping": "unavailable",
+      "wrong_status": "no_match"
+    },
+    {
+      "correct_reading_vs_mapping": "unavailable",
+      "correct_status": "no_match",
+      "document": 55,
+      "mention": 19,
+      "page": "sophoclesplaysa05campgoog_0146",
+      "wrong_reading_vs_mapping": "unavailable",
+      "wrong_status": "no_match"
+    }
+  ],
+  "person_occurrences": 94,
+  "totals": {
+    "changed_target": 4,
+    "different_qid": 0,
+    "no_observed_key": 89,
+    "no_single_source_qid": 1,
+    "no_unambiguous_pooled_target_qid": 0,
+    "unchanged_target": 0
+  },
+  "version": 1
+}
