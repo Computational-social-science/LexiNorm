@@ -29,4 +29,18 @@ theorem unanimous_single_value {α : Type} {xs : List α} {w a b : α}
     (member : w ∈ xs) (one : ∀ x ∈ xs, x = a) (two : ∀ x ∈ xs, x = b) :
     a = b := (one w member).symm.trans (two w member)
 
+def extend {α : Type} (base extra : List α) : List α :=
+  if base.isEmpty then extra else base
+
+theorem preserve_existing {α : Type} (first : α) (rest extra : List α) :
+    extend (first :: rest) extra = first :: rest := by simp [extend]
+
+theorem two_sided_in_right_only {α : Type} (base right : List α)
+    (agrees : α → Bool) {span : α}
+    (h : span ∈ extend base (right.filter agrees)) :
+    span ∈ extend base right := by
+  cases base with
+  | nil => simpa [extend] using (List.mem_filter.mp (by simpa [extend] using h)).1
+  | cons head tail => simpa [extend] using h
+
 end LexiNorm.EntityLocation
