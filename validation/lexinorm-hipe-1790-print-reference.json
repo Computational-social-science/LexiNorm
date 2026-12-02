@@ -1,0 +1,49 @@
+{
+  "alto_dimensions": [
+    13064,
+    20196
+  ],
+  "alto_sha256": "94290068f1c47d1a4a772bcddae5832949dbd7e276de83ff9f8adbbc54ffe23d",
+  "alto_units_per_native_pixel": 4,
+  "alto_url": "https://tile.loc.gov/storage-services/service/sgp/sgpbatches/batch_dlc_himalayan_ver02/data/sn83030483/print/1790030301/0001.xml",
+  "beyond_cap": 0,
+  "cap": 16,
+  "coarse_literal_entity_counts": {
+    "loc": 1,
+    "prod": 3
+  },
+  "coarse_literal_tag_counts": {
+    "B-loc": 1,
+    "B-prod": 3,
+    "I-loc": 2,
+    "I-prod": 5,
+    "O": 804
+  },
+  "document": 0,
+  "hipe_commit": "147f5bc3c7fb7e5c6b024a9ffd6503cd019fb9ea",
+  "hipe_git_blob": "374234193af3e4583c1ad18ed25c52dfbd07633a",
+  "hipe_path": "data/v2.1/hipe2020/en/HIPE-2022-v2.1-hipe2020-dev-en.tsv",
+  "iiif_info_sha256": "5c0dc687048c96c7a05e4c55d20d47647042f37cf31f2e521aa6846c545a2302",
+  "iiif_info_url": "https://tile.loc.gov/image-services/iiif/service:sgp:sgpbatches:batch_dlc_himalayan_ver02:data:sn83030483:print:1790030301:0001/info.json",
+  "issue_metadata_sha256": "40ab586012b26a2a8fbcc7f15af46538479ab20e625baf0f83702543d06aa397",
+  "item": "sn83030483-1790-03-03-a-i0001",
+  "native_dimensions": [
+    3266,
+    5049
+  ],
+  "page": "1",
+  "page_image_bytes": 2060781,
+  "page_image_sha256": "a66b5a65c8adcba0cc22775980f0b774f7a89a1dac33f7991199f378931c05b2",
+  "page_image_url": "https://tile.loc.gov/storage-services/service/sgp/sgpbatches/batch_dlc_himalayan_ver02/data/sn83030483/print/1790030301/0001.jp2",
+  "page_url": "https://www.loc.gov/resource/sn83030483/1790-03-03/ed-1/?sp=1",
+  "partial_person": 0,
+  "reason": "The reserved first development item has zero coarse literal person spans. No person regions entered print review.",
+  "reviewed_person": 0,
+  "rows": [],
+  "source_link_sha256_lf": "21a65c84bb833eb66f2b33edbe70ee050a15e940e4f6211ab5cbf3a88692983a",
+  "status": "INDETERMINATE",
+  "token_rows": 815,
+  "total_coarse_person": 0,
+  "unresolved_person": 0,
+  "version": 1
+}
