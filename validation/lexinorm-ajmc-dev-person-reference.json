@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "page": "cu31924087948174_0083",
+  "development_blob": "c8184f186a125984047cdcbde4f8856416a7e0cb",
+  "ocr_commit": "d2c4b09d12c2f73f804860938a7259317dca603c",
+  "total_annotated_people": 9,
+  "reviewed_cap": 32,
+  "outside_review_cap": 0,
+  "reference_method": "Independent source-context reading on Campbell 0083 in English AjMC v0.4 development. Inspected all nine matched numbered PNGs before reading any result from a locator. Pooled corrections were excluded. Half-open offsets index the exact manual line after the UTF-8 BOM and terminal newline are removed. The focus is surface fidelity. Several reference images contain two printed columns in the same physical crop, and the annotated spans all fall wholly within a single printed column.",
+  "rows": [
+    {
+      "document": 8,
+      "mention": 2,
+      "status": "equal",
+      "line": "cu31924087948174_0083_29",
+      "start": 28,
+      "end": 32,
+      "observed": "Ajax",
+      "reading": "Ajax",
+      "png_git_blob": "7486c413a6133c7f82dc56f607fd4531072236eb",
+      "transcript_git_blob": "df83c47ebc16491c1ffa3e8fb01a92c1ee50b0fd"
+    },
+    {
+      "document": 8,
+      "mention": 9,
+      "status": "equal",
+      "line": "cu31924087948174_0083_33",
+      "start": 25,
+      "end": 33,
+      "observed": "Tecmessa",
+      "reading": "Tecmessa",
+      "png_git_blob": "fa2fe84742f963a1c54cf9343d13e7a67589ad72",
+      "transcript_git_blob": "e57fea1fe2a814852e7c1ac0962b728002cda701"
+    },
+    {
+      "document": 8,
+      "mention": 10,
+      "status": "equal",
+      "line": "cu31924087948174_0083_21",
+      "start": 8,
+      "end": 18,
+      "observed": "Andromache",
+      "reading": "Andromache",
+      "png_git_blob": "2c505f3e7b13e6fb030b11c40a8d9f3e1566ead0",
+      "transcript_git_blob": "6bd9378d5f5fa9eab6dd121ac2aede515d736ffd"
+    },
+    {
+      "document": 8,
+      "mention": 13,
+      "status": "equal",
+      "line": "cu31924087948174_0083_25",
+      "start": 25,
+      "end": 33,
+      "observed": "Tecmessa",
+      "reading": "Tecmessa",
+      "png_git_blob": "f1afcf4fe3e693d1cdb09636a9cceb137b3e8170",
+      "transcript_git_blob": "4a72f28cfe3a42efb619547b896452b63372f271"
+    },
+    {
+      "document": 8,
+      "mention": 18,
+      "status": "equal",
+      "line": "cu31924087948174_0083_30",
+      "start": 61,
+      "end": 66,
+      "observed": "Pind.",
+      "reading": "Pind.",
+      "png_git_blob": "70db95c982f1d5a1cb1ea0779e16ad795d7f622a",
+      "transcript_git_blob": "8381fbdcf4187694a7e9db2bbeb157ad2fda6ecf"
+    },
+    {
+      "document": 8,
+      "mention": 21,
+      "status": "equal",
+      "line": "cu31924087948174_0083_10",
+      "start": 59,
+      "end": 63,
+      "observed": "Eur.",
+      "reading": "Eur.",
+      "png_git_blob": "d1cc9713796d7157152b3c722d58203f319d24ac",
+      "transcript_git_blob": "62976dcc5f8e9964ca42e6dcdaadaf9499d35619"
+    },
+    {
+      "document": 8,
+      "mention": 24,
+      "status": "equal",
+      "line": "cu31924087948174_0083_13",
+      "start": 41,
+      "end": 45,
+      "observed": "Ajax",
+      "reading": "Ajax",
+      "png_git_blob": "5f7b018e01b6af705500f326c1f1ae0de0c5696f",
+      "transcript_git_blob": "7a4679c252a6e00e6e45ed703b148ca0285ef4fe"
+    },
+    {
+      "document": 8,
+      "mention": 25,
+      "status": "equal",
+      "line": "cu31924087948174_0083_53",
+      "start": 0,
+      "end": 8,
+      "observed": "Tecmessa",
+      "reading": "Tecmessa",
+      "png_git_blob": "f07a475e6c1c5de91c3dfe2959a82247b5cb71c3",
+      "transcript_git_blob": "4485552287964599706707367a52a0ce0e1ca9d1"
+    },
+    {
+      "document": 8,
+      "mention": 28,
+      "status": "equal",
+      "line": "cu31924087948174_0083_55",
+      "start": 16,
+      "end": 20,
+      "observed": "Zeus",
+      "reading": "Zeus",
+      "png_git_blob": "4bc7d97ad81cab87ce2e566e9b29d0c884414ef7",
+      "transcript_git_blob": "913b687c58762e384f9438cd386dbe1a08b9bb2d"
+    }
+  ]
+}
