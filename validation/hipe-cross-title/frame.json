@@ -1,0 +1,557 @@
+{
+  "excluded_items": {
+    "gazette": 5,
+    "identifier_outside_loc_format": 0
+  },
+  "hipe_commit": "147f5bc3c7fb7e5c6b024a9ffd6503cd019fb9ea",
+  "hipe_git_blob": "374234193af3e4583c1ad18ed25c52dfbd07633a",
+  "hipe_path": "data/v2.1/hipe2020/en/HIPE-2022-v2.1-hipe2020-dev-en.tsv",
+  "selected_title_ids": [
+    "sn84026272",
+    "sn82014385"
+  ],
+  "titles": [
+    {
+      "items": [
+        {
+          "coarse_people": 4,
+          "document": 5,
+          "item": "sn84026272-1800-07-26-a-i0003"
+        },
+        {
+          "coarse_people": 5,
+          "document": 6,
+          "item": "sn84026272-1800-08-02-a-i0001"
+        },
+        {
+          "coarse_people": 2,
+          "document": 7,
+          "item": "sn84026272-1800-10-03-a-i0004"
+        },
+        {
+          "coarse_people": 10,
+          "document": 8,
+          "item": "sn84026272-1800-10-21-a-i0002"
+        },
+        {
+          "coarse_people": 1,
+          "document": 9,
+          "item": "sn84026272-1800-12-10-a-i0004"
+        }
+      ],
+      "reserved": true,
+      "selected": {
+        "cap_omitted": 0,
+        "coarse_people": 4,
+        "document": 5,
+        "item": "sn84026272-1800-07-26-a-i0003",
+        "mentions": [
+          {
+            "end": 18,
+            "mention": 2,
+            "start": 15
+          },
+          {
+            "end": 35,
+            "mention": 5,
+            "start": 33
+          },
+          {
+            "end": 55,
+            "mention": 7,
+            "start": 54
+          },
+          {
+            "end": 64,
+            "mention": 9,
+            "start": 63
+          }
+        ]
+      },
+      "title": "sn84026272"
+    },
+    {
+      "items": [
+        {
+          "coarse_people": 8,
+          "document": 10,
+          "item": "sn82014385-1810-01-17-a-i0004"
+        },
+        {
+          "coarse_people": 8,
+          "document": 11,
+          "item": "sn82014385-1810-02-14-a-i0002"
+        },
+        {
+          "coarse_people": 4,
+          "document": 12,
+          "item": "sn82014385-1810-03-28-a-i0003"
+        },
+        {
+          "coarse_people": 4,
+          "document": 13,
+          "item": "sn82014385-1810-04-07-a-i0003"
+        },
+        {
+          "coarse_people": 3,
+          "document": 14,
+          "item": "sn82014385-1810-04-14-a-i0002"
+        },
+        {
+          "coarse_people": 1,
+          "document": 15,
+          "item": "sn82014385-1810-05-12-a-i0001"
+        }
+      ],
+      "reserved": true,
+      "selected": {
+        "cap_omitted": 0,
+        "coarse_people": 8,
+        "document": 10,
+        "item": "sn82014385-1810-01-17-a-i0004",
+        "mentions": [
+          {
+            "end": 35,
+            "mention": 1,
+            "start": 32
+          },
+          {
+            "end": 47,
+            "mention": 2,
+            "start": 42
+          },
+          {
+            "end": 82,
+            "mention": 4,
+            "start": 79
+          },
+          {
+            "end": 101,
+            "mention": 5,
+            "start": 98
+          },
+          {
+            "end": 180,
+            "mention": 7,
+            "start": 178
+          },
+          {
+            "end": 187,
+            "mention": 8,
+            "start": 181
+          },
+          {
+            "end": 190,
+            "mention": 9,
+            "start": 188
+          },
+          {
+            "end": 193,
+            "mention": 10,
+            "start": 191
+          }
+        ]
+      },
+      "title": "sn82014385"
+    },
+    {
+      "items": [
+        {
+          "coarse_people": 3,
+          "document": 16,
+          "item": "sn83026170-1820-01-10-a-i0001"
+        },
+        {
+          "coarse_people": 6,
+          "document": 17,
+          "item": "sn83026170-1820-01-15-a-i0002"
+        },
+        {
+          "coarse_people": 1,
+          "document": 18,
+          "item": "sn83026170-1820-02-01-a-i0002"
+        },
+        {
+          "coarse_people": 4,
+          "document": 19,
+          "item": "sn83026170-1820-02-12-a-i0001"
+        },
+        {
+          "coarse_people": 2,
+          "document": 20,
+          "item": "sn83026170-1820-02-24-a-i0001"
+        },
+        {
+          "coarse_people": 8,
+          "document": 21,
+          "item": "sn83026170-1820-03-06-a-i0002"
+        },
+        {
+          "coarse_people": 4,
+          "document": 22,
+          "item": "sn83026170-1820-05-05-a-i0004"
+        }
+      ],
+      "reserved": false,
+      "selected": null,
+      "title": "sn83026170"
+    },
+    {
+      "items": [
+        {
+          "coarse_people": 2,
+          "document": 23,
+          "item": "sn83020874-1830-03-03-a-i0002"
+        },
+        {
+          "coarse_people": 2,
+          "document": 24,
+          "item": "sn83020874-1830-05-15-a-i0002"
+        },
+        {
+          "coarse_people": 10,
+          "document": 25,
+          "item": "sn83020874-1830-10-08-a-i0002"
+        }
+      ],
+      "reserved": false,
+      "selected": null,
+      "title": "sn83020874"
+    },
+    {
+      "items": [
+        {
+          "coarse_people": 4,
+          "document": 26,
+          "item": "sn84020750-1840-04-18-a-i0002"
+        },
+        {
+          "coarse_people": 70,
+          "document": 27,
+          "item": "sn84020750-1840-06-20-a-i0001"
+        },
+        {
+          "coarse_people": 1,
+          "document": 28,
+          "item": "sn84020750-1840-07-11-a-i0003"
+        },
+        {
+          "coarse_people": 0,
+          "document": 29,
+          "item": "sn84020750-1840-10-17-a-i0003"
+        },
+        {
+          "coarse_people": 3,
+          "document": 30,
+          "item": "sn84020750-1840-11-07-a-i0001"
+        },
+        {
+          "coarse_people": 1,
+          "document": 31,
+          "item": "sn84020750-1840-11-14-a-i0001"
+        }
+      ],
+      "reserved": false,
+      "selected": null,
+      "title": "sn84020750"
+    },
+    {
+      "items": [
+        {
+          "coarse_people": 0,
+          "document": 32,
+          "item": "sn85042404-1880-01-20-a-i0003"
+        },
+        {
+          "coarse_people": 0,
+          "document": 33,
+          "item": "sn85042404-1880-02-17-a-i0001"
+        },
+        {
+          "coarse_people": 1,
+          "document": 34,
+          "item": "sn85042404-1880-03-09-a-i0005"
+        },
+        {
+          "coarse_people": 3,
+          "document": 35,
+          "item": "sn85042404-1880-06-08-a-i0002"
+        },
+        {
+          "coarse_people": 4,
+          "document": 36,
+          "item": "sn85042404-1880-07-06-a-i0003"
+        },
+        {
+          "coarse_people": 0,
+          "document": 37,
+          "item": "sn85042404-1880-08-31-a-i0002"
+        },
+        {
+          "coarse_people": 1,
+          "document": 38,
+          "item": "sn85042404-1880-12-21-a-i0002"
+        }
+      ],
+      "reserved": false,
+      "selected": null,
+      "title": "sn85042404"
+    },
+    {
+      "items": [
+        {
+          "coarse_people": 4,
+          "document": 39,
+          "item": "sn88068010-1890-02-20-a-i0003"
+        },
+        {
+          "coarse_people": 4,
+          "document": 40,
+          "item": "sn88068010-1890-04-10-a-i0003"
+        },
+        {
+          "coarse_people": 3,
+          "document": 41,
+          "item": "sn88068010-1890-10-02-a-i0001"
+        },
+        {
+          "coarse_people": 3,
+          "document": 42,
+          "item": "sn88068010-1890-11-06-a-i0006"
+        },
+        {
+          "coarse_people": 0,
+          "document": 43,
+          "item": "sn88068010-1890-11-13-a-i0001"
+        },
+        {
+          "coarse_people": 0,
+          "document": 44,
+          "item": "sn88068010-1890-11-13-a-i0005"
+        }
+      ],
+      "reserved": false,
+      "selected": null,
+      "title": "sn88068010"
+    },
+    {
+      "items": [
+        {
+          "coarse_people": 17,
+          "document": 45,
+          "item": "sn86063397-1900-01-16-a-i0003"
+        },
+        {
+          "coarse_people": 20,
+          "document": 46,
+          "item": "sn86063397-1900-06-05-a-i0002"
+        },
+        {
+          "coarse_people": 5,
+          "document": 47,
+          "item": "sn86063397-1900-07-31-a-i0001"
+        },
+        {
+          "coarse_people": 4,
+          "document": 48,
+          "item": "sn86063397-1900-09-25-a-i0003"
+        },
+        {
+          "coarse_people": 2,
+          "document": 49,
+          "item": "sn86063397-1900-11-06-a-i0001"
+        },
+        {
+          "coarse_people": 1,
+          "document": 50,
+          "item": "sn86063397-1900-11-06-a-i0003"
+        }
+      ],
+      "reserved": false,
+      "selected": null,
+      "title": "sn86063397"
+    },
+    {
+      "items": [
+        {
+          "coarse_people": 9,
+          "document": 51,
+          "item": "sn88085488-1910-02-25-a-i0006"
+        },
+        {
+          "coarse_people": 0,
+          "document": 52,
+          "item": "sn88085488-1910-03-04-b-i0002"
+        },
+        {
+          "coarse_people": 2,
+          "document": 53,
+          "item": "sn88085488-1910-07-01-a-i0003"
+        },
+        {
+          "coarse_people": 13,
+          "document": 54,
+          "item": "sn88085488-1910-09-16-a-i0002"
+        },
+        {
+          "coarse_people": 3,
+          "document": 55,
+          "item": "sn88085488-1910-09-23-a-i0001"
+        },
+        {
+          "coarse_people": 0,
+          "document": 56,
+          "item": "sn88085488-1910-12-09-a-i0002"
+        },
+        {
+          "coarse_people": 3,
+          "document": 57,
+          "item": "sn88085488-1910-12-16-a-i0001"
+        }
+      ],
+      "reserved": false,
+      "selected": null,
+      "title": "sn88085488"
+    },
+    {
+      "items": [
+        {
+          "coarse_people": 4,
+          "document": 58,
+          "item": "sn89058133-1920-03-25-a-i0001"
+        },
+        {
+          "coarse_people": 8,
+          "document": 59,
+          "item": "sn89058133-1920-04-01-a-i0004"
+        },
+        {
+          "coarse_people": 2,
+          "document": 60,
+          "item": "sn89058133-1920-06-17-a-i0007"
+        },
+        {
+          "coarse_people": 24,
+          "document": 61,
+          "item": "sn89058133-1920-07-08-a-i0006"
+        },
+        {
+          "coarse_people": 0,
+          "document": 62,
+          "item": "sn89058133-1920-11-04-a-i0001"
+        },
+        {
+          "coarse_people": 6,
+          "document": 63,
+          "item": "sn89058133-1920-11-11-a-i0003"
+        }
+      ],
+      "reserved": false,
+      "selected": null,
+      "title": "sn89058133"
+    },
+    {
+      "items": [
+        {
+          "coarse_people": 4,
+          "document": 64,
+          "item": "sn83025812-1930-05-16-a-i0001"
+        },
+        {
+          "coarse_people": 9,
+          "document": 65,
+          "item": "sn83025812-1930-07-11-a-i0003"
+        },
+        {
+          "coarse_people": 0,
+          "document": 66,
+          "item": "sn83025812-1930-10-10-a-i0005"
+        }
+      ],
+      "reserved": false,
+      "selected": null,
+      "title": "sn83025812"
+    },
+    {
+      "items": [
+        {
+          "coarse_people": 1,
+          "document": 67,
+          "item": "sn92063852-1950-04-15-a-i0004"
+        },
+        {
+          "coarse_people": 2,
+          "document": 68,
+          "item": "sn92063852-1950-06-10-a-i0007"
+        },
+        {
+          "coarse_people": 7,
+          "document": 69,
+          "item": "sn92063852-1950-08-05-a-i0008"
+        },
+        {
+          "coarse_people": 1,
+          "document": 70,
+          "item": "sn92063852-1950-08-05-a-i0016"
+        },
+        {
+          "coarse_people": 5,
+          "document": 71,
+          "item": "sn92063852-1950-09-30-a-i0007"
+        },
+        {
+          "coarse_people": 1,
+          "document": 72,
+          "item": "sn92063852-1950-10-28-a-i0011"
+        },
+        {
+          "coarse_people": 10,
+          "document": 73,
+          "item": "sn92063852-1950-11-25-a-i0012"
+        }
+      ],
+      "reserved": false,
+      "selected": null,
+      "title": "sn92063852"
+    },
+    {
+      "items": [
+        {
+          "coarse_people": 5,
+          "document": 74,
+          "item": "sn91068761-1960-04-13-a-i0001"
+        },
+        {
+          "coarse_people": 5,
+          "document": 75,
+          "item": "sn91068761-1960-05-11-a-i0006"
+        },
+        {
+          "coarse_people": 4,
+          "document": 76,
+          "item": "sn91068761-1960-05-18-a-i0009"
+        },
+        {
+          "coarse_people": 3,
+          "document": 77,
+          "item": "sn91068761-1960-06-29-a-i0001"
+        },
+        {
+          "coarse_people": 6,
+          "document": 78,
+          "item": "sn91068761-1960-11-23-a-i0001"
+        },
+        {
+          "coarse_people": 2,
+          "document": 79,
+          "item": "sn91068761-1960-12-28-a-i0006"
+        }
+      ],
+      "reserved": false,
+      "selected": null,
+      "title": "sn91068761"
+    }
+  ],
+  "total_items": 80,
+  "version": 1
+}

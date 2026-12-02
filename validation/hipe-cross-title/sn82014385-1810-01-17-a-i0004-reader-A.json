@@ -1,0 +1,108 @@
+{
+  "reader": "A",
+  "item": "sn82014385-1810-01-17-a-i0004",
+  "page": "4",
+  "page_image_sha256": "164497d826904c4fdbc056f4aee3e5676e52c47dcd9b0eec65092409590a3b9a",
+  "dimensions": [
+    3280,
+    5232
+  ],
+  "rows": [
+    {
+      "mention": 1,
+      "status": "read",
+      "reading": "Mr. Bigelow",
+      "bbox": [
+        1800,
+        731,
+        214,
+        44
+      ],
+      "notes": "First occurrence after immediate care of."
+    },
+    {
+      "mention": 2,
+      "status": "read",
+      "reading": "Rev. Dr. Read",
+      "bbox": [
+        1933,
+        768,
+        252,
+        37
+      ],
+      "notes": "Title and name after superintendance of the; sentence-final stop excluded."
+    },
+    {
+      "mention": 4,
+      "status": "read",
+      "reading": "Mr. Bigelow",
+      "bbox": [
+        2001,
+        927,
+        215,
+        44
+      ],
+      "notes": "Later occurrence before possessive ending and capacity; stop after title retained."
+    },
+    {
+      "mention": 5,
+      "status": "read",
+      "reading": "Dr. Read",
+      "bbox": [
+        2026,
+        1008,
+        154,
+        37
+      ],
+      "notes": "After reputation of and before as a successful preceptor."
+    },
+    {
+      "mention": 7,
+      "status": "read",
+      "reading": "ROBERT HAMILTON",
+      "bbox": [
+        1869,
+        1459,
+        394,
+        35
+      ],
+      "notes": "First signature below By order of the Board; final punctuation excluded."
+    },
+    {
+      "mention": 8,
+      "status": "read",
+      "reading": "EBENEZER A. SMITH",
+      "bbox": [
+        1869,
+        1497,
+        409,
+        36
+      ],
+      "notes": "Second individual signature between HAMILTON and RUMSEY; final punctuation excluded."
+    },
+    {
+      "mention": 9,
+      "status": "read",
+      "reading": "JOHN RUMSEY",
+      "bbox": [
+        1868,
+        1534,
+        288,
+        37
+      ],
+      "notes": "Third signature; full named line checked in context."
+    },
+    {
+      "mention": 10,
+      "status": "read",
+      "reading": "WILLIAM PRYCE",
+      "bbox": [
+        1870,
+        1570,
+        338,
+        37
+      ],
+      "notes": "Fourth signature above July 22; Y has bifurcating upper strokes."
+    }
+  ]
+}

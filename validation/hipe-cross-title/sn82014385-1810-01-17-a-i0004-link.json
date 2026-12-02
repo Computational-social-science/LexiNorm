@@ -1,0 +1,216 @@
+{
+  "candidate_page": "4",
+  "document": 10,
+  "exclusive_by_page": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 16
+  },
+  "hipe_git_blob": "374234193af3e4583c1ad18ed25c52dfbd07633a",
+  "informative_distinct_blocks": 31,
+  "issue_metadata_sha256": "f3135ee055e52ef2adce663e132172e129e65ebe562d92ef33a04e538f882002",
+  "issue_url": "https://www.loc.gov/item/sn82014385/1810-01-17/ed-1/",
+  "item": "sn82014385-1810-01-17-a-i0004",
+  "matches": [
+    {
+      "block_ordinal": 0,
+      "pages": [
+        "4"
+      ]
+    },
+    {
+      "block_ordinal": 1,
+      "pages": []
+    },
+    {
+      "block_ordinal": 2,
+      "pages": [
+        "4"
+      ]
+    },
+    {
+      "block_ordinal": 3,
+      "pages": []
+    },
+    {
+      "block_ordinal": 4,
+      "pages": [
+        "4"
+      ]
+    },
+    {
+      "block_ordinal": 5,
+      "pages": []
+    },
+    {
+      "block_ordinal": 6,
+      "pages": []
+    },
+    {
+      "block_ordinal": 7,
+      "pages": [
+        "4"
+      ]
+    },
+    {
+      "block_ordinal": 9,
+      "pages": [
+        "4"
+      ]
+    },
+    {
+      "block_ordinal": 10,
+      "pages": [
+        "4"
+      ]
+    },
+    {
+      "block_ordinal": 11,
+      "pages": [
+        "4"
+      ]
+    },
+    {
+      "block_ordinal": 12,
+      "pages": []
+    },
+    {
+      "block_ordinal": 13,
+      "pages": [
+        "4"
+      ]
+    },
+    {
+      "block_ordinal": 14,
+      "pages": []
+    },
+    {
+      "block_ordinal": 15,
+      "pages": [
+        "4"
+      ]
+    },
+    {
+      "block_ordinal": 16,
+      "pages": []
+    },
+    {
+      "block_ordinal": 17,
+      "pages": []
+    },
+    {
+      "block_ordinal": 18,
+      "pages": [
+        "4"
+      ]
+    },
+    {
+      "block_ordinal": 19,
+      "pages": [
+        "4"
+      ]
+    },
+    {
+      "block_ordinal": 20,
+      "pages": [
+        "4"
+      ]
+    },
+    {
+      "block_ordinal": 21,
+      "pages": [
+        "4"
+      ]
+    },
+    {
+      "block_ordinal": 22,
+      "pages": [
+        "4"
+      ]
+    },
+    {
+      "block_ordinal": 23,
+      "pages": [
+        "4"
+      ]
+    },
+    {
+      "block_ordinal": 24,
+      "pages": []
+    },
+    {
+      "block_ordinal": 25,
+      "pages": []
+    },
+    {
+      "block_ordinal": 26,
+      "pages": []
+    },
+    {
+      "block_ordinal": 28,
+      "pages": [
+        "4"
+      ]
+    },
+    {
+      "block_ordinal": 29,
+      "pages": []
+    },
+    {
+      "block_ordinal": 30,
+      "pages": []
+    },
+    {
+      "block_ordinal": 31,
+      "pages": []
+    },
+    {
+      "block_ordinal": 32,
+      "pages": []
+    }
+  ],
+  "missed": 15,
+  "pages": [
+    {
+      "height": 5208,
+      "iiif_info_url": "https://tile.loc.gov/image-services/iiif/service:ndnp:deu:batch_deu_kedavra_ver01:data:sn82014385:00271740232:1810011701:0195/info.json",
+      "image_url": "https://tile.loc.gov/storage-services/service/ndnp/deu/batch_deu_kedavra_ver01/data/sn82014385/00271740232/1810011701/0195.jp2",
+      "ocr_sha256": "24b3d3305b899c2c9ca2201ba45a79e1b07a3c6bd0eb2023d653076ecfb9f6fc",
+      "ocr_url": "https://tile.loc.gov/text-services/word-coordinates-service?segment=/service/ndnp/deu/batch_deu_kedavra_ver01/data/sn82014385/00271740232/1810011701/0195.xml&format=alto_xml&full_text=1",
+      "page": "1",
+      "width": 3336
+    },
+    {
+      "height": 5216,
+      "iiif_info_url": "https://tile.loc.gov/image-services/iiif/service:ndnp:deu:batch_deu_kedavra_ver01:data:sn82014385:00271740232:1810011701:0196/info.json",
+      "image_url": "https://tile.loc.gov/storage-services/service/ndnp/deu/batch_deu_kedavra_ver01/data/sn82014385/00271740232/1810011701/0196.jp2",
+      "ocr_sha256": "b1ba6d445ec1e11ed18492faf40d96c787c1d4652f5ffc7e428195d7dab25389",
+      "ocr_url": "https://tile.loc.gov/text-services/word-coordinates-service?segment=/service/ndnp/deu/batch_deu_kedavra_ver01/data/sn82014385/00271740232/1810011701/0196.xml&format=alto_xml&full_text=1",
+      "page": "2",
+      "width": 3288
+    },
+    {
+      "height": 5232,
+      "iiif_info_url": "https://tile.loc.gov/image-services/iiif/service:ndnp:deu:batch_deu_kedavra_ver01:data:sn82014385:00271740232:1810011701:0197/info.json",
+      "image_url": "https://tile.loc.gov/storage-services/service/ndnp/deu/batch_deu_kedavra_ver01/data/sn82014385/00271740232/1810011701/0197.jp2",
+      "ocr_sha256": "a0dfba2a4721975108cb213ef33e7decff693b40d772a52d27bee8e59fccdafd",
+      "ocr_url": "https://tile.loc.gov/text-services/word-coordinates-service?segment=/service/ndnp/deu/batch_deu_kedavra_ver01/data/sn82014385/00271740232/1810011701/0197.xml&format=alto_xml&full_text=1",
+      "page": "3",
+      "width": 3280
+    },
+    {
+      "height": 5232,
+      "iiif_info_url": "https://tile.loc.gov/image-services/iiif/service:ndnp:deu:batch_deu_kedavra_ver01:data:sn82014385:00271740232:1810011701:0198/info.json",
+      "image_url": "https://tile.loc.gov/storage-services/service/ndnp/deu/batch_deu_kedavra_ver01/data/sn82014385/00271740232/1810011701/0198.jp2",
+      "ocr_sha256": "257d500385ca10725848af2fe06d7be9b8214be9a8791a375642a82261131a2b",
+      "ocr_url": "https://tile.loc.gov/text-services/word-coordinates-service?segment=/service/ndnp/deu/batch_deu_kedavra_ver01/data/sn82014385/00271740232/1810011701/0198.xml&format=alto_xml&full_text=1",
+      "page": "4",
+      "width": 3280
+    }
+  ],
+  "shared": 0,
+  "status": "LINKED",
+  "title": "sn82014385",
+  "version": 1
+}

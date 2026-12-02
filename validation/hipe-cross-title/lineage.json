@@ -1,0 +1,89 @@
+{
+  "baseline_serial": "sn83030483",
+  "derived_serial": "sn84026272",
+  "reciprocally_confirmed_succession": [
+    "sn83030483",
+    "sn83025878",
+    "sn84026271",
+    "sn84026273",
+    "sn83025881",
+    "sn84026272"
+  ],
+  "records": {
+    "sn82014385": {
+      "loc_url": "https://www.loc.gov/item/sn82014385/",
+      "metadata_sha256": "43cb8f7ed7af6a45381b3f1e84fa3b7b826b5561011993e0b221b22e81eb5b83",
+      "preceding": [
+        "sn84020429"
+      ],
+      "succeeding": [],
+      "title": "The Delaware Gazette (Wilmington [Del.]) 1809-1810"
+    },
+    "sn83025878": {
+      "loc_url": "https://www.loc.gov/item/sn83025878/",
+      "metadata_sha256": "dac6307ca0162430f4f5dd127bea7d8078087cb5152c1f67453935f0ab617599",
+      "preceding": [
+        "sn83030483"
+      ],
+      "succeeding": [
+        "sn84026271"
+      ],
+      "title": "Gazette of the United States & Evening Advertiser (Philadelphia [Pa.]) 1793-1794"
+    },
+    "sn83025881": {
+      "loc_url": "https://www.loc.gov/item/sn83025881/",
+      "metadata_sha256": "60d3c1d9883c63144adc4bf1adaf89df163a46dbbd45b0cc7971dab458f1efc9",
+      "preceding": [
+        "sn84026273"
+      ],
+      "succeeding": [
+        "sn84026272"
+      ],
+      "title": "Gazette of the United States, & Philadelphia Daily Advertiser (Philadelphia [Pa.]) 1796-1800"
+    },
+    "sn83030483": {
+      "loc_url": "https://www.loc.gov/item/sn83030483/",
+      "metadata_sha256": "252f4d1fff2f9ed0b1be6a361bad22a24e81a4e80996f4f77e1e603d4dbc7953",
+      "preceding": [],
+      "succeeding": [
+        "sn83025878"
+      ],
+      "title": "Gazette of the United-States (New-York [N.Y.]) 1789-1793"
+    },
+    "sn84026271": {
+      "loc_url": "https://www.loc.gov/item/sn84026271/",
+      "metadata_sha256": "71cd6735a22da1a11ed76ea25b792d88483cc71b3067162f64dd3e055c46abfc",
+      "preceding": [
+        "sn83025878"
+      ],
+      "succeeding": [
+        "sn84026273"
+      ],
+      "title": "Gazette of the United States and Daily Evening Advertiser (Philadelphia [Pa.]) 1794-1795"
+    },
+    "sn84026272": {
+      "loc_url": "https://www.loc.gov/item/sn84026272/",
+      "metadata_sha256": "2ebb3533a502c4ddcc551ec310715006cb4c0fe984dfb4aeb320cb4a802728a4",
+      "preceding": [
+        "sn83025881"
+      ],
+      "succeeding": [
+        "sn83025882"
+      ],
+      "title": "Gazette of the United States, & Daily Advertiser (Philadelphia [Pa.]) 1800-1801"
+    },
+    "sn84026273": {
+      "loc_url": "https://www.loc.gov/item/sn84026273/",
+      "metadata_sha256": "be1171d14230dd64495cf1261d1e967b84c92ccabb72bb38f86fa43301ab4a0b",
+      "preceding": [
+        "sn84026271"
+      ],
+      "succeeding": [
+        "sn83025881"
+      ],
+      "title": "Gazette of the United States (Philadelphia [Pa.]) 1795-1796"
+    }
+  },
+  "separately_catalogued_selected_title": "sn82014385",
+  "version": 1
+}

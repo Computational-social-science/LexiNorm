@@ -1,0 +1,60 @@
+{
+  "reader": "A",
+  "item": "sn84026272-1800-07-26-a-i0003",
+  "page": "3",
+  "page_image_sha256": "d307a3b8ef2bbd6660a53146b5678d83dc8ff076b4f108733e46d74fe5fae9e0",
+  "dimensions": [
+    4102,
+    6164
+  ],
+  "rows": [
+    {
+      "mention": 2,
+      "status": "read",
+      "reading": "capt. Orne",
+      "bbox": [
+        485,
+        4126,
+        172,
+        40
+      ],
+      "notes": "Between Brig Essex and has just arrived; comma follows the marked surname."
+    },
+    {
+      "mention": 5,
+      "status": "read",
+      "reading": "Capt.O.",
+      "bbox": [
+        417,
+        4205,
+        126,
+        42
+      ],
+      "notes": "Abbreviated title and initial in the next sentence; no word space discernible between the first period and O."
+    },
+    {
+      "mention": 7,
+      "status": "read",
+      "reading": "Melas",
+      "bbox": [
+        509,
+        4289,
+        96,
+        32
+      ],
+      "notes": "After left by, before before Genoa."
+    },
+    {
+      "mention": 9,
+      "status": "read",
+      "reading": "Berthier",
+      "bbox": [
+        526,
+        4330,
+        131,
+        34
+      ],
+      "notes": "After went to meet; the letter between i and final r is e."
+    }
+  ]
+}
