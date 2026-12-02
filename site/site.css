@@ -168,6 +168,27 @@ main :is(section, div)[id] { scroll-margin-top: 1rem; }
 }
 .intake-stat :is(dd, strong) small { font: 550 .75rem/1.3 system-ui, sans-serif; color: var(--muted); }
 .study-roadmap details { margin-top: .9rem; }
+.problem-path {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .5rem 1rem;
+  padding-inline-start: 1.35rem;
+}
+.problem-path li { padding-inline-start: .2rem; }
+.problem-path li::marker { color: var(--teal); font-weight: 650; }
+.problem-questions { margin-block: 1rem; }
+.problem-questions dl { margin-block: .75rem 0; }
+.problem-questions dt { font-weight: 650; }
+.problem-questions dd { margin: .2rem 0 .7rem; }
+.attrition { margin: 1.35rem 0; padding: 1rem; background: #f5f8f6; }
+.attrition figcaption { max-width: 75ch; }
+.attrition dl { display: grid; grid-template-columns: minmax(8rem, 1fr) minmax(6rem, 2fr); align-items: center; gap: .6rem 1rem; }
+.attrition dd { margin: 0; font-variant-numeric: tabular-nums; }
+.attrition .ocr-bar { display: block; height: .45rem; margin-top: .2rem; background: #dce8e3; }
+.attrition .ocr-bar b { display: block; height: 100%; background: var(--teal); }
+@media (max-width: 600px) {
+  .problem-path { grid-template-columns: minmax(0, 1fr); }
+}
 .gap-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

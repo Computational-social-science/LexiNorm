@@ -1,0 +1,2821 @@
+{
+  "bindings": {
+    "census_sha256_lf": "1a963de4911a4325ee0ac897550be6a630ea13a1efd34b8d80a4b41b130ce606",
+    "context_manifest_sha256": "748a7768c11fdddae0809e5cf59e141c97c351b223cda76e6bba5913a4754bb6",
+    "frame_sha256_lf": "558ccd96ad67b2c2fb09d16297682898efe911635e8f52ddd07c9165945d6732",
+    "matched_sha256_lf": "45c1057f6247f33346f20d0f7e03faa6f59a70c6e7bf14c08b3d711335cfe7c4",
+    "original_sample_sha256_lf": "7bbace0821bb66812d216f77e094a37e15457a60ce8955018fbcbe26045358a9",
+    "prior_replay_digests": {
+      "complement": {
+        "input_sha256": "77e249587d9576cd0ccf58bd84b2e1e82ca374a0c52a978d59fb865aaec2f99a",
+        "issuance_sha256_lf": "81b03298112cc34b9208320547bbd41ceef4375a0561f53c7abf1eff855666d2",
+        "private_predictions_sha256": "0360ce0982f2ca3152d4547360ed4b4ab75062905cad766ccb4dc68b29cd2d4b"
+      },
+      "original": {
+        "input_sha256": "fee6768cb26bcfc3777ed697291d2bd0bfc48644dc1bc51313d291ec22a267f7",
+        "issuance_sha256_lf": "35493093b6a540a5de929a9f5d14b0b20f2e8f8705c37dbd607fb334757f894f",
+        "private_predictions_sha256": "0486b6c1185bc3ed83bf729c4f71e58ca661096ea7aea6872b041a946607f1f9"
+      }
+    },
+    "rfc_index_sha256": "701ae6afa7c1c577fc4cdf30e6015225b7d7ee2809ee43f6ad6f6989518e2efe",
+    "training_corpus_sha256": "db389a911b011aa82fb194352965226a14548310c1a028f6041b1619c7f2dc65"
+  },
+  "conditions": {
+    "clean": {
+      "arms": {
+        "allocation": {
+          "paired_against": {
+            "combined": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "combined_allocation": {
+              "exact": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 95
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "combined_local": {
+              "exact": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 95
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "local": {
+              "exact": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 95
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "rfc": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "shuffled": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "veto": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            }
+          },
+          "previous_control_only_repairs_recovered": {
+            "allocation": {
+              "available": 0,
+              "recovered": 0
+            },
+            "local": {
+              "available": 0,
+              "recovered": 0
+            },
+            "union": {
+              "available": 0,
+              "recovered": 0
+            }
+          },
+          "totals": {
+            "correct_gaps_damaged": 1,
+            "edits": 1,
+            "exact": 95,
+            "gaps_restored": 0,
+            "missed_target": 0,
+            "off_target_edits": 1,
+            "target_selected": 0,
+            "target_with_collateral": 0,
+            "works": 96,
+            "works_altered": 1
+          }
+        },
+        "combined": {
+          "paired_against": {
+            "allocation": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "combined_allocation": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "combined_local": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "local": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "rfc": {
+              "exact": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 95
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "shuffled": {
+              "exact": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 95
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "veto": {
+              "exact": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 95
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            }
+          },
+          "previous_control_only_repairs_recovered": {
+            "allocation": {
+              "available": 0,
+              "recovered": 0
+            },
+            "local": {
+              "available": 0,
+              "recovered": 0
+            },
+            "union": {
+              "available": 0,
+              "recovered": 0
+            }
+          },
+          "totals": {
+            "correct_gaps_damaged": 1,
+            "edits": 1,
+            "exact": 95,
+            "gaps_restored": 0,
+            "missed_target": 0,
+            "off_target_edits": 1,
+            "target_selected": 0,
+            "target_with_collateral": 0,
+            "works": 96,
+            "works_altered": 1
+          }
+        },
+        "combined_allocation": {
+          "paired_against": {
+            "allocation": {
+              "exact": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 95
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "combined": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "combined_local": {
+              "exact": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 95
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "local": {
+              "exact": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 95
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "rfc": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "shuffled": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "veto": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            }
+          },
+          "previous_control_only_repairs_recovered": {
+            "allocation": {
+              "available": 0,
+              "recovered": 0
+            },
+            "local": {
+              "available": 0,
+              "recovered": 0
+            },
+            "union": {
+              "available": 0,
+              "recovered": 0
+            }
+          },
+          "totals": {
+            "correct_gaps_damaged": 1,
+            "edits": 1,
+            "exact": 95,
+            "gaps_restored": 0,
+            "missed_target": 0,
+            "off_target_edits": 1,
+            "target_selected": 0,
+            "target_with_collateral": 0,
+            "works": 96,
+            "works_altered": 1
+          }
+        },
+        "combined_local": {
+          "paired_against": {
+            "allocation": {
+              "exact": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 95
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "combined": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "combined_allocation": {
+              "exact": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 95
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "local": {
+              "exact": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 95
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "rfc": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "shuffled": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "veto": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            }
+          },
+          "previous_control_only_repairs_recovered": {
+            "allocation": {
+              "available": 0,
+              "recovered": 0
+            },
+            "local": {
+              "available": 0,
+              "recovered": 0
+            },
+            "union": {
+              "available": 0,
+              "recovered": 0
+            }
+          },
+          "totals": {
+            "correct_gaps_damaged": 1,
+            "edits": 1,
+            "exact": 95,
+            "gaps_restored": 0,
+            "missed_target": 0,
+            "off_target_edits": 1,
+            "target_selected": 0,
+            "target_with_collateral": 0,
+            "works": 96,
+            "works_altered": 1
+          }
+        },
+        "local": {
+          "paired_against": {
+            "allocation": {
+              "exact": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 95
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "combined": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "combined_allocation": {
+              "exact": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 95
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "combined_local": {
+              "exact": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 95
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "rfc": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "shuffled": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "veto": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            }
+          },
+          "previous_control_only_repairs_recovered": {
+            "allocation": {
+              "available": 0,
+              "recovered": 0
+            },
+            "local": {
+              "available": 0,
+              "recovered": 0
+            },
+            "union": {
+              "available": 0,
+              "recovered": 0
+            }
+          },
+          "totals": {
+            "correct_gaps_damaged": 1,
+            "edits": 1,
+            "exact": 95,
+            "gaps_restored": 0,
+            "missed_target": 0,
+            "off_target_edits": 1,
+            "target_selected": 0,
+            "target_with_collateral": 0,
+            "works": 96,
+            "works_altered": 1
+          }
+        },
+        "rfc": {
+          "paired_against": {
+            "allocation": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "combined": {
+              "exact": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 95
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "combined_allocation": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "combined_local": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "local": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "shuffled": {
+              "exact": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 95
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "veto": {
+              "exact": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 95
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            }
+          },
+          "previous_control_only_repairs_recovered": {
+            "allocation": {
+              "available": 0,
+              "recovered": 0
+            },
+            "local": {
+              "available": 0,
+              "recovered": 0
+            },
+            "union": {
+              "available": 0,
+              "recovered": 0
+            }
+          },
+          "totals": {
+            "correct_gaps_damaged": 1,
+            "edits": 1,
+            "exact": 95,
+            "gaps_restored": 0,
+            "missed_target": 0,
+            "off_target_edits": 1,
+            "target_selected": 0,
+            "target_with_collateral": 0,
+            "works": 96,
+            "works_altered": 1
+          }
+        },
+        "shuffled": {
+          "paired_against": {
+            "allocation": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "combined": {
+              "exact": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 95
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "combined_allocation": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "combined_local": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "local": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "rfc": {
+              "exact": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 95
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "veto": {
+              "exact": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 95
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            }
+          },
+          "previous_control_only_repairs_recovered": {
+            "allocation": {
+              "available": 0,
+              "recovered": 0
+            },
+            "local": {
+              "available": 0,
+              "recovered": 0
+            },
+            "union": {
+              "available": 0,
+              "recovered": 0
+            }
+          },
+          "totals": {
+            "correct_gaps_damaged": 1,
+            "edits": 1,
+            "exact": 95,
+            "gaps_restored": 0,
+            "missed_target": 0,
+            "off_target_edits": 1,
+            "target_selected": 0,
+            "target_with_collateral": 0,
+            "works": 96,
+            "works_altered": 1
+          }
+        },
+        "veto": {
+          "paired_against": {
+            "allocation": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "combined": {
+              "exact": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 95
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "combined_allocation": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "combined_local": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "local": {
+              "exact": {
+                "gained": 1,
+                "lost": 1,
+                "retained": 94
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "rfc": {
+              "exact": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 95
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            },
+            "shuffled": {
+              "exact": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 95
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 0
+              }
+            }
+          },
+          "previous_control_only_repairs_recovered": {
+            "allocation": {
+              "available": 0,
+              "recovered": 0
+            },
+            "local": {
+              "available": 0,
+              "recovered": 0
+            },
+            "union": {
+              "available": 0,
+              "recovered": 0
+            }
+          },
+          "totals": {
+            "correct_gaps_damaged": 1,
+            "edits": 1,
+            "exact": 95,
+            "gaps_restored": 0,
+            "missed_target": 0,
+            "off_target_edits": 1,
+            "target_selected": 0,
+            "target_with_collateral": 0,
+            "works": 96,
+            "works_altered": 1
+          }
+        }
+      },
+      "combined_fixed_issuance_feasible": true,
+      "eligible_ascii_gaps": 29794,
+      "high_confidence_candidates": 417,
+      "observed_works": 96,
+      "with_other_context": 96,
+      "with_shuffled_context": 96
+    },
+    "merge": {
+      "arms": {
+        "allocation": {
+          "paired_against": {
+            "combined": {
+              "exact": {
+                "gained": 4,
+                "lost": 26,
+                "retained": 8
+              },
+              "repairs": {
+                "gained": 4,
+                "lost": 26,
+                "retained": 8
+              }
+            },
+            "combined_allocation": {
+              "exact": {
+                "gained": 0,
+                "lost": 2,
+                "retained": 12
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 2,
+                "retained": 12
+              }
+            },
+            "combined_local": {
+              "exact": {
+                "gained": 4,
+                "lost": 4,
+                "retained": 8
+              },
+              "repairs": {
+                "gained": 4,
+                "lost": 4,
+                "retained": 8
+              }
+            },
+            "local": {
+              "exact": {
+                "gained": 4,
+                "lost": 0,
+                "retained": 8
+              },
+              "repairs": {
+                "gained": 4,
+                "lost": 0,
+                "retained": 8
+              }
+            },
+            "rfc": {
+              "exact": {
+                "gained": 4,
+                "lost": 20,
+                "retained": 8
+              },
+              "repairs": {
+                "gained": 4,
+                "lost": 20,
+                "retained": 8
+              }
+            },
+            "shuffled": {
+              "exact": {
+                "gained": 4,
+                "lost": 27,
+                "retained": 8
+              },
+              "repairs": {
+                "gained": 4,
+                "lost": 27,
+                "retained": 8
+              }
+            },
+            "veto": {
+              "exact": {
+                "gained": 4,
+                "lost": 20,
+                "retained": 8
+              },
+              "repairs": {
+                "gained": 4,
+                "lost": 20,
+                "retained": 8
+              }
+            }
+          },
+          "previous_control_only_repairs_recovered": {
+            "allocation": {
+              "available": 4,
+              "recovered": 4
+            },
+            "local": {
+              "available": 1,
+              "recovered": 1
+            },
+            "union": {
+              "available": 4,
+              "recovered": 4
+            }
+          },
+          "totals": {
+            "correct_gaps_damaged": 17,
+            "edits": 30,
+            "exact": 12,
+            "gaps_restored": 13,
+            "missed_target": 83,
+            "off_target_edits": 17,
+            "target_selected": 13,
+            "target_with_collateral": 1,
+            "works": 96,
+            "works_altered": 25
+          }
+        },
+        "combined": {
+          "paired_against": {
+            "allocation": {
+              "exact": {
+                "gained": 26,
+                "lost": 4,
+                "retained": 8
+              },
+              "repairs": {
+                "gained": 26,
+                "lost": 4,
+                "retained": 8
+              }
+            },
+            "combined_allocation": {
+              "exact": {
+                "gained": 25,
+                "lost": 5,
+                "retained": 9
+              },
+              "repairs": {
+                "gained": 25,
+                "lost": 5,
+                "retained": 9
+              }
+            },
+            "combined_local": {
+              "exact": {
+                "gained": 25,
+                "lost": 3,
+                "retained": 9
+              },
+              "repairs": {
+                "gained": 25,
+                "lost": 3,
+                "retained": 9
+              }
+            },
+            "local": {
+              "exact": {
+                "gained": 27,
+                "lost": 1,
+                "retained": 7
+              },
+              "repairs": {
+                "gained": 27,
+                "lost": 1,
+                "retained": 7
+              }
+            },
+            "rfc": {
+              "exact": {
+                "gained": 6,
+                "lost": 0,
+                "retained": 28
+              },
+              "repairs": {
+                "gained": 6,
+                "lost": 0,
+                "retained": 28
+              }
+            },
+            "shuffled": {
+              "exact": {
+                "gained": 3,
+                "lost": 4,
+                "retained": 31
+              },
+              "repairs": {
+                "gained": 3,
+                "lost": 4,
+                "retained": 31
+              }
+            },
+            "veto": {
+              "exact": {
+                "gained": 6,
+                "lost": 0,
+                "retained": 28
+              },
+              "repairs": {
+                "gained": 6,
+                "lost": 0,
+                "retained": 28
+              }
+            }
+          },
+          "previous_control_only_repairs_recovered": {
+            "allocation": {
+              "available": 4,
+              "recovered": 0
+            },
+            "local": {
+              "available": 1,
+              "recovered": 0
+            },
+            "union": {
+              "available": 4,
+              "recovered": 0
+            }
+          },
+          "totals": {
+            "correct_gaps_damaged": 1,
+            "edits": 36,
+            "exact": 34,
+            "gaps_restored": 35,
+            "missed_target": 61,
+            "off_target_edits": 1,
+            "target_selected": 35,
+            "target_with_collateral": 1,
+            "works": 96,
+            "works_altered": 35
+          }
+        },
+        "combined_allocation": {
+          "paired_against": {
+            "allocation": {
+              "exact": {
+                "gained": 2,
+                "lost": 0,
+                "retained": 12
+              },
+              "repairs": {
+                "gained": 2,
+                "lost": 0,
+                "retained": 12
+              }
+            },
+            "combined": {
+              "exact": {
+                "gained": 5,
+                "lost": 25,
+                "retained": 9
+              },
+              "repairs": {
+                "gained": 5,
+                "lost": 25,
+                "retained": 9
+              }
+            },
+            "combined_local": {
+              "exact": {
+                "gained": 4,
+                "lost": 2,
+                "retained": 10
+              },
+              "repairs": {
+                "gained": 4,
+                "lost": 2,
+                "retained": 10
+              }
+            },
+            "local": {
+              "exact": {
+                "gained": 6,
+                "lost": 0,
+                "retained": 8
+              },
+              "repairs": {
+                "gained": 6,
+                "lost": 0,
+                "retained": 8
+              }
+            },
+            "rfc": {
+              "exact": {
+                "gained": 5,
+                "lost": 19,
+                "retained": 9
+              },
+              "repairs": {
+                "gained": 5,
+                "lost": 19,
+                "retained": 9
+              }
+            },
+            "shuffled": {
+              "exact": {
+                "gained": 5,
+                "lost": 26,
+                "retained": 9
+              },
+              "repairs": {
+                "gained": 5,
+                "lost": 26,
+                "retained": 9
+              }
+            },
+            "veto": {
+              "exact": {
+                "gained": 5,
+                "lost": 19,
+                "retained": 9
+              },
+              "repairs": {
+                "gained": 5,
+                "lost": 19,
+                "retained": 9
+              }
+            }
+          },
+          "previous_control_only_repairs_recovered": {
+            "allocation": {
+              "available": 4,
+              "recovered": 4
+            },
+            "local": {
+              "available": 1,
+              "recovered": 1
+            },
+            "union": {
+              "available": 4,
+              "recovered": 4
+            }
+          },
+          "totals": {
+            "correct_gaps_damaged": 21,
+            "edits": 36,
+            "exact": 14,
+            "gaps_restored": 15,
+            "missed_target": 81,
+            "off_target_edits": 21,
+            "target_selected": 15,
+            "target_with_collateral": 1,
+            "works": 96,
+            "works_altered": 29
+          }
+        },
+        "combined_local": {
+          "paired_against": {
+            "allocation": {
+              "exact": {
+                "gained": 4,
+                "lost": 4,
+                "retained": 8
+              },
+              "repairs": {
+                "gained": 4,
+                "lost": 4,
+                "retained": 8
+              }
+            },
+            "combined": {
+              "exact": {
+                "gained": 3,
+                "lost": 25,
+                "retained": 9
+              },
+              "repairs": {
+                "gained": 3,
+                "lost": 25,
+                "retained": 9
+              }
+            },
+            "combined_allocation": {
+              "exact": {
+                "gained": 2,
+                "lost": 4,
+                "retained": 10
+              },
+              "repairs": {
+                "gained": 2,
+                "lost": 4,
+                "retained": 10
+              }
+            },
+            "local": {
+              "exact": {
+                "gained": 4,
+                "lost": 0,
+                "retained": 8
+              },
+              "repairs": {
+                "gained": 4,
+                "lost": 0,
+                "retained": 8
+              }
+            },
+            "rfc": {
+              "exact": {
+                "gained": 3,
+                "lost": 19,
+                "retained": 9
+              },
+              "repairs": {
+                "gained": 3,
+                "lost": 19,
+                "retained": 9
+              }
+            },
+            "shuffled": {
+              "exact": {
+                "gained": 2,
+                "lost": 25,
+                "retained": 10
+              },
+              "repairs": {
+                "gained": 2,
+                "lost": 25,
+                "retained": 10
+              }
+            },
+            "veto": {
+              "exact": {
+                "gained": 3,
+                "lost": 19,
+                "retained": 9
+              },
+              "repairs": {
+                "gained": 3,
+                "lost": 19,
+                "retained": 9
+              }
+            }
+          },
+          "previous_control_only_repairs_recovered": {
+            "allocation": {
+              "available": 4,
+              "recovered": 1
+            },
+            "local": {
+              "available": 1,
+              "recovered": 1
+            },
+            "union": {
+              "available": 4,
+              "recovered": 1
+            }
+          },
+          "totals": {
+            "correct_gaps_damaged": 23,
+            "edits": 36,
+            "exact": 12,
+            "gaps_restored": 13,
+            "missed_target": 83,
+            "off_target_edits": 23,
+            "target_selected": 13,
+            "target_with_collateral": 1,
+            "works": 96,
+            "works_altered": 29
+          }
+        },
+        "local": {
+          "paired_against": {
+            "allocation": {
+              "exact": {
+                "gained": 0,
+                "lost": 4,
+                "retained": 8
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 4,
+                "retained": 8
+              }
+            },
+            "combined": {
+              "exact": {
+                "gained": 1,
+                "lost": 27,
+                "retained": 7
+              },
+              "repairs": {
+                "gained": 1,
+                "lost": 27,
+                "retained": 7
+              }
+            },
+            "combined_allocation": {
+              "exact": {
+                "gained": 0,
+                "lost": 6,
+                "retained": 8
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 6,
+                "retained": 8
+              }
+            },
+            "combined_local": {
+              "exact": {
+                "gained": 0,
+                "lost": 4,
+                "retained": 8
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 4,
+                "retained": 8
+              }
+            },
+            "rfc": {
+              "exact": {
+                "gained": 1,
+                "lost": 21,
+                "retained": 7
+              },
+              "repairs": {
+                "gained": 1,
+                "lost": 21,
+                "retained": 7
+              }
+            },
+            "shuffled": {
+              "exact": {
+                "gained": 1,
+                "lost": 28,
+                "retained": 7
+              },
+              "repairs": {
+                "gained": 1,
+                "lost": 28,
+                "retained": 7
+              }
+            },
+            "veto": {
+              "exact": {
+                "gained": 1,
+                "lost": 21,
+                "retained": 7
+              },
+              "repairs": {
+                "gained": 1,
+                "lost": 21,
+                "retained": 7
+              }
+            }
+          },
+          "previous_control_only_repairs_recovered": {
+            "allocation": {
+              "available": 4,
+              "recovered": 1
+            },
+            "local": {
+              "available": 1,
+              "recovered": 1
+            },
+            "union": {
+              "available": 4,
+              "recovered": 1
+            }
+          },
+          "totals": {
+            "correct_gaps_damaged": 21,
+            "edits": 30,
+            "exact": 8,
+            "gaps_restored": 9,
+            "missed_target": 87,
+            "off_target_edits": 21,
+            "target_selected": 9,
+            "target_with_collateral": 1,
+            "works": 96,
+            "works_altered": 23
+          }
+        },
+        "rfc": {
+          "paired_against": {
+            "allocation": {
+              "exact": {
+                "gained": 20,
+                "lost": 4,
+                "retained": 8
+              },
+              "repairs": {
+                "gained": 20,
+                "lost": 4,
+                "retained": 8
+              }
+            },
+            "combined": {
+              "exact": {
+                "gained": 0,
+                "lost": 6,
+                "retained": 28
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 6,
+                "retained": 28
+              }
+            },
+            "combined_allocation": {
+              "exact": {
+                "gained": 19,
+                "lost": 5,
+                "retained": 9
+              },
+              "repairs": {
+                "gained": 19,
+                "lost": 5,
+                "retained": 9
+              }
+            },
+            "combined_local": {
+              "exact": {
+                "gained": 19,
+                "lost": 3,
+                "retained": 9
+              },
+              "repairs": {
+                "gained": 19,
+                "lost": 3,
+                "retained": 9
+              }
+            },
+            "local": {
+              "exact": {
+                "gained": 21,
+                "lost": 1,
+                "retained": 7
+              },
+              "repairs": {
+                "gained": 21,
+                "lost": 1,
+                "retained": 7
+              }
+            },
+            "shuffled": {
+              "exact": {
+                "gained": 0,
+                "lost": 7,
+                "retained": 28
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 7,
+                "retained": 28
+              }
+            },
+            "veto": {
+              "exact": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 28
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 28
+              }
+            }
+          },
+          "previous_control_only_repairs_recovered": {
+            "allocation": {
+              "available": 4,
+              "recovered": 0
+            },
+            "local": {
+              "available": 1,
+              "recovered": 0
+            },
+            "union": {
+              "available": 4,
+              "recovered": 0
+            }
+          },
+          "totals": {
+            "correct_gaps_damaged": 1,
+            "edits": 30,
+            "exact": 28,
+            "gaps_restored": 29,
+            "missed_target": 67,
+            "off_target_edits": 1,
+            "target_selected": 29,
+            "target_with_collateral": 1,
+            "works": 96,
+            "works_altered": 29
+          }
+        },
+        "shuffled": {
+          "paired_against": {
+            "allocation": {
+              "exact": {
+                "gained": 27,
+                "lost": 4,
+                "retained": 8
+              },
+              "repairs": {
+                "gained": 27,
+                "lost": 4,
+                "retained": 8
+              }
+            },
+            "combined": {
+              "exact": {
+                "gained": 4,
+                "lost": 3,
+                "retained": 31
+              },
+              "repairs": {
+                "gained": 4,
+                "lost": 3,
+                "retained": 31
+              }
+            },
+            "combined_allocation": {
+              "exact": {
+                "gained": 26,
+                "lost": 5,
+                "retained": 9
+              },
+              "repairs": {
+                "gained": 26,
+                "lost": 5,
+                "retained": 9
+              }
+            },
+            "combined_local": {
+              "exact": {
+                "gained": 25,
+                "lost": 2,
+                "retained": 10
+              },
+              "repairs": {
+                "gained": 25,
+                "lost": 2,
+                "retained": 10
+              }
+            },
+            "local": {
+              "exact": {
+                "gained": 28,
+                "lost": 1,
+                "retained": 7
+              },
+              "repairs": {
+                "gained": 28,
+                "lost": 1,
+                "retained": 7
+              }
+            },
+            "rfc": {
+              "exact": {
+                "gained": 7,
+                "lost": 0,
+                "retained": 28
+              },
+              "repairs": {
+                "gained": 7,
+                "lost": 0,
+                "retained": 28
+              }
+            },
+            "veto": {
+              "exact": {
+                "gained": 7,
+                "lost": 0,
+                "retained": 28
+              },
+              "repairs": {
+                "gained": 7,
+                "lost": 0,
+                "retained": 28
+              }
+            }
+          },
+          "previous_control_only_repairs_recovered": {
+            "allocation": {
+              "available": 4,
+              "recovered": 0
+            },
+            "local": {
+              "available": 1,
+              "recovered": 0
+            },
+            "union": {
+              "available": 4,
+              "recovered": 0
+            }
+          },
+          "totals": {
+            "correct_gaps_damaged": 1,
+            "edits": 37,
+            "exact": 35,
+            "gaps_restored": 36,
+            "missed_target": 60,
+            "off_target_edits": 1,
+            "target_selected": 36,
+            "target_with_collateral": 1,
+            "works": 96,
+            "works_altered": 36
+          }
+        },
+        "veto": {
+          "paired_against": {
+            "allocation": {
+              "exact": {
+                "gained": 20,
+                "lost": 4,
+                "retained": 8
+              },
+              "repairs": {
+                "gained": 20,
+                "lost": 4,
+                "retained": 8
+              }
+            },
+            "combined": {
+              "exact": {
+                "gained": 0,
+                "lost": 6,
+                "retained": 28
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 6,
+                "retained": 28
+              }
+            },
+            "combined_allocation": {
+              "exact": {
+                "gained": 19,
+                "lost": 5,
+                "retained": 9
+              },
+              "repairs": {
+                "gained": 19,
+                "lost": 5,
+                "retained": 9
+              }
+            },
+            "combined_local": {
+              "exact": {
+                "gained": 19,
+                "lost": 3,
+                "retained": 9
+              },
+              "repairs": {
+                "gained": 19,
+                "lost": 3,
+                "retained": 9
+              }
+            },
+            "local": {
+              "exact": {
+                "gained": 21,
+                "lost": 1,
+                "retained": 7
+              },
+              "repairs": {
+                "gained": 21,
+                "lost": 1,
+                "retained": 7
+              }
+            },
+            "rfc": {
+              "exact": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 28
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 28
+              }
+            },
+            "shuffled": {
+              "exact": {
+                "gained": 0,
+                "lost": 7,
+                "retained": 28
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 7,
+                "retained": 28
+              }
+            }
+          },
+          "previous_control_only_repairs_recovered": {
+            "allocation": {
+              "available": 4,
+              "recovered": 0
+            },
+            "local": {
+              "available": 1,
+              "recovered": 0
+            },
+            "union": {
+              "available": 4,
+              "recovered": 0
+            }
+          },
+          "totals": {
+            "correct_gaps_damaged": 1,
+            "edits": 30,
+            "exact": 28,
+            "gaps_restored": 29,
+            "missed_target": 67,
+            "off_target_edits": 1,
+            "target_selected": 29,
+            "target_with_collateral": 1,
+            "works": 96,
+            "works_altered": 29
+          }
+        }
+      },
+      "combined_fixed_issuance_feasible": true,
+      "eligible_ascii_gaps": 29794,
+      "high_confidence_candidates": 476,
+      "observed_works": 96,
+      "with_other_context": 96,
+      "with_shuffled_context": 96
+    },
+    "split": {
+      "arms": {
+        "allocation": {
+          "paired_against": {
+            "combined": {
+              "exact": {
+                "gained": 2,
+                "lost": 9,
+                "retained": 0
+              },
+              "repairs": {
+                "gained": 2,
+                "lost": 9,
+                "retained": 0
+              }
+            },
+            "combined_allocation": {
+              "exact": {
+                "gained": 0,
+                "lost": 1,
+                "retained": 2
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 1,
+                "retained": 2
+              }
+            },
+            "combined_local": {
+              "exact": {
+                "gained": 1,
+                "lost": 0,
+                "retained": 1
+              },
+              "repairs": {
+                "gained": 1,
+                "lost": 0,
+                "retained": 1
+              }
+            },
+            "local": {
+              "exact": {
+                "gained": 1,
+                "lost": 0,
+                "retained": 1
+              },
+              "repairs": {
+                "gained": 1,
+                "lost": 0,
+                "retained": 1
+              }
+            },
+            "rfc": {
+              "exact": {
+                "gained": 2,
+                "lost": 6,
+                "retained": 0
+              },
+              "repairs": {
+                "gained": 2,
+                "lost": 6,
+                "retained": 0
+              }
+            },
+            "shuffled": {
+              "exact": {
+                "gained": 2,
+                "lost": 8,
+                "retained": 0
+              },
+              "repairs": {
+                "gained": 2,
+                "lost": 8,
+                "retained": 0
+              }
+            },
+            "veto": {
+              "exact": {
+                "gained": 2,
+                "lost": 6,
+                "retained": 0
+              },
+              "repairs": {
+                "gained": 2,
+                "lost": 6,
+                "retained": 0
+              }
+            }
+          },
+          "previous_control_only_repairs_recovered": {
+            "allocation": {
+              "available": 2,
+              "recovered": 2
+            },
+            "local": {
+              "available": 1,
+              "recovered": 1
+            },
+            "union": {
+              "available": 2,
+              "recovered": 2
+            }
+          },
+          "totals": {
+            "correct_gaps_damaged": 5,
+            "edits": 7,
+            "exact": 2,
+            "gaps_restored": 2,
+            "missed_target": 94,
+            "off_target_edits": 5,
+            "target_selected": 2,
+            "target_with_collateral": 0,
+            "works": 96,
+            "works_altered": 7
+          }
+        },
+        "combined": {
+          "paired_against": {
+            "allocation": {
+              "exact": {
+                "gained": 9,
+                "lost": 2,
+                "retained": 0
+              },
+              "repairs": {
+                "gained": 9,
+                "lost": 2,
+                "retained": 0
+              }
+            },
+            "combined_allocation": {
+              "exact": {
+                "gained": 8,
+                "lost": 2,
+                "retained": 1
+              },
+              "repairs": {
+                "gained": 8,
+                "lost": 2,
+                "retained": 1
+              }
+            },
+            "combined_local": {
+              "exact": {
+                "gained": 9,
+                "lost": 1,
+                "retained": 0
+              },
+              "repairs": {
+                "gained": 9,
+                "lost": 1,
+                "retained": 0
+              }
+            },
+            "local": {
+              "exact": {
+                "gained": 9,
+                "lost": 1,
+                "retained": 0
+              },
+              "repairs": {
+                "gained": 9,
+                "lost": 1,
+                "retained": 0
+              }
+            },
+            "rfc": {
+              "exact": {
+                "gained": 3,
+                "lost": 0,
+                "retained": 6
+              },
+              "repairs": {
+                "gained": 3,
+                "lost": 0,
+                "retained": 6
+              }
+            },
+            "shuffled": {
+              "exact": {
+                "gained": 2,
+                "lost": 1,
+                "retained": 7
+              },
+              "repairs": {
+                "gained": 2,
+                "lost": 1,
+                "retained": 7
+              }
+            },
+            "veto": {
+              "exact": {
+                "gained": 3,
+                "lost": 0,
+                "retained": 6
+              },
+              "repairs": {
+                "gained": 3,
+                "lost": 0,
+                "retained": 6
+              }
+            }
+          },
+          "previous_control_only_repairs_recovered": {
+            "allocation": {
+              "available": 2,
+              "recovered": 0
+            },
+            "local": {
+              "available": 1,
+              "recovered": 0
+            },
+            "union": {
+              "available": 2,
+              "recovered": 0
+            }
+          },
+          "totals": {
+            "correct_gaps_damaged": 1,
+            "edits": 10,
+            "exact": 9,
+            "gaps_restored": 9,
+            "missed_target": 87,
+            "off_target_edits": 1,
+            "target_selected": 9,
+            "target_with_collateral": 0,
+            "works": 96,
+            "works_altered": 10
+          }
+        },
+        "combined_allocation": {
+          "paired_against": {
+            "allocation": {
+              "exact": {
+                "gained": 1,
+                "lost": 0,
+                "retained": 2
+              },
+              "repairs": {
+                "gained": 1,
+                "lost": 0,
+                "retained": 2
+              }
+            },
+            "combined": {
+              "exact": {
+                "gained": 2,
+                "lost": 8,
+                "retained": 1
+              },
+              "repairs": {
+                "gained": 2,
+                "lost": 8,
+                "retained": 1
+              }
+            },
+            "combined_local": {
+              "exact": {
+                "gained": 2,
+                "lost": 0,
+                "retained": 1
+              },
+              "repairs": {
+                "gained": 2,
+                "lost": 0,
+                "retained": 1
+              }
+            },
+            "local": {
+              "exact": {
+                "gained": 2,
+                "lost": 0,
+                "retained": 1
+              },
+              "repairs": {
+                "gained": 2,
+                "lost": 0,
+                "retained": 1
+              }
+            },
+            "rfc": {
+              "exact": {
+                "gained": 3,
+                "lost": 6,
+                "retained": 0
+              },
+              "repairs": {
+                "gained": 3,
+                "lost": 6,
+                "retained": 0
+              }
+            },
+            "shuffled": {
+              "exact": {
+                "gained": 2,
+                "lost": 7,
+                "retained": 1
+              },
+              "repairs": {
+                "gained": 2,
+                "lost": 7,
+                "retained": 1
+              }
+            },
+            "veto": {
+              "exact": {
+                "gained": 3,
+                "lost": 6,
+                "retained": 0
+              },
+              "repairs": {
+                "gained": 3,
+                "lost": 6,
+                "retained": 0
+              }
+            }
+          },
+          "previous_control_only_repairs_recovered": {
+            "allocation": {
+              "available": 2,
+              "recovered": 2
+            },
+            "local": {
+              "available": 1,
+              "recovered": 1
+            },
+            "union": {
+              "available": 2,
+              "recovered": 2
+            }
+          },
+          "totals": {
+            "correct_gaps_damaged": 7,
+            "edits": 10,
+            "exact": 3,
+            "gaps_restored": 3,
+            "missed_target": 93,
+            "off_target_edits": 7,
+            "target_selected": 3,
+            "target_with_collateral": 0,
+            "works": 96,
+            "works_altered": 10
+          }
+        },
+        "combined_local": {
+          "paired_against": {
+            "allocation": {
+              "exact": {
+                "gained": 0,
+                "lost": 1,
+                "retained": 1
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 1,
+                "retained": 1
+              }
+            },
+            "combined": {
+              "exact": {
+                "gained": 1,
+                "lost": 9,
+                "retained": 0
+              },
+              "repairs": {
+                "gained": 1,
+                "lost": 9,
+                "retained": 0
+              }
+            },
+            "combined_allocation": {
+              "exact": {
+                "gained": 0,
+                "lost": 2,
+                "retained": 1
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 2,
+                "retained": 1
+              }
+            },
+            "local": {
+              "exact": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 1
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 1
+              }
+            },
+            "rfc": {
+              "exact": {
+                "gained": 1,
+                "lost": 6,
+                "retained": 0
+              },
+              "repairs": {
+                "gained": 1,
+                "lost": 6,
+                "retained": 0
+              }
+            },
+            "shuffled": {
+              "exact": {
+                "gained": 1,
+                "lost": 8,
+                "retained": 0
+              },
+              "repairs": {
+                "gained": 1,
+                "lost": 8,
+                "retained": 0
+              }
+            },
+            "veto": {
+              "exact": {
+                "gained": 1,
+                "lost": 6,
+                "retained": 0
+              },
+              "repairs": {
+                "gained": 1,
+                "lost": 6,
+                "retained": 0
+              }
+            }
+          },
+          "previous_control_only_repairs_recovered": {
+            "allocation": {
+              "available": 2,
+              "recovered": 1
+            },
+            "local": {
+              "available": 1,
+              "recovered": 1
+            },
+            "union": {
+              "available": 2,
+              "recovered": 1
+            }
+          },
+          "totals": {
+            "correct_gaps_damaged": 9,
+            "edits": 10,
+            "exact": 1,
+            "gaps_restored": 1,
+            "missed_target": 95,
+            "off_target_edits": 9,
+            "target_selected": 1,
+            "target_with_collateral": 0,
+            "works": 96,
+            "works_altered": 10
+          }
+        },
+        "local": {
+          "paired_against": {
+            "allocation": {
+              "exact": {
+                "gained": 0,
+                "lost": 1,
+                "retained": 1
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 1,
+                "retained": 1
+              }
+            },
+            "combined": {
+              "exact": {
+                "gained": 1,
+                "lost": 9,
+                "retained": 0
+              },
+              "repairs": {
+                "gained": 1,
+                "lost": 9,
+                "retained": 0
+              }
+            },
+            "combined_allocation": {
+              "exact": {
+                "gained": 0,
+                "lost": 2,
+                "retained": 1
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 2,
+                "retained": 1
+              }
+            },
+            "combined_local": {
+              "exact": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 1
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 1
+              }
+            },
+            "rfc": {
+              "exact": {
+                "gained": 1,
+                "lost": 6,
+                "retained": 0
+              },
+              "repairs": {
+                "gained": 1,
+                "lost": 6,
+                "retained": 0
+              }
+            },
+            "shuffled": {
+              "exact": {
+                "gained": 1,
+                "lost": 8,
+                "retained": 0
+              },
+              "repairs": {
+                "gained": 1,
+                "lost": 8,
+                "retained": 0
+              }
+            },
+            "veto": {
+              "exact": {
+                "gained": 1,
+                "lost": 6,
+                "retained": 0
+              },
+              "repairs": {
+                "gained": 1,
+                "lost": 6,
+                "retained": 0
+              }
+            }
+          },
+          "previous_control_only_repairs_recovered": {
+            "allocation": {
+              "available": 2,
+              "recovered": 1
+            },
+            "local": {
+              "available": 1,
+              "recovered": 1
+            },
+            "union": {
+              "available": 2,
+              "recovered": 1
+            }
+          },
+          "totals": {
+            "correct_gaps_damaged": 6,
+            "edits": 7,
+            "exact": 1,
+            "gaps_restored": 1,
+            "missed_target": 95,
+            "off_target_edits": 6,
+            "target_selected": 1,
+            "target_with_collateral": 0,
+            "works": 96,
+            "works_altered": 7
+          }
+        },
+        "rfc": {
+          "paired_against": {
+            "allocation": {
+              "exact": {
+                "gained": 6,
+                "lost": 2,
+                "retained": 0
+              },
+              "repairs": {
+                "gained": 6,
+                "lost": 2,
+                "retained": 0
+              }
+            },
+            "combined": {
+              "exact": {
+                "gained": 0,
+                "lost": 3,
+                "retained": 6
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 3,
+                "retained": 6
+              }
+            },
+            "combined_allocation": {
+              "exact": {
+                "gained": 6,
+                "lost": 3,
+                "retained": 0
+              },
+              "repairs": {
+                "gained": 6,
+                "lost": 3,
+                "retained": 0
+              }
+            },
+            "combined_local": {
+              "exact": {
+                "gained": 6,
+                "lost": 1,
+                "retained": 0
+              },
+              "repairs": {
+                "gained": 6,
+                "lost": 1,
+                "retained": 0
+              }
+            },
+            "local": {
+              "exact": {
+                "gained": 6,
+                "lost": 1,
+                "retained": 0
+              },
+              "repairs": {
+                "gained": 6,
+                "lost": 1,
+                "retained": 0
+              }
+            },
+            "shuffled": {
+              "exact": {
+                "gained": 0,
+                "lost": 2,
+                "retained": 6
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 2,
+                "retained": 6
+              }
+            },
+            "veto": {
+              "exact": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 6
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 6
+              }
+            }
+          },
+          "previous_control_only_repairs_recovered": {
+            "allocation": {
+              "available": 2,
+              "recovered": 0
+            },
+            "local": {
+              "available": 1,
+              "recovered": 0
+            },
+            "union": {
+              "available": 2,
+              "recovered": 0
+            }
+          },
+          "totals": {
+            "correct_gaps_damaged": 1,
+            "edits": 7,
+            "exact": 6,
+            "gaps_restored": 6,
+            "missed_target": 90,
+            "off_target_edits": 1,
+            "target_selected": 6,
+            "target_with_collateral": 0,
+            "works": 96,
+            "works_altered": 7
+          }
+        },
+        "shuffled": {
+          "paired_against": {
+            "allocation": {
+              "exact": {
+                "gained": 8,
+                "lost": 2,
+                "retained": 0
+              },
+              "repairs": {
+                "gained": 8,
+                "lost": 2,
+                "retained": 0
+              }
+            },
+            "combined": {
+              "exact": {
+                "gained": 1,
+                "lost": 2,
+                "retained": 7
+              },
+              "repairs": {
+                "gained": 1,
+                "lost": 2,
+                "retained": 7
+              }
+            },
+            "combined_allocation": {
+              "exact": {
+                "gained": 7,
+                "lost": 2,
+                "retained": 1
+              },
+              "repairs": {
+                "gained": 7,
+                "lost": 2,
+                "retained": 1
+              }
+            },
+            "combined_local": {
+              "exact": {
+                "gained": 8,
+                "lost": 1,
+                "retained": 0
+              },
+              "repairs": {
+                "gained": 8,
+                "lost": 1,
+                "retained": 0
+              }
+            },
+            "local": {
+              "exact": {
+                "gained": 8,
+                "lost": 1,
+                "retained": 0
+              },
+              "repairs": {
+                "gained": 8,
+                "lost": 1,
+                "retained": 0
+              }
+            },
+            "rfc": {
+              "exact": {
+                "gained": 2,
+                "lost": 0,
+                "retained": 6
+              },
+              "repairs": {
+                "gained": 2,
+                "lost": 0,
+                "retained": 6
+              }
+            },
+            "veto": {
+              "exact": {
+                "gained": 2,
+                "lost": 0,
+                "retained": 6
+              },
+              "repairs": {
+                "gained": 2,
+                "lost": 0,
+                "retained": 6
+              }
+            }
+          },
+          "previous_control_only_repairs_recovered": {
+            "allocation": {
+              "available": 2,
+              "recovered": 0
+            },
+            "local": {
+              "available": 1,
+              "recovered": 0
+            },
+            "union": {
+              "available": 2,
+              "recovered": 0
+            }
+          },
+          "totals": {
+            "correct_gaps_damaged": 1,
+            "edits": 9,
+            "exact": 8,
+            "gaps_restored": 8,
+            "missed_target": 88,
+            "off_target_edits": 1,
+            "target_selected": 8,
+            "target_with_collateral": 0,
+            "works": 96,
+            "works_altered": 9
+          }
+        },
+        "veto": {
+          "paired_against": {
+            "allocation": {
+              "exact": {
+                "gained": 6,
+                "lost": 2,
+                "retained": 0
+              },
+              "repairs": {
+                "gained": 6,
+                "lost": 2,
+                "retained": 0
+              }
+            },
+            "combined": {
+              "exact": {
+                "gained": 0,
+                "lost": 3,
+                "retained": 6
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 3,
+                "retained": 6
+              }
+            },
+            "combined_allocation": {
+              "exact": {
+                "gained": 6,
+                "lost": 3,
+                "retained": 0
+              },
+              "repairs": {
+                "gained": 6,
+                "lost": 3,
+                "retained": 0
+              }
+            },
+            "combined_local": {
+              "exact": {
+                "gained": 6,
+                "lost": 1,
+                "retained": 0
+              },
+              "repairs": {
+                "gained": 6,
+                "lost": 1,
+                "retained": 0
+              }
+            },
+            "local": {
+              "exact": {
+                "gained": 6,
+                "lost": 1,
+                "retained": 0
+              },
+              "repairs": {
+                "gained": 6,
+                "lost": 1,
+                "retained": 0
+              }
+            },
+            "rfc": {
+              "exact": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 6
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 0,
+                "retained": 6
+              }
+            },
+            "shuffled": {
+              "exact": {
+                "gained": 0,
+                "lost": 2,
+                "retained": 6
+              },
+              "repairs": {
+                "gained": 0,
+                "lost": 2,
+                "retained": 6
+              }
+            }
+          },
+          "previous_control_only_repairs_recovered": {
+            "allocation": {
+              "available": 2,
+              "recovered": 0
+            },
+            "local": {
+              "available": 1,
+              "recovered": 0
+            },
+            "union": {
+              "available": 2,
+              "recovered": 0
+            }
+          },
+          "totals": {
+            "correct_gaps_damaged": 1,
+            "edits": 7,
+            "exact": 6,
+            "gaps_restored": 6,
+            "missed_target": 90,
+            "off_target_edits": 1,
+            "target_selected": 6,
+            "target_with_collateral": 0,
+            "works": 96,
+            "works_altered": 7
+          }
+        }
+      },
+      "combined_fixed_issuance_feasible": true,
+      "eligible_ascii_gaps": 29794,
+      "high_confidence_candidates": 448,
+      "observed_works": 96,
+      "with_other_context": 96,
+      "with_shuffled_context": 96
+    }
+  },
+  "development_gate": {
+    "combined": {
+      "criteria": {
+        "all_previous_rfc_repairs_retained": true,
+        "recover_control_only_repair_in_each_direction": false,
+        "zero_clean_alterations": false
+      },
+      "status": "FAIL"
+    },
+    "same_work_attribution": {
+      "exactness_gains": {
+        "clean": 0,
+        "merge": -1,
+        "split": 1
+      },
+      "status": "FAIL"
+    },
+    "veto": {
+      "criteria": {
+        "all_previous_rfc_repairs_retained": true,
+        "zero_clean_alterations": false
+      },
+      "status": "FAIL"
+    }
+  },
+  "missing_by_kind": {
+    "structural": 3
+  },
+  "private_witness_sha256": "4c3fbedf405cc5045a45e66ff08dcb0f0d4ffbf4c065d40a184f709ca69b48ae",
+  "version": 1
+}

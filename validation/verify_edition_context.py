@@ -114,7 +114,7 @@ def dataset(sample, complement, cache, census):
         bound = census["replay_digests"][cohort]
         raw = (directory / "input.jsonl").read_bytes()
         check(digest(raw) == bound["input_sha256"], "Prior blind input changed")
-        observation = indexed(json.loads(line) for line in raw.splitlines())
+        observation = indexed([json.loads(line) for line in raw.splitlines()])
         raw = (directory / "prediction.json").read_bytes()
         check(
             digest(raw) == bound["private_predictions_sha256"],
@@ -198,7 +198,7 @@ def reconstruct(records, rows, model, protected):
         for order, work in enumerate(works):
             row_id, text, _, saved = cases[work]
             own_hash, own_counts, donor, wrong_hash, wrong_counts = contexts[work]
-            ranked = model.rank(text, protected(text))
+            ranked = list(model.rank(text, protected(text)))
             eligible += len(ranked)
             native = [(g.offset, g.present) for g in ranked if g.high_confidence]
             check(set(saved) <= set(native), "Baseline action outside strong pool")

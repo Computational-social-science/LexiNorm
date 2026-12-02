@@ -1,5 +1,6 @@
 """Planted controls for the independent edition-context verifier."""
 
+import json
 import sys
 from pathlib import Path
 
@@ -142,7 +143,7 @@ def test_frozen_witness_shape_matches_primary_on_planted_work_pair():
 
     class Model:
         def rank(self, text, protected):
-            return [strong_gap]
+            yield strong_gap
 
     private, eligible, strong, own, wrong = verifier.reconstruct(
         records, rows, Model(), lambda _: []
@@ -169,3 +170,58 @@ def test_frozen_witness_shape_matches_primary_on_planted_work_pair():
     )
     assert private == primary_witness
     assert verifier.score(records, rows["split"], private, "split") == expected["arms"]
+
+
+def test_dataset_loads_sealed_jsonl_before_replay(tmp_path, monkeypatch):
+    cache = tmp_path / "cache"
+    canonical = "The time stamp is ready for the current edition."
+    page = (
+        '<html xmlns="http://www.w3.org/1999/xhtml" '
+        'xmlns:epub="http://www.idpf.org/2007/ops"><body epub:type="bodymatter">'
+        f"<p>{canonical}</p><p>Another time stamp elsewhere.</p></body></html>"
+    ).encode()
+    census = {
+        "replay_digests": {},
+        "cohorts": {"all": {"observed": 2}},
+        "works_with_source_locator": [],
+    }
+    for kind, work in (("original", "a"), ("complement", "b")):
+        directory = tmp_path / kind
+        directory.mkdir()
+        path = "src/epub/chapter.xhtml"
+        cached = cache / work / "revision" / path
+        cached.parent.mkdir(parents=True)
+        cached.write_bytes(page)
+        locator = {
+            "work": work,
+            "commit": "revision",
+            "path": path,
+            "paragraph_index": 0,
+            "objects": {path: verifier.digest(page)},
+        }
+        (directory / "locators.json").write_text(
+            json.dumps([locator]), encoding="utf-8"
+        )
+        census["works_with_source_locator"].append({**locator, "partition": kind})
+        input_lines, predictions = [], []
+        for arm in verifier.KINDS:
+            row_id = verifier.digest(f"v1/{work}/{arm}".encode())
+            text, _ = verifier.planted(work, canonical, arm)
+            input_lines.append(json.dumps({"id": row_id, "text": text}))
+            predictions.append({"id": row_id, "edits": []})
+        observations = "\n".join(input_lines).encode()
+        choices = json.dumps({"rows": predictions}).encode()
+        (directory / "input.jsonl").write_bytes(observations)
+        (directory / "prediction.json").write_bytes(choices)
+        census["replay_digests"][kind] = {
+            "input_sha256": verifier.digest(observations),
+            "private_predictions_sha256": verifier.digest(choices),
+        }
+    monkeypatch.setattr(verifier, "compare_source", lambda _cache, _locator: canonical)
+    records, rows = verifier.dataset(
+        tmp_path / "original", tmp_path / "complement", cache, census
+    )
+    assert records["a"][0] == canonical
+    assert set(records) == set(rows["merge"]) == {"a", "b"}
+    assert rows["clean"]["b"][1:] == (canonical, None, [])
+    assert rows["split"]["a"][2] is not None

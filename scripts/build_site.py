@@ -83,6 +83,12 @@ CLEAN_PASSAGE_REPORT = Path("validation/LEXINORM-CLEAN-PASSAGE-RESULTS.md")
 CLEAN_PASSAGE_PROTOCOL = Path("validation/LEXINORM-CLEAN-PASSAGE-PROTOCOL.md")
 CLEAN_CENSUS_RESULT = Path("validation/lexinorm-clean-passage-census.json")
 CLEAN_CENSUS_REPORT = Path("validation/LEXINORM-CLEAN-CENSUS-RESULTS.md")
+EDITION_CONTEXT_PROTOCOL = Path("validation/LEXINORM-EDITION-CONTEXT-PROTOCOL.md")
+EDITION_CONTEXT_REPORT = Path("validation/LEXINORM-EDITION-CONTEXT-RESULTS.md")
+EDITION_CONTEXT_RESULT = Path("validation/lexinorm-edition-context-results.json")
+EDITION_CONTEXT_VERIFICATION = Path(
+    "validation/lexinorm-edition-context-verification.json"
+)
 SPACING_DEVELOPMENT = Path("validation/lexinorm-acl-spacing-factorial-development.json")
 SPACING_TEST = Path("validation/lexinorm-acl-spacing-factorial-test.json")
 SPACING_REPORT = Path("validation/LEXINORM-SPACING-FACTORIAL-RESULTS.md")
@@ -104,6 +110,7 @@ OPTIONAL_DOWNLOADS = (
     COMMIT_ORACLE_REPORT,
     COMMIT_ORACLE_RESULT,
     PROBLEM_SETUP,
+    Path("validation/LEXINORM-NATURAL-SPACING-SOURCE.md"),
     Path("validation/LEXINORM-LEXICON-HISTORY-SOURCE.md"),
     Path("validation/LEXINORM-ENTITY-REFERENCE-SOURCE.md"),
     SILVER_PROTOCOL,
@@ -123,6 +130,10 @@ OPTIONAL_DOWNLOADS = (
     CLEAN_PASSAGE_REPORT,
     CLEAN_PASSAGE_PROTOCOL,
     CLEAN_CENSUS_REPORT,
+    EDITION_CONTEXT_PROTOCOL,
+    EDITION_CONTEXT_REPORT,
+    EDITION_CONTEXT_RESULT,
+    EDITION_CONTEXT_VERIFICATION,
     Path("validation/LEXINORM-CLEAN-CENSUS-PROTOCOL.md"),
     Path("validation/LEXINORM-EDITVETO-SOURCE.md"),
     Path("validation/lexinorm-clean-passage-ceiling.json"),
@@ -1818,6 +1829,107 @@ def edition_census_table(record, sample_raw):
     )
 
 
+def edition_context_panel(available):
+    refs = (
+        (EDITION_CONTEXT_PROTOCOL, "Same-edition protocol"),
+        (EDITION_CONTEXT_REPORT, "Scientific results and replay"),
+        (EDITION_CONTEXT_RESULT, "Comparison record"),
+        (EDITION_CONTEXT_VERIFICATION, "Independent verification"),
+    )
+    if not any(path in available for path, _ in refs):
+        return ""
+    try:
+        raw = available[EDITION_CONTEXT_RESULT]
+        report = json.loads(raw)
+        audit = json.loads(available[EDITION_CONTEXT_VERIFICATION])
+        census_raw = available[CLEAN_CENSUS_RESULT]
+        census = json.loads(census_raw)["cohorts"]["all"]
+        totals = {
+            kind: {key: arm["totals"] for key, arm in measure["arms"].items()}
+            for kind, measure in report["conditions"].items()
+        }
+        works = census["observed"]
+        if (
+            report["version"] != 1
+            or audit["version"] != 1
+            or not re.fullmatch(r"[0-9a-f]{64}", report["private_witness_sha256"])
+            or audit["private_witness_sha256"] != report["private_witness_sha256"]
+            or audit["context_manifest_sha256"]
+            != report["bindings"]["context_manifest_sha256"]
+            or audit["report_sha256_lf"]
+            != hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
+            or report["bindings"]["census_sha256_lf"]
+            != hashlib.sha256(census_raw.replace(b"\r\n", b"\n")).hexdigest()
+            or set(totals) != {"clean", "split", "merge"}
+            or any(m["observed_works"] != works for m in report["conditions"].values())
+            or audit["verified_works"] != works
+            or audit["verified_outcomes"] != 3 * works
+            or totals != audit["totals"]
+            or report["development_gate"] != audit["development_gate"]
+            or report["missing_by_kind"] != census["missing_by_kind"]
+        ):
+            raise ValueError("Edition evidence disagrees")
+        rows = []
+        for arm, label in (
+            ("rfc", "Frozen RFC"),
+            ("veto", "Same-edition veto"),
+            ("combined", "Same-edition combined"),
+            ("shuffled", "Other-edition context"),
+            ("combined_local", "Local odds at combined budget"),
+            ("combined_allocation", "Allocation control at combined budget"),
+        ):
+            scores = [totals[kind][arm] for kind in ("clean", "split", "merge")]
+            if any(score["works"] != works for score in scores):
+                raise ValueError("Edition denominator differs")
+            clean, split, merge = [
+                scores[0]["works_altered"],
+                scores[1]["exact"],
+                scores[2]["exact"],
+            ]
+            if not all(
+                bounded_count(value, works) for value in (clean, split, merge)
+            ) or any(
+                type(score["edits"]) is not int or score["edits"] < 0
+                for score in scores
+            ):
+                raise ValueError("Edition metric out of bounds")
+            rows.append(
+                f'<tr><th scope="row">{label}</th><td>{clean}/{works}</td>'
+                f"<td>{split}/{works} · {scores[1]['edits']} edits</td>"
+                f"<td>{merge}/{works} · {scores[2]['edits']} edits</td></tr>"
+            )
+        gates = report["development_gate"]
+        statuses = [
+            gates[key]["status"]
+            for key in ("veto", "combined", "same_work_attribution")
+        ]
+        if any(status not in {"PASS", "FAIL", "OPEN"} for status in statuses):
+            raise ValueError("Invalid edition study status")
+        verification = (
+            '<div class="table-wrap" role="region" aria-label="Same-edition comparison" tabindex="0"><table>'
+            f'<caption>Paired development replays. {census["missing"]} editions lacked an eligible paragraph.</caption>'
+            '<thead><tr><th scope="col">Policy</th><th scope="col">Publisher passages altered</th>'
+            '<th scope="col">Planted SPLIT restored</th><th scope="col">Planted MERGE restored</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div>'
+            f"<p>Veto <strong>{statuses[0]}</strong> · Combined <strong>{statuses[1]}</strong> "
+            f"· Benefit attributable to the same edition <strong>{statuses[2]}</strong></p>"
+        )
+    except (KeyError, TypeError, ValueError, AttributeError):
+        available.pop(EDITION_CONTEXT_RESULT, None)
+        available.pop(EDITION_CONTEXT_VERIFICATION, None)
+        verification = "<p>Verified same-edition outcomes are unavailable.</p>"
+    links = " · ".join(
+        f'<a href="evidence/{path.as_posix()}">{label}</a>'
+        for path, label in refs
+        if path in available
+    )
+    return (
+        '<section id="edition-context" aria-labelledby="edition-context-heading">'
+        '<h3 id="edition-context-heading">Does same-edition context improve correction?</h3>'
+        f'{verification}{f"<p>{links}</p>" if links else ""}</section>'
+    )
+
+
 def clean_passage_panel(root, available):
     result_path = root / CLEAN_PASSAGE_RESULT
     if not result_path.is_file() and CLEAN_PASSAGE_PROTOCOL not in available:
@@ -1857,7 +1969,7 @@ def clean_passage_panel(root, available):
     )
     return (
         '<section class="panel" id="clean-passage"><h2>Publisher passage preservation</h2>'
-        f'{counts}{f"<p>{links}</p>" if links else ""}</section>'
+        f'{counts}{f"<p>{links}</p>" if links else ""}{edition_context_panel(available)}</section>'
     )
 
 
@@ -2046,33 +2158,148 @@ def commit_oracle_panel(files, href_root="evidence/"):
     )
 
 
-def problem_setup_panel():
+def setup_attrition(saved, href):
+    lines = saved["sides"]["corrupt"]
+    pooled = lines["arms"]["pooled"]
+    total = lines["initially_wrong"]
+    generated = lines["arms"]["threshold"]["outcomes"]["wrong_reachable"]
+    retained = pooled["outcomes"]["wrong_reachable"]
+    repaired = pooled["vs_unchanged"]["gains"]
+    losses = pooled["vs_unchanged"]["losses"]
+    if (
+        saved["version"] != "lexinorm-ranked-gaps-verified-v1"
+        or not all(
+            type(n) is int for n in (total, generated, retained, repaired, losses)
+        )
+        or not 0 <= repaired <= retained <= generated <= total
+        or total == 0
+        or not bounded_count(losses, lines["initially_right"])
+    ):
+        raise ValueError(
+            "Expected nested exact-repair counts from the ranked-gap development replay"
+        )
+    steps = (
+        ("Initially inexact lines", total),
+        ("Reachable using any generated gap", generated),
+        (
+            f"Reachable after retaining {pooled['budget']['filled']} proposals across the cohort",
+            retained,
+        ),
+        ("Restored by blind selection", repaired),
+    )
+    rows = "".join(
+        f"<dt>{label}</dt><dd><strong>{count} / {total}</strong>"
+        f'<span class="ocr-bar" aria-hidden="true"><b style="width:{100 * count / total:.4f}%"></b></span></dd>'
+        for label, count in steps
+    )
+    return (
+        '<figure id="repair-attrition" class="line-figure attrition" aria-labelledby="attrition-caption">'
+        '<figcaption id="attrition-caption"><strong>Where does complete repair become impossible?</strong> '
+        "English ACL development replay. Each bar uses the same initially erroneous lines. "
+        "The first two reachability counts allow an evaluator to choose edits with the reference in hand.</figcaption>"
+        f"<dl>{rows}</dl><details><summary>Which decision would these losses change?</summary>"
+        f"<p>Generation left {total - generated} lines without an admissible exact repair. "
+        f"The fixed-budget shortlist lost {generated - retained} more. Blind selection restored {repaired} "
+        f"of the {retained} still reachable. On a separate denominator, the same policy spoiled "
+        f'{losses} of {lines["initially_right"]} initially exact lines. '
+        "Improving the final selector alone cannot bring an absent reference back into this shortlist.</p></details>"
+        f'<a href="{href}">Frozen proposal, reachability and outcome counts</a></figure>'
+    )
+
+
+def problem_setup_panel(available):
     gaps = (
         (
-            "SG1 · Boundary edits",
-            "Can context recover a whole line? Compare reachability, complete repairs and clean harm at the same edit budget.",
+            "SG1 · Can context restore a whole line?",
+            "The policy sees the observed text, protected spans and frozen resources. The evaluator holds the intended full output and positioned SPLIT, MERGE or KEEP labels.",
+            "English OCR studies track whether each needed edit is available and whether the selector uses it. Joint correction of interacting errors across languages remains open.",
+            "Give competing selectors the same candidates and positive edit budget, including a control with the same allocation. Count newly restored lines, previous repairs lost and damage to clean counterparts.",
+            (RFC_GAP_REPORT, "Matched RFC spacing comparison"),
+            (CEILING_REPORT, "Candidate reachability analysis"),
         ),
         (
-            "SG2 · Named entities",
-            "Does grounding identify the right person? Verify the page spelling and the identity, including clean rare names and namesakes.",
+            "SG2 · Can we repair wrong names and preserve rare ones?",
+            "The policy sees a noisy passage and, in the grounding arm, a frozen authority catalogue. The evaluator holds both the characters attested on the page and the identity of the entity.",
+            "The AjMC source audit linked work identifiers. Alignment of named entities with the same image and corrected line remains open.",
+            "Compare protection alone, grounding alone and both together. Include valid names absent from the catalogue and namesakes. Score the emitted authority ID, out-of-catalogue decision or abstention separately from the spelling.",
+            (
+                Path("validation/LEXINORM-ENTITY-REFERENCE-SOURCE.md"),
+                "Named-entity source audit",
+            ),
+            None,
         ),
         (
-            "SG3 · Overcorrection",
-            "How often does a clean document change? Specify the population, count harm at positive coverage and test on independent sources.",
+            "SG3 · How often does correct text change?",
+            "The policy receives noisy and reference-corrected passages as separate inputs. The evaluator knows which passages are already correct and counts any change within each declared unit under the edition-fidelity rule.",
+            "The frozen RFC endorsement policy missed its clean-passage target on a fixed set of editions. Calibration for future documents and other languages remains open.",
+            "Freeze the harm limit and minimum useful repair coverage. Compare with unchanged output and test on independent source groups. Check that increasing conservatism cannot raise the declared loss before invoking standard conformal risk control.",
+            (CLEAN_CENSUS_REPORT, "Edition census and matched controls"),
+            (
+                "https://arxiv.org/html/2208.02814#S2.SS1",
+                "Conformal risk control theorem",
+            ),
         ),
         (
-            "SG4 · Lexicon updates",
-            "Does a repeated form deserve admission? Track valid new terms, copied OCR errors and their downstream effects by source and date.",
+            "SG4 · Which repeated forms belong in the lexicon?",
+            "The promotion rule sees the dated lexicon and past occurrences with their source lineages. The evaluator holds independent attestations of correct usage and later correction outcomes.",
+            "The industrial dictionary audit established when a correction was distributed. Its adoption and downstream effect remain open.",
+            "Compare a frozen lexicon, frequency-based admission and source-checked admission on later works. Include OCR errors replicated across mirrors and genuine emerging terms. Count erroneous admissions, useful admissions and downstream harm.",
+            (
+                Path("validation/LEXINORM-LEXICON-HISTORY-SOURCE.md"),
+                "Industrial release-lineage audit",
+            ),
+            None,
         ),
     )
-    questions = "".join(
-        f"<div><dt>{name}</dt><dd>{question}</dd></div>" for name, question in gaps
+    attrition = ""
+    if RANKED_GAP_DEVELOPMENT in available:
+        try:
+            attrition = setup_attrition(
+                json.loads(available[RANKED_GAP_DEVELOPMENT]),
+                f"evidence/{RANKED_GAP_DEVELOPMENT.as_posix()}",
+            )
+        except (KeyError, TypeError, ValueError):
+            attrition = "<p>The stage counts could not be verified for display.</p>"
+    stages = (
+        "Route language and ground entities",
+        "Detect suspect spans",
+        "Generate legal edits",
+        "Rank and decode edit paths",
+        "Apply edits or abstain",
+        "Review lexicon updates",
     )
+    pipeline_path = "".join(f"<li>{stage}</li>" for stage in stages)
+    questions = []
+    for title, observed, evidence, test, *references in gaps:
+        links = []
+        has_record = False
+        for reference in references:
+            if reference is None:
+                continue
+            path, label = reference
+            if isinstance(path, str):
+                links.append(f'<a href="{path}">{label}</a>')
+            elif path in available:
+                links.append(f'<a href="evidence/{path.as_posix()}">{label}</a>')
+                has_record = True
+        if not has_record:
+            evidence = "See the problem specification for the evidence required to evaluate this question."
+        sources = f'<p>{" · ".join(links)}</p>' if links else ""
+        questions.append(
+            f"<details><summary>{title}</summary><dl>"
+            f"<dt>Observed input and withheld reference</dt><dd>{observed}</dd>"
+            f"<dt>Current evidence</dt><dd>{evidence}</dd>"
+            f"<dt>Test that can refute the claim</dt><dd>{test}</dd></dl>{sources}</details>"
+        )
     return (
         '<section class="panel study-roadmap" id="problem-setup"><h2>Problem setup</h2>'
         "<p>Given the observed text and a frozen dictionary, which edits restore the intended "
         "word boundaries while preserving already correct text? The English study scores "
         "KEEP, SPLIT and MERGE at their original positions.</p>"
+        "<h3>Proposed DECISION v3 path</h3>"
+        f'<ol class="problem-path">{pipeline_path}</ol>'
+        "<p>For each window, line or document, the policy emits a complete text string and a set of "
+        "positioned edits, which may be empty. Lexicon updates occur between frozen policy versions.</p>"
         "<details><summary>Work through a two-edit example</summary>"
         "<p>Input <code>Log atleast one time stamp.</code> The policy can copy every word, "
         "split <code>atleast</code>, or join <code>time stamp</code>. "
@@ -2082,7 +2309,8 @@ def problem_setup_panel():
         "Splitting the first word repairs one gap. Exact line restoration needs both edits. "
         "The evaluator also submits the clean reference as a separate input to measure false changes.</p>"
         "</details></details>"
-        f'<dl class="intake-strip">{questions}</dl>'
+        f"{attrition}"
+        f'<div class="problem-questions">{"".join(questions)}</div>'
         '<p><a href="evidence/validation/LEXINORM-PROBLEM-SETUP.md">Input, reference, metrics and acceptance criteria</a></p>'
         "</section>"
     )
@@ -2439,13 +2667,16 @@ def page_contents(
         if intake[0] and progress
         else progress
     )
+    setup_link = (
+        '<a href="#problem-setup">Explore the problem setup</a>' if setup else ""
+    )
     index = (
         '<section class="hero"><div class="hero-copy">'
         '<p class="cover-label">English spelling correction research</p>'
         "<h1>Word boundaries and text preservation</h1>"
         f'<p class="cover-question">{question}</p><div class="actions"><a class="button" href="dashboard.html">'
         'Open the dashboard</a><a href="evidence/LexiNorm-Research-Plan.md">'
-        "Read the research plan</a></div></div>"
+        f"Read the research plan</a>{setup_link}</div></div>"
         '<figure class="hero-evidence" aria-labelledby="cover-benchmark">'
         '<div class="hero-evidence-head"><div><p>Frozen benchmark</p>'
         f'<h2 id="cover-benchmark">{benchmark_name}</h2></div>'
@@ -2618,7 +2849,7 @@ def pages(root):
         explorer,
         intake,
         context,
-        problem_setup_panel() if PROBLEM_SETUP in files else "",
+        problem_setup_panel(files) if PROBLEM_SETUP in files else "",
     )
     template = Template((root / "site/page.html").read_text(encoding="utf-8-sig"))
     result = {Path("evidence") / path: data for path, data in files.items()}

@@ -855,6 +855,96 @@ def test_v5_intake_and_commit_oracle_report_separate_evidence(checkout):
     )
 
 
+def test_problem_setup_requires_spec_and_links_only_present_project_records(checkout):
+    names = (Path("index.html"), Path("dashboard.html"))
+    assert all(
+        'id="problem-setup"' not in site.pages(checkout)[name].decode()
+        for name in names
+    )
+    (checkout / site.PROBLEM_SETUP).write_text(
+        "Problem specification", encoding="utf-8"
+    )
+    (checkout / site.CLEAN_CENSUS_REPORT).write_text(
+        "Verified census", encoding="utf-8"
+    )
+    pages = site.pages(checkout)
+    for name in names:
+        page = pages[name].decode()
+        section = page.split('id="problem-setup">', 1)[1].split("</section>", 1)[0]
+        assert '<ol class="problem-path">' in section
+        assert section.count("<li>") == 6
+        assert section.count("<dt>Observed input and withheld reference</dt>") == 4
+        assert section.count("<dt>Current evidence</dt>") == 4
+        assert section.count("<dt>Test that can refute the claim</dt>") == 4
+        assert "Work through a two-edit example" in section
+        assert "Reveal the reference and score the output" in section
+        assert f'href="evidence/{site.CLEAN_CENSUS_REPORT.as_posix()}"' in section
+        assert Path("evidence") / site.CLEAN_CENSUS_REPORT in pages
+        assert "missed its clean-passage target" in section
+        assert site.CEILING_REPORT.as_posix() not in section
+        assert "AjMC source audit" not in section
+
+
+def test_edition_context_requires_matching_witness_on_both_pages():
+    pages = site.pages(ROOT)
+    for name in ("index.html", "dashboard.html"):
+        section = (
+            pages[Path(name)]
+            .decode()
+            .split('id="edition-context"', 1)[1]
+            .split("</section>", 1)[0]
+        )
+        assert "Same-edition combined" in section and "Other-edition context" in section
+        assert (
+            "1/96" in section
+            and "9/96 · 10 edits" in section
+            and "34/96 · 36 edits" in section
+        )
+        assert "3 editions lacked an eligible paragraph" in section
+        assert "Veto <strong>FAIL</strong>" in section
+        assert 'aria-label="Same-edition comparison"' in section
+        assert all(
+            f"evidence/{target.as_posix()}" in section
+            for target in (
+                site.EDITION_CONTEXT_RESULT,
+                site.EDITION_CONTEXT_VERIFICATION,
+                site.EDITION_CONTEXT_PROTOCOL,
+            )
+        )
+    sources = {
+        path: (ROOT / path).read_bytes()
+        for path in (
+            site.CLEAN_CENSUS_RESULT,
+            site.EDITION_CONTEXT_RESULT,
+            site.EDITION_CONTEXT_VERIFICATION,
+        )
+    }
+    audit = json.loads(sources[site.EDITION_CONTEXT_VERIFICATION])
+    audit["private_witness_sha256"] = "0" * 64
+    sources[site.EDITION_CONTEXT_VERIFICATION] = json.dumps(audit).encode()
+    for available in (
+        sources,
+        {
+            site.EDITION_CONTEXT_RESULT: (
+                ROOT / site.EDITION_CONTEXT_RESULT
+            ).read_bytes()
+        },
+    ):
+        rejected = site.edition_context_panel(available)
+        assert "Verified same-edition outcomes are unavailable." in rejected
+        assert "<table>" not in rejected
+        assert site.EDITION_CONTEXT_RESULT not in available
+
+
+def test_setup_attrition_rejects_impossible_blind_repair_count():
+    dashboard = site.pages(ROOT)[Path("dashboard.html")].decode()
+    assert dashboard.count('id="repair-attrition"') == 1
+    record = json.loads((ROOT / site.RANKED_GAP_DEVELOPMENT).read_bytes())
+    record["sides"]["corrupt"]["arms"]["pooled"]["outcomes"]["wrong_reachable"] = 0
+    with pytest.raises(ValueError, match="nested exact-repair"):
+        site.setup_attrition(record, "unused")
+
+
 def test_full_explorer_uses_case_pair_outcomes_without_inventing_merge_cases():
     dashboard = site.pages(ROOT)[Path("dashboard.html")].decode()
     payload = json.loads(

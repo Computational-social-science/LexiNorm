@@ -1,0 +1,329 @@
+{
+  "context_manifest_sha256": "748a7768c11fdddae0809e5cf59e141c97c351b223cda76e6bba5913a4754bb6",
+  "development_gate": {
+    "combined": {
+      "criteria": {
+        "all_previous_rfc_repairs_retained": true,
+        "recover_control_only_repair_in_each_direction": false,
+        "zero_clean_alterations": false
+      },
+      "status": "FAIL"
+    },
+    "same_work_attribution": {
+      "exactness_gains": {
+        "clean": 0,
+        "merge": -1,
+        "split": 1
+      },
+      "status": "FAIL"
+    },
+    "veto": {
+      "criteria": {
+        "all_previous_rfc_repairs_retained": true,
+        "zero_clean_alterations": false
+      },
+      "status": "FAIL"
+    }
+  },
+  "private_witness_sha256": "4c3fbedf405cc5045a45e66ff08dcb0f0d4ffbf4c065d40a184f709ca69b48ae",
+  "report_sha256_lf": "9cabc611d2dd26ecfcb0b0675eb10a923b77dddf87caeccfeafc6e511d7806ee",
+  "totals": {
+    "clean": {
+      "allocation": {
+        "correct_gaps_damaged": 1,
+        "edits": 1,
+        "exact": 95,
+        "gaps_restored": 0,
+        "missed_target": 0,
+        "off_target_edits": 1,
+        "target_selected": 0,
+        "target_with_collateral": 0,
+        "works": 96,
+        "works_altered": 1
+      },
+      "combined": {
+        "correct_gaps_damaged": 1,
+        "edits": 1,
+        "exact": 95,
+        "gaps_restored": 0,
+        "missed_target": 0,
+        "off_target_edits": 1,
+        "target_selected": 0,
+        "target_with_collateral": 0,
+        "works": 96,
+        "works_altered": 1
+      },
+      "combined_allocation": {
+        "correct_gaps_damaged": 1,
+        "edits": 1,
+        "exact": 95,
+        "gaps_restored": 0,
+        "missed_target": 0,
+        "off_target_edits": 1,
+        "target_selected": 0,
+        "target_with_collateral": 0,
+        "works": 96,
+        "works_altered": 1
+      },
+      "combined_local": {
+        "correct_gaps_damaged": 1,
+        "edits": 1,
+        "exact": 95,
+        "gaps_restored": 0,
+        "missed_target": 0,
+        "off_target_edits": 1,
+        "target_selected": 0,
+        "target_with_collateral": 0,
+        "works": 96,
+        "works_altered": 1
+      },
+      "local": {
+        "correct_gaps_damaged": 1,
+        "edits": 1,
+        "exact": 95,
+        "gaps_restored": 0,
+        "missed_target": 0,
+        "off_target_edits": 1,
+        "target_selected": 0,
+        "target_with_collateral": 0,
+        "works": 96,
+        "works_altered": 1
+      },
+      "rfc": {
+        "correct_gaps_damaged": 1,
+        "edits": 1,
+        "exact": 95,
+        "gaps_restored": 0,
+        "missed_target": 0,
+        "off_target_edits": 1,
+        "target_selected": 0,
+        "target_with_collateral": 0,
+        "works": 96,
+        "works_altered": 1
+      },
+      "shuffled": {
+        "correct_gaps_damaged": 1,
+        "edits": 1,
+        "exact": 95,
+        "gaps_restored": 0,
+        "missed_target": 0,
+        "off_target_edits": 1,
+        "target_selected": 0,
+        "target_with_collateral": 0,
+        "works": 96,
+        "works_altered": 1
+      },
+      "veto": {
+        "correct_gaps_damaged": 1,
+        "edits": 1,
+        "exact": 95,
+        "gaps_restored": 0,
+        "missed_target": 0,
+        "off_target_edits": 1,
+        "target_selected": 0,
+        "target_with_collateral": 0,
+        "works": 96,
+        "works_altered": 1
+      }
+    },
+    "merge": {
+      "allocation": {
+        "correct_gaps_damaged": 17,
+        "edits": 30,
+        "exact": 12,
+        "gaps_restored": 13,
+        "missed_target": 83,
+        "off_target_edits": 17,
+        "target_selected": 13,
+        "target_with_collateral": 1,
+        "works": 96,
+        "works_altered": 25
+      },
+      "combined": {
+        "correct_gaps_damaged": 1,
+        "edits": 36,
+        "exact": 34,
+        "gaps_restored": 35,
+        "missed_target": 61,
+        "off_target_edits": 1,
+        "target_selected": 35,
+        "target_with_collateral": 1,
+        "works": 96,
+        "works_altered": 35
+      },
+      "combined_allocation": {
+        "correct_gaps_damaged": 21,
+        "edits": 36,
+        "exact": 14,
+        "gaps_restored": 15,
+        "missed_target": 81,
+        "off_target_edits": 21,
+        "target_selected": 15,
+        "target_with_collateral": 1,
+        "works": 96,
+        "works_altered": 29
+      },
+      "combined_local": {
+        "correct_gaps_damaged": 23,
+        "edits": 36,
+        "exact": 12,
+        "gaps_restored": 13,
+        "missed_target": 83,
+        "off_target_edits": 23,
+        "target_selected": 13,
+        "target_with_collateral": 1,
+        "works": 96,
+        "works_altered": 29
+      },
+      "local": {
+        "correct_gaps_damaged": 21,
+        "edits": 30,
+        "exact": 8,
+        "gaps_restored": 9,
+        "missed_target": 87,
+        "off_target_edits": 21,
+        "target_selected": 9,
+        "target_with_collateral": 1,
+        "works": 96,
+        "works_altered": 23
+      },
+      "rfc": {
+        "correct_gaps_damaged": 1,
+        "edits": 30,
+        "exact": 28,
+        "gaps_restored": 29,
+        "missed_target": 67,
+        "off_target_edits": 1,
+        "target_selected": 29,
+        "target_with_collateral": 1,
+        "works": 96,
+        "works_altered": 29
+      },
+      "shuffled": {
+        "correct_gaps_damaged": 1,
+        "edits": 37,
+        "exact": 35,
+        "gaps_restored": 36,
+        "missed_target": 60,
+        "off_target_edits": 1,
+        "target_selected": 36,
+        "target_with_collateral": 1,
+        "works": 96,
+        "works_altered": 36
+      },
+      "veto": {
+        "correct_gaps_damaged": 1,
+        "edits": 30,
+        "exact": 28,
+        "gaps_restored": 29,
+        "missed_target": 67,
+        "off_target_edits": 1,
+        "target_selected": 29,
+        "target_with_collateral": 1,
+        "works": 96,
+        "works_altered": 29
+      }
+    },
+    "split": {
+      "allocation": {
+        "correct_gaps_damaged": 5,
+        "edits": 7,
+        "exact": 2,
+        "gaps_restored": 2,
+        "missed_target": 94,
+        "off_target_edits": 5,
+        "target_selected": 2,
+        "target_with_collateral": 0,
+        "works": 96,
+        "works_altered": 7
+      },
+      "combined": {
+        "correct_gaps_damaged": 1,
+        "edits": 10,
+        "exact": 9,
+        "gaps_restored": 9,
+        "missed_target": 87,
+        "off_target_edits": 1,
+        "target_selected": 9,
+        "target_with_collateral": 0,
+        "works": 96,
+        "works_altered": 10
+      },
+      "combined_allocation": {
+        "correct_gaps_damaged": 7,
+        "edits": 10,
+        "exact": 3,
+        "gaps_restored": 3,
+        "missed_target": 93,
+        "off_target_edits": 7,
+        "target_selected": 3,
+        "target_with_collateral": 0,
+        "works": 96,
+        "works_altered": 10
+      },
+      "combined_local": {
+        "correct_gaps_damaged": 9,
+        "edits": 10,
+        "exact": 1,
+        "gaps_restored": 1,
+        "missed_target": 95,
+        "off_target_edits": 9,
+        "target_selected": 1,
+        "target_with_collateral": 0,
+        "works": 96,
+        "works_altered": 10
+      },
+      "local": {
+        "correct_gaps_damaged": 6,
+        "edits": 7,
+        "exact": 1,
+        "gaps_restored": 1,
+        "missed_target": 95,
+        "off_target_edits": 6,
+        "target_selected": 1,
+        "target_with_collateral": 0,
+        "works": 96,
+        "works_altered": 7
+      },
+      "rfc": {
+        "correct_gaps_damaged": 1,
+        "edits": 7,
+        "exact": 6,
+        "gaps_restored": 6,
+        "missed_target": 90,
+        "off_target_edits": 1,
+        "target_selected": 6,
+        "target_with_collateral": 0,
+        "works": 96,
+        "works_altered": 7
+      },
+      "shuffled": {
+        "correct_gaps_damaged": 1,
+        "edits": 9,
+        "exact": 8,
+        "gaps_restored": 8,
+        "missed_target": 88,
+        "off_target_edits": 1,
+        "target_selected": 8,
+        "target_with_collateral": 0,
+        "works": 96,
+        "works_altered": 9
+      },
+      "veto": {
+        "correct_gaps_damaged": 1,
+        "edits": 7,
+        "exact": 6,
+        "gaps_restored": 6,
+        "missed_target": 90,
+        "off_target_edits": 1,
+        "target_selected": 6,
+        "target_with_collateral": 0,
+        "works": 96,
+        "works_altered": 7
+      }
+    }
+  },
+  "verified_outcomes": 288,
+  "verified_works": 96,
+  "version": 1
+}
