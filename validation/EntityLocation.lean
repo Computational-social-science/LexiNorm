@@ -63,4 +63,13 @@ theorem exclusive_page_unique {α : Type} (support : α → Nat) {p q : α}
 theorem exact_gain_over_copy (kept harmed repaired : Int) :
     (kept + repaired) - (kept + harmed) = repaired - harmed := by omega
 
+-- Each unscored supplied span can change the paired exact-score difference
+-- by at most one in either direction, independent of its unknown reading.
+theorem unscored_gain_bounds (repaired harmed missing extraRepairs extraHarms : Nat)
+    (disjointCounts : extraRepairs + extraHarms ≤ missing) :
+    (repaired : Int) - harmed - missing ≤
+      ((repaired : Int) + extraRepairs) - (harmed + (extraHarms : Int)) ∧
+    ((repaired : Int) + extraRepairs) - (harmed + (extraHarms : Int)) ≤
+      (repaired : Int) - harmed + missing := by omega
+
 end LexiNorm.EntityLocation
