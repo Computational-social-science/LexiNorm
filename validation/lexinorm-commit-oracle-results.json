@@ -1,0 +1,42 @@
+{
+  "version": "lexinorm-commit-oracle-acquisition-v1",
+  "recorded_on": "2026-12-02",
+  "status": "INDETERMINATE",
+  "cohort": {
+    "reserved_repositories": 20,
+    "available_repositories": 19,
+    "first_parent_records": 31443,
+    "single_parent_records": 22030,
+    "one_line_modified": 3199,
+    "screened_extension": 2252,
+    "atomic_commits": 3,
+    "atomic_by_direction": {"SPLIT": 2, "MERGE": 1},
+    "surviving_repairs": 1,
+    "tested_push_repairs": 0,
+    "boundary_sensitive_tests_measured": 0
+  },
+  "enriched": {
+    "first": {"queries": 8, "search_rows": 160, "patches_examined": 152, "atomic_patch_matches": 4, "qualified": 0},
+    "recent": {"planned_queries": 12, "observed_queries": 10, "search_rows": 100, "patches_examined": 95, "atomic_patch_matches": 2, "qualified": 0}
+  },
+  "keep": {
+    "initial_observations": 75,
+    "supplemental_repositories": 3,
+    "supplemental_paths": 45,
+    "supplemental_observations": 79,
+    "history_reviewed": 3,
+    "no_observed_split": 2,
+    "possible_split": 1,
+    "strict_qualified": 0
+  },
+  "silver": {"complete_panels": null, "sealed_items": null, "target_per_stratum": 24},
+  "commitments": {
+    "repository_pins": "efb8178feedf402eb6cfcfb426e0af21a39bd4d061c88cfd1a6709266e0ebca5",
+    "initial_scan": "cbd6653ad9efa1b885f44e4eafa45fbb1038bec995797720755da4f5e07b2950",
+    "contingent_scan": "fc866a9dd61794d52264cd5fc2b40cf4544decc8d623a84c366c95187de56abb",
+    "independent_atomic_replay": "19396f22b9005b42cd51361893c67944f993816d424a2188b3d3dae0183a5f0b",
+    "enriched_first_patch_screen": "e8f1ba60606970f3142266006b01080e6bbc915ee5b37eeb6c2d612d0c7220ba",
+    "enriched_recent_patch_screen": "44b71ee88c5fae40861a87c740812d7ad973313c7fa6d8b641fc59e060444982",
+    "supplemental_keep_evidence": "c7da6b515358c46f5a9a0b66a355a2207f80aac5ab65717e9eadde58885bee20"
+  }
+}

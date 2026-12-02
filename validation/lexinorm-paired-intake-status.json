@@ -11,16 +11,16 @@
     "human_target": 72
   },
   "packet": {
-    "version": 4,
+    "version": 5,
     "source_screened": 72,
     "blocks": 48,
     "repository_identifiers": 63,
-    "custodian_witness_sha256": "6cd569a0465cd1fec38367359197e0444cc43d4ba529b6a72388e47789c851f5"
+    "custodian_witness_sha256": "1d561cd7a43c81021ecd2dc233fdc6c8c436781c090fb1ab77d6ed59c325b69a"
   },
   "source_terms": {
-    "complete": 70,
-    "declaration_only": 1,
-    "unresolved": 1
+    "complete": 72,
+    "declaration_only": 0,
+    "unresolved": 0
   },
   "dictionary_replay": {
     "status": "VERIFIED_LOCALLY",

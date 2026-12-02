@@ -2,7 +2,7 @@
 
 ## Research question
 
-Can a conservative English spelling corrector repair word boundaries while preserving valid closed compounds and other correct text?
+Can a conservative English spelling corrector repair word boundaries while preserving valid closed compounds and other correct text? The DECISION v3 proposal additionally targets noisy entities, calibrated overcorrection risk and error accumulation in dynamic lexicons. Each question has its own reference and outcome. [Problem setup and SG1–SG4](validation/LEXINORM-PROBLEM-SETUP.md)
 
 ## Method at a glance
 
@@ -14,14 +14,15 @@ The evidence covers fixed English school-writing and technical-prose windows and
 
 ## Next milestone
 
-The source screen now covers all 72 planned technical-prose windows. Two independently ordered sheets contain the same 24 matched KEEP/SPLIT pairs and 24 natural MERGE candidates. No human judgments have been returned. The custodian should resolve the two incomplete source-notice records before external handoff, or replace those cases under the same reservation rules. Two reviewers then judge the windows independently and retain disagreements. Replace exclusions before sealing. On the OCR track the fixed-budget candidate tied unchanged input, and the unrestricted decoder introduced more errors than it repaired on the external ICDAR reference. The next development comparison must address damage on initially correct text. [Intake and evidence limits](validation/LEXINORM-INTAKE-V4.md) · [External result](validation/LEXINORM-RANKED-GAPS-RESULTS.md)
+Version 5 contains the 72 planned technical-prose windows and records source terms for all 72. Two separately ordered review sheets await independent judgments. The automatic acquisition pilot screened 19 repositories and retained one surviving SPLIT historical witness. No repair met the combined source and exact-push test gate. The three-model silver protocol has no measured panel outcomes. On the OCR track the fixed-budget candidate tied unchanged input, and the unrestricted decoder introduced more errors than it repaired on the external ICDAR reference. The next OCR comparison must test damage on initially correct text. [Version 5 intake](validation/LEXINORM-INTAKE-V5.md) · [Automatic acquisition](validation/LEXINORM-COMMIT-ORACLE-RESULTS.md) · [OCR result](validation/LEXINORM-RANKED-GAPS-RESULTS.md)
 
 ## BootLoops project planning
 
 | Project decision | Evidence at this revision | Next decision criterion |
 | --- | --- | --- |
 | Can a spacing policy improve on leaving text unchanged? | The pooled proposal repaired three ACL development lines and damaged three. The unrestricted decoder damaged 550 scorable external gaps while repairing 60. | Keep this candidate out of the default pipeline. Compare protection of correct text and complete repairs at matched positive coverage on development data before reserving another external source. |
-| Can a prospective checker comparison proceed? | All 72 windows have a source witness. Seventy have complete notice records. The two blank sheets contain zero human decisions. | Resolve the two incomplete notices and collect independent judgments. Seal a fully eligible reference and a separately frozen checker policy before the first comparison. |
+| Can a prospective checker comparison proceed? | All 72 windows have source and notice records. The two sheets contain zero human decisions. | Collect independent judgments and adjudicate disagreements. Seal the reference and freeze the checker policy before comparing outcomes. |
+| Can an automated reference support a distinct silver benchmark? | The acquisition pilot found one surviving natural repair and zero exact-push-tested eligible repairs. The three-model vote has not run. | Evaluate source acquisition and test evidence first. For source-qualified cases, freeze and run one masked model and two distinct open-weight instruction families. Measure their exact agreement with the witness and cover the 24-case quota per stratum. |
 | Can a local DECISION reviewer safely reduce human work? | The separate engineering probe exercised four planted examples. The prospective human reference has 0/72 adjudications. | On a separate blind sample, compare exact edits, coverage and false decisions against independent judgments at a prespecified harm margin. Preserve reviewer provenance. |
 | Does access to improvement memory benefit the optimizer? | One developer-operated handoff rejected a candidate. Zero matched memory comparisons have been completed. | Reserve independent source-policy runs and a separate assessment, then compare ordinary, diagnosis-only and full history under the same budgets. |
 

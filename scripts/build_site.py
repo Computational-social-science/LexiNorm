@@ -54,7 +54,13 @@ DECISION_REVIEW = Path("validation/LEXINORM-DECISION-REVIEW.md")
 DICTIONARY_REPLAY = Path("validation/LEXINORM-DICTIONARY-REPLAY.md")
 INTAKE_STATUS = Path("validation/lexinorm-paired-intake-status.json")
 INTAKE_V4_REPORT = Path("validation/LEXINORM-INTAKE-V4.md")
+INTAKE_V5_REPORT = Path("validation/LEXINORM-INTAKE-V5.md")
 INTAKE_EXTENSION = Path("validation/extend_review_intake.py")
+COMMIT_ORACLE_PROTOCOL = Path("validation/LEXINORM-COMMIT-ORACLE-PROTOCOL.md")
+COMMIT_ORACLE_REPORT = Path("validation/LEXINORM-COMMIT-ORACLE-RESULTS.md")
+COMMIT_ORACLE_RESULT = Path("validation/lexinorm-commit-oracle-results.json")
+PROBLEM_SETUP = Path("validation/LEXINORM-PROBLEM-SETUP.md")
+SILVER_PROTOCOL = Path("validation/LEXINORM-SILVER-PROTOCOL.md")
 SIM_FEASIBILITY = Path("validation/LEXINORM-SIM-FEASIBILITY.md")
 SIM_SOURCE = Path("validation/LEXINORM-CRSI-SOURCE.md")
 SIM_SEED = Path("validation/lexinorm-sim-development.json")
@@ -80,7 +86,13 @@ OPTIONAL_DOWNLOADS = (
     DICTIONARY_REPLAY,
     INTAKE_STATUS,
     INTAKE_V4_REPORT,
+    INTAKE_V5_REPORT,
     INTAKE_EXTENSION,
+    COMMIT_ORACLE_PROTOCOL,
+    COMMIT_ORACLE_REPORT,
+    COMMIT_ORACLE_RESULT,
+    PROBLEM_SETUP,
+    SILVER_PROTOCOL,
     SIM_FEASIBILITY,
     SIM_SOURCE,
     SIM_SEED,
@@ -1332,15 +1344,31 @@ def intake_panels(source, available):
             or sum(terms.values()) != screened
         ):
             raise ValueError("Invalid source reuse terms counts")
-        term_note = (
-            f'<p>Source reuse terms have complete evidence for {terms["complete"]}/{screened} cases. '
-            f'Cases with a declaration only ({terms["declaration_only"]}) and unresolved cases '
-            f'({terms["unresolved"]}) still need verification.</p>'
+        term_note = f'<p>Source reuse terms have complete evidence for {terms["complete"]}/{screened} cases.'
+        if terms["declaration_only"] or terms["unresolved"]:
+            term_note += (
+                f' Cases with a declaration only ({terms["declaration_only"]}) and unresolved cases '
+                f'({terms["unresolved"]}) still need verification.'
+            )
+        term_note += "</p>"
+    packet_version = data.get("packet", {}).get("version")
+    if packet_version == 5:
+        term_note += (
+            "<p>Version 5 replaced two cases with incomplete terms and two with "
+            "development-source overlaps. The original SPLIT mates remain in the packet.</p>"
         )
     batch_links = " · ".join(
         f'<a href="evidence/{path.as_posix()}">{label}</a>'
         for path, label in (
-            (INTAKE_V4_REPORT, "Source intake report"),
+            (INTAKE_V5_REPORT, "Version 5 intake report"),
+            (
+                INTAKE_V4_REPORT,
+                (
+                    "Version 4 intake history"
+                    if packet_version == 5
+                    else "Source intake report"
+                ),
+            ),
             (INTAKE_EXTENSION, "Intake extension verifier"),
         )
         if path in available
@@ -1376,6 +1404,94 @@ def intake_panels(source, available):
         f'<p class="gap-links">{" · ".join(filter(None, (links, batch_links)))}</p></section>'
     )
     return index, dashboard
+
+
+def commit_oracle_panel(files, href_root="evidence/"):
+    bundle = (
+        (COMMIT_ORACLE_PROTOCOL, "Commit-verification protocol"),
+        (COMMIT_ORACLE_REPORT, "Acquisition results"),
+        (COMMIT_ORACLE_RESULT, "Acquisition data"),
+        (SILVER_PROTOCOL, "Prospective silver protocol"),
+    )
+    links = [
+        f'<a href="{escape(href_root + path.as_posix(), quote=True)}">{label}</a>'
+        for path, label in bundle
+        if path in files
+    ]
+    if not links:
+        return ""
+    body = "<p>Acquisition counts are unavailable.</p>"
+    if COMMIT_ORACLE_RESULT in files:
+        fields = (
+            ("available_repositories", "Repositories available"),
+            ("atomic_commits", "Atomic space-edit commits"),
+            ("surviving_repairs", "Repairs that survived"),
+            (
+                "tested_push_repairs",
+                "Repairs with named test-step evidence on the exact push",
+            ),
+        )
+        try:
+            cohort = json.loads(files[COMMIT_ORACLE_RESULT])["cohort"]
+            available, atomic, survived, tested = values = [
+                cohort[key] for key, _ in fields
+            ]
+            if (
+                any(type(value) is not int or value < 0 for value in values)
+                or not tested <= survived <= atomic
+                or (atomic and not available)
+            ):
+                raise ValueError("Invalid acquisition cascade")
+        except (TypeError, ValueError, KeyError):
+            body = "<p>Acquisition counts could not be verified for display.</p>"
+        else:
+            elements = [
+                f'<div class="intake-stat"><dt>{label}</dt><dd>{value}</dd></div>'
+                for (_, label), value in zip(fields, values)
+            ]
+            body = f'<dl class="intake-strip">{"".join(elements)}</dl>'
+    return (
+        '<section class="panel" id="commit-oracle"><h2>Natural commit-verified oracle</h2>'
+        "<p>The pilot records atomic spacing edits and checks whether the revised line "
+        "persists in the pinned history. A matching push receipt can record a named test "
+        "or compilation step. A boundary-sensitive test must also reject the opposite form. "
+        "The local three-model silver panel is a separate prospective measurement.</p>"
+        f'{body}<p>{" · ".join(links)}</p></section>'
+    )
+
+
+def problem_setup_panel():
+    gaps = (
+        (
+            "SG1 · Boundary edits",
+            "Reach the exact repair and preserve correct compounds at the same edit budget.",
+        ),
+        (
+            "SG2 · Named entities",
+            "Repair noisy names and keep clean rare or out-of-catalog names.",
+        ),
+        (
+            "SG3 · Overcorrection",
+            "Measure harm on clean documents at positive coverage and under declared calibration assumptions.",
+        ),
+        (
+            "SG4 · Lexicon updates",
+            "Admit valid new words and reject recurring OCR errors on independent source lineages.",
+        ),
+    )
+    questions = "".join(
+        f"<div><dt>{name}</dt><dd>{question}</dd></div>" for name, question in gaps
+    )
+    return (
+        '<section class="panel study-roadmap" id="problem-setup"><h2>Problem setup</h2>'
+        "<p>The English boundary study compares three actions at an exact position. "
+        "KEEP preserves the input, SPLIT inserts one ASCII space, and MERGE deletes one. "
+        "The candidate pool sets the ceiling on exact repairs. The blind selector determines "
+        "which repairs are realized and which correct inputs are changed.</p>"
+        f'<dl class="intake-strip">{questions}</dl>'
+        '<p><a href="evidence/validation/LEXINORM-PROBLEM-SETUP.md">Input, reference, metrics and acceptance criteria</a></p>'
+        "</section>"
+    )
 
 
 def pipeline():
@@ -1630,6 +1746,7 @@ def page_contents(
     explorer="",
     intake=("", ""),
     context="",
+    setup="",
 ):
     question, method, scope, milestone = (
         first_paragraph(markdown, heading) for heading in SECTIONS
@@ -1746,7 +1863,7 @@ def page_contents(
         '<h2 id="study-method">How the study tests preservation</h2>'
         f"<div><h3>Matched replays</h3><p>{method}</p></div>"
         f"<div><h3>Evidence scope</h3><p>{scope}</p></div></section>"
-        f"{intake[0]}{context}{index_progress}{roadmap}"
+        f"{setup}{intake[0]}{context}{index_progress}{roadmap}"
     )
     controls = "".join(
         f'<li>{label} {badge(record["controls"][key]["status"])}</li>'
@@ -1786,11 +1903,13 @@ def page_contents(
         f"<small>{benchmark_name} · {sample_size} annotated cases</small></div></div>"
         '<nav class="section-nav" aria-label="Dashboard sections"><a href="#pipeline">Pipeline</a>'
         '<a href="#comparison">Comparison</a>'
+        + ('<a href="#problem-setup">Problem setup</a>' if setup else "")
         + ('<a href="#evidence-gaps">Evidence gaps</a>' if intake[1] else "")
         + '<a href="#record">Full results</a><a href="#history">History</a></nav>'
         f"{pipeline()}"
         f'<section id="comparison"><h2>Benchmark comparison</h2>{explorer}'
         f'<div class="metrics" id="replay-fallback">{dashboard_charts}</div></section>'
+        f"{setup}"
         f"{intake[1]}"
         f"{context}"
         f'<div id="record">{current_panel if (boundary or joined) else holbrook_panel}</div>'
@@ -1876,7 +1995,12 @@ def pages(root):
         if (root / path).is_file():
             context += render((root / path).read_bytes())
     context += spacing_factorial_panel(text)
-    context = memory_panel(files) + ranked_gap_panel(root, files) + context
+    context = (
+        commit_oracle_panel(files)
+        + memory_panel(files)
+        + ranked_gap_panel(root, files)
+        + context
+    )
     progress_path = root / BOUNDARY_WORK
     progress = (
         work_summary(
@@ -1899,6 +2023,7 @@ def pages(root):
         explorer,
         intake,
         context,
+        problem_setup_panel() if PROBLEM_SETUP in files else "",
     )
     template = Template((root / "site/page.html").read_text(encoding="utf-8-sig"))
     result = {Path("evidence") / path: data for path, data in files.items()}

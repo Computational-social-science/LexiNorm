@@ -772,6 +772,7 @@ def test_full_site_keeps_frozen_gate_and_prospective_intake_distinct():
 def test_completed_source_screening_keeps_human_review_open(checkout):
     data = json.loads((ROOT / site.INTAKE_STATUS).read_bytes())
     data.update(recorded_on="2026-12-02", status="INDETERMINATE")
+    data["packet"]["version"] = 4
     data["counts"].update(merge_eligible=24, human_adjudicated=0)
     data["source_terms"] = {"complete": 70, "declaration_only": 1, "unresolved": 1}
     status_path = checkout / site.INTAKE_STATUS
@@ -800,6 +801,58 @@ def test_completed_source_screening_keeps_human_review_open(checkout):
     partial = site.pages(checkout)[Path("dashboard.html")].decode()
     assert "Fill the planned strata" in partial
     assert "complete evidence for" not in partial
+
+
+def test_v5_intake_and_commit_oracle_report_separate_evidence(checkout):
+    data = json.loads((ROOT / site.INTAKE_STATUS).read_bytes())
+    data["packet"]["version"] = 5
+    data["counts"].update(merge_eligible=24, human_adjudicated=0)
+    data["source_terms"] = {"complete": 72, "declaration_only": 0, "unresolved": 0}
+    public_paths = (
+        site.INTAKE_V4_REPORT,
+        site.INTAKE_V5_REPORT,
+        site.COMMIT_ORACLE_PROTOCOL,
+        site.COMMIT_ORACLE_REPORT,
+        site.PROBLEM_SETUP,
+        site.SILVER_PROTOCOL,
+    )
+    for path in public_paths:
+        (checkout / path).write_text("Public evidence", encoding="utf-8")
+    (checkout / site.INTAKE_STATUS).write_text(json.dumps(data), encoding="utf-8")
+    reports = (Path("index.html"), Path("dashboard.html"))
+    missing = site.pages(checkout)
+    for name in reports:
+        assert "Acquisition counts are unavailable." in missing[name].decode()
+    result = checkout / site.COMMIT_ORACLE_RESULT
+    cohort = dict(
+        available_repositories=7,
+        atomic_commits=8,
+        surviving_repairs=3,
+        tested_push_repairs=0,
+    )
+    result.write_text(json.dumps({"cohort": cohort}), encoding="utf-8")
+    pages = site.pages(checkout)
+    for name in reports:
+        page = pages[name].decode()
+        assert "complete evidence for 72/72 cases" in page
+        assert "declaration only (0)" not in page
+        assert "development-source overlaps" in page
+        assert "Version 4 intake history" in page
+        assert "<dt>Human-adjudicated cases</dt><dd>0<small>/72</small>" in page
+        assert "<dt>Atomic space-edit commits</dt><dd>8</dd>" in page
+        assert "<dt>Repairs that survived</dt><dd>3</dd>" in page
+        assert "on the exact push</dt><dd>0</dd>" in page
+        assert '<section class="panel study-roadmap" id="problem-setup">' in page
+        assert all(f"SG{i} ·" in page for i in range(1, 5))
+        for path in (*public_paths, site.COMMIT_ORACLE_RESULT):
+            assert f'href="evidence/{path.as_posix()}"' in page
+    cohort["tested_push_repairs"] = 4
+    assert 'href="#problem-setup"' in pages[reports[1]].decode()
+    result.write_text(json.dumps({"cohort": cohort}), encoding="utf-8")
+    assert (
+        "Acquisition counts could not be verified for display."
+        in site.pages(checkout)[reports[0]].decode()
+    )
 
 
 def test_full_explorer_uses_case_pair_outcomes_without_inventing_merge_cases():

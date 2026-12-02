@@ -65,6 +65,11 @@ def test_collateral_files_and_nonprose_fail(repo):
             oracle.prose_kind("module.py", example, example.index(b"fastpath") + 4)
             is None
         )
+    assignment = b"# result = fastpath + other\n"
+    assert (
+        oracle.prose_kind("module.py", assignment, assignment.index(b"fastpath") + 4)
+        is None
+    )
     error = b'raise RuntimeError("the fastpath is closed")\n'
     assert (
         oracle.prose_kind("module.py", error, error.index(b"fastpath") + 4)
@@ -118,14 +123,12 @@ def test_keep_checks_merged_ancestry_and_custom_vocabulary(repo, tmp_path):
         == 1
     )
     oracle.git(repo, "checkout", "-qb", "side")
-    (repo / "note.txt").write_bytes(b"An unrelated FAST PATH here.\n")
-    snapshot(repo, raw)
-    oracle.git(repo, "rm", "note.txt")
+    snapshot(repo, raw.replace(b"fastpath", b"FAST PATH"))
     snapshot(repo, raw)
     oracle.git(repo, "checkout", "-q", "main")
     oracle.git(repo, "merge", "--no-ff", "-qm", "merge side", "side")
     tip = oracle.git(repo, "rev-parse", "HEAD").decode().strip()
-    with pytest.raises(ValueError, match="Alternate"):
+    with pytest.raises(ValueError, match="closed-to-open"):
         oracle.keep(repo, tip, "sample.py", 1, "fast", "path", vocab)
 
 
@@ -158,3 +161,6 @@ def test_ci_must_bind_repository_revision_event_job_and_test_step():
         assert not classify(run | bad, job)
     assert not classify(run, job | {"run_id": 8})
     assert not classify(run, job | {"steps": steps[:1]})
+    assert not classify(
+        run, job | {"steps": [{**done, "name": "Run test data cleanup"}]}
+    )

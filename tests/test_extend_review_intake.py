@@ -108,6 +108,85 @@ def test_merge_family_requires_two_whole_lowercase_tokens(before):
         kit.merge_family(before, after)
 
 
+def keep_revision():
+    prior, extension, _ = prep()
+    witness = json.loads(prior[kit.KIT[0]])
+    witness["cases"][0]["source_group"] = "lab/retired"
+    prior[kit.KIT[0]] = kit.json_bytes(witness)
+    entry = extension["candidates"][0]
+    entry.update(
+        old_case_id="original-0",
+        reason="development_source",
+        original_window="the processor reads ahead of the queue",
+        parts=["a", "head"],
+        family_sha256=kit.hash_text("a head|ahead"),
+        file_sha256=entry["parent_file_sha256"],
+    )
+    excluded = kit.json_bytes(
+        {"source_groups": ["lab/retired"], "families": [], "windows": []}
+    )
+    payload = {
+        "prior_sha256": {n: kit.digest(prior[n]) for n in kit.KIT},
+        "exclusions_sha256": kit.digest(excluded),
+        "candidates": [entry],
+    }
+    return prior, payload, excluded
+
+
+def test_replaces_keep_and_preserves_mate_and_blank_presentation():
+    prior, payload, excluded = keep_revision()
+    revised = kit.replace_keeps(prior, kit.json_bytes(payload), excluded)
+    new_key = json.loads(revised[kit.KIT[0]])
+    first, mate = new_key["cases"]
+    assert mate == json.loads(prior[kit.KIT[0]])["cases"][1]
+    assert first["block"] == mate["block"] and first["id"] != "original-0"
+    assert first["target_sha256"] == first["input_sha256"]
+    for sheet in kit.KIT[1:]:
+        rows = list(csv.DictReader(io.StringIO(revised[sheet].decode())))
+        assert {r["case_id"] for r in rows} == {first["id"], mate["id"]}
+        assert not any(r[f] for r in rows for f in kit.SHEET_FIELDS[3:])
+    assert revised[kit.KIT[1]] != revised[kit.KIT[2]]
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        "mate",
+        "unmatched",
+        "wrong-revision",
+        "retained-exposure",
+        "prior-sheet",
+        "duplicate",
+    ],
+)
+def test_replacement_rejects_mismatching_or_leaky_packet(bad):
+    prior, payload, excluded = keep_revision()
+    candidate = payload["candidates"][0]
+    if bad == "mate":
+        candidate["old_case_id"] = "original-1"
+    elif bad == "unmatched":
+        candidate.update(
+            original_window="a long workstation example",
+            parts=["work", "station"],
+            family_sha256=kit.hash_text("work station|workstation"),
+        )
+    elif bad == "wrong-revision":
+        candidate["recorded_terms"]["url"] = candidate["recorded_terms"]["url"].replace(
+            "a" * 40, "9" * 40
+        )
+    elif bad == "retained-exposure":
+        ledger = json.loads(excluded)
+        ledger["windows"] = [kit.hash_text("a word")]
+        excluded = kit.json_bytes(ledger)
+        payload["exclusions_sha256"] = kit.digest(excluded)
+    elif bad == "prior-sheet":
+        payload["prior_sha256"][kit.KIT[1]] = "0" * 64
+    else:
+        payload["candidates"].append(deepcopy(candidate))
+    with pytest.raises(ValueError):
+        kit.replace_keeps(prior, kit.json_bytes(payload), excluded)
+
+
 @pytest.mark.parametrize(
     "variant",
     [

@@ -42,6 +42,10 @@ The two independently ordered sheets retain all 54 observations with blank decis
 
 The fourth packet retains the original 54 observations and adds 18 verified, provisional MERGE cases. Its 72 windows occupy the planned 48 blocks. All review cells are blank. The custodian's report records the source-selection method, applicable notice evidence, file commitments and the outstanding human decisions. [Version 4 intake](LEXINORM-INTAKE-V4.md) · [Packet builder](extend_review_intake.py)
 
+### Original terms and development-source recheck, 2 December 2026
+
+Version 5 replaces four unreviewed KEEP cases. Two original source records lacked complete applicable terms, and two more originated in repositories used for policy development. Four fresh cases preserve the registered split-component and total-length limits with their original SPLIT mates. The packet retains 24 matched pairs and 24 MERGE cases, with an original-revision notice witness for each of the 72 windows. Reviewers still need to judge every case independently before the reference can be sealed. [Version 5 intake](LEXINORM-INTAKE-V5.md) · [Machine-readable status](lexinorm-paired-intake-status.json)
+
 ## Estimands and decision rule
 
 ### Independent review intake

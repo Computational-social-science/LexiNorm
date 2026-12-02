@@ -1,4 +1,4 @@
-"""Extend a blank, unsealed review packet with separately source-verified MERGE windows."""
+"""Version a blank, unsealed review packet using separately verified source windows."""
 
 import argparse
 import csv
@@ -81,7 +81,7 @@ def csv_bytes(rows):
     return stream.getvalue().encode("utf-8")
 
 
-def prepare(prior, extension, excluded):
+def blank_packet(prior):
     key, sheet_a, sheet_b = (prior[n] for n in KIT)
     inspect(key, sheet_a, sheet_b)
     history = json.loads(key)
@@ -96,9 +96,17 @@ def prepare(prior, extension, excluded):
         "Use the original blank packet. Returned reviews must stay with their original version",
     )
     rows = {row["case_id"]: row for row in sheets[0]}
+    return history, rows
+
+
+def prepare(prior, extension, excluded):
+    history, rows = blank_packet(prior)
     payload = json.loads(extension)
     exclusion = json.loads(excluded)
-    require(payload["prior_witness_sha256"] == digest(key), "Prior witness differs")
+    require(
+        payload["prior_witness_sha256"] == digest(prior[KIT[0]]),
+        "Prior witness differs",
+    )
     require(
         payload["exclusions_sha256"] == digest(excluded), "Exclusion ledger differs"
     )
@@ -190,6 +198,152 @@ def prepare(prior, extension, excluded):
         "manifest": digest(extension),
         "exclusions": digest(excluded),
     }
+    return finish(prior, history, rows)
+
+
+def mate_dimensions(original, target_sha256):
+    for token in re.finditer(r"[a-z]+", original):
+        for cut in range(1, len(token[0])):
+            offset = token.start() + cut
+            if hash_text(original[:offset] + " " + original[offset:]) == target_sha256:
+                return cut, len(token[0]) - cut, len(token[0])
+    raise ValueError("Cannot reconstruct the matched SPLIT dimensions")
+
+
+def replace_keeps(prior, extension, excluded):
+    history, rows = blank_packet(prior)
+    payload = json.loads(extension)
+    ledger = json.loads(excluded)
+    require(
+        payload["prior_sha256"] == {n: digest(prior[n]) for n in KIT},
+        "Prior packet differs",
+    )
+    require(
+        payload["exclusions_sha256"] == digest(excluded), "Exclusion ledger differs"
+    )
+    require(payload["candidates"], "No replacement candidates")
+    groups = {g.lower() for g in ledger["source_groups"]}
+    families = set(ledger["families"])
+    windows = set(ledger["windows"])
+    require(all(HASH.fullmatch(h) for h in families | windows), "Bad exclusion digest")
+    cases = {c["id"]: c for c in history["cases"]}
+    used_groups = groups | {c["source_group"].lower() for c in cases.values()}
+    used_families = families | {c["family_sha256"] for c in cases.values()}
+    used_windows = windows | {
+        c[k] for c in cases.values() for k in ("input_sha256", "target_sha256")
+    }
+    mates = {c["block"]: c for c in cases.values() if c["screening_stratum"] == "split"}
+    replacements = {}
+    for candidate in payload["candidates"]:
+        retired = candidate["old_case_id"]
+        require(
+            retired in cases
+            and retired not in replacements
+            and cases[retired]["screening_stratum"] == "keep",
+            "Expected a distinct original KEEP case",
+        )
+        old = cases[retired]
+        reason = candidate["reason"]
+        require(
+            reason in ("development_source", "incomplete_terms"),
+            "Missing retirement reason",
+        )
+        if reason == "development_source":
+            require(
+                old["source_group"].lower() in groups,
+                "Retired source absent from exposure ledger",
+            )
+        parts = candidate["parts"]
+        require(
+            isinstance(parts, list)
+            and len(parts) == 2
+            and all(re.fullmatch("[a-z]+", p) for p in parts),
+            "Expected two lowercase focal components",
+        )
+        joined = "".join(parts)
+        original = candidate["original_window"]
+        require(
+            len(re.findall(r"(?<!\w)" + joined + r"(?!\w)", original)) == 1,
+            "Missing or repeated focal term",
+        )
+        family = hash_text("|".join(sorted((joined, " ".join(parts)))))
+        window = hash_text(original)
+        require(family == candidate["family_sha256"], "Replacement edit family differs")
+        mate = mates[old["block"]]
+        expected = mate_dimensions(
+            rows[mate["id"]]["original_window"], mate["target_sha256"]
+        )
+        dimensions = (len(parts[0]), len(parts[1]), len(joined))
+        require(
+            all(abs(a - b) <= 1 for a, b in zip(dimensions, expected)),
+            "Replacement does not match SPLIT dimensions",
+        )
+        locator = candidate["provenance_start"]
+        group, revision, _ = source(locator)
+        terms = candidate["recorded_terms"]
+        require(
+            group == candidate["source_group"].lower()
+            and pinned_terms(terms["url"], group, revision)
+            and terms["spdx"]
+            and HASH.fullmatch(terms["sha256"])
+            and HASH.fullmatch(candidate["file_sha256"]),
+            "Missing pinned source or terms evidence",
+        )
+        require(
+            group not in used_groups
+            and family not in used_families
+            and window not in used_windows,
+            "Source, family or window reused",
+        )
+        case_id = "LX-" + hash_text(locator + "|" + family)[:14]
+        require(
+            case_id not in cases and case_id not in rows,
+            "Duplicate replacement identifier",
+        )
+        replacement = {
+            "id": case_id,
+            "block": old["block"],
+            "screening_stratum": "keep",
+            "input_sha256": window,
+            "target_sha256": window,
+            "family_sha256": family,
+            "source_group": group,
+            "provenance_start": locator,
+            "upstream_witness": locator,
+            "recorded_terms": terms,
+            "source_record_sha256": digest(json_bytes(candidate)),
+        }
+        replacements[retired] = replacement
+        rows.pop(retired)
+        rows[case_id] = dict(
+            zip(SHEET_FIELDS, (case_id, original, locator, "", "", ""))
+        )
+        used_groups.add(group)
+        used_families.add(family)
+        used_windows.add(window)
+    history["cases"] = [replacements.get(c["id"], c) for c in cases.values()]
+    owners = {}
+    for c in history["cases"]:
+        group = c["source_group"].lower()
+        require(
+            owners.setdefault(group, c["block"]) == c["block"],
+            "Source reused across blocks",
+        )
+        require(
+            group not in groups
+            and c["family_sha256"] not in families
+            and {c["input_sha256"], c["target_sha256"]}.isdisjoint(windows),
+            "Final packet overlaps historical development or evaluation exposures",
+        )
+    history["revision_inputs"] = {
+        **payload["prior_sha256"],
+        "manifest": digest(extension),
+        "exclusions": digest(excluded),
+    }
+    return finish(prior, history, rows)
+
+
+def finish(prior, history, rows):
     blobs = {KIT[0]: json_bytes(history)}
     for i in (1, 2):
         order = list(rows.values())
@@ -210,12 +364,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("prior", "manifest", "exclusions", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument(
+        "--replace-keeps",
+        action="store_true",
+        help="Replace named KEEP cases, retaining their matched SPLIT mates. Supply a ledger of external exposures.",
+    )
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Output must be a fresh private directory")
     try:
         prior = {n: (args.prior / n).read_bytes() for n in (*KIT, "REVIEW.md")}
-        blobs = prepare(prior, args.manifest.read_bytes(), args.exclusions.read_bytes())
+        build = replace_keeps if args.replace_keeps else prepare
+        blobs = build(prior, args.manifest.read_bytes(), args.exclusions.read_bytes())
         with tempfile.TemporaryDirectory(dir=args.output.parent) as temp:
             staged = Path(temp) / "packet"
             staged.mkdir()

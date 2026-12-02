@@ -12,6 +12,8 @@ import tokenize
 from datetime import datetime, timezone
 from pathlib import Path
 
+from commit_keep_history import scan_split_history
+
 
 def git(repo, *args, data=None):
     return subprocess.run(
@@ -85,7 +87,12 @@ def prose_kind(path, raw, at):
                 token.type == tokenize.COMMENT
                 and token.start <= (line + 1, col) < token.end
             ):
-                if len(re.findall(r"[A-Za-z]+", token.string)) >= 3:
+                comment = token.string.removeprefix("#").strip()
+                if len(re.findall(r"[A-Za-z]+", comment)) < 3:
+                    continue
+                try:
+                    ast.parse(comment)
+                except SyntaxError:
                     return "python-comment"
         byte_col = len(text.split("\n")[line][:col].encode("utf-8"))
         where = (line + 1, byte_col)
@@ -272,30 +279,15 @@ def keep(repo, tip, path, line, left, right, dictionary):
     at = sum(map(len, lines[: line - 1])) + positions[0].start() + len(left)
     syntax = prose_kind(path, raw, at)
     check(syntax, "KEEP occurrence is outside supported prose")
-    # Every added or deleted matching text line, including root diffs and each merge parent.
-    alternate = " ".join(
-        "".join(f"[{letter}{letter.upper()}]" for letter in part)
-        for part in (left, right)
+    history = scan_split_history(repo, tip, left, right)
+    check(
+        history["status"] != "POSSIBLE_SPLIT",
+        "Possible closed-to-open change in reachable history",
     )
-    pattern = f"(^|[^[:alnum:]_]){alternate}([^[:alnum:]_]|$)"
-    log = git(
-        repo,
-        "log",
-        tip,
-        "--full-history",
-        "--root",
-        "-m",
-        "--no-renames",
-        "--no-ext-diff",
-        "--no-textconv",
-        "--text",
-        "--regexp-ignore-case",
-        "-i",
-        "-G" + pattern,
-        "--format=%H",
-        "-s",
+    check(
+        history["status"] == "NO_OBSERVED_SPLIT",
+        history.get("reason", "Unverified history"),
     )
-    check(not log.strip(), "Alternate open spelling occurs in reachable history")
     return {
         "direction": "KEEP",
         "tip": tip,
@@ -308,7 +300,7 @@ def keep(repo, tip, path, line, left, right, dictionary):
         "reachable_commits": int(git(repo, "rev-list", "--count", tip)),
         "closed": left + right,
         "parts": [left, right],
-        "observed_open_form_commits": 0,
+        "history": history,
     }
 
 
@@ -334,7 +326,7 @@ def tested_push(repository, revision, run, job):
         re.I,
     )
     preparatory = re.compile(
-        r"\b(?:setup|set up|install|prepare|publish|cache|download|upload|report|coverage report|skip|results?|dependencies)\b",
+        r"\b(?:setup|set up|install|prepare|publish|cache|download|upload|report|skip|results?|dependencies|cleanup|clean up|fixtures?|data)\b",
         re.I,
     )
     return [
