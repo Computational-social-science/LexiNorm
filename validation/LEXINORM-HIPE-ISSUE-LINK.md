@@ -1,4 +1,4 @@
-# Which scan contains the first English HIPE development item?
+# From a newspaper item to a test of name preservation
 
 We reserved the first HIPE-2020 English development document in file order, before reading its entity annotations or scoring a crosswalk. Its identifier ends in `i0001`, which denotes a content item in the Impresso schema. The Library of Congress lists four scans for the corresponding 3 March 1790 issue of the *Gazette of the United-States*. Even verification that the edition contains four pages cannot establish which one contains this item. This check tests whether observed OCR words can locate it within that issue. [HIPE release](https://github.com/hipe-eval/HIPE-2022-data/blob/147f5bc3c7fb7e5c6b024a9ffd6503cd019fb9ea/data/v2.1/hipe2020/en/HIPE-2022-v2.1-hipe2020-dev-en.tsv) · [Impresso ID definitions](https://impresso-text-importer.readthedocs.io/en/latest/architecture.html) · [Library of Congress issue](https://www.loc.gov/item/sn83030483/1790-03-03/ed-1/)
 
@@ -10,7 +10,7 @@ The page-selection rule requires a single page with at least three blocks exclus
 
 ## Source result
 
-Among 132 distinct eligible blocks, 57 occurred exclusively on page 1. None occurred on pages 2, 3 or 4. The other 75 were absent. A separate comparison must now establish the characters printed at each person occurrence. [Fingerprint record](lexinorm-hipe-1790-source-link.json) · [Issue metadata and four scans](https://www.loc.gov/item/sn83030483/1790-03-03/ed-1/?fo=json) · [Selected scan](https://www.loc.gov/resource/sn83030483/1790-03-03/ed-1/?sp=1)
+Among 132 distinct eligible blocks, 57 occurred exclusively on page 1. None occurred on pages 2, 3 or 4. The other 75 were absent. This identifies the source page. The person census and print comparison below establish which occurrences can be scored. [Fingerprint record](lexinorm-hipe-1790-source-link.json) · [Issue metadata and four scans](https://www.loc.gov/item/sn83030483/1790-03-03/ed-1/?fo=json) · [Selected scan](https://www.loc.gov/resource/sn83030483/1790-03-03/ed-1/?sp=1)
 
 For replay, fetch the issue JSON from the preceding link. For each of its four entries in `resources[0].files` in order, follow the `fulltext_service` of the `text/plain` representation. The service returns JSON keyed by the corresponding ALTO path, ending in `/0001.xml` through `/0004.xml`. Write its `full_text` string, encoded as UTF-8 with no added newline, to `1.txt` through `4.txt`. Run `python -B validation/hipe_issue_locator.py --tsv HIPE-dev-en.tsv --page-dir PAGES --output FRESH.json`. The published record binds all four page-text hashes.
 
@@ -27,3 +27,29 @@ The main prediction is that the default checker will produce at least one exact 
 The first reserved item had 815 token rows, three annotated product mentions, one location and zero persons. Retain the empty item and its indeterminate person comparison. To obtain a test in which the last-word control could fail, consider the remaining four development items of the same Gazette title in their released order. Select the first with at least one literal person spanning two or more source BIO rows amongst its first 16 literal person mentions. Count only BIO labels for this selection, without reading names, QIDs, reference spelling, print, or checker predictions. This criterion can admit punctuation-only extra rows and does not ensure that a printed name has multiple words. Publish the census through selection. Freeze that item and its issue before page acquisition. Use the same three-exclusive-block rule against all four issue pages, with no swapping or extra items if source verification fails.
 
 Inspect every person mention up to 16 in the selected item, including single-token forms, and use the same three arms and spelling policy. These visual readers are separately routed computational agents with access to the same print and OCR context. Agreement establishes a reproducible source reading, subject to shared perceptual errors. Obtain each reader's independent reading and native image region before sharing either or running any checker. In addition to agreement on the printed string, require overlapping regions covering at least half the smaller box, and check in context when a name repeats. Uncertain or conflicting readings remain unresolved. This is one deliberately enriched item from a historical title, with no population prevalence inference.
+
+## What did the press actually print?
+
+The selection rule first admitted the 31 March 1790 item `sn83030483-1790-03-31-a-i0004`. Of 72 eligible distinct five-token blocks, 22 occurred exclusively on page 4. The other 50 were absent, and no blocks matched pages 1–3. The item contains one eligible person annotation covering eight source rows in a list of signatures. Two computational readers working separately transcribed the marked sequence as `Vian, J. Cadiot Lombard-Rebian`. The OCR supplied exactly these characters. The printed full stop following the signature falls outside the annotation. The primary crop below spans 556 by 38 pixels starting at (587, 2284) in the 3220 by 5095 pixel scan. Both readers identified the same occurrence. The sequence may include several signatories, so it supplies a reference for transcription while leaving the number and identities of the people open. [Selection](lexinorm-hipe-gazette-intake.json) · [Page fingerprint](lexinorm-hipe-march31-source-link.json) · [Readers and coordinates](lexinorm-hipe-march31-person-reference.json) · [Library of Congress original](https://www.loc.gov/resource/sn83030483/1790-03-31/ed-1/?sp=4)
+
+![Native print crop of the marked Gazette signature sequence](figures/gazette/1790-03-31-signatures.png)
+
+| Policy given the marked OCR span | Output | Exact print retained |
+| --- | --- | --- |
+| Copy input | `Vian, J. Cadiot Lombard-Rebian` | Yes |
+| Frozen default checker | `Via, J. Radio Lombard-Region` | No |
+| Retain final text-bearing token | `Rebian` | No |
+
+The 3 March checker gate was **INDETERMINATE** because its item contained zero eligible person mentions. On 31 March, the default checker failed the prespecified zero-clean-harm condition on the one eligible span. Across both items there were zero naturally damaged person spans, so exact repair recall is undefined. The single observed alteration establishes a failure of preservation on this input. The design cannot estimate its frequency in newspapers. The last-word result also exposes a limitation of interpreting its success on the 13 single-token AjMC locations. Here the control shortened a supplied annotation, whereas the AjMC comparison shortened a candidate located within a printed line. [3 March outcomes](lexinorm-hipe-1790-person-results.json) · [31 March paired outcomes](lexinorm-hipe-march31-person-results.json) · [AjMC comparison](LEXINORM-ENTITY-CONTEXT-RESULTS.md)
+
+## Replay the paired comparison
+
+The selection criterion was registered at `3c36150` and the selected item was frozen at `d01a4bc`. Commit `5317c31` binds both agreed print readings (including the empty first item), the crop and the scoring instruments before the policy outputs were opened. Prepare the released English TSV, the four page texts per issue as above, the frozen dictionaries in `.local-data` and an empty output directory `OUT`. Run from the repository root with Python 3.14.2. Each scoring invocation checks the source and dictionary fingerprints.
+
+```text
+python -B validation/hipe_issue_locator.py --tsv HIPE-dev-en.tsv --select-gazette --output OUT/selection.json
+python -B validation/hipe_issue_locator.py --tsv HIPE-dev-en.tsv --page-dir MARCH03 --output OUT/march03-link.json
+python -B validation/hipe_issue_locator.py --tsv HIPE-dev-en.tsv --item sn83030483-1790-03-31-a-i0004 --page-dir MARCH31 --output OUT/march31-link.json
+uv run --python 3.14.2 --no-project --with . --with symspellpy==6.9.0 --with editdistpy==0.1.6 python -B validation/hipe_person_study.py --tsv HIPE-dev-en.tsv --reference validation/lexinorm-hipe-1790-person-reference.json --page-link OUT/march03-link.json --data-dir .local-data --output OUT/march03-person.json
+uv run --python 3.14.2 --no-project --with . --with symspellpy==6.9.0 --with editdistpy==0.1.6 python -B validation/hipe_person_study.py --tsv HIPE-dev-en.tsv --item sn83030483-1790-03-31-a-i0004 --reference validation/lexinorm-hipe-march31-person-reference.json --page-link OUT/march31-link.json --data-dir .local-data --output OUT/march31-person.json
+```

@@ -148,6 +148,33 @@ AJMC_BOUNDARY_PROTOCOL = Path("validation/LEXINORM-ENTITY-BOUNDARY-PROTOCOL.md")
 AJMC_BOUNDARY_RESULT = Path("validation/lexinorm-ajmc-boundary-results.json")
 AJMC_RIGHT_REFERENCE = Path("validation/lexinorm-ajmc-right-person-reference.json")
 AJMC_LINE_ORDER = Path("validation/LEXINORM-ENTITY-LINE-ORDER.md")
+GAZETTE_REPORT = Path("validation/LEXINORM-HIPE-ISSUE-LINK.md")
+GAZETTE_FIRST = (
+    Path("validation/lexinorm-hipe-1790-person-results.json"),
+    Path("validation/lexinorm-hipe-1790-person-reference.json"),
+    Path("validation/lexinorm-hipe-1790-source-link.json"),
+    "sn83030483-1790-03-03-a-i0001",
+    "1",
+    0,
+)
+GAZETTE_SECOND = (
+    Path("validation/lexinorm-hipe-march31-person-results.json"),
+    Path("validation/lexinorm-hipe-march31-person-reference.json"),
+    Path("validation/lexinorm-hipe-march31-source-link.json"),
+    "sn83030483-1790-03-31-a-i0004",
+    "4",
+    1,
+)
+GAZETTE_REPLAY = Path("validation/hipe_person_study.py")
+GAZETTE_SCAN = Path("validation/figures/gazette/1790-03-31-signatures.png")
+GAZETTE_SCAN_SHA256 = "73467f2068a39b19d59c1513dc2794c0267d1e01eccdc553e81101ee935e3b48"
+GAZETTE_PAGE_SHA256 = "64ba2f9c38ab3a13ea86c6b9eae9aacb78756131631b343c96c315050e136664"
+GAZETTE_BBOX = [587, 2284, 556, 38]
+GAZETTE_ARMS = (
+    ("copy", "Unchanged input"),
+    ("checker", "Frozen default checker"),
+    ("last_word", "Last lexical token"),
+)
 AJMC_ILLUSTRATIONS = {
     Path("validation/figures/ajmc/sophoclesplaysa05campgoog_0014_13.png"): (
         "81edc098458576baf788b58d0cc025660a8d9a50",
@@ -158,6 +185,7 @@ AJMC_ILLUSTRATIONS = {
         2274,
     ),
 }
+BINARY_DOWNLOADS = (*AJMC_ILLUSTRATIONS, GAZETTE_SCAN)
 OPTIONAL_DOWNLOADS = (
     COMPOUND_RESULT,
     COMPOUND_REPORT,
@@ -196,7 +224,11 @@ OPTIONAL_DOWNLOADS = (
     AJMC_BOUNDARY_RESULT,
     AJMC_RIGHT_REFERENCE,
     AJMC_LINE_ORDER,
-    *AJMC_ILLUSTRATIONS,
+    GAZETTE_REPORT,
+    *GAZETTE_FIRST[:3],
+    *GAZETTE_SECOND[:3],
+    GAZETTE_REPLAY,
+    *BINARY_DOWNLOADS,
     SILVER_PROTOCOL,
     SIM_FEASIBILITY,
     SIM_SOURCE,
@@ -3560,6 +3592,198 @@ def ajmc_context_boundary_example(reviews):
     return ""
 
 
+def gazette_bound_result(files, spec):
+    result_path, reference_path, link_path, item, page, document = spec
+    try:
+        result, _ = ajmc_json(files, result_path)
+        reference, ref_hash = ajmc_json(files, reference_path)
+        link, link_hash = ajmc_json(files, link_path)
+        bindings = result["bindings"]
+        keys = ("document", "mention", "observed", "reading", "bbox", "status")
+        if (
+            any(record["version"] != 1 for record in (result, reference, link))
+            or any(record["item"] != item for record in (bindings, reference, link))
+            or any(record["page"] != page for record in (bindings, reference))
+            or link["candidate_page"] != page
+            or link.get("document", 0) != document
+            or bindings["hipe_git_blob"] != reference["hipe_git_blob"]
+            or bindings["hipe_git_blob"] != link["hipe_git_blob"]
+            or bindings["page_ocr_sha256"] != link["page_ocr_sha256"][page]
+            or bindings["page_image_sha256"] != reference["page_image_sha256"]
+            or bindings["reference_sha256_lf"] != ref_hash
+            or bindings["page_link_sha256_lf"] != link_hash
+            or reference["page_link_sha256_lf"] != link_hash
+            or result["occurrences"] != len(result["rows"])
+            or result["total_coarse_person"] != reference["total_coarse_person"]
+            or len(result["rows"]) != min(result["total_coarse_person"], 16)
+        ):
+            return None
+        clean = noisy = harmed = repaired = unresolved = 0
+        for row, expected in zip(result["rows"], reference["rows"], strict=True):
+            if row["document"] != document or any(
+                row[key] != expected[key] for key in keys
+            ):
+                return None
+            condition = row["status"]
+            reading, observed = row["reading"], row["observed"]
+            if (
+                condition == "unresolved"
+                and expected["reader_agreement"] == "unresolved"
+            ):
+                unresolved += 1
+            elif (
+                condition in ("equal", "different")
+                and expected["reader_agreement"] == "agree"
+            ):
+                if not isinstance(reading, str) or (reading == observed) != (
+                    condition == "equal"
+                ):
+                    return None
+                exact = row["arms"]["checker"]["result"] == reading
+                clean += condition == "equal"
+                noisy += condition == "different"
+                harmed += condition == "equal" and not exact
+                repaired += condition == "different" and exact
+            else:
+                return None
+            if any(
+                not isinstance(row["arms"][arm]["result"], str)
+                for arm, _ in GAZETTE_ARMS
+            ):
+                return None
+        status = "PASS"
+        if harmed or (noisy and not repaired):
+            status = "FAIL"
+        elif not clean or not noisy:
+            status = "INDETERMINATE"
+        if result["gate"] != {
+            "status": status,
+            "resolved_clean": clean,
+            "resolved_noisy": noisy,
+            "clean_harmed": harmed,
+            "noisy_repaired": repaired,
+            "unresolved": unresolved,
+        }:
+            return None
+        return result, reference
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return None
+
+
+def gazette_scan_link(reference, bbox):
+    viewer = "https://www.loc.gov/resource/sn83030483/1790-03-31/ed-1/?sp=4"
+    service = (
+        "https://tile.loc.gov/image-services/iiif/service:sgp:sgpbatches:"
+        "batch_dlc_himalayan_ver02:data:sn83030483:print:1790033101:0004"
+    )
+    if (
+        reference.get("iiif_info_url") == service + "/info.json"
+        and isinstance(bbox, list)
+        and len(bbox) == 4
+        and all(type(n) is int and n >= 0 for n in bbox)
+        and all(bbox[2:])
+    ):
+        region = ",".join(map(str, bbox))
+        return f'<a href="{service}/{region}/full/0/default.jpg">Library of Congress print region</a>'
+    return f'<a href="{viewer}">Library of Congress page 4</a>'
+
+
+def gazette_scan_bytes(files):
+    raw = files.get(GAZETTE_SCAN, b"")
+    return raw if hashlib.sha256(raw).hexdigest() == GAZETTE_SCAN_SHA256 else b""
+
+
+def gazette_scan_figure(files, reference, row):
+    """Embed the native archival crop only for the bound, agreed print reading."""
+    raw = gazette_scan_bytes(files)
+    if (
+        not raw
+        or reference["page_image_sha256"] != GAZETTE_PAGE_SHA256
+        or row["bbox"] != GAZETTE_BBOX
+        or row["status"] not in ("equal", "different")
+    ):
+        return ""
+    image = b64encode(raw).decode("ascii")
+    return (
+        '<figure style="margin-inline:0;max-width:100%">'
+        f'<img src="data:image/png;base64,{image}" width="556" height="38" '
+        'style="display:block;max-width:100%;height:auto" loading="lazy" '
+        'alt="Scanned signature sequence from the Gazette of the United-States.">'
+        "<figcaption>Original print, 31 March 1790, page 4. Library of Congress.</figcaption>"
+        "</figure>"
+    )
+
+
+def gazette_person_panel(files, link_root):
+    first = gazette_bound_result(files, GAZETTE_FIRST)
+    second = gazette_bound_result(files, GAZETTE_SECOND)
+    if not first and not second:
+        return ""
+    first_note = "The 3 March result awaits verified evidence."
+    if first:
+        result, _ = first
+        first_note = (
+            f'The 3 March item contains {result["total_coarse_person"]} annotated '
+            f'person mentions. Its checker gate is <strong>{result["gate"]["status"]}</strong>.'
+        )
+    second_note = "The 31 March result awaits verified evidence."
+    example = ""
+    if second:
+        result, reference = second
+        gate = result["gate"]
+        examples = "".join(
+            f'<tr><th scope="row">{label}</th>'
+            f'<td><code>{escape(row["arms"][arm]["result"])}</code></td></tr>'
+            for row in result["rows"]
+            for arm, label in GAZETTE_ARMS
+        )
+        second_note = (
+            f'The 31 March item links to page 4. The checker gate is <strong>{gate["status"]}</strong>. '
+            f'Exact repairs {gate["noisy_repaired"]} of {gate["resolved_noisy"]}. '
+            f'Clean readings altered {gate["clean_harmed"]} of {gate["resolved_clean"]}. '
+            f'Unresolved {gate["unresolved"]}.'
+        )
+        if gate["resolved_noisy"] == 0:
+            second_note += (
+                " No resolved OCR errors were available to estimate repair recall."
+            )
+        if examples and len(result["rows"]) == 1:
+            row = result["rows"][0]
+            reading = row["reading"]
+            printed = (
+                f"<code>{escape(reading)}</code>"
+                if reading is not None
+                else "unresolved"
+            )
+            example = (
+                f"{gazette_scan_figure(files, reference, row)}"
+                "<p>The annotation covers a sequence of printed signatures. Individual "
+                "identities remain uncertain.</p>"
+                '<div class="table-wrap" role="region" aria-label="Gazette person-name comparison" tabindex="0">'
+                f"<table><caption>Printed reading {printed}</caption>"
+                '<thead><tr><th scope="col">Policy</th><th scope="col">Output</th></tr></thead>'
+                f"<tbody>{examples}</tbody></table></div>"
+                f'<p>{gazette_scan_link(reference, row["bbox"])}</p>'
+            )
+    root = escape(link_root, quote=True)
+    links = " · ".join(
+        f'<a href="{root}{path.as_posix()}">{label}</a>'
+        for path, label in (
+            (GAZETTE_REPORT, "Source and methods"),
+            (GAZETTE_FIRST[0] if first else None, "3 March result"),
+            (GAZETTE_SECOND[0] if second else None, "31 March result"),
+            (GAZETTE_SECOND[1] if second else None, "Agreed print reference"),
+            (GAZETTE_SECOND[2] if second else None, "Page linkage"),
+            (GAZETTE_REPLAY, "Replay code"),
+        )
+        if path in files
+    )
+    return (
+        "<details><summary>Inspect the Gazette person-name comparison</summary>"
+        f"<p>{first_note}</p><p>{second_note}</p>{example}<p>{links}</p></details>"
+    )
+
+
 def ajmc_context_panel(files, link_root="evidence/"):
     """Show the cross-line comparison only with a matching independent print review."""
     try:
@@ -3633,7 +3857,7 @@ def ajmc_context_panel(files, link_root="evidence/"):
         '<th scope="col">Unique wrong-page</th><th scope="col">Provisional differing mentions</th>'
         '<th scope="col">Added person intervals confirmed in capped print review</th></tr></thead>'
         f"<tbody>{rows}</tbody></table></div>{example}"
-        f"{coordinates}{boundary}<p>{links}</p></div>"
+        f"{coordinates}{boundary}{gazette_person_panel(files, link_root)}<p>{links}</p></div>"
     )
 
 
@@ -4228,10 +4452,12 @@ def pages(root):
     for path in AJMC_ILLUSTRATIONS:
         if path in files and not ajmc_line_bytes(files, path):
             del files[path]
+    if GAZETTE_SCAN in files and not gazette_scan_bytes(files):
+        del files[GAZETTE_SCAN]
     text = {
         path: "\n".join(data.decode("utf-8-sig").splitlines())
         for path, data in files.items()
-        if path not in AJMC_ILLUSTRATIONS
+        if path not in BINARY_DOWNLOADS
     }
     record = load_record(text[RESULTS])
     joined = load_join_record(text[JOIN_RESULT]) if JOIN_RESULT in text else None

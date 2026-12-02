@@ -1,0 +1,208 @@
+{
+  "bindings": {
+    "checker_engine_sha256": {
+      "boundary_context.py": "35ad56567206c4e6c55d3b3ec3484dffe7927d51c601340fd0647f6ce271a179",
+      "checker.py": "9497538f61690c2c1ff644d669c01d437ad5cccafcf86fbb7b3274a90108b466",
+      "lexinorm_context_development.py": "8060bd4bf16e2a4abadb8f66f7350d389e0a424829764588c7fb32bb90ba8502"
+    },
+    "hipe_git_blob": "374234193af3e4583c1ad18ed25c52dfbd07633a",
+    "item": "sn83030483-1790-03-03-a-i0001",
+    "page": "1",
+    "page_image_sha256": "a66b5a65c8adcba0cc22775980f0b774f7a89a1dac33f7991199f378931c05b2",
+    "page_link_sha256_lf": "21a65c84bb833eb66f2b33edbe70ee050a15e940e4f6211ab5cbf3a88692983a",
+    "page_ocr_sha256": "b1ecc7171990d0e81e42c8b9c8e1719e119f34e35b9ba385ee840982a26cb4c5",
+    "reference_sha256_lf": "8a99e518ded5875bc3f810667cb4925b7ed69ab7e3fb4057bb001d1507da8e14"
+  },
+  "by_shape": {
+    "multi": {
+      "checker": {
+        "clean_harm": 0,
+        "different_changed_wrong": 0,
+        "different_repaired": 0,
+        "different_unchanged": 0,
+        "exact_retained": 0,
+        "mixed": 0,
+        "naturally_different": 0,
+        "repair_rate": null,
+        "unresolved": 0
+      },
+      "copy": {
+        "clean_harm": 0,
+        "different_changed_wrong": 0,
+        "different_repaired": 0,
+        "different_unchanged": 0,
+        "exact_retained": 0,
+        "mixed": 0,
+        "naturally_different": 0,
+        "repair_rate": null,
+        "unresolved": 0
+      },
+      "last_word": {
+        "clean_harm": 0,
+        "different_changed_wrong": 0,
+        "different_repaired": 0,
+        "different_unchanged": 0,
+        "exact_retained": 0,
+        "mixed": 0,
+        "naturally_different": 0,
+        "repair_rate": null,
+        "unresolved": 0
+      }
+    },
+    "single": {
+      "checker": {
+        "clean_harm": 0,
+        "different_changed_wrong": 0,
+        "different_repaired": 0,
+        "different_unchanged": 0,
+        "exact_retained": 0,
+        "mixed": 0,
+        "naturally_different": 0,
+        "repair_rate": null,
+        "unresolved": 0
+      },
+      "copy": {
+        "clean_harm": 0,
+        "different_changed_wrong": 0,
+        "different_repaired": 0,
+        "different_unchanged": 0,
+        "exact_retained": 0,
+        "mixed": 0,
+        "naturally_different": 0,
+        "repair_rate": null,
+        "unresolved": 0
+      },
+      "last_word": {
+        "clean_harm": 0,
+        "different_changed_wrong": 0,
+        "different_repaired": 0,
+        "different_unchanged": 0,
+        "exact_retained": 0,
+        "mixed": 0,
+        "naturally_different": 0,
+        "repair_rate": null,
+        "unresolved": 0
+      }
+    },
+    "unresolved": {
+      "checker": {
+        "clean_harm": 0,
+        "different_changed_wrong": 0,
+        "different_repaired": 0,
+        "different_unchanged": 0,
+        "exact_retained": 0,
+        "mixed": 0,
+        "naturally_different": 0,
+        "repair_rate": null,
+        "unresolved": 0
+      },
+      "copy": {
+        "clean_harm": 0,
+        "different_changed_wrong": 0,
+        "different_repaired": 0,
+        "different_unchanged": 0,
+        "exact_retained": 0,
+        "mixed": 0,
+        "naturally_different": 0,
+        "repair_rate": null,
+        "unresolved": 0
+      },
+      "last_word": {
+        "clean_harm": 0,
+        "different_changed_wrong": 0,
+        "different_repaired": 0,
+        "different_unchanged": 0,
+        "exact_retained": 0,
+        "mixed": 0,
+        "naturally_different": 0,
+        "repair_rate": null,
+        "unresolved": 0
+      }
+    }
+  },
+  "conflicts": [],
+  "counts": {
+    "checker": {
+      "clean_harm": 0,
+      "different_changed_wrong": 0,
+      "different_repaired": 0,
+      "different_unchanged": 0,
+      "exact_retained": 0,
+      "mixed": 0,
+      "naturally_different": 0,
+      "repair_rate": null,
+      "unresolved": 0
+    },
+    "copy": {
+      "clean_harm": 0,
+      "different_changed_wrong": 0,
+      "different_repaired": 0,
+      "different_unchanged": 0,
+      "exact_retained": 0,
+      "mixed": 0,
+      "naturally_different": 0,
+      "repair_rate": null,
+      "unresolved": 0
+    },
+    "last_word": {
+      "clean_harm": 0,
+      "different_changed_wrong": 0,
+      "different_repaired": 0,
+      "different_unchanged": 0,
+      "exact_retained": 0,
+      "mixed": 0,
+      "naturally_different": 0,
+      "repair_rate": null,
+      "unresolved": 0
+    }
+  },
+  "distinct_counts": {
+    "checker": {
+      "clean_harm": 0,
+      "different_changed_wrong": 0,
+      "different_repaired": 0,
+      "different_unchanged": 0,
+      "exact_retained": 0,
+      "mixed": 0,
+      "naturally_different": 0,
+      "repair_rate": null,
+      "unresolved": 0
+    },
+    "copy": {
+      "clean_harm": 0,
+      "different_changed_wrong": 0,
+      "different_repaired": 0,
+      "different_unchanged": 0,
+      "exact_retained": 0,
+      "mixed": 0,
+      "naturally_different": 0,
+      "repair_rate": null,
+      "unresolved": 0
+    },
+    "last_word": {
+      "clean_harm": 0,
+      "different_changed_wrong": 0,
+      "different_repaired": 0,
+      "different_unchanged": 0,
+      "exact_retained": 0,
+      "mixed": 0,
+      "naturally_different": 0,
+      "repair_rate": null,
+      "unresolved": 0
+    }
+  },
+  "gate": {
+    "clean_harmed": 0,
+    "noisy_repaired": 0,
+    "resolved_clean": 0,
+    "resolved_noisy": 0,
+    "status": "INDETERMINATE",
+    "unresolved": 0
+  },
+  "occurrences": 0,
+  "resolved_distinct_boxes": 0,
+  "review_cap": 16,
+  "rows": [],
+  "total_coarse_person": 0,
+  "version": 1
+}

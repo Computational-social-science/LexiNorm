@@ -1,0 +1,237 @@
+{
+  "bindings": {
+    "checker_engine_sha256": {
+      "boundary_context.py": "35ad56567206c4e6c55d3b3ec3484dffe7927d51c601340fd0647f6ce271a179",
+      "checker.py": "9497538f61690c2c1ff644d669c01d437ad5cccafcf86fbb7b3274a90108b466",
+      "lexinorm_context_development.py": "8060bd4bf16e2a4abadb8f66f7350d389e0a424829764588c7fb32bb90ba8502"
+    },
+    "hipe_git_blob": "374234193af3e4583c1ad18ed25c52dfbd07633a",
+    "item": "sn83030483-1790-03-31-a-i0004",
+    "page": "4",
+    "page_image_sha256": "64ba2f9c38ab3a13ea86c6b9eae9aacb78756131631b343c96c315050e136664",
+    "page_link_sha256_lf": "049cbbb5469907e6a24ed5fa887c5e167a39b113a80ce7ed8b0dc6fcb0d69aa2",
+    "page_ocr_sha256": "ea0c36c7e2026f8c26fe91ba7785f7361b8bc9b6d7658e4d711bf4a5d52d8f28",
+    "reference_sha256_lf": "77c9ee7900ab139b01b2cd1030a7bee414910718b090889531d48f6b507a6af6"
+  },
+  "by_shape": {
+    "multi": {
+      "checker": {
+        "clean_harm": 1,
+        "different_changed_wrong": 0,
+        "different_repaired": 0,
+        "different_unchanged": 0,
+        "exact_retained": 0,
+        "mixed": 0,
+        "naturally_different": 0,
+        "repair_rate": null,
+        "unresolved": 0
+      },
+      "copy": {
+        "clean_harm": 0,
+        "different_changed_wrong": 0,
+        "different_repaired": 0,
+        "different_unchanged": 0,
+        "exact_retained": 1,
+        "mixed": 0,
+        "naturally_different": 0,
+        "repair_rate": null,
+        "unresolved": 0
+      },
+      "last_word": {
+        "clean_harm": 1,
+        "different_changed_wrong": 0,
+        "different_repaired": 0,
+        "different_unchanged": 0,
+        "exact_retained": 0,
+        "mixed": 0,
+        "naturally_different": 0,
+        "repair_rate": null,
+        "unresolved": 0
+      }
+    },
+    "single": {
+      "checker": {
+        "clean_harm": 0,
+        "different_changed_wrong": 0,
+        "different_repaired": 0,
+        "different_unchanged": 0,
+        "exact_retained": 0,
+        "mixed": 0,
+        "naturally_different": 0,
+        "repair_rate": null,
+        "unresolved": 0
+      },
+      "copy": {
+        "clean_harm": 0,
+        "different_changed_wrong": 0,
+        "different_repaired": 0,
+        "different_unchanged": 0,
+        "exact_retained": 0,
+        "mixed": 0,
+        "naturally_different": 0,
+        "repair_rate": null,
+        "unresolved": 0
+      },
+      "last_word": {
+        "clean_harm": 0,
+        "different_changed_wrong": 0,
+        "different_repaired": 0,
+        "different_unchanged": 0,
+        "exact_retained": 0,
+        "mixed": 0,
+        "naturally_different": 0,
+        "repair_rate": null,
+        "unresolved": 0
+      }
+    },
+    "unresolved": {
+      "checker": {
+        "clean_harm": 0,
+        "different_changed_wrong": 0,
+        "different_repaired": 0,
+        "different_unchanged": 0,
+        "exact_retained": 0,
+        "mixed": 0,
+        "naturally_different": 0,
+        "repair_rate": null,
+        "unresolved": 0
+      },
+      "copy": {
+        "clean_harm": 0,
+        "different_changed_wrong": 0,
+        "different_repaired": 0,
+        "different_unchanged": 0,
+        "exact_retained": 0,
+        "mixed": 0,
+        "naturally_different": 0,
+        "repair_rate": null,
+        "unresolved": 0
+      },
+      "last_word": {
+        "clean_harm": 0,
+        "different_changed_wrong": 0,
+        "different_repaired": 0,
+        "different_unchanged": 0,
+        "exact_retained": 0,
+        "mixed": 0,
+        "naturally_different": 0,
+        "repair_rate": null,
+        "unresolved": 0
+      }
+    }
+  },
+  "conflicts": [],
+  "counts": {
+    "checker": {
+      "clean_harm": 1,
+      "different_changed_wrong": 0,
+      "different_repaired": 0,
+      "different_unchanged": 0,
+      "exact_retained": 0,
+      "mixed": 0,
+      "naturally_different": 0,
+      "repair_rate": null,
+      "unresolved": 0
+    },
+    "copy": {
+      "clean_harm": 0,
+      "different_changed_wrong": 0,
+      "different_repaired": 0,
+      "different_unchanged": 0,
+      "exact_retained": 1,
+      "mixed": 0,
+      "naturally_different": 0,
+      "repair_rate": null,
+      "unresolved": 0
+    },
+    "last_word": {
+      "clean_harm": 1,
+      "different_changed_wrong": 0,
+      "different_repaired": 0,
+      "different_unchanged": 0,
+      "exact_retained": 0,
+      "mixed": 0,
+      "naturally_different": 0,
+      "repair_rate": null,
+      "unresolved": 0
+    }
+  },
+  "distinct_counts": {
+    "checker": {
+      "clean_harm": 1,
+      "different_changed_wrong": 0,
+      "different_repaired": 0,
+      "different_unchanged": 0,
+      "exact_retained": 0,
+      "mixed": 0,
+      "naturally_different": 0,
+      "repair_rate": null,
+      "unresolved": 0
+    },
+    "copy": {
+      "clean_harm": 0,
+      "different_changed_wrong": 0,
+      "different_repaired": 0,
+      "different_unchanged": 0,
+      "exact_retained": 1,
+      "mixed": 0,
+      "naturally_different": 0,
+      "repair_rate": null,
+      "unresolved": 0
+    },
+    "last_word": {
+      "clean_harm": 1,
+      "different_changed_wrong": 0,
+      "different_repaired": 0,
+      "different_unchanged": 0,
+      "exact_retained": 0,
+      "mixed": 0,
+      "naturally_different": 0,
+      "repair_rate": null,
+      "unresolved": 0
+    }
+  },
+  "gate": {
+    "clean_harmed": 1,
+    "noisy_repaired": 0,
+    "resolved_clean": 1,
+    "resolved_noisy": 0,
+    "status": "FAIL",
+    "unresolved": 0
+  },
+  "occurrences": 1,
+  "resolved_distinct_boxes": 1,
+  "review_cap": 16,
+  "rows": [
+    {
+      "arms": {
+        "checker": {
+          "outcome": "clean_harm",
+          "result": "Via, J. Radio Lombard-Region"
+        },
+        "copy": {
+          "outcome": "exact_retained",
+          "result": "Vian, J. Cadiot Lombard-Rebian"
+        },
+        "last_word": {
+          "outcome": "clean_harm",
+          "result": "Rebian"
+        }
+      },
+      "bbox": [
+        587,
+        2284,
+        556,
+        38
+      ],
+      "document": 1,
+      "mention": 7,
+      "observed": "Vian, J. Cadiot Lombard-Rebian",
+      "reading": "Vian, J. Cadiot Lombard-Rebian",
+      "shape": "multi",
+      "status": "equal"
+    }
+  ],
+  "total_coarse_person": 1,
+  "version": 1
+}
