@@ -43,4 +43,13 @@ theorem two_sided_in_right_only {α : Type} (base right : List α)
   | nil => simpa [extend] using (List.mem_filter.mp (by simpa [extend] using h)).1
   | cons head tail => simpa [extend] using h
 
+theorem fixed_right_exact {a b truthStart truthEnd : Nat} :
+    (a, b) = (truthStart, truthEnd) ↔ a = truthStart ∧ b = truthEnd := by simp
+
+theorem last_word_cannot_restore_multiword {last first stop : Nat}
+    (later : first < last) : (last, stop) ≠ (first, stop) := by
+  intro eq
+  have h : last = first := congrArg Prod.fst eq
+  omega
+
 end LexiNorm.EntityLocation
