@@ -1,0 +1,46 @@
+{
+  "directions": {
+    "merge": {
+      "eligible": 24,
+      "exact": 6,
+      "missing": 0,
+      "observed": 24,
+      "promoted": 6,
+      "strong": 15,
+      "terminal_stages": {
+        "exact": 6,
+        "ineligible": 0,
+        "promoted_collateral": 0,
+        "strong_demoted": 0,
+        "strong_neutral": 9,
+        "weak": 9
+      }
+    },
+    "split": {
+      "eligible": 24,
+      "exact": 1,
+      "missing": 0,
+      "observed": 24,
+      "promoted": 1,
+      "strong": 10,
+      "terminal_stages": {
+        "exact": 1,
+        "ineligible": 0,
+        "promoted_collateral": 0,
+        "strong_demoted": 0,
+        "strong_neutral": 9,
+        "weak": 14
+      }
+    }
+  },
+  "private_input_sha256": {
+    "input.jsonl": "fee6768cb26bcfc3777ed697291d2bd0bfc48644dc1bc51313d291ec22a267f7",
+    "keys.json": "aaeb2ab5651a365fde27209800ac7b890607eae5b1f688200c7652899052a89d",
+    "prediction.json": "0486b6c1185bc3ed83bf729c4f71e58ca661096ea7aea6872b041a946607f1f9"
+  },
+  "rfc_index_sha256": "701ae6afa7c1c577fc4cdf30e6015225b7d7ee2809ee43f6ad6f6989518e2efe",
+  "sample": 24,
+  "scope": "Secondary diagnostic for planted spacing errors in selected passages",
+  "study_results_sha256_lf": "7bbace0821bb66812d216f77e094a37e15457a60ce8955018fbcbe26045358a9",
+  "version": 1
+}

@@ -1,0 +1,434 @@
+{
+  "both_planted_directions_repaired": true,
+  "copy_comparator_exact": {
+    "clean": 24,
+    "merge": 0,
+    "split": 0
+  },
+  "finite_frame": {
+    "minimum_zero_hit_sample_at_1_per_500": 95,
+    "sample_harm_interval": [
+      0,
+      0
+    ],
+    "supports_at_most_1_per_500": false,
+    "upper_at_zero_observed_and_missing": 10,
+    "upper_population_harmed_count": 10,
+    "worst_case_pvalue_fraction": "25/33"
+  },
+  "frame_sha256_lf": "558ccd96ad67b2c2fb09d16297682898efe911635e8f52ddd07c9165945d6732",
+  "groups": {
+    "clean": {
+      "edits": 0,
+      "eligible_gaps": 7274,
+      "exact": 24,
+      "missed_target": 0,
+      "off_target_edits": 0,
+      "target_selected": 0,
+      "target_with_collateral": 0,
+      "works": 24,
+      "works_altered": 0
+    },
+    "merge": {
+      "edits": 6,
+      "eligible_gaps": 7274,
+      "exact": 6,
+      "missed_target": 18,
+      "off_target_edits": 0,
+      "target_selected": 6,
+      "target_with_collateral": 0,
+      "works": 24,
+      "works_altered": 6
+    },
+    "split": {
+      "edits": 1,
+      "eligible_gaps": 7274,
+      "exact": 1,
+      "missed_target": 23,
+      "off_target_edits": 0,
+      "target_selected": 1,
+      "target_with_collateral": 0,
+      "works": 24,
+      "works_altered": 1
+    }
+  },
+  "input_sha256": "fee6768cb26bcfc3777ed697291d2bd0bfc48644dc1bc51313d291ec22a267f7",
+  "missing": 0,
+  "policy": "RFC endorsement at natural issuance",
+  "population": 99,
+  "private_predictions_sha256": "0486b6c1185bc3ed83bf729c4f71e58ca661096ea7aea6872b041a946607f1f9",
+  "sample": 24,
+  "version": 1,
+  "works_with_source_locator": [
+    {
+      "commit": "8a5e0906244abc0e5c47b72e755bb8d0d3d43d10",
+      "objects": {
+        "src/epub/content.opf": "1ef50e66b6d1334ade0a20866e563761653487df3115d21df8bc9bd0d7147296",
+        "src/epub/text/dedication.xhtml": "2f3a04601b3640c7995687eedcb7f10c45fdd64a2050ce4a89754f15a0843f9a",
+        "src/epub/text/halftitlepage.xhtml": "f55922258d06bb00d3a22af3e1622148d34e4a3762bf9708b13a852c7776a538",
+        "src/epub/text/imprint.xhtml": "97ec60b214b1aa7686efa38657e2a95e5cc2454c277ea00cb8a8009829aac1a6",
+        "src/epub/text/prologue.xhtml": "8d7b42fde6c72bcaacb74424a2aa50e4fb886533119f6f6c414a66709b873b83",
+        "src/epub/text/titlepage.xhtml": "24ac7f749b2e882a9f6a69f9aba5f8e69d311ef7347a0afb9664d93458f9c7f6"
+      },
+      "paragraph_index": 0,
+      "path": "src/epub/text/prologue.xhtml",
+      "text_sha256": "53a29f3ced005b22f96e885d32123276714bda014b90b21c122fedb8b4262125",
+      "work": "agatha-christie_the-secret-adversary"
+    },
+    {
+      "commit": "2bb0755738c4686672eeecd9daf7a91bb3937888",
+      "objects": {
+        "src/epub/content.opf": "a163e58cac5102192267f7a1f6f8ae603c58a5de1491c8b9ec53d6ac982a4d96",
+        "src/epub/text/imprint.xhtml": "c00ed344c3bdc4b27695c0db0bf24527e423dcd07c9a0b55a3beac4275f134de",
+        "src/epub/text/the-great-god-pan.xhtml": "0e42d47a762ad3099a742637d12df4474ad9818aa5dcd25045a1c97d47dc7b50",
+        "src/epub/text/titlepage.xhtml": "1fa53780da6c43b8032d3b3b29f2e64d3e4d2a592eeda47e23f46258af17b460"
+      },
+      "paragraph_index": 1,
+      "path": "src/epub/text/the-great-god-pan.xhtml",
+      "text_sha256": "1764108e5d8c4a17152c6b4fead420524d46cd222852e589e8c268171ce83038",
+      "work": "arthur-machen_short-fiction"
+    },
+    {
+      "commit": "130142cf2ce6bd7ab883e4e830c29aea5dfe11a8",
+      "objects": {
+        "src/epub/content.opf": "cfa97fc57ef43e0af6896f0f100ba8f6f2096bc53b75d1e02a1ca65856e5151e",
+        "src/epub/text/chapter-1.xhtml": "fc77b528e76258f4fa00e18ef6cfc6fd0aa9d3f98ee0b4591be62884ef1d44da",
+        "src/epub/text/epigraph.xhtml": "0f60c793225eb20c56e58e00fb65188b8f311d0f86086995d990062717ba600f",
+        "src/epub/text/halftitlepage.xhtml": "7b91bceca9a47721052db1aca27af16bf09de15953be71ef2a9c1bedfe14826e",
+        "src/epub/text/imprint.xhtml": "ab3ac94176958f3cd69cc65a5577e3201f89b936fb5566f6ff7424cebc2d59f4",
+        "src/epub/text/introduction.xhtml": "f2578df6637bad253124ab3af54846279e862c14840151397ec5888d5d3963a9",
+        "src/epub/text/titlepage.xhtml": "a1525b61d964e83a4bd6faaf0035bdbbc3c73844e8342eb7c46446e636ba30c0"
+      },
+      "paragraph_index": 3,
+      "path": "src/epub/text/chapter-1.xhtml",
+      "text_sha256": "c4dac9d21bff1ff4a8a077851792a3bc84919b623a163ab812816169ec54d248",
+      "work": "benjamin-franklin_the-autobiography-of-benjamin-franklin"
+    },
+    {
+      "commit": "5b1218d4226e40aabbf32924c35b89d7f25c3c59",
+      "objects": {
+        "src/epub/content.opf": "80f91a246ef89161fc0af92515b4ab37ae96bccd860ce9ef0ab321824708843e",
+        "src/epub/text/chapter-1.xhtml": "7d35b733d6af3a3ceed64eceb8f84f1ce2440ff5e088750ca386dbe691e2e438",
+        "src/epub/text/imprint.xhtml": "bd0ccdcae0de0633bc017e914907dfd89d988aabbfb656c4442d134008d456fe",
+        "src/epub/text/titlepage.xhtml": "39020c25d234045f8ea9e937a0030f5445d3703472399592a70c14cb3b507328"
+      },
+      "paragraph_index": 2,
+      "path": "src/epub/text/chapter-1.xhtml",
+      "text_sha256": "a506c4c3b7684266c3007781a42c112d487da10d9747ccd227915cd818234a6d",
+      "work": "david-lindsay_a-voyage-to-arcturus"
+    },
+    {
+      "commit": "65a53b7671c4f4d2ab3af6aa6746a86de90ea86b",
+      "objects": {
+        "src/epub/content.opf": "d7ed0394fa6803da17c743efbc66477430480bf9dba0b430c3d4a2945a23f187",
+        "src/epub/text/chapter-1.xhtml": "54460c763644091a482fd607e7036650212896034cef30a35ac6c7ee1fc15f0a",
+        "src/epub/text/halftitlepage.xhtml": "7963c061ab967c7155f511a7f945190a4ef40fdeef67c3c25ae9c069708d8ad6",
+        "src/epub/text/imprint.xhtml": "5f61ad0f91ac72ff1c60f8fba5e075024dc691ae87a78ce7df46b0d7b28a2b65",
+        "src/epub/text/prologue.xhtml": "2c341d3263ad2e008f8587ae6080f3b4422105d2bc20e08c19ea6b8ba661da0b",
+        "src/epub/text/titlepage.xhtml": "be293880793d03ff6180c23b75b85fda4156fda9c4ad387ff1baa363c90b6e4e"
+      },
+      "paragraph_index": 2,
+      "path": "src/epub/text/chapter-1.xhtml",
+      "text_sha256": "7249c136e08e362ac7fc5195f835fdb21fa96e815cd17f19ac227dfb6fe794cd",
+      "work": "edgar-allan-poe_the-narrative-of-arthur-gordon-pym-of-nantucket"
+    },
+    {
+      "commit": "9ec7a282c363799e4ae17078f026eafa240929a0",
+      "objects": {
+        "src/epub/content.opf": "884cd3ff6d390a15a404329969bb33f4eb65fed6ad91193355dd2f5f20da6fa4",
+        "src/epub/text/book-1.xhtml": "f68b0a35e97a173c7a2674bb6d5d54f197f21bb5de58bcac725d125a7f05fad9",
+        "src/epub/text/chapter-1-1.xhtml": "8fc782190662fc80ae08c7fbf47d28f25672a8322e3e85c6a395684df0b36db8",
+        "src/epub/text/chapter-1-2.xhtml": "7c9d42ce6d47f32a4a0fcb8dc62b1dcc479927cc63b223e7eb35dafa808cc46f",
+        "src/epub/text/chapter-1-3.xhtml": "3942da5dbf4aca093ee7161e5a66e345f939a81653295c58799803d513de060c",
+        "src/epub/text/chapter-1-4.xhtml": "ff61256c60dc7ab98cc80e5bfe62d78465e4b2dddb2ba91943ed9e211414b899",
+        "src/epub/text/chapter-1-5.xhtml": "6af0384be2495cd8d1804064fae2ff72bd07f1773fd7775b65998ae469bfbe93",
+        "src/epub/text/halftitlepage.xhtml": "888e0a051423caa66dcdba5b84c90647b6bd5e725c7a8c587176fbbb3599dbf8",
+        "src/epub/text/imprint.xhtml": "179b3de73ced7d55151c43a1dec254b90040e3111b70eb5219ca35632bcec8f4",
+        "src/epub/text/introduction.xhtml": "295f2b079858a021bc87172c9734ebb5dc44edff6604650d0e717c6967e80cce",
+        "src/epub/text/titlepage.xhtml": "44f31764f2e6c99ba91c05e2a0dc058c0060db0eca9e5f87504c48d4c246ac19"
+      },
+      "paragraph_index": 0,
+      "path": "src/epub/text/chapter-1-5.xhtml",
+      "text_sha256": "4bafa542a06ce027e3e60e2b582114fd121b150aee09fe7608d625af3361fd96",
+      "work": "francisco-de-quevedo_pablo-de-segovia-the-spanish-sharper_pedro-pineda"
+    },
+    {
+      "commit": "8aa8f764ff57d9e8e5a0c75e3551d66b4387e589",
+      "objects": {
+        "src/epub/content.opf": "45dc5713c85a6763204d1b13a618d882dcd82970eee5bbcd8069af74447ca2c5",
+        "src/epub/text/book-1.xhtml": "274f05890ed3d0383eada2d030bd95ea724ca7d67a3c0e5c61899049ce3eeaf7",
+        "src/epub/text/dedication.xhtml": "fd793933c030edc78e590678d03dc1bf7a4cf14ab0304e56bd501bfe9da02728",
+        "src/epub/text/halftitlepage.xhtml": "cae1e7230a3069ca700becd50e6d8008ba82172f3c86c1fcc96ebfa1c59faaaf",
+        "src/epub/text/imprint.xhtml": "7760c856f26842089970a21e0d1f1c6efc53ef96ae1e61bae6742a517f0690bf",
+        "src/epub/text/titlepage.xhtml": "9cb6f03b958bebf9799cfb81c66dca1f8d36ef5b729c3e7231cd9fc1bcfdb37f"
+      },
+      "paragraph_index": 1,
+      "path": "src/epub/text/book-1.xhtml",
+      "text_sha256": "8767630bbdb5f2c90a14b634185a05f607237a1ba319cf66a64f0a4ba69b90c1",
+      "work": "g-k-chesterton_the-napoleon-of-notting-hill"
+    },
+    {
+      "commit": "dee1d5ab45bdf2ddae66b01920f86d5f13354209",
+      "objects": {
+        "src/epub/content.opf": "a4acdc4a8da5993468c15e8b8313657e4250dd647e3294e1f9b621a9eb403e22",
+        "src/epub/text/chapter-1-1.xhtml": "89a1bbb9bcc2a1c505ec40fecc8a1d1b120d63cb43d3c0374589a9f01a27c018",
+        "src/epub/text/dedication.xhtml": "2db5942ea538e7d0a1be83eea6af17433bfadc893e3de7454c4f980e4a9cbdcb",
+        "src/epub/text/halftitlepage.xhtml": "7a2fe9d07c2b2dd027b2381aeb59b06baa7d2da6c10b97d0d6864e99efbf5048",
+        "src/epub/text/imprint.xhtml": "aafd13d22f6cc3bc502af3b14403d2e59391b5d54275804453b3d7ead45b63b3",
+        "src/epub/text/part-1.xhtml": "6261375466b6ed59385f82dac904fb3ad486cd5745290a154a20b3db1b75a108",
+        "src/epub/text/titlepage.xhtml": "73ec3dfef2e4c1ed6b0ef81847f9685e533673dca8b27daab317a38327e91bce"
+      },
+      "paragraph_index": 0,
+      "path": "src/epub/text/chapter-1-1.xhtml",
+      "text_sha256": "c00fee3f0f166f60fceeba90ed4a247b4e79901e99d64a4617030a301d58eb7d",
+      "work": "gustave-flaubert_madame-bovary_eleanor-marx-aveling"
+    },
+    {
+      "commit": "696b09da16c4e9dffecf59de7a306b421f79b27c",
+      "objects": {
+        "src/epub/content.opf": "9de8c0163fb5e045f111e89a678297f646b2b723cf4d7ce4481887fe14ca9012",
+        "src/epub/text/book-1.xhtml": "01e0893c6013b66d7add0c509be5a6a911754f5d2e73311c84a0dcd596cc1648",
+        "src/epub/text/chapter-1-1.xhtml": "2a3d267e4be1568508d1a1e2613516187807527d4ab4a2b5a4c99c06f0c56df8",
+        "src/epub/text/dedication.xhtml": "c3ade5bb631ec557a3c61ee06478d37125dee3b072d38de92862f21e2d4da9dc",
+        "src/epub/text/epigraph.xhtml": "a52d7c449ab5d8351e7808488575dd2fd7ccbd47432cfbb6217ac924a26e13be",
+        "src/epub/text/halftitlepage.xhtml": "7363297d683d9e887ca757c91e30f99e5d2004f2d90df2015eb57dc2ad25f67d",
+        "src/epub/text/imprint.xhtml": "f01e2df9e76be5cffabeab8b3df566416c57dd93d3b0bbcbd1b4514256a8e5d9",
+        "src/epub/text/titlepage.xhtml": "294f97e92eb41adb2d6e56fa2f7e9ffb644781ae91649802fbcecd70bfe9451d"
+      },
+      "paragraph_index": 2,
+      "path": "src/epub/text/chapter-1-1.xhtml",
+      "text_sha256": "9d6c9cab57b66c75789043624b71715d77262b1ca5ae2f7116a996b89741be92",
+      "work": "h-g-wells_the-war-of-the-worlds"
+    },
+    {
+      "commit": "6150ab9940ecfa2a8c07a2945196651d7b87db77",
+      "objects": {
+        "src/epub/content.opf": "2c8b93a9d7aa2f2f215654e46eaac25fa1556f2d59f1a48c889b4ab9adda26f1",
+        "src/epub/text/economy.xhtml": "d8bf2989cda63443562a4951d3980cd96f2d983c9064dcccc7c5857619700f1e",
+        "src/epub/text/imprint.xhtml": "4b745e276cf75eff3e3d62b2ff7367d593d9fc493c18975820f19cdc3526af04",
+        "src/epub/text/titlepage.xhtml": "22ced4ee1024768f1b968709ca423fcfe31a0af8e613e97d4991716ae4c3bf6e"
+      },
+      "paragraph_index": 0,
+      "path": "src/epub/text/economy.xhtml",
+      "text_sha256": "fb088ee6b7a466b5fb537cc6f930b951544d0738e50e3b2a18e0ef2918a74516",
+      "work": "henry-david-thoreau_walden"
+    },
+    {
+      "commit": "086c86416c9cbd99b22d99e9c1893f885f4d2691",
+      "objects": {
+        "src/epub/content.opf": "451ae5a3bd7b7740635bf16a12389edd9898d3f196a1fd13cb99e6c6ddca1cf6",
+        "src/epub/text/chapter-1-1.xhtml": "9ecede5b2a781fd016a0b23242fd5ef8d23f21f77fcbc29dafb21a0b8f247e72",
+        "src/epub/text/imprint.xhtml": "a306b7fd66eb916d6d6b262bd7c2ca01e0175e811f75cee6becdba2d3f3ccc1a",
+        "src/epub/text/part-1.xhtml": "6261375466b6ed59385f82dac904fb3ad486cd5745290a154a20b3db1b75a108",
+        "src/epub/text/titlepage.xhtml": "a9c5c29bf5699c97734cfd2cb70f0dfbed7212306f88de968121ad47bafc882f"
+      },
+      "paragraph_index": 1,
+      "path": "src/epub/text/chapter-1-1.xhtml",
+      "text_sha256": "2d7d543df35f2ab2cec1a555d5a01ffcb5d24e15a311fa21cf0a6c625355cbe4",
+      "work": "jack-london_white-fang"
+    },
+    {
+      "commit": "5de96a518ab9addd11626818b8a05b742626582c",
+      "objects": {
+        "src/epub/content.opf": "5f5e83de4fa46b4f79ce12fba30ec1974d6140754b1785d77dc8a0f3a1a4559a",
+        "src/epub/text/chapter-1.xhtml": "94643418341b249bc8a5be7efd33119ed1798e92f54698ded1441e1b7a729614",
+        "src/epub/text/dedication.xhtml": "062d3d49632a77a94f1fe6aa37c881f111947ee7f77de75c5f17ff07ca355f4a",
+        "src/epub/text/epigraph.xhtml": "67f67b19318a0a58a64747f72e752680869a984656ffa58b764badcda38dca8e",
+        "src/epub/text/halftitlepage.xhtml": "f36213406452fb6a801ad734fce02e8865b171a26838f5abf6ff768ecb53f17b",
+        "src/epub/text/imprint.xhtml": "f4b1985c493aa28462fd9b8f7115d6eabdcc9f5c78daf0306739a7536319243a",
+        "src/epub/text/introduction.xhtml": "e125f16d4e7ab9a34ba2b04449bf54dbe354acabac56277857b2cf06530d6dd9",
+        "src/epub/text/titlepage.xhtml": "7113dc1521a5bce9b54de324c0e8817e6585e7998993713e6a03e2729736f0f5"
+      },
+      "paragraph_index": 13,
+      "path": "src/epub/text/chapter-1.xhtml",
+      "text_sha256": "e0486d5faef3619d7f7eb4936a858fb834d05d20a8d29d39225e072c036d96a7",
+      "work": "john-stuart-mill_on-liberty"
+    },
+    {
+      "commit": "3219dcd3517a890a9e10a043aa1c9176bed048a6",
+      "objects": {
+        "src/epub/content.opf": "dea66d9549dc2484d65e152d14e02075ae1e4dac4874c31aa42b9df26e36a125",
+        "src/epub/text/chapter-1.xhtml": "c3a3e1d82073d89d5cd92ece2b9a975df73ef63a1b62ef6c8b43db915fbeea3c",
+        "src/epub/text/epigraph.xhtml": "7d725647dda339f137695654b88c814612296a9fca3be532c52a19a39070a89b",
+        "src/epub/text/halftitlepage.xhtml": "e575eeaee5ae1ddd0dbf58a201a2e73857922461deca2e8c4c175453974c1bf7",
+        "src/epub/text/imprint.xhtml": "3c6f0dd84782b4f64fd188f35e02571758629eab1b51e11df4ec9bcba8552b81",
+        "src/epub/text/preface.xhtml": "23b6d4d2be7cc9f4b5ff327c39b0f67ac4bb91679ab5cf8152ec798c3208f235",
+        "src/epub/text/titlepage.xhtml": "26c31b45964bab2ab87484b04363efb404a5ec06d8d9831c56dfa8baaa83ce37"
+      },
+      "paragraph_index": 1,
+      "path": "src/epub/text/chapter-1.xhtml",
+      "text_sha256": "31f9b520dae40608fae78e36c8ef8eeefd72e4c64a74fa5bd686eb9e08997c8a",
+      "work": "leo-tolstoy_the-kingdom-of-god-is-within-you_leo-wiener"
+    },
+    {
+      "commit": "22e95777836f210049106f953983af7fc13cf40a",
+      "objects": {
+        "src/epub/content.opf": "9ad8e625130ac1efd5bc5bba2170330cb559e51bb75669cc2acbf12621e80ead",
+        "src/epub/text/chapter-1.xhtml": "a006f6595337f1a3b35e46676352200514f1a50511125edda6bf898f83027486",
+        "src/epub/text/epigraph.xhtml": "c4922bf6fabb4cb71bc90b14fe7684e2b195ee106a67c9c29f4679ae64bd1e87",
+        "src/epub/text/frontispiece.xhtml": "d8b751e5883f4430bc63fc79aa03ead0564f40cde36e5a81056e81f1ab8d74bd",
+        "src/epub/text/halftitlepage.xhtml": "4ae0ec651b6060f9140fc5e130eee7f2ed9a13a6fc1e1b52649b546e2ae89083",
+        "src/epub/text/imprint.xhtml": "d174254655909161bcf1b710df602f6882a87b503e11cdf820ef7a21c6558bad",
+        "src/epub/text/titlepage.xhtml": "7fec519758f9ee9bda3f4189749197aeaca889edb94a6a31918fcc78922e1d41"
+      },
+      "paragraph_index": 1,
+      "path": "src/epub/text/chapter-1.xhtml",
+      "text_sha256": "13059a06f39e742eb543f71d331c6088785a34f5286433aec07e4f023e327e70",
+      "work": "lewis-carroll_alices-adventures-in-wonderland_john-tenniel"
+    },
+    {
+      "commit": "3b4ba5fc07361d6bae9b862d0ba98c04f771e90b",
+      "objects": {
+        "src/epub/content.opf": "1ea454473012581ccced17db23ef2b2ce32415d2d5f31c931c2b1e57856dedcc",
+        "src/epub/text/halftitlepage.xhtml": "e44a5627df2c4b8ac52d155b5c16a6c7b04344f5656f9c98b09e6cbaf9f6c0b6",
+        "src/epub/text/imprint.xhtml": "e2adec1a16ad7220129e9ece7f1a552ffdbf7ee4c4d81f3e6aff10305c53be37",
+        "src/epub/text/preface.xhtml": "293fdf54e0f8f03fd84a96e8b4f0fd812d70f95e319a711f79ba9d149cf28e4c",
+        "src/epub/text/prologue.xhtml": "b8cd6056bf90ec86f6ea648ac99bb198f5a71e02fcb4797be3d23938d6a35a23",
+        "src/epub/text/titlepage.xhtml": "363bc0d9bb0d78617ba9a18f37ddf0fcfdc2db93b82bd810a968a89667d31b95"
+      },
+      "paragraph_index": 1,
+      "path": "src/epub/text/prologue.xhtml",
+      "text_sha256": "a51e5174e64a65c887b6e2a58d155508f62145fb4ccef78e1a5f766c3174d167",
+      "work": "mark-twain_a-connecticut-yankee-in-king-arthurs-court"
+    },
+    {
+      "commit": "9566fb298e3d9b99a730a6226a63462b1d8dc963",
+      "objects": {
+        "src/epub/content.opf": "01b21abc88aafded28fcd89800e8fec01395a5e8f32d35094c7fd0f2e9b5750b",
+        "src/epub/text/dedication.xhtml": "e765677f8b85bcaff6e71a0c20763467253ea142b10dcace2c4f351e39055063",
+        "src/epub/text/epigraph.xhtml": "d4e2a33ad2638eb1dfc242d3a1642c18c2e7c1adee2b363840f38888ee35facf",
+        "src/epub/text/halftitlepage.xhtml": "ba33cf483f7bb971ac5e2cc1d6224d9287d8b5468d92d1589415fc4b4acba674",
+        "src/epub/text/imprint.xhtml": "bb85a84d64d564e680770e7a4c0ccde59819c33661d2411e43a21e3b8a4b4ccf",
+        "src/epub/text/introduction.xhtml": "d67140cde13a22a034ee0d81510e296ab6ad5c6e44241812f2157eec3acbcec9",
+        "src/epub/text/letter-1.xhtml": "f938d5a312f42943627a856b095de55b5d5a0a37694ffa905811805bb80edf81",
+        "src/epub/text/preface.xhtml": "d4407fa4aa18bfe13b8339689f0c7b02ac632e759b5ab9bf301caefea9580527",
+        "src/epub/text/titlepage.xhtml": "ffaa36d5e031238f41c9a64d284ba58d5d61653e724cd974053dd0ec9cb92a25"
+      },
+      "paragraph_index": 2,
+      "path": "src/epub/text/letter-1.xhtml",
+      "text_sha256": "0247599886009b62eed8bc698b2237855843a4c600cda2e50e46631a5c0d50ef",
+      "work": "mary-shelley_frankenstein"
+    },
+    {
+      "commit": "be90f1987d6ef513a2df008f9a5b4679da4da83e",
+      "objects": {
+        "src/epub/content.opf": "fbe121c1961c81e9d44af8d51f6f4de2e15b5928b618ca009c62771b8f2b4b4f",
+        "src/epub/text/chapter-1.xhtml": "554006cbe6cc47c4e6a37b2814ef8e0f740090c4da70ea847691833d836b7f01",
+        "src/epub/text/dedication.xhtml": "53ca0559af486bdd5adb1e9c30f884c03d58e6e0e66b0bfeb3a5480f55cbce89",
+        "src/epub/text/halftitlepage.xhtml": "c17265c00a50fb1571cac156621022ce5b2e6829d0aba02f01c0096550f140aa",
+        "src/epub/text/imprint.xhtml": "6e9c8eccf51d0d9c959226ad03b826eee0d9cc2bc7ec72710b1790ba7c930992",
+        "src/epub/text/introduction.xhtml": "b5d211f36655c0afebee56a51d26cc9154af440cf5e625e246750d1c6f9a61c6",
+        "src/epub/text/the-man-and-his-works.xhtml": "de113a821917961debb1f62d36a80e36a9d655979dd26c304b76d5ff4355b669",
+        "src/epub/text/titlepage.xhtml": "e31c4178d39d94ccf1853184cd4c3805a6a3929347e56d0233aaa11d88f0a6b9"
+      },
+      "paragraph_index": 1,
+      "path": "src/epub/text/chapter-1.xhtml",
+      "text_sha256": "8e7f29244d1f652bd62cf70a1e6767ed35b583165924c18fd5a88dd0f797229d",
+      "work": "niccolo-machiavelli_the-prince_w-k-marriott"
+    },
+    {
+      "commit": "03f272cbb27267f0e6e27b0d0297ff82e65b2b2a",
+      "objects": {
+        "src/epub/content.opf": "acf9a4f55559d111832c80f85af54dcda2f65af7e1b4379f028d829de3d07619",
+        "src/epub/text/act-1.xhtml": "4661b08bfdfc7a71f2e20ae7c677a96099b565172f1ba6c227bc4fa4fafc400a",
+        "src/epub/text/dramatis-personae.xhtml": "28f50968f3b63a8c36c98c374fe63b96210206bc39746753f8d768c072693d2f",
+        "src/epub/text/halftitlepage.xhtml": "33f65451a2552dff8dd9708bcab73691b56ca60fa079449a6e4104671746e2d3",
+        "src/epub/text/imprint.xhtml": "fb6518dbdfd885ef4c86e62deb2f3a39daa6bfa5b30f7ed02b7fc3effcdd3ca1",
+        "src/epub/text/the-scenes-of-the-play.xhtml": "620123a743d7d8b75b4231673262b4d6892791d08ccb72029ba6cc0a11b2ac7d",
+        "src/epub/text/titlepage.xhtml": "b4499d80877fd4a452fd5d648b25b9bf8927b2dd511995b0e0596ace999a332d"
+      },
+      "paragraph_index": 0,
+      "path": "src/epub/text/act-1.xhtml",
+      "text_sha256": "f4bc24e4eb755c37bb74bfb70328fea542472f566772ec6fad410896a868b75a",
+      "work": "oscar-wilde_the-importance-of-being-earnest"
+    },
+    {
+      "commit": "aa55818abeb1de97f77f13a281fdd01a585e0767",
+      "objects": {
+        "src/epub/content.opf": "3ebe07c96726f73bb79d7243f347088b2a77a4c257ae4ac7315ece2322a9060e",
+        "src/epub/text/dedication.xhtml": "f2ea4350bf5385d5d7d9bf90a974413eb8bc87c1390639f8b65e9b4d91ac193a",
+        "src/epub/text/epigraph.xhtml": "0f5727b680f7ec319e26a77e1ebdca09a9ce18d37ef2c6f9c7f23da0090f75d0",
+        "src/epub/text/halftitlepage.xhtml": "0d8314d62e0feb31d42378bb2f1a3da1431d30191ebde9d6b2ae605313aedaa1",
+        "src/epub/text/imprint.xhtml": "caf61dd58f74365585770b8afec6ca0c5f5541f18e697aadbfeb8ad142307085",
+        "src/epub/text/the-repairer-of-reputations.xhtml": "415e3c6fcf6690835306c806095d45a2e54eff653efcab640b5ad7dc1591caf0",
+        "src/epub/text/titlepage.xhtml": "48f15fa409e41d3656008351dd714ef396d3b49b507859807521b1ead5422d38"
+      },
+      "paragraph_index": 0,
+      "path": "src/epub/text/the-repairer-of-reputations.xhtml",
+      "text_sha256": "9a16e4d28563ca617ae7caf1d5ab883766ee7d43aab94dafc205b8cd4b4c3c73",
+      "work": "robert-w-chambers_the-king-in-yellow"
+    },
+    {
+      "commit": "b684a806d7618e760eab217982c8b8e00e1bcfb3",
+      "objects": {
+        "src/epub/content.opf": "1e65b86c07b4cdb27bafb5a86786a3c34fabb1bb19e9f55173c4c9d428031f06",
+        "src/epub/text/halftitlepage.xhtml": "11f410d1d0248a627a231010ab9b55a4908432cba35ff51350fad7e7261d8575",
+        "src/epub/text/imprint.xhtml": "b4827e084a8fad1a002052094ceb3f858d0a4e25f1b9e83c1587f22ead384b24",
+        "src/epub/text/introduction.xhtml": "6d1312f2bd45d44c661411dd6bfc6ae4e20d66330f788476807cb5e48e04b61a",
+        "src/epub/text/preface-1.xhtml": "2416f951098e7845cd66a6440b2ca5e47cb979df82534e2d25a960dbd3dc5c45",
+        "src/epub/text/titlepage.xhtml": "7e53eaf68f263c1fbe9b95555a75ef8f874b76f5b3dd6d813234c7d89bcc6262",
+        "src/epub/text/volume-1.xhtml": "5df12e11ce2ac43c41862c6bd0538db567417da8b55c9d03affde76cd700448a"
+      },
+      "paragraph_index": 0,
+      "path": "src/epub/text/preface-1.xhtml",
+      "text_sha256": "56112eac6300f95ab443ea6f078f8b671489a8b0397e79625b87861c682c1c6a",
+      "work": "rudolph-erich-raspe_the-surprising-adventures-of-baron-munchausen"
+    },
+    {
+      "commit": "5691565fe75c68c934765355fba5854fd6ff0ca4",
+      "objects": {
+        "src/epub/content.opf": "23d0b918dfdd4f849e14a9d38c34f562eadb390d138017b664854f0f37030381",
+        "src/epub/text/epigraph.xhtml": "c97cbdf191d2a44d910f39f9e58128fbc692786449c113739c5cadf50a992ca9",
+        "src/epub/text/halftitlepage.xhtml": "800ef9fbde6fb7b184ddaf3612a9b782b167b4bcdfbd6d46d1c972439b6ac290",
+        "src/epub/text/imprint.xhtml": "ced95a4a2538855395126150addab92f3337d34febb7a531338087c782e1a44d",
+        "src/epub/text/mowglis-brothers.xhtml": "6e64ef25c551239580c7314cb42c426f3a39f458d4e4e4291fe726600aca2931",
+        "src/epub/text/titlepage.xhtml": "9c520e31c2501b640414cb2f4bb2c603c00c14126325c6109336e3744ad54a01"
+      },
+      "paragraph_index": 0,
+      "path": "src/epub/text/mowglis-brothers.xhtml",
+      "text_sha256": "029321e4f505d46f7e9c49e4be2f4b21739db05597fc74fabbbf63c24cc21b45",
+      "work": "rudyard-kipling_the-jungle-book"
+    },
+    {
+      "commit": "da451373340bf255e00da6afabd53ff946653a7d",
+      "objects": {
+        "src/epub/content.opf": "0c7bed4e31b56931207ed4336a773975e9a56143f334228d1357cdb1d577b3df",
+        "src/epub/text/chapter-1.xhtml": "6cd7bab60b99979972ce4114c4c07249bf188b7667183774d4c19b7c7b43c274",
+        "src/epub/text/halftitlepage.xhtml": "d17116739ba64d4f4532877553f5ff61f69325fd8cac53230a1b6d9f944f2a7f",
+        "src/epub/text/imprint.xhtml": "e8d161c903aae59ea5bc7af6ab53f6a62051d26b0e346a59c4e552b1a95ecaa3",
+        "src/epub/text/introduction.xhtml": "ab0c00202846f2ea19d9f468d9b2a89b9ad87941f1abfe5514ac02a4bf550fdb",
+        "src/epub/text/titlepage.xhtml": "dcee92c38277b16599208d81378fa9a3f022f56f2f4c735775e83dcfc4e86c81"
+      },
+      "paragraph_index": 1,
+      "path": "src/epub/text/chapter-1.xhtml",
+      "text_sha256": "a59651460b2ee7fef032fcd7f60f4695ff0abcb6d332f98878435418148cc83f",
+      "work": "samuel-johnson_the-history-of-rasselas-prince-of-abyssinia"
+    },
+    {
+      "commit": "aea486a68c3a0317e2bfde99e685c57e5ec6c7b3",
+      "objects": {
+        "src/epub/content.opf": "5cdd477fbee8b94a5e81480639e3561306a7349b74f69ec98d25c66cdd143bbb",
+        "src/epub/text/a-martian-odyssey.xhtml": "5290263024fadd0da06f048a84310c94f1e7e53ed786d682078ced2ce793e8fe",
+        "src/epub/text/imprint.xhtml": "e4658a761dce5842c55e3e5e10880e501d0c9c6ead742533f0fa77dfba00d9a2",
+        "src/epub/text/titlepage.xhtml": "ba1a27649f187ccd4bb11a86cebe1a5824fa850b21563c09eb2121f51eaff467"
+      },
+      "paragraph_index": 0,
+      "path": "src/epub/text/a-martian-odyssey.xhtml",
+      "text_sha256": "15fe3c73f51f45b8b9fa8cbc2d30befabaf37a8b063d18385bca4a5faff0b9b8",
+      "work": "stanley-g-weinbaum_short-fiction"
+    },
+    {
+      "commit": "70152c1b168d93f943a248ca03296720b2930a00",
+      "objects": {
+        "src/epub/content.opf": "b9e87e2a009b6d5326e453e36a8880ce8c8fd245ace874e75188c4587b560488",
+        "src/epub/text/imprint.xhtml": "832ab5574033680edd2f9e1aef66287e141d77ab47eccdbd0ddbe6958adb5f86",
+        "src/epub/text/the-lady-of-the-barge.xhtml": "a011cdc0886a5b4b92c6b241f7943445fd3816099429ebca3e921b2c893f0801",
+        "src/epub/text/titlepage.xhtml": "1a688a4bf4fa0ab57387a60f2a32359f11a88a121f2935555bbeea0957079d64"
+      },
+      "paragraph_index": 0,
+      "path": "src/epub/text/the-lady-of-the-barge.xhtml",
+      "text_sha256": "0962a236af9f171ec836a65699627e19676d4b3e1be2848a849e430396c0a308",
+      "work": "w-w-jacobs_the-lady-of-the-barge"
+    }
+  ]
+}

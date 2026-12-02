@@ -34,3 +34,18 @@ theorem lower_tail_prefix {α : Type} (sample extra : List α) (harm : α → Bo
   omega
 
 end LexiNorm.CleanRiskResolution
+
+namespace LexiNorm.CleanCensus
+
+/-- Partition by ascertainment. Even if all missing outcomes depend on harm,
+    the unseen count cannot exceed the number of unobserved units. -/
+theorem missing_bounds (observed affectedMissing missing totalAffected : Nat)
+    (partition : totalAffected = observed + affectedMissing)
+    (bounded : affectedMissing ≤ missing) :
+    observed ≤ totalAffected ∧ totalAffected ≤ observed + missing := by omega
+
+theorem complete_identifies (observed affectedMissing totalAffected : Nat)
+    (partition : totalAffected = observed + affectedMissing)
+    (complete : affectedMissing ≤ 0) : totalAffected = observed := by omega
+
+end LexiNorm.CleanCensus
