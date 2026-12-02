@@ -20,6 +20,8 @@ The 99-edition passage census found one alteration in 96 eligible publisher pass
 
 ## BootLoops project planning
 
+The next SG2 decision is whether a spelling-hidden locator can recover an attested entity reading from the correct training page and how a frozen checker behaves on those spans. Use a different page in the same book as a negative control and inspect selected printed lines. [Protocol](validation/LEXINORM-ENTITY-SPAN-PROTOCOL.md)
+
 The four-neighbour lexical check retained 21 of the 24 RFC proposals and increased distance by eight over copying. Even the best of all 1,540 subsets at its directional budget increased distance by six. Across directions, 14 is the largest beneficial issuance attainable from this fixed proposal pool with access to the reference. Retain the incumbent. To test a text-only sparse policy, freeze a budget and harm criterion on development before opening a new source. For a separate same-passage test, first measure how often independently obtained readings cover a disputed boundary. A missing witness must count in coverage. The 2026 HIPE-OCRepair task accepts text and metadata and excludes source images. Keep image-derived signals in a separately identified arm on sources that provide them. [Registered comparison](validation/LEXINORM-CONTEXT-GUARD-PROTOCOL.md) · [Observed frontier](validation/LEXINORM-BOUNDARY-EVIDENCE-RESULTS.md#can-the-words-around-a-proposal-identify-safe-edits) · [Competition input definition](https://hipe-eval.github.io/HIPE-OCRepair-2026/tasks)
 
 | Project decision | Evidence at this revision | Next decision criterion |
