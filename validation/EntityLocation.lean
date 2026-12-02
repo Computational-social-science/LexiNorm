@@ -25,4 +25,8 @@ theorem unique_interval {α : Type} {a b : α} {xs : List α}
     (single : xs = [a]) (alsoCandidate : b ∈ xs) : b = a := by
   simpa [single] using alsoCandidate
 
+theorem unanimous_single_value {α : Type} {xs : List α} {w a b : α}
+    (member : w ∈ xs) (one : ∀ x ∈ xs, x = a) (two : ∀ x ∈ xs, x = b) :
+    a = b := (one w member).symm.trans (two w member)
+
 end LexiNorm.EntityLocation
