@@ -71,6 +71,7 @@ RANKED_GAP_PROTOCOL = Path("validation/LEXINORM-RANKED-GAPS-PROTOCOL.md")
 RANKED_GAP_REPORT = Path("validation/LEXINORM-RANKED-GAPS-RESULTS.md")
 RANKED_GAP_DEVELOPMENT = Path("validation/lexinorm-ranked-gaps-development.json")
 RANKED_GAP_ICDAR = Path("validation/lexinorm-icdar-ranked-gaps.json")
+LINE_EVIDENCE_RESULT = Path("validation/lexinorm-line-evidence-results.json")
 SPACING_DEVELOPMENT = Path("validation/lexinorm-acl-spacing-factorial-development.json")
 SPACING_TEST = Path("validation/lexinorm-acl-spacing-factorial-test.json")
 SPACING_REPORT = Path("validation/LEXINORM-SPACING-FACTORIAL-RESULTS.md")
@@ -92,6 +93,7 @@ OPTIONAL_DOWNLOADS = (
     COMMIT_ORACLE_REPORT,
     COMMIT_ORACLE_RESULT,
     PROBLEM_SETUP,
+    Path("validation/LEXINORM-LEXICON-HISTORY-SOURCE.md"),
     SILVER_PROTOCOL,
     SIM_FEASIBILITY,
     SIM_SOURCE,
@@ -101,6 +103,8 @@ OPTIONAL_DOWNLOADS = (
     SIM_CLI,
     RANKED_GAP_PROTOCOL,
     RANKED_GAP_REPORT,
+    Path("validation/LEXINORM-LINE-EVIDENCE-PROTOCOL.md"),
+    Path("validation/LEXINORM-LINE-EVIDENCE-RESULTS.md"),
     SPACING_DEVELOPMENT,
     SPACING_TEST,
     SPACING_REPORT,
@@ -1237,14 +1241,171 @@ def ranked_gap_icdar(record):
     )
 
 
+def line_evidence_arms(coverage, budgets, rows, *, clean):
+    if type(coverage) is not dict or set(coverage) != {
+        "local",
+        "line",
+        "line_vs_local",
+    }:
+        raise ValueError("Malformed line-evidence arms")
+    arms = {arm: coverage[arm]["totals"] for arm in budgets}
+    for arm, budget in budgets.items():
+        totals = arms[arm]
+        if (
+            type(totals["rows"]) is not int
+            or totals["rows"] != rows
+            or type(totals["edits_issued"]) is not int
+            or totals["edits_issued"] != budget
+        ):
+            raise ValueError("Line-evidence row or edit count differs")
+        changes = totals["lines_changed"]
+        harm = totals["introduced_correct_gap_errors"]
+        repairs, losses = totals["exact_repairs"], totals["exact_losses"]
+        if (
+            not bounded_count(changes, min(rows, budget))
+            or bool(changes) != bool(budget)
+            or not bounded_count(harm, budget)
+            or not bounded_count(repairs, min(changes, budget - harm))
+            or not bounded_count(losses, min(changes - repairs, harm))
+            or (clean and (harm != budget or losses != changes))
+        ):
+            raise ValueError("Inconsistent line-evidence counts")
+    difference = coverage["line_vs_local"]["correct_gap_error_difference"]
+    if type(difference) is not int or difference != (
+        arms["line"]["introduced_correct_gap_errors"]
+        - arms["local"]["introduced_correct_gap_errors"]
+    ):
+        raise ValueError("Inconsistent gap-harm difference")
+    return arms
+
+
+def line_evidence_development(record):
+    if (
+        type(record) is not dict
+        or type(record.get("version")) is not int
+        or record["version"] != 1
+        or type(record.get("rows")) is not int
+        or record["rows"] != 500
+        or record.get("scope") != "Previously exposed ACL development rows"
+        or type(record.get("sides")) is not dict
+        or set(record["sides"]) != {"clean", "corrupt"}
+    ):
+        raise ValueError("Invalid line-evidence result identity")
+
+    rows = record["rows"]
+    matched_arms, rendered = {}, []
+    for side_name, title, budget in (
+        ("corrupt", "Corrupt inputs", 136),
+        ("clean", "Reference-side inputs", 43),
+    ):
+        side = record["sides"][side_name]
+        available = side["available_edits"]
+        if (
+            side["requested"] != budget
+            or type(side["requested"]) is not int
+            or type(available) is not dict
+            or set(available) != {"local", "line"}
+            or type(available["local"]) is not int
+            or not bounded_count(available["line"], available["local"])
+            or side["matched_feasible"] is not (available["line"] >= budget)
+        ):
+            raise ValueError("Invalid line-evidence budget")
+        clean = side_name == "clean"
+        line_evidence_arms(side["natural"], available, rows, clean=clean)
+        matched = side["matched"]
+        if not side["matched_feasible"]:
+            if matched is not None:
+                raise ValueError("Underfilled side has matched outcomes")
+            rendered.append(
+                f'<tr><th scope="row">{title}</th><td colspan="5">'
+                f"INFEASIBLE. Requested {budget} edits. Available edits by policy "
+                f"were {available['local']} for local ranking and {available['line']} "
+                "for the same-line rule.</td></tr>"
+            )
+            continue
+
+        arms = line_evidence_arms(
+            matched, dict.fromkeys(available, budget), rows, clean=clean
+        )
+        matched_arms[side_name] = arms
+        for arm, label in (("local", "Local ranking"), ("line", "Same-line rule")):
+            totals = arms[arm]
+            rendered.append(
+                f'<tr><th scope="row">{title} · {label}</th><td>{budget}</td>'
+                f"<td>{totals['exact_repairs']}</td><td>{totals['exact_losses']}</td>"
+                f"<td>{totals['introduced_correct_gap_errors']}</td>"
+                f"<td>{totals['lines_changed']} / {rows}</td></tr>"
+            )
+
+    criteria = None
+    status = "INFEASIBLE"
+    if len(matched_arms) == 2:
+        corrupt, clean = (matched_arms[name] for name in ("corrupt", "clean"))
+        local, line = (corrupt[name] for name in ("local", "line"))
+        criteria = {
+            "fewer_introduced_correct_gap_errors": (
+                line["introduced_correct_gap_errors"]
+                < local["introduced_correct_gap_errors"]
+            ),
+            "positive_exact_line_net_vs_unchanged": (
+                line["exact_repairs"] > line["exact_losses"]
+            ),
+            "no_decline_in_exact_repairs": line["exact_repairs"]
+            >= local["exact_repairs"],
+            "no_increase_in_altered_reference_lines": (
+                clean["line"]["lines_changed"] <= clean["local"]["lines_changed"]
+            ),
+        }
+        status = "PASS" if all(criteria.values()) else "FAIL"
+    gate = record["development_gate"]
+    if gate != {"status": status, "criteria": criteria} or (
+        criteria is not None
+        and any(type(value) is not bool for value in gate["criteria"].values())
+    ):
+        raise ValueError("Line-evidence gate disagrees with outcomes")
+    verdict = {
+        "PASS": "All preregistered development criteria passed.",
+        "FAIL": "One or more preregistered development criteria failed.",
+        "INFEASIBLE": "At least one budget was underfilled. The joint matched decision is indeterminate.",
+    }[status]
+    note = (
+        "<p>On reference-side inputs, every issued edit damages one initially correct "
+        "gap. Changed-line counts show how widely those errors spread.</p>"
+        if "clean" in matched_arms
+        else ""
+    )
+    return (
+        '<section aria-labelledby="line-evidence-heading">'
+        '<h3 id="line-evidence-heading">Same-line evidence · ACL development only</h3>'
+        "<p>The same-line rule requires a second high-scoring gap on the input. "
+        "Both policies use the same local ranking.</p>"
+        '<div class="table-wrap" role="region" aria-label="Same-line evidence outcomes" tabindex="0">'
+        f"<table><caption>Matched edit budgets and outcomes across {rows} rows</caption>"
+        '<thead><tr><th scope="col">Input set and policy</th><th scope="col">Edits</th>'
+        '<th scope="col">Complete repairs</th><th scope="col">Spoiled exact lines</th>'
+        '<th scope="col">Initially correct gaps damaged</th><th scope="col">Changed lines</th>'
+        f'</tr></thead><tbody>{"".join(rendered)}</tbody></table></div>'
+        f"<p>{verdict}</p>{note}</section>"
+    )
+
+
 def ranked_gap_panel(root, available):
     sources = (
         (RANKED_GAP_DEVELOPMENT, "ACL development", ranked_gap_development),
         (RANKED_GAP_ICDAR, "ICDAR English transfer", ranked_gap_icdar),
+        (LINE_EVIDENCE_RESULT, "Same-line evidence", line_evidence_development),
     )
     references = (
         (RANKED_GAP_REPORT, "Results and replay"),
         (RANKED_GAP_PROTOCOL, "Frozen protocol"),
+        (
+            Path("validation/LEXINORM-LINE-EVIDENCE-RESULTS.md"),
+            "Same-line methods and results",
+        ),
+        (
+            Path("validation/LEXINORM-LINE-EVIDENCE-PROTOCOL.md"),
+            "Same-line preregistered protocol",
+        ),
     )
     if not any(path in available for path, _ in references) and not any(
         (root / path).exists() for path, _, _ in sources
