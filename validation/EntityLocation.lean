@@ -72,4 +72,9 @@ theorem unscored_gain_bounds (repaired harmed missing extraRepairs extraHarms : 
     ((repaired : Int) + extraRepairs) - (harmed + (extraHarms : Int)) ≤
       (repaired : Int) - harmed + missing := by omega
 
+theorem identical_outputs_contribute_zero {α : Type} [DecidableEq α]
+    (prediction copied reference : α) (same : prediction = copied) :
+    (if prediction = reference then (1 : Int) else 0) -
+    (if copied = reference then (1 : Int) else 0) = 0 := by simp [same]
+
 end LexiNorm.EntityLocation

@@ -1,0 +1,598 @@
+{
+  "bindings": {
+    "checker_engine_sha256": {
+      "boundary_context.py": "35ad56567206c4e6c55d3b3ec3484dffe7927d51c601340fd0647f6ce271a179",
+      "checker.py": "9497538f61690c2c1ff644d669c01d437ad5cccafcf86fbb7b3274a90108b466",
+      "lexinorm_context_development.py": "8060bd4bf16e2a4abadb8f66f7350d389e0a424829764588c7fb32bb90ba8502"
+    },
+    "frame_sha256_lf": "fdd9a7785d9c5e408b1cfd5af4e0d420a85188961b1d6f340b506fea989c7cc2",
+    "hipe_git_blob": "374234193af3e4583c1ad18ed25c52dfbd07633a"
+  },
+  "by_title": [
+    {
+      "cap_omitted": 0,
+      "counts": {
+        "checker": {
+          "clean_harm": 1,
+          "different_changed_wrong": 0,
+          "different_repaired": 0,
+          "different_unchanged": 0,
+          "exact_retained": 0,
+          "harm_rate": 1.0,
+          "paired_exact_delta": -1,
+          "paired_exact_delta_bounds": [
+            -4,
+            2
+          ],
+          "repair_rate": null,
+          "resolved_clean": 1,
+          "resolved_noisy": 0,
+          "unresolved": 3
+        },
+        "copy": {
+          "clean_harm": 0,
+          "different_changed_wrong": 0,
+          "different_repaired": 0,
+          "different_unchanged": 0,
+          "exact_retained": 1,
+          "harm_rate": 0.0,
+          "paired_exact_delta": 0,
+          "paired_exact_delta_bounds": [
+            0,
+            0
+          ],
+          "repair_rate": null,
+          "resolved_clean": 1,
+          "resolved_noisy": 0,
+          "unresolved": 3
+        },
+        "protected": {
+          "clean_harm": 0,
+          "different_changed_wrong": 0,
+          "different_repaired": 0,
+          "different_unchanged": 0,
+          "exact_retained": 1,
+          "harm_rate": 0.0,
+          "paired_exact_delta": 0,
+          "paired_exact_delta_bounds": [
+            0,
+            0
+          ],
+          "repair_rate": null,
+          "resolved_clean": 1,
+          "resolved_noisy": 0,
+          "unresolved": 3
+        }
+      },
+      "issue_url": "https://www.loc.gov/item/sn84026272/1800-07-26/ed-1/",
+      "item": "sn84026272-1800-07-26-a-i0003",
+      "link_sha256_lf": "495fa5c4a7fb0be8d183bd5e81c18c4b5d9641dcc4621a8d39b333040c4e0f89",
+      "page": "3",
+      "page_image_sha256": "d307a3b8ef2bbd6660a53146b5678d83dc8ff076b4f108733e46d74fe5fae9e0",
+      "page_image_url": "https://tile.loc.gov/storage-services/service/sgp/sgpbatches/batch_dlc_ocicat_ver01/data/sn84026272/print/1800072601/0003.jp2",
+      "page_ocr_sha256": "3e2984ff665ba55a41dcbfe5c4dd596c87113ed089a1d0f79e82dcd1fcdb0726",
+      "reader_A_sha256_lf": "56545ae39174217d4e51afdc873a343ad9b081e33ea7c7cc819772c2c8797b58",
+      "reader_B_sha256_lf": "933456586adfa06195eb38df7fa9b89ee7dfb972a2465686f30274c3745a0397",
+      "rows": [
+        {
+          "arms": {
+            "checker": {
+              "outcome": "unresolved",
+              "result": "capt. One"
+            },
+            "copy": {
+              "outcome": "unresolved",
+              "result": "capt. Orne"
+            },
+            "protected": {
+              "outcome": "unresolved",
+              "result": "capt. Orne"
+            }
+          },
+          "document": 5,
+          "end": 18,
+          "mention": 2,
+          "observed": "capt. Orne",
+          "partial": false,
+          "reader_statuses": {
+            "A": "read",
+            "B": "read"
+          },
+          "reading": null,
+          "start": 15,
+          "status": "reader_disagreement"
+        },
+        {
+          "arms": {
+            "checker": {
+              "outcome": "unresolved",
+              "result": "Capt.O."
+            },
+            "copy": {
+              "outcome": "unresolved",
+              "result": "Capt.O."
+            },
+            "protected": {
+              "outcome": "unresolved",
+              "result": "Capt.O."
+            }
+          },
+          "document": 5,
+          "end": 35,
+          "mention": 5,
+          "observed": "Capt.O.",
+          "partial": false,
+          "reader_statuses": {
+            "A": "read",
+            "B": "read"
+          },
+          "reading": null,
+          "start": 33,
+          "status": "reader_disagreement"
+        },
+        {
+          "arms": {
+            "checker": {
+              "outcome": "clean_harm",
+              "result": "Meals"
+            },
+            "copy": {
+              "outcome": "exact_retained",
+              "result": "Melas"
+            },
+            "protected": {
+              "outcome": "exact_retained",
+              "result": "Melas"
+            }
+          },
+          "bbox": [
+            509,
+            4289,
+            96,
+            32
+          ],
+          "document": 5,
+          "end": 55,
+          "mention": 7,
+          "observed": "Melas",
+          "partial": false,
+          "reader_statuses": {
+            "A": "read",
+            "B": "read"
+          },
+          "reading": "Melas",
+          "second_bbox": [
+            441,
+            4231,
+            450,
+            240
+          ],
+          "start": 54,
+          "status": "agreed"
+        },
+        {
+          "arms": {
+            "checker": {
+              "outcome": "unresolved",
+              "result": "Benthic"
+            },
+            "copy": {
+              "outcome": "unresolved",
+              "result": "Berthicr"
+            },
+            "protected": {
+              "outcome": "unresolved",
+              "result": "Berthicr"
+            }
+          },
+          "document": 5,
+          "end": 64,
+          "mention": 9,
+          "observed": "Berthicr",
+          "partial": false,
+          "reader_statuses": {
+            "A": "read",
+            "B": "read"
+          },
+          "reading": null,
+          "start": 63,
+          "status": "different_occurrence"
+        }
+      ],
+      "shared_primary_boxes": [],
+      "source": "LINKED",
+      "title": "sn84026272",
+      "total_coarse_person": 4
+    },
+    {
+      "cap_omitted": 0,
+      "counts": {
+        "checker": {
+          "clean_harm": 1,
+          "different_changed_wrong": 0,
+          "different_repaired": 0,
+          "different_unchanged": 0,
+          "exact_retained": 2,
+          "harm_rate": 0.3333333333333333,
+          "paired_exact_delta": -1,
+          "paired_exact_delta_bounds": [
+            -6,
+            4
+          ],
+          "repair_rate": null,
+          "resolved_clean": 3,
+          "resolved_noisy": 0,
+          "unresolved": 5
+        },
+        "copy": {
+          "clean_harm": 0,
+          "different_changed_wrong": 0,
+          "different_repaired": 0,
+          "different_unchanged": 0,
+          "exact_retained": 3,
+          "harm_rate": 0.0,
+          "paired_exact_delta": 0,
+          "paired_exact_delta_bounds": [
+            0,
+            0
+          ],
+          "repair_rate": null,
+          "resolved_clean": 3,
+          "resolved_noisy": 0,
+          "unresolved": 5
+        },
+        "protected": {
+          "clean_harm": 0,
+          "different_changed_wrong": 0,
+          "different_repaired": 0,
+          "different_unchanged": 0,
+          "exact_retained": 3,
+          "harm_rate": 0.0,
+          "paired_exact_delta": 0,
+          "paired_exact_delta_bounds": [
+            0,
+            0
+          ],
+          "repair_rate": null,
+          "resolved_clean": 3,
+          "resolved_noisy": 0,
+          "unresolved": 5
+        }
+      },
+      "issue_url": "https://www.loc.gov/item/sn82014385/1810-01-17/ed-1/",
+      "item": "sn82014385-1810-01-17-a-i0004",
+      "link_sha256_lf": "e5d00aa67c064fbc9d68350b91e28d60a1d3104677b4a47429df6769eb0794ea",
+      "page": "4",
+      "page_image_sha256": "164497d826904c4fdbc056f4aee3e5676e52c47dcd9b0eec65092409590a3b9a",
+      "page_image_url": "https://tile.loc.gov/storage-services/service/ndnp/deu/batch_deu_kedavra_ver01/data/sn82014385/00271740232/1810011701/0198.jp2",
+      "page_ocr_sha256": "257d500385ca10725848af2fe06d7be9b8214be9a8791a375642a82261131a2b",
+      "reader_A_sha256_lf": "c564a3cd868e239742a9b7d53ad815b087fc180c92cd5b2aa89fa6e113fcd6a5",
+      "reader_B_sha256_lf": "30609297785622d12c75c1cb0b4caa3160f05386b9c3d7040bcfe76002c25f08",
+      "rows": [
+        {
+          "arms": {
+            "checker": {
+              "outcome": "clean_harm",
+              "result": "Mr. Below"
+            },
+            "copy": {
+              "outcome": "exact_retained",
+              "result": "Mr. Bigelow"
+            },
+            "protected": {
+              "outcome": "exact_retained",
+              "result": "Mr. Bigelow"
+            }
+          },
+          "bbox": [
+            1800,
+            731,
+            214,
+            44
+          ],
+          "document": 10,
+          "end": 35,
+          "mention": 1,
+          "observed": "Mr. Bigelow",
+          "partial": false,
+          "reader_statuses": {
+            "A": "read",
+            "B": "read"
+          },
+          "reading": "Mr. Bigelow",
+          "second_bbox": [
+            1733,
+            674,
+            580,
+            260
+          ],
+          "start": 32,
+          "status": "agreed"
+        },
+        {
+          "arms": {
+            "checker": {
+              "outcome": "exact_retained",
+              "result": "Rev. Dr. Read"
+            },
+            "copy": {
+              "outcome": "exact_retained",
+              "result": "Rev. Dr. Read"
+            },
+            "protected": {
+              "outcome": "exact_retained",
+              "result": "Rev. Dr. Read"
+            }
+          },
+          "bbox": [
+            1933,
+            768,
+            252,
+            37
+          ],
+          "document": 10,
+          "end": 47,
+          "mention": 2,
+          "observed": "Rev. Dr. Read",
+          "partial": false,
+          "reader_statuses": {
+            "A": "read",
+            "B": "read"
+          },
+          "reading": "Rev. Dr. Read",
+          "second_bbox": [
+            1867,
+            711,
+            600,
+            260
+          ],
+          "start": 42,
+          "status": "agreed"
+        },
+        {
+          "arms": {
+            "checker": {
+              "outcome": "unresolved",
+              "result": "Mr. Below"
+            },
+            "copy": {
+              "outcome": "unresolved",
+              "result": "Mr. Bigelow"
+            },
+            "protected": {
+              "outcome": "unresolved",
+              "result": "Mr. Bigelow"
+            }
+          },
+          "document": 10,
+          "end": 82,
+          "mention": 4,
+          "observed": "Mr. Bigelow",
+          "partial": false,
+          "reader_statuses": {
+            "A": "read",
+            "B": "read"
+          },
+          "reading": null,
+          "start": 79,
+          "status": "reader_disagreement"
+        },
+        {
+          "arms": {
+            "checker": {
+              "outcome": "exact_retained",
+              "result": "Dr. Read"
+            },
+            "copy": {
+              "outcome": "exact_retained",
+              "result": "Dr. Read"
+            },
+            "protected": {
+              "outcome": "exact_retained",
+              "result": "Dr. Read"
+            }
+          },
+          "bbox": [
+            2026,
+            1008,
+            154,
+            37
+          ],
+          "document": 10,
+          "end": 101,
+          "mention": 5,
+          "observed": "Dr. Read",
+          "partial": false,
+          "reader_statuses": {
+            "A": "read",
+            "B": "read"
+          },
+          "reading": "Dr. Read",
+          "second_bbox": [
+            1959,
+            951,
+            650,
+            230
+          ],
+          "start": 98,
+          "status": "agreed"
+        },
+        {
+          "arms": {
+            "checker": {
+              "outcome": "unresolved",
+              "result": "ROBERT HAMILTON"
+            },
+            "copy": {
+              "outcome": "unresolved",
+              "result": "ROBERT HAMILTON"
+            },
+            "protected": {
+              "outcome": "unresolved",
+              "result": "ROBERT HAMILTON"
+            }
+          },
+          "document": 10,
+          "end": 180,
+          "mention": 7,
+          "observed": "ROBERT HAMILTON",
+          "partial": false,
+          "reader_statuses": {
+            "A": "read",
+            "B": "unresolved"
+          },
+          "reading": null,
+          "start": 178,
+          "status": "reader_unresolved"
+        },
+        {
+          "arms": {
+            "checker": {
+              "outcome": "unresolved",
+              "result": "EBENK 7 AK A. SMITH"
+            },
+            "copy": {
+              "outcome": "unresolved",
+              "result": "EBENK 7 AK A. SMITH"
+            },
+            "protected": {
+              "outcome": "unresolved",
+              "result": "EBENK 7 AK A. SMITH"
+            }
+          },
+          "document": 10,
+          "end": 187,
+          "mention": 8,
+          "observed": "EBENK 7 AK A. SMITH",
+          "partial": false,
+          "reader_statuses": {
+            "A": "read",
+            "B": "unresolved"
+          },
+          "reading": null,
+          "start": 181,
+          "status": "reader_unresolved"
+        },
+        {
+          "arms": {
+            "checker": {
+              "outcome": "unresolved",
+              "result": "JOHN RAMSEY"
+            },
+            "copy": {
+              "outcome": "unresolved",
+              "result": "JOHN RUMSEY"
+            },
+            "protected": {
+              "outcome": "unresolved",
+              "result": "JOHN RUMSEY"
+            }
+          },
+          "document": 10,
+          "end": 190,
+          "mention": 9,
+          "observed": "JOHN RUMSEY",
+          "partial": false,
+          "reader_statuses": {
+            "A": "read",
+            "B": "unresolved"
+          },
+          "reading": null,
+          "start": 188,
+          "status": "reader_unresolved"
+        },
+        {
+          "arms": {
+            "checker": {
+              "outcome": "unresolved",
+              "result": "WILLIAM rUTCE"
+            },
+            "copy": {
+              "outcome": "unresolved",
+              "result": "WILLIAM rUTCE"
+            },
+            "protected": {
+              "outcome": "unresolved",
+              "result": "WILLIAM rUTCE"
+            }
+          },
+          "document": 10,
+          "end": 193,
+          "mention": 10,
+          "observed": "WILLIAM rUTCE",
+          "partial": false,
+          "reader_statuses": {
+            "A": "read",
+            "B": "unresolved"
+          },
+          "reading": null,
+          "start": 191,
+          "status": "reader_unresolved"
+        }
+      ],
+      "shared_primary_boxes": [],
+      "source": "LINKED",
+      "title": "sn82014385",
+      "total_coarse_person": 8
+    }
+  ],
+  "counts": {
+    "checker": {
+      "clean_harm": 2,
+      "different_changed_wrong": 0,
+      "different_repaired": 0,
+      "different_unchanged": 0,
+      "exact_retained": 2,
+      "harm_rate": 0.5,
+      "paired_exact_delta": -2,
+      "paired_exact_delta_bounds": [
+        -10,
+        6
+      ],
+      "repair_rate": null,
+      "resolved_clean": 4,
+      "resolved_noisy": 0,
+      "unresolved": 8
+    },
+    "copy": {
+      "clean_harm": 0,
+      "different_changed_wrong": 0,
+      "different_repaired": 0,
+      "different_unchanged": 0,
+      "exact_retained": 4,
+      "harm_rate": 0.0,
+      "paired_exact_delta": 0,
+      "paired_exact_delta_bounds": [
+        0,
+        0
+      ],
+      "repair_rate": null,
+      "resolved_clean": 4,
+      "resolved_noisy": 0,
+      "unresolved": 8
+    },
+    "protected": {
+      "clean_harm": 0,
+      "different_changed_wrong": 0,
+      "different_repaired": 0,
+      "different_unchanged": 0,
+      "exact_retained": 4,
+      "harm_rate": 0.0,
+      "paired_exact_delta": 0,
+      "paired_exact_delta_bounds": [
+        0,
+        0
+      ],
+      "repair_rate": null,
+      "resolved_clean": 4,
+      "resolved_noisy": 0,
+      "unresolved": 8
+    }
+  },
+  "gates": {
+    "acquisition": "INDETERMINATE",
+    "checker": "FAIL"
+  },
+  "scope": "surface fidelity given the supplied BIO spans",
+  "version": 1
+}

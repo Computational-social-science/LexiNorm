@@ -1,0 +1,760 @@
+{
+  "bindings": {
+    "crop_archive_sha256": "268db062776b23d87d9199cd3b15fdbd0996dd26202e68029c69e0bae23f2569",
+    "crop_frame_sha256_lf": "84dfd21f54abf19ea4e38ae25877bc5a5d025f7ccbb1fab188a0d48339822445",
+    "primary_inputs_sha256": {
+      "frame.json": "fdd9a7785d9c5e408b1cfd5af4e0d420a85188961b1d6f340b506fea989c7cc2",
+      "sn82014385-1810-01-17-a-i0004-link.json": "e5d00aa67c064fbc9d68350b91e28d60a1d3104677b4a47429df6769eb0794ea",
+      "sn82014385-1810-01-17-a-i0004-reader-A.json": "c564a3cd868e239742a9b7d53ad815b087fc180c92cd5b2aa89fa6e113fcd6a5",
+      "sn82014385-1810-01-17-a-i0004-reader-B.json": "30609297785622d12c75c1cb0b4caa3160f05386b9c3d7040bcfe76002c25f08",
+      "sn84026272-1800-07-26-a-i0003-link.json": "495fa5c4a7fb0be8d183bd5e81c18c4b5d9641dcc4621a8d39b333040c4e0f89",
+      "sn84026272-1800-07-26-a-i0003-reader-A.json": "56545ae39174217d4e51afdc873a343ad9b081e33ea7c7cc819772c2c8797b58",
+      "sn84026272-1800-07-26-a-i0003-reader-B.json": "751b13fcba8a798750d292c87d2c2882158aa673d9f3b2140c9cfac6d9f6f2c6"
+    },
+    "primary_sha256_lf": "633fa04423b71a14a3d7a9f19d7ee3e8ed13ca0b632bd39b9c01f6b568e2f412",
+    "reader_C_sha256_lf": "d5ae4a686a961b2fc3526970e2833196747ec8b97b07ae6510f04e45a944e797"
+  },
+  "by_title": [
+    {
+      "item": "sn84026272-1800-07-26-a-i0003",
+      "primary_A_B": {
+        "counts": {
+          "checker": {
+            "clean_harm": 1,
+            "different_changed_wrong": 0,
+            "different_repaired": 0,
+            "different_unchanged": 0,
+            "exact_retained": 0,
+            "harm_rate": 1.0,
+            "paired_exact_delta": -1,
+            "paired_exact_delta_bounds": [
+              -4,
+              2
+            ],
+            "repair_rate": null,
+            "resolved_clean": 1,
+            "resolved_noisy": 0,
+            "unresolved": 3
+          },
+          "copy": {
+            "clean_harm": 0,
+            "different_changed_wrong": 0,
+            "different_repaired": 0,
+            "different_unchanged": 0,
+            "exact_retained": 1,
+            "harm_rate": 0.0,
+            "paired_exact_delta": 0,
+            "paired_exact_delta_bounds": [
+              0,
+              0
+            ],
+            "repair_rate": null,
+            "resolved_clean": 1,
+            "resolved_noisy": 0,
+            "unresolved": 3
+          },
+          "protected": {
+            "clean_harm": 0,
+            "different_changed_wrong": 0,
+            "different_repaired": 0,
+            "different_unchanged": 0,
+            "exact_retained": 1,
+            "harm_rate": 0.0,
+            "paired_exact_delta": 0,
+            "paired_exact_delta_bounds": [
+              0,
+              0
+            ],
+            "repair_rate": null,
+            "resolved_clean": 1,
+            "resolved_noisy": 0,
+            "unresolved": 3
+          }
+        },
+        "gates": {
+          "acquisition": "INDETERMINATE",
+          "checker": "FAIL"
+        },
+        "paired_exact_delta_output_aware_bounds": [
+          -3,
+          1
+        ],
+        "unscored_changed_by_checker": 2
+      },
+      "rows": [
+        {
+          "agreement": "A/C only",
+          "arms": {
+            "checker": {
+              "outcome": "clean_harm",
+              "result": "capt. One"
+            },
+            "copy": {
+              "outcome": "exact_retained",
+              "result": "capt. Orne"
+            },
+            "protected": {
+              "outcome": "exact_retained",
+              "result": "capt. Orne"
+            }
+          },
+          "crop": "9fa6d680b3",
+          "crop_sha256": "7d3589df726304953cd3aeaf5cd02de9939b98b02c73bfb37da243a4228eeddf",
+          "mention": 2,
+          "observed": "capt. Orne",
+          "primary_reading": null,
+          "reader_A": "capt. Orne",
+          "reader_C": "capt. Orne",
+          "reader_C_status": "read",
+          "reading": "capt. Orne",
+          "status": "agreed"
+        },
+        {
+          "agreement": "A/C only",
+          "arms": {
+            "checker": {
+              "outcome": "exact_retained",
+              "result": "Capt.O."
+            },
+            "copy": {
+              "outcome": "exact_retained",
+              "result": "Capt.O."
+            },
+            "protected": {
+              "outcome": "exact_retained",
+              "result": "Capt.O."
+            }
+          },
+          "crop": "a6f0745236",
+          "crop_sha256": "a859240777b5b479bc8ce0275118c186bb75ef5355d5ba347430fc999f5d21ca",
+          "mention": 5,
+          "observed": "Capt.O.",
+          "primary_reading": null,
+          "reader_A": "Capt.O.",
+          "reader_C": "Capt.O.",
+          "reader_C_status": "read",
+          "reading": "Capt.O.",
+          "status": "agreed"
+        },
+        {
+          "agreement": "both",
+          "arms": {
+            "checker": {
+              "outcome": "clean_harm",
+              "result": "Meals"
+            },
+            "copy": {
+              "outcome": "exact_retained",
+              "result": "Melas"
+            },
+            "protected": {
+              "outcome": "exact_retained",
+              "result": "Melas"
+            }
+          },
+          "crop": "d4a7d2bff3",
+          "crop_sha256": "5e1708d58e6d8359395f3c249feeae7894ba1c8b8b2c28c486ff808776bda63a",
+          "mention": 7,
+          "observed": "Melas",
+          "primary_reading": "Melas",
+          "reader_A": "Melas",
+          "reader_C": "Melas",
+          "reader_C_status": "read",
+          "reading": "Melas",
+          "status": "agreed"
+        },
+        {
+          "agreement": "A/C only",
+          "arms": {
+            "checker": {
+              "outcome": "different_changed_wrong",
+              "result": "Benthic"
+            },
+            "copy": {
+              "outcome": "different_unchanged",
+              "result": "Berthicr"
+            },
+            "protected": {
+              "outcome": "different_unchanged",
+              "result": "Berthicr"
+            }
+          },
+          "crop": "6205f04ee4",
+          "crop_sha256": "a5026c419afcc18cf047af1ed8610441728c61135abbee97aa0222e49a32b03b",
+          "mention": 9,
+          "observed": "Berthicr",
+          "primary_reading": null,
+          "reader_A": "Berthier",
+          "reader_C": "Berthier",
+          "reader_C_status": "read",
+          "reading": "Berthier",
+          "status": "agreed"
+        }
+      ],
+      "secondary_A_C": {
+        "counts": {
+          "checker": {
+            "clean_harm": 2,
+            "different_changed_wrong": 1,
+            "different_repaired": 0,
+            "different_unchanged": 0,
+            "exact_retained": 1,
+            "harm_rate": 0.6666666666666666,
+            "paired_exact_delta": -2,
+            "paired_exact_delta_bounds": [
+              -2,
+              -2
+            ],
+            "repair_rate": 0.0,
+            "resolved_clean": 3,
+            "resolved_noisy": 1,
+            "unresolved": 0
+          },
+          "copy": {
+            "clean_harm": 0,
+            "different_changed_wrong": 0,
+            "different_repaired": 0,
+            "different_unchanged": 1,
+            "exact_retained": 3,
+            "harm_rate": 0.0,
+            "paired_exact_delta": 0,
+            "paired_exact_delta_bounds": [
+              0,
+              0
+            ],
+            "repair_rate": 0.0,
+            "resolved_clean": 3,
+            "resolved_noisy": 1,
+            "unresolved": 0
+          },
+          "protected": {
+            "clean_harm": 0,
+            "different_changed_wrong": 0,
+            "different_repaired": 0,
+            "different_unchanged": 1,
+            "exact_retained": 3,
+            "harm_rate": 0.0,
+            "paired_exact_delta": 0,
+            "paired_exact_delta_bounds": [
+              0,
+              0
+            ],
+            "repair_rate": 0.0,
+            "resolved_clean": 3,
+            "resolved_noisy": 1,
+            "unresolved": 0
+          }
+        },
+        "gates": {
+          "acquisition": "PASS",
+          "checker": "FAIL"
+        },
+        "paired_exact_delta_output_aware_bounds": [
+          -2,
+          -2
+        ],
+        "unscored_changed_by_checker": 0
+      },
+      "title": "sn84026272"
+    },
+    {
+      "item": "sn82014385-1810-01-17-a-i0004",
+      "primary_A_B": {
+        "counts": {
+          "checker": {
+            "clean_harm": 1,
+            "different_changed_wrong": 0,
+            "different_repaired": 0,
+            "different_unchanged": 0,
+            "exact_retained": 2,
+            "harm_rate": 0.3333333333333333,
+            "paired_exact_delta": -1,
+            "paired_exact_delta_bounds": [
+              -6,
+              4
+            ],
+            "repair_rate": null,
+            "resolved_clean": 3,
+            "resolved_noisy": 0,
+            "unresolved": 5
+          },
+          "copy": {
+            "clean_harm": 0,
+            "different_changed_wrong": 0,
+            "different_repaired": 0,
+            "different_unchanged": 0,
+            "exact_retained": 3,
+            "harm_rate": 0.0,
+            "paired_exact_delta": 0,
+            "paired_exact_delta_bounds": [
+              0,
+              0
+            ],
+            "repair_rate": null,
+            "resolved_clean": 3,
+            "resolved_noisy": 0,
+            "unresolved": 5
+          },
+          "protected": {
+            "clean_harm": 0,
+            "different_changed_wrong": 0,
+            "different_repaired": 0,
+            "different_unchanged": 0,
+            "exact_retained": 3,
+            "harm_rate": 0.0,
+            "paired_exact_delta": 0,
+            "paired_exact_delta_bounds": [
+              0,
+              0
+            ],
+            "repair_rate": null,
+            "resolved_clean": 3,
+            "resolved_noisy": 0,
+            "unresolved": 5
+          }
+        },
+        "gates": {
+          "acquisition": "INDETERMINATE",
+          "checker": "FAIL"
+        },
+        "paired_exact_delta_output_aware_bounds": [
+          -3,
+          1
+        ],
+        "unscored_changed_by_checker": 2
+      },
+      "rows": [
+        {
+          "agreement": "both",
+          "arms": {
+            "checker": {
+              "outcome": "clean_harm",
+              "result": "Mr. Below"
+            },
+            "copy": {
+              "outcome": "exact_retained",
+              "result": "Mr. Bigelow"
+            },
+            "protected": {
+              "outcome": "exact_retained",
+              "result": "Mr. Bigelow"
+            }
+          },
+          "crop": "6e109afc8c",
+          "crop_sha256": "e60cf5f8c91600878e206a8dfe20ff6e33fd11f1e77ee955dbaf77afa2c108bd",
+          "mention": 1,
+          "observed": "Mr. Bigelow",
+          "primary_reading": "Mr. Bigelow",
+          "reader_A": "Mr. Bigelow",
+          "reader_C": "Mr. Bigelow",
+          "reader_C_status": "read",
+          "reading": "Mr. Bigelow",
+          "status": "agreed"
+        },
+        {
+          "agreement": "both",
+          "arms": {
+            "checker": {
+              "outcome": "exact_retained",
+              "result": "Rev. Dr. Read"
+            },
+            "copy": {
+              "outcome": "exact_retained",
+              "result": "Rev. Dr. Read"
+            },
+            "protected": {
+              "outcome": "exact_retained",
+              "result": "Rev. Dr. Read"
+            }
+          },
+          "crop": "e0b5e91db0",
+          "crop_sha256": "175d93b48e734e65cbefe0088783c4bb3c60062338e9ecfbe6348b0d3fb693d4",
+          "mention": 2,
+          "observed": "Rev. Dr. Read",
+          "primary_reading": "Rev. Dr. Read",
+          "reader_A": "Rev. Dr. Read",
+          "reader_C": "Rev. Dr. Read",
+          "reader_C_status": "read",
+          "reading": "Rev. Dr. Read",
+          "status": "agreed"
+        },
+        {
+          "agreement": "A/C only",
+          "arms": {
+            "checker": {
+              "outcome": "clean_harm",
+              "result": "Mr. Below"
+            },
+            "copy": {
+              "outcome": "exact_retained",
+              "result": "Mr. Bigelow"
+            },
+            "protected": {
+              "outcome": "exact_retained",
+              "result": "Mr. Bigelow"
+            }
+          },
+          "crop": "3e09275633",
+          "crop_sha256": "a256cdd08e0bd6ba1ba68f54870ce437fb71b8998e6e2f7f71d0d85ad9680259",
+          "mention": 4,
+          "observed": "Mr. Bigelow",
+          "primary_reading": null,
+          "reader_A": "Mr. Bigelow",
+          "reader_C": "Mr. Bigelow",
+          "reader_C_status": "read",
+          "reading": "Mr. Bigelow",
+          "status": "agreed"
+        },
+        {
+          "agreement": "both",
+          "arms": {
+            "checker": {
+              "outcome": "exact_retained",
+              "result": "Dr. Read"
+            },
+            "copy": {
+              "outcome": "exact_retained",
+              "result": "Dr. Read"
+            },
+            "protected": {
+              "outcome": "exact_retained",
+              "result": "Dr. Read"
+            }
+          },
+          "crop": "9bf543af4f",
+          "crop_sha256": "fa8a18c884d1c26087961b3b2ee1317f2f7f425f4d4a6c8ff16d55e879d343f2",
+          "mention": 5,
+          "observed": "Dr. Read",
+          "primary_reading": "Dr. Read",
+          "reader_A": "Dr. Read",
+          "reader_C": "Dr. Read",
+          "reader_C_status": "read",
+          "reading": "Dr. Read",
+          "status": "agreed"
+        },
+        {
+          "agreement": "A/C only",
+          "arms": {
+            "checker": {
+              "outcome": "exact_retained",
+              "result": "ROBERT HAMILTON"
+            },
+            "copy": {
+              "outcome": "exact_retained",
+              "result": "ROBERT HAMILTON"
+            },
+            "protected": {
+              "outcome": "exact_retained",
+              "result": "ROBERT HAMILTON"
+            }
+          },
+          "crop": "f2ea19e4c8",
+          "crop_sha256": "e84170c03dac8ec60c61a15055d444cb7f0435f84765f4a04953f243f4ce07a5",
+          "mention": 7,
+          "observed": "ROBERT HAMILTON",
+          "primary_reading": null,
+          "reader_A": "ROBERT HAMILTON",
+          "reader_C": "ROBERT HAMILTON",
+          "reader_C_status": "read",
+          "reading": "ROBERT HAMILTON",
+          "status": "agreed"
+        },
+        {
+          "agreement": "A/C only",
+          "arms": {
+            "checker": {
+              "outcome": "different_unchanged",
+              "result": "EBENK 7 AK A. SMITH"
+            },
+            "copy": {
+              "outcome": "different_unchanged",
+              "result": "EBENK 7 AK A. SMITH"
+            },
+            "protected": {
+              "outcome": "different_unchanged",
+              "result": "EBENK 7 AK A. SMITH"
+            }
+          },
+          "crop": "5e20f5b290",
+          "crop_sha256": "3ed55f47967a5f87f9700df02378633a3ceeecc90b9c939df81781c65fcd2192",
+          "mention": 8,
+          "observed": "EBENK 7 AK A. SMITH",
+          "primary_reading": null,
+          "reader_A": "EBENEZER A. SMITH",
+          "reader_C": "EBENEZER A. SMITH",
+          "reader_C_status": "read",
+          "reading": "EBENEZER A. SMITH",
+          "status": "agreed"
+        },
+        {
+          "agreement": "A/C only",
+          "arms": {
+            "checker": {
+              "outcome": "clean_harm",
+              "result": "JOHN RAMSEY"
+            },
+            "copy": {
+              "outcome": "exact_retained",
+              "result": "JOHN RUMSEY"
+            },
+            "protected": {
+              "outcome": "exact_retained",
+              "result": "JOHN RUMSEY"
+            }
+          },
+          "crop": "e1bc14446b",
+          "crop_sha256": "1c141089af7dfea62c6abdffcb99f0031117b22d9a493392daeb2a1f0bb9dc79",
+          "mention": 9,
+          "observed": "JOHN RUMSEY",
+          "primary_reading": null,
+          "reader_A": "JOHN RUMSEY",
+          "reader_C": "JOHN RUMSEY",
+          "reader_C_status": "read",
+          "reading": "JOHN RUMSEY",
+          "status": "agreed"
+        },
+        {
+          "agreement": "A/C only",
+          "arms": {
+            "checker": {
+              "outcome": "different_unchanged",
+              "result": "WILLIAM rUTCE"
+            },
+            "copy": {
+              "outcome": "different_unchanged",
+              "result": "WILLIAM rUTCE"
+            },
+            "protected": {
+              "outcome": "different_unchanged",
+              "result": "WILLIAM rUTCE"
+            }
+          },
+          "crop": "29607c6ec9",
+          "crop_sha256": "6d39d2192654f66cd921c649a6e20755ebd7d236bcacc4a2ebefe69dae9c3ba2",
+          "mention": 10,
+          "observed": "WILLIAM rUTCE",
+          "primary_reading": null,
+          "reader_A": "WILLIAM PRYCE",
+          "reader_C": "WILLIAM PRYCE",
+          "reader_C_status": "read",
+          "reading": "WILLIAM PRYCE",
+          "status": "agreed"
+        }
+      ],
+      "secondary_A_C": {
+        "counts": {
+          "checker": {
+            "clean_harm": 3,
+            "different_changed_wrong": 0,
+            "different_repaired": 0,
+            "different_unchanged": 2,
+            "exact_retained": 3,
+            "harm_rate": 0.5,
+            "paired_exact_delta": -3,
+            "paired_exact_delta_bounds": [
+              -3,
+              -3
+            ],
+            "repair_rate": 0.0,
+            "resolved_clean": 6,
+            "resolved_noisy": 2,
+            "unresolved": 0
+          },
+          "copy": {
+            "clean_harm": 0,
+            "different_changed_wrong": 0,
+            "different_repaired": 0,
+            "different_unchanged": 2,
+            "exact_retained": 6,
+            "harm_rate": 0.0,
+            "paired_exact_delta": 0,
+            "paired_exact_delta_bounds": [
+              0,
+              0
+            ],
+            "repair_rate": 0.0,
+            "resolved_clean": 6,
+            "resolved_noisy": 2,
+            "unresolved": 0
+          },
+          "protected": {
+            "clean_harm": 0,
+            "different_changed_wrong": 0,
+            "different_repaired": 0,
+            "different_unchanged": 2,
+            "exact_retained": 6,
+            "harm_rate": 0.0,
+            "paired_exact_delta": 0,
+            "paired_exact_delta_bounds": [
+              0,
+              0
+            ],
+            "repair_rate": 0.0,
+            "resolved_clean": 6,
+            "resolved_noisy": 2,
+            "unresolved": 0
+          }
+        },
+        "gates": {
+          "acquisition": "PASS",
+          "checker": "FAIL"
+        },
+        "paired_exact_delta_output_aware_bounds": [
+          -3,
+          -3
+        ],
+        "unscored_changed_by_checker": 0
+      },
+      "title": "sn82014385"
+    }
+  ],
+  "controls": {
+    "blank": {
+      "actual": [
+        "blank",
+        null
+      ],
+      "crop": "f2980f4726",
+      "pass": true
+    },
+    "readable": {
+      "actual": [
+        "read",
+        "North Lane"
+      ],
+      "crop": "bac53b09e7",
+      "pass": true
+    }
+  },
+  "diagnostic_gate": "PASS",
+  "primary_A_B": {
+    "counts": {
+      "checker": {
+        "clean_harm": 2,
+        "different_changed_wrong": 0,
+        "different_repaired": 0,
+        "different_unchanged": 0,
+        "exact_retained": 2,
+        "harm_rate": 0.5,
+        "paired_exact_delta": -2,
+        "paired_exact_delta_bounds": [
+          -10,
+          6
+        ],
+        "repair_rate": null,
+        "resolved_clean": 4,
+        "resolved_noisy": 0,
+        "unresolved": 8
+      },
+      "copy": {
+        "clean_harm": 0,
+        "different_changed_wrong": 0,
+        "different_repaired": 0,
+        "different_unchanged": 0,
+        "exact_retained": 4,
+        "harm_rate": 0.0,
+        "paired_exact_delta": 0,
+        "paired_exact_delta_bounds": [
+          0,
+          0
+        ],
+        "repair_rate": null,
+        "resolved_clean": 4,
+        "resolved_noisy": 0,
+        "unresolved": 8
+      },
+      "protected": {
+        "clean_harm": 0,
+        "different_changed_wrong": 0,
+        "different_repaired": 0,
+        "different_unchanged": 0,
+        "exact_retained": 4,
+        "harm_rate": 0.0,
+        "paired_exact_delta": 0,
+        "paired_exact_delta_bounds": [
+          0,
+          0
+        ],
+        "repair_rate": null,
+        "resolved_clean": 4,
+        "resolved_noisy": 0,
+        "unresolved": 8
+      }
+    },
+    "gates": {
+      "acquisition": "INDETERMINATE",
+      "checker": "FAIL"
+    },
+    "paired_exact_delta_output_aware_bounds": [
+      -6,
+      2
+    ],
+    "unscored_changed_by_checker": 4
+  },
+  "scope": "blind transcription at the rectangle supplied by reader A",
+  "secondary_A_C": {
+    "counts": {
+      "checker": {
+        "clean_harm": 5,
+        "different_changed_wrong": 1,
+        "different_repaired": 0,
+        "different_unchanged": 2,
+        "exact_retained": 4,
+        "harm_rate": 0.5555555555555556,
+        "paired_exact_delta": -5,
+        "paired_exact_delta_bounds": [
+          -5,
+          -5
+        ],
+        "repair_rate": 0.0,
+        "resolved_clean": 9,
+        "resolved_noisy": 3,
+        "unresolved": 0
+      },
+      "copy": {
+        "clean_harm": 0,
+        "different_changed_wrong": 0,
+        "different_repaired": 0,
+        "different_unchanged": 3,
+        "exact_retained": 9,
+        "harm_rate": 0.0,
+        "paired_exact_delta": 0,
+        "paired_exact_delta_bounds": [
+          0,
+          0
+        ],
+        "repair_rate": 0.0,
+        "resolved_clean": 9,
+        "resolved_noisy": 3,
+        "unresolved": 0
+      },
+      "protected": {
+        "clean_harm": 0,
+        "different_changed_wrong": 0,
+        "different_repaired": 0,
+        "different_unchanged": 3,
+        "exact_retained": 9,
+        "harm_rate": 0.0,
+        "paired_exact_delta": 0,
+        "paired_exact_delta_bounds": [
+          0,
+          0
+        ],
+        "repair_rate": 0.0,
+        "resolved_clean": 9,
+        "resolved_noisy": 3,
+        "unresolved": 0
+      }
+    },
+    "gates": {
+      "acquisition": "PASS",
+      "checker": "FAIL"
+    },
+    "paired_exact_delta_output_aware_bounds": [
+      -5,
+      -5
+    ],
+    "unscored_changed_by_checker": 0
+  },
+  "version": 1
+}

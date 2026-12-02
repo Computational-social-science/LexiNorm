@@ -1,0 +1,88 @@
+{
+  "reader": "C",
+  "rows": [
+    {
+      "crop": "29607c6ec9",
+      "sha256": "6d39d2192654f66cd921c649a6e20755ebd7d236bcacc4a2ebefe69dae9c3ba2",
+      "status": "read",
+      "reading": "WILLIAM PRYCE"
+    },
+    {
+      "crop": "3e09275633",
+      "sha256": "a256cdd08e0bd6ba1ba68f54870ce437fb71b8998e6e2f7f71d0d85ad9680259",
+      "status": "read",
+      "reading": "Mr. Bigelow"
+    },
+    {
+      "crop": "5e20f5b290",
+      "sha256": "3ed55f47967a5f87f9700df02378633a3ceeecc90b9c939df81781c65fcd2192",
+      "status": "read",
+      "reading": "EBENEZER A. SMITH"
+    },
+    {
+      "crop": "6205f04ee4",
+      "sha256": "a5026c419afcc18cf047af1ed8610441728c61135abbee97aa0222e49a32b03b",
+      "status": "read",
+      "reading": "Berthier"
+    },
+    {
+      "crop": "6e109afc8c",
+      "sha256": "e60cf5f8c91600878e206a8dfe20ff6e33fd11f1e77ee955dbaf77afa2c108bd",
+      "status": "read",
+      "reading": "Mr. Bigelow"
+    },
+    {
+      "crop": "9bf543af4f",
+      "sha256": "fa8a18c884d1c26087961b3b2ee1317f2f7f425f4d4a6c8ff16d55e879d343f2",
+      "status": "read",
+      "reading": "Dr. Read"
+    },
+    {
+      "crop": "9fa6d680b3",
+      "sha256": "7d3589df726304953cd3aeaf5cd02de9939b98b02c73bfb37da243a4228eeddf",
+      "status": "read",
+      "reading": "capt. Orne"
+    },
+    {
+      "crop": "a6f0745236",
+      "sha256": "a859240777b5b479bc8ce0275118c186bb75ef5355d5ba347430fc999f5d21ca",
+      "status": "read",
+      "reading": "Capt.O."
+    },
+    {
+      "crop": "bac53b09e7",
+      "sha256": "9621a8dcab39db06b369de2e9e17cfba99c4b9245a5f43ac8915f683d01be598",
+      "status": "read",
+      "reading": "North Lane"
+    },
+    {
+      "crop": "d4a7d2bff3",
+      "sha256": "5e1708d58e6d8359395f3c249feeae7894ba1c8b8b2c28c486ff808776bda63a",
+      "status": "read",
+      "reading": "Melas"
+    },
+    {
+      "crop": "e0b5e91db0",
+      "sha256": "175d93b48e734e65cbefe0088783c4bb3c60062338e9ecfbe6348b0d3fb693d4",
+      "status": "read",
+      "reading": "Rev. Dr. Read"
+    },
+    {
+      "crop": "e1bc14446b",
+      "sha256": "1c141089af7dfea62c6abdffcb99f0031117b22d9a493392daeb2a1f0bb9dc79",
+      "status": "read",
+      "reading": "JOHN RUMSEY"
+    },
+    {
+      "crop": "f2980f4726",
+      "sha256": "57de92ddce0e8e4eb197222a0111ca6e9f700b0b0c9d7de7edaed143d60f7ac4",
+      "status": "blank"
+    },
+    {
+      "crop": "f2ea19e4c8",
+      "sha256": "e84170c03dac8ec60c61a15055d444cb7f0435f84765f4a04953f243f4ce07a5",
+      "status": "read",
+      "reading": "ROBERT HAMILTON"
+    }
+  ]
+}

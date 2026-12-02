@@ -37,3 +37,52 @@ The newer CLEF HIPE 2026 person–place release documents its derivation of Doma
 ## Secondary test of reading at a supplied location
 
 After both full-page packets were sealed, inspection found an occurrence where the two readers reported the same surname at disjoint coordinates. The second reader also recorded unread locations. Before scoring the checker or obtaining any third reading, register the following diagnostic on **all twelve** frozen reader-A rectangles. A new reader will receive only the twelve native pixel crops, in opaque randomized order, plus two planted controls. No article OCR, names, previous readings, source identities, coordinates or policy predictions are provided. Ask for the complete visible surface, including visible internal punctuation and case. A blank or clipped/illegible string is explicitly unscored. The two controls require exact transcription of a clean planted string and abstention on a blank. Fix the crops and their list before transcription. Count exact agreement with A at the supplied rectangle. For any new agreements, use the same surface outcomes as above and publish differences from the full-page comparison. Any mismatch, failed control or unclear boundary precludes a new confirmed reading for that occurrence. This post hoc diagnostic can qualify legibility at an A-selected location. It cannot validate A's original localization independently, supersede the two-reader primary result, or estimate locator performance on unseen pages.
+
+## Full-page results
+
+The two computational readers agreed on both text and location for four of the twelve marked occurrences. Each agreed reading was already correct in the HIPE input. Three other transcriptions disagreed about case, spacing or the end of the supplied span. In one further case both readers transcribed *Berthier* but their rectangles did not overlap. Four Wilmington signatures were located by only one reader. The eight unscored cases remain in the denominator. Reader B submitted a zero rectangle for each of its four unresolved records; the scorer input encodes each such rectangle as null. Both the submitted and normalized packet are preserved, with identical readings and statuses. These readers worked separately on shared images and used archival OCR to navigate. The print interpretation can therefore have shared errors. [Frozen frame and item counts](hipe-cross-title/frame.json) · [Wilmington submitted packet](hipe-cross-title/sn82014385-1810-01-17-a-i0004-reader-B-submitted.json) · [Paired outputs and eligibility](lexinorm-hipe-cross-title-results.json)
+
+| Publication and issue | Presented | Agreed clean | Agreed noisy | Unscored | Clean readings changed by default |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Philadelphia, July 1800 | 4 | 1 | 0 | 3 | 1 |
+| Wilmington, January 1810 | 8 | 3 | 0 | 5 | 1 |
+
+The default checker changed *Melas* to *Meals* in the military dispatch and the first *Mr. Bigelow* to *Mr. Below* in the school notice. The two other resolved occurrences were retained. Copying and protecting the supplied span retained all four. The clean-preservation criterion **failed**. The acquisition gate was **indeterminate** because the full-page protocol established no erroneous reading, leaving repair recall undefined. The observed paired change was −2 exact spans. The registered full-frame bound is [−10, +6]. The checker copied four of the eight unscored spans exactly, so their paired contribution is zero whatever the print says. Restricting possible gains or losses to the four changed, unscored inputs narrows the bound to [−6, +2]. These are bounds over the twelve selected occurrences, not uncertainty intervals for future newspapers.
+
+An independent archival search into the Philadelphia dispatch points to Louis-Alexandre Berthier. The April 1800 correspondence, the Dijon command and the BnF identity record help distinguish him from another officer with the same surname. This evidence supports a contextual referent on one selected case; it does not settle the reported May engagement. The default spelling output for the OCR input `Berthicr` was `Benthic`. It carried no authority identifier. [Original correspondence and namesake check](LEXINORM-HIPE-AUTHORITY-LEAD.md)
+
+## What changes when the location is supplied?
+
+A third computational reader received fourteen opaque images without OCR, article text, coordinates or other readings. It transcribed the planted text exactly and abstained on the blank. Its transcriptions matched the first reader on all twelve original crops, including case, spacing and punctuation. The twelve decoded pixel arrays were independently compared with the registered rectangles extracted from the original issue images. All matched. This isolates character recognition conditional on the supplied rectangles. Their selection and boundaries still come from reader A. [Blinded crops](hipe-cross-title/crops.zip) · [Crop-to-original map](hipe-cross-title/crop-frame.json) · [Third reader](hipe-cross-title/reader-C.json)
+
+| Given the frozen location | Clean OCR | Naturally wrong OCR | Exact repairs by default | Clean spans changed by default |
+| --- | ---: | ---: | ---: | ---: |
+| Philadelphia | 3 | 1 | 0 | 2 |
+| Wilmington | 6 | 2 | 0 | 3 |
+| Both selected items | 9 | 3 | 0 | 5 |
+
+The three naturally incorrect OCR strings were `Berthicr` for the printed *Berthier*, `EBENK 7 AK A. SMITH` for *EBENEZER A. SMITH*, and `WILLIAM rUTCE` for *WILLIAM PRYCE*. The checker changed the first to `Benthic` and copied the other two. On the same printed board list it changed the already correct *JOHN RUMSEY* to *JOHN RAMSEY*. Across the twelve supplied locations, the default checker consequently retained four exact spans, compared with nine for copying or protecting the supplied spans. The repeated *Mr. Bigelow* accounts for two separate harmed occurrences of one person spelling. Reported harm of 5/9 is descriptive of these nine clean occurrences. [Paired primary and secondary results](lexinorm-hipe-crop-results.json) · [Original Wilmington page](https://www.loc.gov/resource/sn82014385/1810-01-17/ed-1/?sp=4)
+
+![Four printed signatures in the Wilmington notice](figures/gazette/1810-01-17-board.png)
+
+The design isolates two decisions for the next experiment. A document-level system must first find the right occurrence and its boundaries. Given a location, a repair system must distinguish a valid unfamiliar name from a corrupted one, and must abstain if support for an identity or spelling is insufficient. Compare retrieval, protection and copying on sealed source families using both document-level and supplied-location inputs. Count candidates rejected for ambiguity and every issued authority ID. The three exposed damaged strings can serve as regression cases. Confirmation requires fresh persons and publication lineages.
+
+## Replay
+
+The experiment was registered at `4727eb5`, the original scans were frozen at `3bdabb1`, and the blind crop frame and two full-page readings were sealed at `e14f3e6`. Use the pinned English TSV linked above and the historical dictionary inputs described in the [software replay](LEXINORM-SOFTWARE-CONTEXT-RESULTS.md). The [archived issue manifests](hipe-cross-title/issue-manifests.zip) preserve the exact JSON bytes used for the linkage digests. Extract them into a local directory with one subdirectory per item. For each page recorded in its published link file, download its `ocr_url` JSON to `<page>.json` in that item's directory. Download the selected `image_url` to `native-<page>.jp2`. The following PowerShell commands use the study's default local paths and an existing empty output directory `OUT`.
+
+```powershell
+$records = 'validation/hipe-cross-title'
+$source = '.local-data/hipe-cross-title'
+$tsv = '.local-data/hipe-1790-03-03/hipe-dev.tsv'
+$items = @('sn84026272-1800-07-26-a-i0003', 'sn82014385-1810-01-17-a-i0004')
+python -B validation/hipe_title_frame.py --tsv $tsv --frame --output OUT/frame.json
+$evidence = @()
+foreach ($item in $items) {
+    python -B validation/hipe_title_frame.py --tsv $tsv --item $item --page-dir "$source/$item" --output "OUT/$item-link.json"
+    $page = (Get-Content -Raw "OUT/$item-link.json" | ConvertFrom-Json).candidate_page
+    $evidence += @('--link', "OUT/$item-link.json", '--reference', "$records/$item-reader-A.json", '--reference', "$records/$item-reader-B.json", '--image', "$item=$source/$item/native-$page.jp2")
+}
+uv run --python 3.14.2 --no-project --with . --with symspellpy==6.9.0 --with editdistpy==0.1.6 python -B validation/hipe_cross_title_surface.py --tsv $tsv --frame OUT/frame.json @evidence --data-dir .local-data --output OUT/primary.json
+python -B validation/hipe_blind_crops.py --directory $records --predictions OUT/primary.json --reader "$records/reader-C.json" --pack "$records/crops.zip" --output OUT/crops.json
+```

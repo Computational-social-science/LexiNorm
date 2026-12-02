@@ -170,6 +170,46 @@ GAZETTE_SCAN = Path("validation/figures/gazette/1790-03-31-signatures.png")
 GAZETTE_SCAN_SHA256 = "73467f2068a39b19d59c1513dc2794c0267d1e01eccdc553e81101ee935e3b48"
 GAZETTE_PAGE_SHA256 = "64ba2f9c38ab3a13ea86c6b9eae9aacb78756131631b343c96c315050e136664"
 GAZETTE_BBOX = [587, 2284, 556, 38]
+CROSS_TITLE_ROOT = Path("validation/hipe-cross-title")
+CROSS_TITLE_RESULT = Path("validation/lexinorm-hipe-cross-title-results.json")
+CROSS_TITLE_PROTOCOL = Path("validation/LEXINORM-HIPE-CROSS-TITLE.md")
+CROSS_TITLE_FRAME = CROSS_TITLE_ROOT / "frame.json"
+CROSS_TITLE_LINEAGE = CROSS_TITLE_ROOT / "lineage.json"
+CROSS_TITLE_CROP_FRAME = CROSS_TITLE_ROOT / "crop-frame.json"
+CROSS_TITLE_CROP_READER = CROSS_TITLE_ROOT / "reader-C.json"
+CROSS_TITLE_CROP_ARCHIVE = CROSS_TITLE_ROOT / "crops.zip"
+CROSS_TITLE_CROP_RESULT = Path("validation/lexinorm-hipe-crop-results.json")
+CROSS_TITLE_AUTHORITY = Path("validation/LEXINORM-HIPE-AUTHORITY-LEAD.md")
+CROSS_TITLE_CROP_SHA256 = (
+    "b77137e6b97727f7cd01e5dab7bc4df47968c537b50ce587a1fd16bbb364decc"
+)
+CROSS_TITLE_ARCHIVE_SHA256 = (
+    "268db062776b23d87d9199cd3b15fdbd0996dd26202e68029c69e0bae23f2569"
+)
+CROSS_TITLE_BLOB = "374234193af3e4583c1ad18ed25c52dfbd07633a"
+CROSS_TITLES = (
+    (
+        "sn84026272",
+        "sn84026272-1800-07-26-a-i0003",
+        "3",
+        "1800-07-26",
+        "Gazette of the United States",
+    ),
+    (
+        "sn82014385",
+        "sn82014385-1810-01-17-a-i0004",
+        "4",
+        "1810-01-17",
+        "Delaware Gazette",
+    ),
+)
+CROSS_TITLE_SCAN = Path("validation/figures/gazette/1810-01-17-board.png")
+CROSS_TITLE_SCAN_SHA256 = (
+    "57c8ddb0f84e94dfdbe49f5b33752e2d4ce05945e94cd9db25640e907c40b26b"
+)
+CROSS_TITLE_SCAN_IMAGE_SHA256 = (
+    "164497d826904c4fdbc056f4aee3e5676e52c47dcd9b0eec65092409590a3b9a"
+)
 GAZETTE_ARMS = (
     ("copy", "Unchanged input"),
     ("checker", "Frozen default checker"),
@@ -185,7 +225,13 @@ AJMC_ILLUSTRATIONS = {
         2274,
     ),
 }
-BINARY_DOWNLOADS = (*AJMC_ILLUSTRATIONS, GAZETTE_SCAN)
+BINARY_DOWNLOADS = (
+    *AJMC_ILLUSTRATIONS,
+    GAZETTE_SCAN,
+    CROSS_TITLE_SCAN,
+    CROSS_TITLE_CROP_ARCHIVE,
+    CROSS_TITLE_ROOT / "issue-manifests.zip",
+)
 OPTIONAL_DOWNLOADS = (
     COMPOUND_RESULT,
     COMPOUND_REPORT,
@@ -228,6 +274,20 @@ OPTIONAL_DOWNLOADS = (
     *GAZETTE_FIRST[:3],
     *GAZETTE_SECOND[:3],
     GAZETTE_REPLAY,
+    CROSS_TITLE_RESULT,
+    CROSS_TITLE_PROTOCOL,
+    CROSS_TITLE_FRAME,
+    CROSS_TITLE_LINEAGE,
+    CROSS_TITLE_CROP_FRAME,
+    CROSS_TITLE_CROP_READER,
+    CROSS_TITLE_CROP_RESULT,
+    CROSS_TITLE_AUTHORITY,
+    *(
+        CROSS_TITLE_ROOT / f"{item}-{filename}.json"
+        for _, item, _, _, _ in CROSS_TITLES
+        for filename in ("link", "reader-A", "reader-B")
+    ),
+    CROSS_TITLE_ROOT / "sn82014385-1810-01-17-a-i0004-reader-B-submitted.json",
     *BINARY_DOWNLOADS,
     SILVER_PROTOCOL,
     SIM_FEASIBILITY,
@@ -3784,6 +3844,393 @@ def gazette_person_panel(files, link_root):
     )
 
 
+def cross_title_counts(rows):
+    counts = dict.fromkeys(
+        (
+            "resolved_clean",
+            "resolved_noisy",
+            "unresolved",
+            "different_repaired",
+            "clean_harm",
+        ),
+        0,
+    )
+    for row in rows:
+        original, printed = row["observed"], row["reading"]
+        copy, checker, protected = (
+            row["arms"][arm]["result"] for arm in ("copy", "checker", "protected")
+        )
+        if (
+            not all(isinstance(value, str) for value in (original, checker))
+            or not original
+            or copy != original
+            or protected != original
+        ):
+            raise ValueError("The supplied-span control differs from copying")
+        if printed is None:
+            counts["unresolved"] += 1
+        elif original == printed:
+            counts["resolved_clean"] += 1
+            counts["clean_harm"] += checker != printed
+        else:
+            counts["resolved_noisy"] += 1
+            counts["different_repaired"] += checker == printed
+    net = counts["different_repaired"] - counts["clean_harm"]
+    pending = counts["unresolved"]
+    return {
+        **counts,
+        "paired_exact_delta": net,
+        "paired_exact_delta_bounds": [net - pending, net + pending],
+    }
+
+
+def cross_title_reader(files, title, item, page, reader, stage):
+    path = CROSS_TITLE_ROOT / f"{item}-reader-{reader}.json"
+    field = f"reader_{reader}_sha256_lf"
+    if path not in files and field not in title:
+        return {}
+    raw = files[path].replace(b"\r\n", b"\n")
+    packet = json.loads(raw)
+    packet_hash = hashlib.sha256(raw).hexdigest()
+    if (
+        packet_hash != title[field]
+        or packet["item"] != item
+        or packet["page"] != page
+        or packet["reader"] != reader
+        or packet["page_image_sha256"] != title["page_image_sha256"]
+        or not re.fullmatch("[a-f0-9]{64}", packet["page_image_sha256"])
+        or packet["dimensions"] != [stage["width"], stage["height"]]
+    ):
+        raise ValueError("Reader packet has invalid source bindings")
+    rows = {row["mention"]: row for row in packet["rows"]}
+    if len(rows) != len(packet["rows"]):
+        raise ValueError("Reader packet duplicates a registered occurrence")
+    return rows
+
+
+def cross_title_reference_agrees(row, readers, dimensions):
+    if type(row["partial"]) is not bool or (
+        row["reading"] is not None
+        and (
+            not isinstance(row["reading"], str)
+            or not any(char.isalnum() for char in row["reading"])
+        )
+    ):
+        return False
+    witnesses = [reader.get(row["mention"], {}) for reader in readers]
+    if row["partial"] or any(witness.get("status") != "read" for witness in witnesses):
+        return row["reading"] is None
+    boxes = [witness["bbox"] for witness in witnesses]
+    for box in boxes:
+        x, y, width, height = box
+        if (
+            not all(type(coordinate) is int for coordinate in box)
+            or min(x, y) < 0
+            or min(width, height) <= 0
+            or x + width > dimensions[0]
+            or y + height > dimensions[1]
+        ):
+            return False
+    (x1, y1, w1, h1), (x2, y2, w2, h2) = boxes
+    width = max(0, min(x1 + w1, x2 + w2) - max(x1, x2))
+    height = max(0, min(y1 + h1, y2 + h2) - max(y1, y2))
+    readings = [witness["reading"] for witness in witnesses]
+    if width * height * 2 < min(w1 * h1, w2 * h2) or readings[0] != readings[1]:
+        return row["reading"] is None
+    return row["reading"] == readings[0] and boxes == [row["bbox"], row["second_bbox"]]
+
+
+def cross_title_bound_report(files):
+    try:
+        report, _ = ajmc_json(files, CROSS_TITLE_RESULT)
+        frame, frame_hash = ajmc_json(files, CROSS_TITLE_FRAME)
+        bindings = report["bindings"]
+        held = [spec[0] for spec in CROSS_TITLES]
+        if (
+            report["version"] != 1
+            or frame["version"] != 1
+            or bindings["frame_sha256_lf"] != frame_hash
+            or frame["hipe_git_blob"] != CROSS_TITLE_BLOB
+            or bindings["hipe_git_blob"] != CROSS_TITLE_BLOB
+            or frame["selected_title_ids"] != held
+            or [title["title"] for title in report["by_title"]] != held
+        ):
+            return None
+        selections = {entry["title"]: entry["selected"] for entry in frame["titles"]}
+        articles = []
+        rows_all = []
+        for spec, title in zip(CROSS_TITLES, report["by_title"], strict=True):
+            lccn, item, page, date, _ = spec
+            selected = selections[lccn]
+            path = CROSS_TITLE_ROOT / f"{item}-link.json"
+            link, link_hash = ajmc_json(files, path)
+            stage = next(entry for entry in link["pages"] if entry["page"] == page)
+            rows = title["rows"]
+            mentions = selected["mentions"]
+            if (
+                title["source"] != "LINKED"
+                or link["status"] != "LINKED"
+                or title["link_sha256_lf"] != link_hash
+                or link["hipe_git_blob"] != CROSS_TITLE_BLOB
+                or link["title"] != lccn
+                or title["item"] != item
+                or link["item"] != item
+                or selected["item"] != item
+                or link["document"] != selected["document"]
+                or title["page"] != page
+                or link["candidate_page"] != page
+                or title["page_ocr_sha256"] != stage["ocr_sha256"]
+                or title["page_image_url"] != stage["image_url"]
+                or title["issue_url"] != link["issue_url"]
+                or title["issue_url"] != f"https://www.loc.gov/item/{lccn}/{date}/ed-1/"
+                or title["total_coarse_person"] != selected["coarse_people"]
+                or title["cap_omitted"] != selected["cap_omitted"]
+                or len(rows) != len(mentions)
+            ):
+                return None
+            readers = [
+                cross_title_reader(files, title, item, page, label, stage)
+                for label in ("A", "B")
+            ]
+            for row, occurrence in zip(rows, mentions, strict=True):
+                if row["document"] != selected["document"] or any(
+                    row[key] != occurrence[key] for key in ("mention", "start", "end")
+                ):
+                    return None
+                if not cross_title_reference_agrees(
+                    row, readers, (stage["width"], stage["height"])
+                ):
+                    return None
+            counts = cross_title_counts(rows)
+            if any(
+                title["counts"]["checker"][key] != value
+                for key, value in counts.items()
+            ):
+                return None
+            articles.append((spec, title, counts))
+            rows_all.extend(rows)
+        counts = cross_title_counts(rows_all)
+        if any(
+            report["counts"]["checker"][key] != value for key, value in counts.items()
+        ):
+            return None
+        clean, noisy, pending = (
+            counts[key] for key in ("resolved_clean", "resolved_noisy", "unresolved")
+        )
+        repairs, harms = counts["different_repaired"], counts["clean_harm"]
+        acquisition = (
+            "PASS" if clean and noisy else "INDETERMINATE" if pending else "FAIL"
+        )
+        checker = "INDETERMINATE"
+        if harms or (not pending and noisy and not repairs):
+            checker = "FAIL"
+        elif not pending and repairs:
+            checker = "PASS"
+        if report["gates"] != {"acquisition": acquisition, "checker": checker}:
+            return None
+        return articles, counts, report["gates"]
+    except (AttributeError, KeyError, StopIteration, TypeError, ValueError):
+        return None
+
+
+def cross_title_scan_bytes(files):
+    raw = files.get(CROSS_TITLE_SCAN, b"")
+    return raw if hashlib.sha256(raw).hexdigest() == CROSS_TITLE_SCAN_SHA256 else b""
+
+
+def cross_title_scan_figure(files, articles):
+    raw = cross_title_scan_bytes(files)
+    if (
+        not raw
+        or articles[1][1].get("page_image_sha256") != CROSS_TITLE_SCAN_IMAGE_SHA256
+    ):
+        return ""
+    image = b64encode(raw).decode("ascii")
+    return (
+        '<figure style="margin-inline:0;max-width:100%">'
+        f'<img src="data:image/png;base64,{image}" width="490" height="166" '
+        'style="display:block;max-width:100%;height:auto" loading="lazy" '
+        'alt="Scanned Board of Health notice in the Delaware Gazette.">'
+        "<figcaption>Original print, 17 January 1810, page 4. Library of Congress.</figcaption></figure>"
+    )
+
+
+def cross_title_archive_bytes(files):
+    raw = files.get(CROSS_TITLE_CROP_ARCHIVE, b"")
+    return raw if hashlib.sha256(raw).hexdigest() == CROSS_TITLE_ARCHIVE_SHA256 else b""
+
+
+def cross_title_crop_panel(files, articles, link_root):
+    try:
+        record, record_hash = ajmc_json(files, CROSS_TITLE_CROP_RESULT)
+        if (
+            record_hash != CROSS_TITLE_CROP_SHA256
+            or record["diagnostic_gate"] != "PASS"
+        ):
+            return ""
+        for field, path in (
+            ("primary_sha256_lf", CROSS_TITLE_RESULT),
+            ("crop_frame_sha256_lf", CROSS_TITLE_CROP_FRAME),
+            ("reader_C_sha256_lf", CROSS_TITLE_CROP_READER),
+        ):
+            raw = files[path].replace(b"\r\n", b"\n")
+            if hashlib.sha256(raw).hexdigest() != record["bindings"][field]:
+                return ""
+        if record["bindings"]["crop_archive_sha256"] != CROSS_TITLE_ARCHIVE_SHA256:
+            return ""
+        total_rows = []
+        for label, key in (
+            ("Full-page location and reading", "primary_A_B"),
+            ("Blind reading at supplied coordinates", "secondary_A_C"),
+        ):
+            arm = record[key]
+            counts = arm["counts"]["checker"]
+            low, high = arm["paired_exact_delta_output_aware_bounds"]
+            metrics = "".join(
+                f"<td>{counts[field]}</td>"
+                for field in (
+                    "resolved_clean",
+                    "resolved_noisy",
+                    "unresolved",
+                    "different_repaired",
+                    "clean_harm",
+                )
+            )
+            total_rows.append(
+                f'<tr><th scope="row">{label}</th>{metrics}<td>{low:+d} to {high:+d}</td></tr>'
+            )
+        examples = []
+        for ((lccn, item, page, date, name), _, _), article, mention in zip(
+            articles, record["by_title"], (9, 9), strict=True
+        ):
+            if item != article["item"]:
+                return ""
+            row = next(row for row in article["rows"] if row["mention"] == mention)
+            inputs = row["observed"], row["reading"], row["arms"]["checker"]["result"]
+            cells = "".join(
+                f"<td><code>{escape(value)}</code></td>" for value in inputs
+            )
+            url = f"https://www.loc.gov/resource/{lccn}/{date}/ed-1/?sp={page}"
+            examples.append(
+                f'<tr><th scope="row"><a href="{url}">{name}, p. {page}</a>'
+                f' <small><code>{escape(row["crop"])}.png</code></small></th>{cells}</tr>'
+            )
+    except (AttributeError, KeyError, StopIteration, TypeError, ValueError):
+        return ""
+    root = escape(link_root, quote=True)
+    links = " · ".join(
+        f'<a href="{root}{path.as_posix()}">{label}</a>'
+        for path, label in (
+            (CROSS_TITLE_CROP_RESULT, "Blind crop results"),
+            (CROSS_TITLE_CROP_FRAME, "Crop identifiers and digests"),
+            (CROSS_TITLE_CROP_READER, "Blind transcription"),
+            (CROSS_TITLE_CROP_ARCHIVE, "Original pixel crops (ZIP)"),
+            (CROSS_TITLE_PROTOCOL, "Protocol and replay"),
+            (CROSS_TITLE_AUTHORITY, "Archival evidence for Berthier"),
+        )
+        if path in files
+        and (path != CROSS_TITLE_CROP_ARCHIVE or cross_title_archive_bytes(files))
+    )
+    return (
+        "<details><summary>Blind reading at supplied coordinates</summary>"
+        "<p>The crop reader matched all twelve readings at the first reader’s coordinates. "
+        "Both planted controls passed. This comparison tests legibility at those coordinates. "
+        "Independent localization remains limited to the four full-page agreements.</p>"
+        '<div class="table-wrap" role="region" aria-label="Full-page and blind crop counts" tabindex="0">'
+        "<table><caption>Two readings of the same twelve selected spans</caption>"
+        '<thead><tr><th scope="col">Comparison</th><th scope="col">Clean</th><th scope="col">Noisy</th>'
+        '<th scope="col">Unscored</th><th scope="col">Exact repairs</th><th scope="col">Clean harms</th>'
+        '<th scope="col">Paired change bounds</th></tr></thead>'
+        f'<tbody>{"".join(total_rows)}</tbody></table></div>'
+        "<p>The bounds count only unscored cases where the checker changed the input. "
+        "On the crop readings, the checker repaired 0 of 3 noisy spans and changed 5 of 9 clean spans.</p>"
+        '<div class="table-wrap" role="region" aria-label="Verified crop examples" tabindex="0">'
+        "<table><caption>Each example links to the original page and names its file in the ZIP.</caption>"
+        '<thead><tr><th scope="col">Source and crop</th><th scope="col">OCR input</th><th scope="col">Print</th>'
+        '<th scope="col">Default checker</th></tr></thead>'
+        f'<tbody>{"".join(examples)}</tbody></table></div><p>{links}</p></details>'
+    )
+
+
+def cross_title_panel(files, link_root):
+    verified = cross_title_bound_report(files)
+    if verified is None:
+        return ""
+    articles, counts, gates = verified
+    rows = []
+    occurrences = []
+    for (lccn, _, page, date, name), title, metrics in articles:
+        url = f"https://www.loc.gov/resource/{lccn}/{date}/ed-1/?sp={page}"
+        quantities = "".join(
+            f"<td>{metrics[key]}</td>"
+            for key in (
+                "resolved_clean",
+                "resolved_noisy",
+                "unresolved",
+                "different_repaired",
+                "clean_harm",
+            )
+        )
+        rows.append(
+            f'<tr><th scope="row"><a href="{url}">{name}</a> <small>{lccn}</small></th>'
+            f'{quantities}<td>{metrics["paired_exact_delta"]:+d}</td></tr>'
+        )
+        occurrences.extend(title["rows"])
+    candidates = {}
+    for row in sorted(
+        occurrences, key=lambda record: (record["document"], record["mention"])
+    ):
+        if row["reading"] is not None:
+            candidates.setdefault(row["reading"] != row["observed"], row)
+    examples = "".join(
+        "<tr>"
+        + "".join(
+            f"<td><code>{escape(value)}</code></td>"
+            for value in (
+                row["observed"],
+                row["reading"],
+                row["arms"]["checker"]["result"],
+            )
+        )
+        + "</tr>"
+        for noisy in (False, True)
+        if (row := candidates.get(noisy)) is not None
+    )
+    example_table = (
+        '<div class="table-wrap" role="region" aria-label="Cross-title paired examples" tabindex="0">'
+        "<table><caption>First resolved example of each kind in source order. Copy and perfect span protection both return the input.</caption>"
+        '<thead><tr><th scope="col">OCR input</th><th scope="col">Print</th><th scope="col">Default checker</th></tr></thead>'
+        f"<tbody>{examples}</tbody></table></div>"
+        if examples
+        else ""
+    )
+    root = escape(link_root, quote=True)
+    links = " · ".join(
+        f'<a href="{root}{path.as_posix()}">{label}</a>'
+        for path, label in (
+            (CROSS_TITLE_PROTOCOL, "Study and replay"),
+            (CROSS_TITLE_FRAME, "All screened titles"),
+            (CROSS_TITLE_LINEAGE, "Publication lineage"),
+            (CROSS_TITLE_RESULT, "Paired results"),
+        )
+        if path in files
+    )
+    low, high = counts["paired_exact_delta_bounds"]
+    return (
+        '<details id="hipe-cross-title-evidence"><summary>Inspect the cross-title newspaper comparison</summary>'
+        f'<p>Reference acquisition <strong>{gates["acquisition"]}</strong>. '
+        f'Default checker <strong>{gates["checker"]}</strong>. '
+        f'Observed exact-span change versus copy {counts["paired_exact_delta"]:+d}. Including unscored mentions, bounds {low:+d} to {high:+d}.</p>'
+        "<p>The two items have distinct catalogue identifiers. The Philadelphia title shares a Gazette lineage with the previous comparison.</p>"
+        '<div class="table-wrap" role="region" aria-label="Cross-title person-span counts" tabindex="0">'
+        "<table><caption>Surface fidelity given the annotated spans</caption>"
+        '<thead><tr><th scope="col">Title</th><th scope="col">Clean</th><th scope="col">Noisy</th>'
+        '<th scope="col">Unscored</th><th scope="col">Exact repairs</th><th scope="col">Clean harms</th><th scope="col">Net</th></tr></thead>'
+        f'<tbody>{"".join(rows)}</tbody></table></div>{example_table}{cross_title_scan_figure(files, articles)}'
+        f"<p>{links}</p>{cross_title_crop_panel(files, articles, link_root)}</details>"
+    )
+
+
 def ajmc_context_panel(files, link_root="evidence/"):
     """Show the cross-line comparison only with a matching independent print review."""
     try:
@@ -3857,7 +4304,8 @@ def ajmc_context_panel(files, link_root="evidence/"):
         '<th scope="col">Unique wrong-page</th><th scope="col">Provisional differing mentions</th>'
         '<th scope="col">Added person intervals confirmed in capped print review</th></tr></thead>'
         f"<tbody>{rows}</tbody></table></div>{example}"
-        f"{coordinates}{boundary}{gazette_person_panel(files, link_root)}<p>{links}</p></div>"
+        f"{coordinates}{boundary}{gazette_person_panel(files, link_root)}"
+        f"{cross_title_panel(files, link_root)}<p>{links}</p></div>"
     )
 
 
@@ -4454,6 +4902,10 @@ def pages(root):
             del files[path]
     if GAZETTE_SCAN in files and not gazette_scan_bytes(files):
         del files[GAZETTE_SCAN]
+    if CROSS_TITLE_SCAN in files and not cross_title_scan_bytes(files):
+        del files[CROSS_TITLE_SCAN]
+    if CROSS_TITLE_CROP_ARCHIVE in files and not cross_title_archive_bytes(files):
+        del files[CROSS_TITLE_CROP_ARCHIVE]
     text = {
         path: "\n".join(data.decode("utf-8-sig").splitlines())
         for path, data in files.items()
