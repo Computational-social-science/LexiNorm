@@ -1,0 +1,14 @@
+{
+  "candidate_items_in_title_after_first": 4,
+  "examined_in_order": [
+    {
+      "coarse_people": 1,
+      "item": "sn83030483-1790-03-31-a-i0004",
+      "multirow_in_first_16": 1
+    }
+  ],
+  "hipe_git_blob": "374234193af3e4583c1ad18ed25c52dfbd07633a",
+  "original_absent_item": "sn83030483-1790-03-03-a-i0001",
+  "selected": "sn83030483-1790-03-31-a-i0004",
+  "version": 1
+}
