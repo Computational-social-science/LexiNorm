@@ -1,0 +1,71 @@
+{
+  "dimensions": [
+    3220,
+    5095
+  ],
+  "hipe_git_blob": "374234193af3e4583c1ad18ed25c52dfbd07633a",
+  "iiif_info_url": "https://tile.loc.gov/image-services/iiif/service:sgp:sgpbatches:batch_dlc_himalayan_ver02:data:sn83030483:print:1790033101:0004/info.json",
+  "item": "sn83030483-1790-03-31-a-i0004",
+  "page": "4",
+  "page_image_sha256": "64ba2f9c38ab3a13ea86c6b9eae9aacb78756131631b343c96c315050e136664",
+  "page_image_url": "https://tile.loc.gov/storage-services/service/sgp/sgpbatches/batch_dlc_himalayan_ver02/data/sn83030483/print/1790033101/0004.jp2",
+  "page_link_sha256_lf": "049cbbb5469907e6a24ed5fa887c5e167a39b113a80ce7ed8b0dc6fcb0d69aa2",
+  "primary_reference_sha256_lf": "5926d97cc2865f72ad487823d514eb0bf0fa96171e1ea54e4869f61b05e473d6",
+  "reader_provenance": "Two isolated computational readers on the same archival scan; secondary rectangles locate occurrences and the primary rectangles delimit the transcribed strings.",
+  "rows": [
+    {
+      "bbox": [
+        587,
+        2284,
+        556,
+        38
+      ],
+      "document": 1,
+      "mention": 7,
+      "observed": "Vian, J. Cadiot Lombard-Rebian",
+      "partial": false,
+      "reader_agreement": "agree",
+      "reading": "Vian, J. Cadiot Lombard-Rebian",
+      "region_overlap_fraction_of_smaller": 1.0,
+      "second_bbox": [
+        590,
+        2284,
+        520,
+        30
+      ],
+      "status": "equal"
+    }
+  ],
+  "second_reader_record": {
+    "document_id": "sn83030483-1790-03-31-a-i0004",
+    "document_index": 1,
+    "image": {
+      "coordinate_system": "native image pixels, origin top-left",
+      "height": 5095,
+      "sha256": "64BA2F9C38AB3A13EA86C6B9EAE9AACB78756131631B343C96C315050E136664",
+      "source_url": "https://tile.loc.gov/storage-services/service/sgp/sgpbatches/batch_dlc_himalayan_ver02/data/sn83030483/print/1790033101/0004.jp2",
+      "width": 3220
+    },
+    "registration": "b587b56",
+    "rows": [
+      {
+        "bbox": [
+          590,
+          2284,
+          520,
+          30
+        ],
+        "doc": 1,
+        "mention": 7,
+        "notes": "Printed in the signed line below “(Signed)”. Read directly from the original JP2. The trailing period is outside the marked HIPE span. BBox is a native-pixel enclosure of the full marked name line.",
+        "observed": "Vian, J. Cadiot Lombard-Rebian",
+        "reading": "Vian, J. Cadiot Lombard-Rebian",
+        "status": "equal"
+      }
+    ],
+    "source_page": 4
+  },
+  "second_reference_sha256_lf": "0b3c994bb469a25cec2fa9b2b91c1e3fe4a87fd4150bd1279720bb2b0c3c4a2b",
+  "total_coarse_person": 1,
+  "version": 1
+}

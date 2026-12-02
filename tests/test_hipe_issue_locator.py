@@ -88,3 +88,49 @@ def test_rejects_missing_or_wordless_pages():
         locator.compare(ARTICLE, partial)
     with pytest.raises(ValueError, match="lacks OCR tokens"):
         locator.compare(ARTICLE, pages(**{"2": " \n!_ "}))
+
+
+def extension_fixture(monkeypatch, following=("B-pers", "I-pers")):
+    def body(identifier, text, tags=()):
+        tags = dict(enumerate(tags))
+        rows = [
+            "\t".join([word, tags.get(index, "O"), *(["_"] * 8)])
+            for index, word in enumerate(text.split())
+        ]
+        return [locator.DOCUMENT + identifier, *rows]
+
+    lines = [locator.HEADER]
+    lines += body(locator.ITEM, FIRST)
+    lines += body(locator.EXTENSION_ITEM, ARTICLE, following)
+    # Tokens and labels beyond the selected item must not enter the census.
+    for index in range(3):
+        lines += body(locator.GAZETTE + f"fake{index}", FIRST, ("wrong",))
+    raw = "\n".join(lines).encode()
+    monkeypatch.setattr(locator, "HIPE_BLOB", locator.git_blob(raw))
+    return raw
+
+
+def test_extension_label_selection_and_linkage(monkeypatch):
+    raw = extension_fixture(monkeypatch)
+    selection = locator.select_gazette(raw)
+    assert selection["candidate_items_in_title_after_first"] == 4
+    assert selection["selected"] == locator.EXTENSION_ITEM
+    assert selection["examined_in_order"] == [
+        {"item": locator.EXTENSION_ITEM, "coarse_people": 1, "multirow_in_first_16": 1}
+    ]
+    issue = {key: value.encode() for key, value in pages(**{"3": ARTICLE}).items()}
+    result = locator.run(raw, issue, locator.EXTENSION_ITEM)
+    assert (result["item"], result["document"], result["candidate_page"]) == (
+        locator.EXTENSION_ITEM,
+        1,
+        "3",
+    )
+    legacy = locator.run(raw, issue)
+    assert legacy == locator.run(raw, issue, locator.ITEM)
+    assert "document" not in legacy
+
+
+def test_extension_requires_bio_selection_even_if_registered(monkeypatch):
+    raw = extension_fixture(monkeypatch, ("B-pers", "O"))
+    with pytest.raises(ValueError, match="Invalid literal coarse BIO"):
+        locator.item_tokens(raw, locator.EXTENSION_ITEM)

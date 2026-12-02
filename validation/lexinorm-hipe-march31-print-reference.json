@@ -1,0 +1,118 @@
+{
+  "alto_dimensions": [
+    12880,
+    20380
+  ],
+  "alto_sha256": "38f385ce34916493b2539a9ac9a792241a73538ab7993832a6617be7639a98a5",
+  "alto_units_per_native_pixel": 4,
+  "alto_url": "https://tile.loc.gov/storage-services/service/sgp/sgpbatches/batch_dlc_himalayan_ver02/data/sn83030483/print/1790033101/0004.xml",
+  "beyond_cap": 0,
+  "cap": 16,
+  "coarse_literal_entity_counts": {
+    "loc": 4,
+    "org": 2,
+    "pers": 1,
+    "time": 1
+  },
+  "document": 1,
+  "hipe_commit": "147f5bc3c7fb7e5c6b024a9ffd6503cd019fb9ea",
+  "hipe_git_blob": "374234193af3e4583c1ad18ed25c52dfbd07633a",
+  "hipe_path": "data/v2.1/hipe2020/en/HIPE-2022-v2.1-hipe2020-dev-en.tsv",
+  "iiif_info_sha256": "21e2043042504df57db6e26a2590ddcd5ab8bee9e35473d53976e552655cfd12",
+  "iiif_info_url": "https://tile.loc.gov/image-services/iiif/service:sgp:sgpbatches:batch_dlc_himalayan_ver02:data:sn83030483:print:1790033101:0004/info.json",
+  "issue_metadata_sha256": "c0202d96f544fd708cf6d807540a7d8b611abc5b4a8be589caa16478ca16ac28",
+  "item": "sn83030483-1790-03-31-a-i0004",
+  "native_dimensions": [
+    3220,
+    5095
+  ],
+  "page": "4",
+  "page_image_bytes": 2052054,
+  "page_image_sha256": "64ba2f9c38ab3a13ea86c6b9eae9aacb78756131631b343c96c315050e136664",
+  "page_image_url": "https://tile.loc.gov/storage-services/service/sgp/sgpbatches/batch_dlc_himalayan_ver02/data/sn83030483/print/1790033101/0004.jp2",
+  "page_link_sha256_lf": "049cbbb5469907e6a24ed5fa887c5e167a39b113a80ce7ed8b0dc6fcb0d69aa2",
+  "page_url": "https://www.loc.gov/resource/sn83030483/1790-03-31/ed-1/?sp=4",
+  "partial_person": 0,
+  "reviewed_person": 1,
+  "rows": [
+    {
+      "bbox": [
+        587,
+        2284,
+        556,
+        38
+      ],
+      "crop_sha256": "73467f2068a39b19d59c1513dc2794c0267d1e01eccdc553e81101ee935e3b48",
+      "document": 1,
+      "mention": 7,
+      "note": "The printed span follows (Signed) and encloses the selected BIO rows. The trailing prose period is outside the crop and reading. Internal comma, initial and hyphen are visible. The contiguous string begins a signature list. It does not establish that the annotation denotes a single person.",
+      "observed": "Vian, J. Cadiot Lombard-Rebian",
+      "observed_token_rows": [
+        {
+          "coarse_literal": "B-pers",
+          "misc": "NoSpaceAfter",
+          "partial": false,
+          "row": 407,
+          "token": "Vian"
+        },
+        {
+          "coarse_literal": "I-pers",
+          "misc": "_",
+          "partial": false,
+          "row": 408,
+          "token": ","
+        },
+        {
+          "coarse_literal": "I-pers",
+          "misc": "NoSpaceAfter",
+          "partial": false,
+          "row": 409,
+          "token": "J"
+        },
+        {
+          "coarse_literal": "I-pers",
+          "misc": "_",
+          "partial": false,
+          "row": 410,
+          "token": "."
+        },
+        {
+          "coarse_literal": "I-pers",
+          "misc": "_",
+          "partial": false,
+          "row": 411,
+          "token": "Cadiot"
+        },
+        {
+          "coarse_literal": "I-pers",
+          "misc": "NoSpaceAfter",
+          "partial": false,
+          "row": 412,
+          "token": "Lombard"
+        },
+        {
+          "coarse_literal": "I-pers",
+          "misc": "NoSpaceAfter",
+          "partial": false,
+          "row": 413,
+          "token": "-"
+        },
+        {
+          "coarse_literal": "I-pers",
+          "misc": "NoSpaceAfter",
+          "partial": false,
+          "row": 414,
+          "token": "Rebian"
+        }
+      ],
+      "partial": false,
+      "readability": "clear",
+      "reading": "Vian, J. Cadiot Lombard-Rebian",
+      "status": "equal"
+    }
+  ],
+  "token_rows": 436,
+  "total_coarse_person": 1,
+  "unresolved_person": 0,
+  "version": 1
+}

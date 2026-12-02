@@ -1,0 +1,29 @@
+{
+  "dimensions": [
+    3266,
+    5049
+  ],
+  "hipe_git_blob": "374234193af3e4583c1ad18ed25c52dfbd07633a",
+  "iiif_info_url": "https://tile.loc.gov/image-services/iiif/service:sgp:sgpbatches:batch_dlc_himalayan_ver02:data:sn83030483:print:1790030301:0001/info.json",
+  "item": "sn83030483-1790-03-03-a-i0001",
+  "page": "1",
+  "page_image_sha256": "a66b5a65c8adcba0cc22775980f0b774f7a89a1dac33f7991199f378931c05b2",
+  "page_image_url": "https://tile.loc.gov/storage-services/service/sgp/sgpbatches/batch_dlc_himalayan_ver02/data/sn83030483/print/1790030301/0001.jp2",
+  "page_link_sha256_lf": "21a65c84bb833eb66f2b33edbe70ee050a15e940e4f6211ab5cbf3a88692983a",
+  "primary_reference_sha256_lf": "2b8739e798dfc3172766b3ed589b04969de7d428dd31e7be75b65be6a753f4a8",
+  "reader_provenance": "Two isolated computational readers on the same archival scan; secondary rectangles locate occurrences and the primary rectangles delimit the transcribed strings.",
+  "rows": [],
+  "second_reader_record": {
+    "basis": "First-item NE-COARSE-LIT inventory: 815 token rows; tags O=804, I-prod=5, B-prod=3, I-loc=2, B-loc=1; no person-class mentions.",
+    "eligible_mention_count": 0,
+    "item_id": "sn83030483-1790-03-03-a-i0001",
+    "limitation": "Original JP2 was not visually rendered; no print readings were made.",
+    "registration": "b587b56",
+    "rows": [],
+    "status": "no_eligible_person_mentions",
+    "visual_review": "not_started"
+  },
+  "second_reference_sha256_lf": "b9e619132813ecf01a9c9f039485f1604c380ab3038f3e995e0198ae5c6b9bfc",
+  "total_coarse_person": 0,
+  "version": 1
+}
