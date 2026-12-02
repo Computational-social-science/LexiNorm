@@ -72,6 +72,10 @@ RANKED_GAP_REPORT = Path("validation/LEXINORM-RANKED-GAPS-RESULTS.md")
 RANKED_GAP_DEVELOPMENT = Path("validation/lexinorm-ranked-gaps-development.json")
 RANKED_GAP_ICDAR = Path("validation/lexinorm-icdar-ranked-gaps.json")
 LINE_EVIDENCE_RESULT = Path("validation/lexinorm-line-evidence-results.json")
+RFC_GAP_RESULT = Path("validation/lexinorm-rfc-gap-selection-results.json")
+RFC_GAP_PROTOCOL = Path("validation/LEXINORM-RFC-GAP-PROTOCOL.md")
+RFC_GAP_REPORT = Path("validation/LEXINORM-RFC-GAP-RESULTS.md")
+RFC_GAP_OVERLAP = Path("validation/lexinorm-rfc-gap-overlap.json")
 SPACING_DEVELOPMENT = Path("validation/lexinorm-acl-spacing-factorial-development.json")
 SPACING_TEST = Path("validation/lexinorm-acl-spacing-factorial-test.json")
 SPACING_REPORT = Path("validation/LEXINORM-SPACING-FACTORIAL-RESULTS.md")
@@ -94,6 +98,7 @@ OPTIONAL_DOWNLOADS = (
     COMMIT_ORACLE_RESULT,
     PROBLEM_SETUP,
     Path("validation/LEXINORM-LEXICON-HISTORY-SOURCE.md"),
+    Path("validation/LEXINORM-ENTITY-REFERENCE-SOURCE.md"),
     SILVER_PROTOCOL,
     SIM_FEASIBILITY,
     SIM_SOURCE,
@@ -105,6 +110,15 @@ OPTIONAL_DOWNLOADS = (
     RANKED_GAP_REPORT,
     Path("validation/LEXINORM-LINE-EVIDENCE-PROTOCOL.md"),
     Path("validation/LEXINORM-LINE-EVIDENCE-RESULTS.md"),
+    RFC_GAP_PROTOCOL,
+    RFC_GAP_REPORT,
+    RFC_GAP_OVERLAP,
+    Path("validation/RfcGapAllocation.lean"),
+    Path("validation/diagnose_rfc_discordance.py"),
+    Path("validation/LEXINORM-RFC-ABSTENTION-PROTOCOL.md"),
+    Path("validation/lexinorm-rfc-abstention-results.json"),
+    Path("validation/lexinorm-rfc-discordance.json"),
+    Path("validation/lexinorm-impresso-ocr-reservation.json"),
     SPACING_DEVELOPMENT,
     SPACING_TEST,
     SPACING_REPORT,
@@ -1389,15 +1403,159 @@ def line_evidence_development(record):
     )
 
 
+def rfc_gap_group_counts(exposure, maximum):
+    if set(exposure) != {"singleton", "multiple"} or any(
+        set(tiers) != {"promoted", "neutral", "demoted"}
+        or not all(bounded_count(count, maximum) for count in tiers.values())
+        for tiers in exposure.values()
+    ):
+        raise ValueError("Invalid anomaly-group counts")
+    return {group: sum(tiers.values()) for group, tiers in exposure.items()}
+
+
+def rfc_gap_matched(side, budget, rows, *, clean):
+    pool = side["natural_all_policies"]["totals"]["edits_issued"]
+    if (
+        type(pool) is not int
+        or pool < 0
+        or sum(rfc_gap_group_counts(side["pool_exposure"], pool).values()) != pool
+        or type(side["requested"]) is not int
+        or side["requested"] != budget
+        or side["matched_feasible"] is not (pool >= budget)
+    ):
+        raise ValueError("Inconsistent RFC gap budgets")
+    matched = side["matched"]
+    if pool < budget:
+        if matched is not None:
+            raise ValueError("Underfilled RFC gap side has matched outcomes")
+        return None
+
+    outcomes, quotas = {}, {}
+    for policy in ("local", "allocation", "rfc"):
+        arm = matched[policy]
+        totals = arm["totals"]
+        changes = totals["lines_changed"]
+        harm = totals["introduced_correct_gap_errors"]
+        repairs, losses = totals["exact_repairs"], totals["exact_losses"]
+        single_repairs = arm["by_initial_wrong_units"]["one"]["exact_repairs"]
+        if (
+            type(totals["rows"]) is not int
+            or totals["rows"] != rows
+            or type(totals["edits_issued"]) is not int
+            or totals["edits_issued"] != budget
+            or not bounded_count(changes, min(rows, budget))
+            or not bounded_count(harm, budget)
+            or not bounded_count(repairs, min(changes, budget - harm))
+            or not bounded_count(losses, min(changes - repairs, harm))
+            or not bounded_count(single_repairs, repairs)
+            or type(totals["net_exact_vs_unchanged"]) is not int
+            or totals["net_exact_vs_unchanged"] != repairs - losses
+            or (clean and (harm != budget or losses != changes))
+        ):
+            raise ValueError("Inconsistent RFC gap outcomes")
+        groups = rfc_gap_group_counts(arm["issued_exposure"], budget)
+        if sum(groups.values()) != budget or any(
+            arm["issued_exposure"][group][tier] > available
+            for group, tiers in side["pool_exposure"].items()
+            for tier, available in tiers.items()
+        ):
+            raise ValueError(
+                "Issued RFC gap counts exceed the pool or differ from the budget"
+            )
+        quotas[policy] = groups
+        outcomes[policy] = (single_repairs, repairs, losses, harm, changes)
+    if quotas["rfc"] != quotas["allocation"]:
+        raise ValueError("RFC and allocation group quotas differ")
+    return outcomes
+
+
+def rfc_gap_development(record):
+    if (
+        type(record["version"]) is not int
+        or record["version"] != 1
+        or type(record["rows"]) is not int
+        or record["rows"] != 500
+        or type(record["source_files"]) is not int
+        or record["source_files"] != 478
+        or record["scope"] != "Previously exposed ACL development rows"
+        or set(record["sides"]) != {"corrupt", "clean"}
+    ):
+        raise ValueError("Invalid RFC gap result identity")
+    sides = record["sides"]
+    corrupt = rfc_gap_matched(sides["corrupt"], 136, record["rows"], clean=False)
+    clean = rfc_gap_matched(sides["clean"], 43, record["rows"], clean=True)
+    gate = record["development_gate"]
+    title = '<section aria-labelledby="rfc-gap-title"><h3 id="rfc-gap-title">RFC spacing evidence · ACL development only</h3>'
+    if corrupt is None or clean is None:
+        if gate != {
+            "status": "INFEASIBLE",
+            "criteria": None,
+            "lost_exact_repairs": None,
+        }:
+            raise ValueError("RFC gap status differs from budget feasibility")
+        return f"{title}<p>INFEASIBLE. The cohort could not fill both registered budgets.</p></section>"
+
+    single, repairs, losses, harm, _ = corrupt["rfc"]
+    controls = ("local", "allocation")
+    criteria = {
+        "more_one_edit_exact_repairs_than_both_controls": all(
+            single > corrupt[policy][0] for policy in controls
+        ),
+        "positive_exact_line_net_vs_unchanged": repairs > losses,
+        "no_more_correct_gaps_damaged_than_either_control": all(
+            harm <= corrupt[policy][3] for policy in controls
+        ),
+        "no_more_clean_lines_altered_than_either_control": all(
+            clean["rfc"][4] <= clean[policy][4] for policy in controls
+        ),
+    }
+    status = "PASS" if all(criteria.values()) else "FAIL"
+    if (
+        gate["status"] != status
+        or gate["criteria"] != criteria
+        or any(type(value) is not bool for value in gate["criteria"].values())
+    ):
+        raise ValueError("RFC gap development gate disagrees with outcomes")
+
+    body = []
+    for policy, label in (
+        ("local", "Local ranking"),
+        ("allocation", "Quota-matched local ranking"),
+        ("rfc", "RFC ranking"),
+    ):
+        single, repairs, losses, harm, _ = corrupt[policy]
+        body.append(
+            f'<tr><th scope="row">{label}</th><td>{single}</td><td>{repairs}</td>'
+            f"<td>{losses}</td><td>{harm}</td><td>{clean[policy][4]}</td></tr>"
+        )
+    return (
+        f"{title}<p>Development decision <strong>{status}</strong></p>"
+        '<div class="table-wrap" role="region" aria-label="RFC spacing outcomes" tabindex="0">'
+        "<table><caption>Each policy issued 136 OCR edits and 43 clean-input edits across 500 aligned pairs.</caption>"
+        '<thead><tr><th scope="col">Policy</th><th scope="col">One-edit lines repaired</th>'
+        '<th scope="col">All lines repaired</th><th scope="col">Previously exact lines spoiled</th>'
+        '<th scope="col">Correct gaps damaged</th><th scope="col">Clean-input lines altered</th>'
+        f'</tr></thead><tbody>{"".join(body)}</tbody></table></div></section>'
+    )
+
+
 def ranked_gap_panel(root, available):
     sources = (
         (RANKED_GAP_DEVELOPMENT, "ACL development", ranked_gap_development),
         (RANKED_GAP_ICDAR, "ICDAR English transfer", ranked_gap_icdar),
         (LINE_EVIDENCE_RESULT, "Same-line evidence", line_evidence_development),
+        (RFC_GAP_RESULT, "RFC spacing evidence", rfc_gap_development),
     )
     references = (
         (RANKED_GAP_REPORT, "Results and replay"),
         (RANKED_GAP_PROTOCOL, "Frozen protocol"),
+        (RFC_GAP_REPORT, "RFC spacing methods and results"),
+        (RFC_GAP_PROTOCOL, "RFC spacing protocol"),
+        (RFC_GAP_OVERLAP, "RFC source-overlap counts"),
+        (
+            Path("validation/lexinorm-rfc-abstention-results.json"),
+            "Endorsement-only comparison at equal issuance",
+        ),
         (
             Path("validation/LEXINORM-LINE-EVIDENCE-RESULTS.md"),
             "Same-line methods and results",
@@ -1625,19 +1783,19 @@ def problem_setup_panel():
     gaps = (
         (
             "SG1 · Boundary edits",
-            "Reach the exact repair and preserve correct compounds at the same edit budget.",
+            "Can context recover a whole line? Compare reachability, complete repairs and clean harm at the same edit budget.",
         ),
         (
             "SG2 · Named entities",
-            "Repair noisy names and keep clean rare or out-of-catalog names.",
+            "Does grounding identify the right person? Verify the page spelling and the identity, including clean rare names and namesakes.",
         ),
         (
             "SG3 · Overcorrection",
-            "Measure harm on clean documents at positive coverage and under declared calibration assumptions.",
+            "How often does a clean document change? Specify the population, count harm at positive coverage and test on independent sources.",
         ),
         (
             "SG4 · Lexicon updates",
-            "Admit valid new words and reject recurring OCR errors on independent source lineages.",
+            "Does a repeated form deserve admission? Track valid new terms, copied OCR errors and their downstream effects by source and date.",
         ),
     )
     questions = "".join(
@@ -1645,10 +1803,18 @@ def problem_setup_panel():
     )
     return (
         '<section class="panel study-roadmap" id="problem-setup"><h2>Problem setup</h2>'
-        "<p>The English boundary study compares three actions at an exact position. "
-        "KEEP preserves the input, SPLIT inserts one ASCII space, and MERGE deletes one. "
-        "The candidate pool sets the ceiling on exact repairs. The blind selector determines "
-        "which repairs are realized and which correct inputs are changed.</p>"
+        "<p>Given the observed text and a frozen dictionary, which edits restore the intended "
+        "word boundaries while preserving already correct text? The English study scores "
+        "KEEP, SPLIT and MERGE at their original positions.</p>"
+        "<details><summary>Work through a two-edit example</summary>"
+        "<p>Input <code>Log atleast one time stamp.</code> The policy can copy every word, "
+        "split <code>atleast</code>, or join <code>time stamp</code>. "
+        "A budget of one changed edge allows either correction on its own.</p>"
+        "<details><summary>Reveal the reference and score the output</summary>"
+        "<p>Constructed reference <code>Log at least one timestamp.</code> "
+        "Splitting the first word repairs one gap. Exact line restoration needs both edits. "
+        "The evaluator also submits the clean reference as a separate input to measure false changes.</p>"
+        "</details></details>"
         f'<dl class="intake-strip">{questions}</dl>'
         '<p><a href="evidence/validation/LEXINORM-PROBLEM-SETUP.md">Input, reference, metrics and acceptance criteria</a></p>'
         "</section>"

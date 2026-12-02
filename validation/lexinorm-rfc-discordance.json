@@ -1,0 +1,102 @@
+{
+  "rows": 500,
+  "scope": "Exploratory ACL development discordance",
+  "sides": {
+    "clean": {
+      "initially_exact_line_transitions": {
+        "harmed_by_both": 36,
+        "harmed_by_both_with_shared_edit": 36,
+        "harmed_by_both_without_shared_edit": 0,
+        "newly_harmed_by_rfc": 2,
+        "preserved_only_by_rfc": 1
+      },
+      "one_edit_discordant_repairs": {
+        "local_only": {
+          "correct_edit_omitted": {
+            "demoted": 0,
+            "neutral": 0,
+            "promoted": 0
+          },
+          "correct_edit_with_collateral": {
+            "demoted": 0,
+            "neutral": 0,
+            "promoted": 0
+          }
+        },
+        "rfc_only": {
+          "correct_edit_omitted": {
+            "demoted": 0,
+            "neutral": 0,
+            "promoted": 0
+          },
+          "correct_edit_with_collateral": {
+            "demoted": 0,
+            "neutral": 0,
+            "promoted": 0
+          }
+        }
+      },
+      "paired_rfc_vs_local": {
+        "exact_line_gains": 1,
+        "exact_line_losses": 2,
+        "lost_exact_repairs": 0,
+        "new_exact_repairs": 0
+      },
+      "reference_aware_row_chooser": {
+        "exact_among_edited_arms": 464,
+        "exact_with_unchanged": 500,
+        "initially_exact_reachable_among_arms": 464,
+        "initially_inexact_reachable": 0
+      }
+    },
+    "corrupt": {
+      "initially_exact_line_transitions": {
+        "harmed_by_both": 0,
+        "harmed_by_both_with_shared_edit": 0,
+        "harmed_by_both_without_shared_edit": 0,
+        "newly_harmed_by_rfc": 0,
+        "preserved_only_by_rfc": 3
+      },
+      "one_edit_discordant_repairs": {
+        "local_only": {
+          "correct_edit_omitted": {
+            "demoted": 0,
+            "neutral": 3,
+            "promoted": 0
+          },
+          "correct_edit_with_collateral": {
+            "demoted": 0,
+            "neutral": 0,
+            "promoted": 0
+          }
+        },
+        "rfc_only": {
+          "correct_edit_omitted": {
+            "demoted": 0,
+            "neutral": 0,
+            "promoted": 6
+          },
+          "correct_edit_with_collateral": {
+            "demoted": 0,
+            "neutral": 0,
+            "promoted": 0
+          }
+        }
+      },
+      "paired_rfc_vs_local": {
+        "exact_line_gains": 9,
+        "exact_line_losses": 3,
+        "lost_exact_repairs": 3,
+        "new_exact_repairs": 6
+      },
+      "reference_aware_row_chooser": {
+        "exact_among_edited_arms": 306,
+        "exact_with_unchanged": 306,
+        "initially_exact_reachable_among_arms": 297,
+        "initially_inexact_reachable": 9
+      }
+    }
+  },
+  "verified_scores_sha256": "7498c088d81dfe9429e734f4386f7cfb420937301fae032dc584fbf7487218f8",
+  "version": 1
+}

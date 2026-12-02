@@ -1,0 +1,1102 @@
+{
+  "development_gate": {
+    "criteria": {
+      "more_one_edit_exact_repairs_than_both_controls": true,
+      "no_more_clean_lines_altered_than_either_control": false,
+      "no_more_correct_gaps_damaged_than_either_control": true,
+      "positive_exact_line_net_vs_unchanged": true
+    },
+    "lost_exact_repairs": {
+      "allocation": 3,
+      "local": 3
+    },
+    "status": "FAIL"
+  },
+  "overlap_rows_sha256": "0855d0c5d22137dd52eb728d15a6a4d926c71923b37256c3de9ef2249de9f165",
+  "ranked_trace_sha256": "a181f172bab5f658d2971ff33b07ffb93cf19bc191e0545dd476c637802c136d",
+  "reservation_sha256_lf": "86c582014b2d0b46cb8d635c9fc4da36606e176000b6c7cc35f788dea4cb4f14",
+  "rfc_corpus_sha256": "9a2576e14d7215e964707c5248973cf8c51a1d0a94d4513d3f43cf76de8525c3",
+  "rfc_document_recount": {
+    "distinct_ngrams": 4148,
+    "input_documents": 990,
+    "unique_documents": 990
+  },
+  "rfc_index_sha256": "701ae6afa7c1c577fc4cdf30e6015225b7d7ee2809ee43f6ad6f6989518e2efe",
+  "rows": 500,
+  "scope": "Previously exposed ACL development rows",
+  "selection_sha256": "d45fc442f91d5782c3742d82f116fc566846d69945bc7bb45a913bfdc22f91a9",
+  "sides": {
+    "clean": {
+      "matched": {
+        "allocation": {
+          "by_initial_wrong_units": {
+            "multiple": {
+              "damaged_units": 0,
+              "edits_issued": 0,
+              "exact_lines": 0,
+              "exact_losses": 0,
+              "exact_repairs": 0,
+              "initially_wrong_gaps": 0,
+              "initially_wrong_units": 0,
+              "introduced_correct_gap_errors": 0,
+              "lines_changed": 0,
+              "partially_repaired_wrong_gaps": 0,
+              "preserved_initially_exact_lines": 0,
+              "remaining_wrong_gaps": 0,
+              "remaining_wrong_units": 0,
+              "repaired_units": 0,
+              "resolved_wrong_gaps": 0,
+              "rows": 0
+            },
+            "one": {
+              "damaged_units": 0,
+              "edits_issued": 0,
+              "exact_lines": 0,
+              "exact_losses": 0,
+              "exact_repairs": 0,
+              "initially_wrong_gaps": 0,
+              "initially_wrong_units": 0,
+              "introduced_correct_gap_errors": 0,
+              "lines_changed": 0,
+              "partially_repaired_wrong_gaps": 0,
+              "preserved_initially_exact_lines": 0,
+              "remaining_wrong_gaps": 0,
+              "remaining_wrong_units": 0,
+              "repaired_units": 0,
+              "resolved_wrong_gaps": 0,
+              "rows": 0
+            },
+            "zero": {
+              "damaged_units": 43,
+              "edits_issued": 43,
+              "exact_lines": 463,
+              "exact_losses": 37,
+              "exact_repairs": 0,
+              "initially_wrong_gaps": 0,
+              "initially_wrong_units": 0,
+              "introduced_correct_gap_errors": 43,
+              "lines_changed": 37,
+              "partially_repaired_wrong_gaps": 0,
+              "preserved_initially_exact_lines": 463,
+              "remaining_wrong_gaps": 43,
+              "remaining_wrong_units": 43,
+              "repaired_units": 0,
+              "resolved_wrong_gaps": 0,
+              "rows": 500
+            }
+          },
+          "issued_exposure": {
+            "multiple": {
+              "demoted": 1,
+              "neutral": 35,
+              "promoted": 0
+            },
+            "singleton": {
+              "demoted": 0,
+              "neutral": 7,
+              "promoted": 0
+            }
+          },
+          "totals": {
+            "damaged_units": 43,
+            "edits_issued": 43,
+            "exact_lines": 463,
+            "exact_losses": 37,
+            "exact_repairs": 0,
+            "initially_wrong_gaps": 0,
+            "initially_wrong_units": 0,
+            "introduced_correct_gap_errors": 43,
+            "lines_changed": 37,
+            "net_exact_vs_unchanged": -37,
+            "partially_repaired_wrong_gaps": 0,
+            "preserved_initially_exact_lines": 463,
+            "remaining_wrong_gaps": 43,
+            "remaining_wrong_units": 43,
+            "repaired_units": 0,
+            "resolved_wrong_gaps": 0,
+            "rows": 500
+          }
+        },
+        "local": {
+          "by_initial_wrong_units": {
+            "multiple": {
+              "damaged_units": 0,
+              "edits_issued": 0,
+              "exact_lines": 0,
+              "exact_losses": 0,
+              "exact_repairs": 0,
+              "initially_wrong_gaps": 0,
+              "initially_wrong_units": 0,
+              "introduced_correct_gap_errors": 0,
+              "lines_changed": 0,
+              "partially_repaired_wrong_gaps": 0,
+              "preserved_initially_exact_lines": 0,
+              "remaining_wrong_gaps": 0,
+              "remaining_wrong_units": 0,
+              "repaired_units": 0,
+              "resolved_wrong_gaps": 0,
+              "rows": 0
+            },
+            "one": {
+              "damaged_units": 0,
+              "edits_issued": 0,
+              "exact_lines": 0,
+              "exact_losses": 0,
+              "exact_repairs": 0,
+              "initially_wrong_gaps": 0,
+              "initially_wrong_units": 0,
+              "introduced_correct_gap_errors": 0,
+              "lines_changed": 0,
+              "partially_repaired_wrong_gaps": 0,
+              "preserved_initially_exact_lines": 0,
+              "remaining_wrong_gaps": 0,
+              "remaining_wrong_units": 0,
+              "repaired_units": 0,
+              "resolved_wrong_gaps": 0,
+              "rows": 0
+            },
+            "zero": {
+              "damaged_units": 43,
+              "edits_issued": 43,
+              "exact_lines": 463,
+              "exact_losses": 37,
+              "exact_repairs": 0,
+              "initially_wrong_gaps": 0,
+              "initially_wrong_units": 0,
+              "introduced_correct_gap_errors": 43,
+              "lines_changed": 37,
+              "partially_repaired_wrong_gaps": 0,
+              "preserved_initially_exact_lines": 463,
+              "remaining_wrong_gaps": 43,
+              "remaining_wrong_units": 43,
+              "repaired_units": 0,
+              "resolved_wrong_gaps": 0,
+              "rows": 500
+            }
+          },
+          "issued_exposure": {
+            "multiple": {
+              "demoted": 0,
+              "neutral": 35,
+              "promoted": 0
+            },
+            "singleton": {
+              "demoted": 0,
+              "neutral": 8,
+              "promoted": 0
+            }
+          },
+          "totals": {
+            "damaged_units": 43,
+            "edits_issued": 43,
+            "exact_lines": 463,
+            "exact_losses": 37,
+            "exact_repairs": 0,
+            "initially_wrong_gaps": 0,
+            "initially_wrong_units": 0,
+            "introduced_correct_gap_errors": 43,
+            "lines_changed": 37,
+            "net_exact_vs_unchanged": -37,
+            "partially_repaired_wrong_gaps": 0,
+            "preserved_initially_exact_lines": 463,
+            "remaining_wrong_gaps": 43,
+            "remaining_wrong_units": 43,
+            "repaired_units": 0,
+            "resolved_wrong_gaps": 0,
+            "rows": 500
+          }
+        },
+        "overlap_sensitivity": {
+          "flagged_rows": {
+            "rfc_vs_allocation": {
+              "correct_gap_error_difference": 0,
+              "exact_line_gains": 0,
+              "exact_line_losses": 0,
+              "lost_exact_repairs": 0,
+              "new_exact_repairs": 0,
+              "sources_with_equal_correct_gap_errors": 35,
+              "sources_with_fewer_correct_gap_errors": 0,
+              "sources_with_more_correct_gap_errors": 0
+            },
+            "rfc_vs_local": {
+              "correct_gap_error_difference": 0,
+              "exact_line_gains": 0,
+              "exact_line_losses": 0,
+              "lost_exact_repairs": 0,
+              "new_exact_repairs": 0,
+              "sources_with_equal_correct_gap_errors": 35,
+              "sources_with_fewer_correct_gap_errors": 0,
+              "sources_with_more_correct_gap_errors": 0
+            },
+            "rows": 35,
+            "source_files": 35
+          },
+          "flagged_source_groups": {
+            "rfc_vs_allocation": {
+              "correct_gap_error_difference": 0,
+              "exact_line_gains": 0,
+              "exact_line_losses": 0,
+              "lost_exact_repairs": 0,
+              "new_exact_repairs": 0,
+              "sources_with_equal_correct_gap_errors": 35,
+              "sources_with_fewer_correct_gap_errors": 0,
+              "sources_with_more_correct_gap_errors": 0
+            },
+            "rfc_vs_local": {
+              "correct_gap_error_difference": 0,
+              "exact_line_gains": 0,
+              "exact_line_losses": 0,
+              "lost_exact_repairs": 0,
+              "new_exact_repairs": 0,
+              "sources_with_equal_correct_gap_errors": 35,
+              "sources_with_fewer_correct_gap_errors": 0,
+              "sources_with_more_correct_gap_errors": 0
+            },
+            "rows": 37,
+            "source_files": 35
+          },
+          "other_source_groups": {
+            "rfc_vs_allocation": {
+              "correct_gap_error_difference": 0,
+              "exact_line_gains": 1,
+              "exact_line_losses": 2,
+              "lost_exact_repairs": 0,
+              "new_exact_repairs": 0,
+              "sources_with_equal_correct_gap_errors": 439,
+              "sources_with_fewer_correct_gap_errors": 2,
+              "sources_with_more_correct_gap_errors": 2
+            },
+            "rfc_vs_local": {
+              "correct_gap_error_difference": 0,
+              "exact_line_gains": 1,
+              "exact_line_losses": 2,
+              "lost_exact_repairs": 0,
+              "new_exact_repairs": 0,
+              "sources_with_equal_correct_gap_errors": 439,
+              "sources_with_fewer_correct_gap_errors": 2,
+              "sources_with_more_correct_gap_errors": 2
+            },
+            "rows": 463,
+            "source_files": 443
+          }
+        },
+        "rfc": {
+          "by_initial_wrong_units": {
+            "multiple": {
+              "damaged_units": 0,
+              "edits_issued": 0,
+              "exact_lines": 0,
+              "exact_losses": 0,
+              "exact_repairs": 0,
+              "initially_wrong_gaps": 0,
+              "initially_wrong_units": 0,
+              "introduced_correct_gap_errors": 0,
+              "lines_changed": 0,
+              "partially_repaired_wrong_gaps": 0,
+              "preserved_initially_exact_lines": 0,
+              "remaining_wrong_gaps": 0,
+              "remaining_wrong_units": 0,
+              "repaired_units": 0,
+              "resolved_wrong_gaps": 0,
+              "rows": 0
+            },
+            "one": {
+              "damaged_units": 0,
+              "edits_issued": 0,
+              "exact_lines": 0,
+              "exact_losses": 0,
+              "exact_repairs": 0,
+              "initially_wrong_gaps": 0,
+              "initially_wrong_units": 0,
+              "introduced_correct_gap_errors": 0,
+              "lines_changed": 0,
+              "partially_repaired_wrong_gaps": 0,
+              "preserved_initially_exact_lines": 0,
+              "remaining_wrong_gaps": 0,
+              "remaining_wrong_units": 0,
+              "repaired_units": 0,
+              "resolved_wrong_gaps": 0,
+              "rows": 0
+            },
+            "zero": {
+              "damaged_units": 43,
+              "edits_issued": 43,
+              "exact_lines": 462,
+              "exact_losses": 38,
+              "exact_repairs": 0,
+              "initially_wrong_gaps": 0,
+              "initially_wrong_units": 0,
+              "introduced_correct_gap_errors": 43,
+              "lines_changed": 38,
+              "partially_repaired_wrong_gaps": 0,
+              "preserved_initially_exact_lines": 462,
+              "remaining_wrong_gaps": 43,
+              "remaining_wrong_units": 43,
+              "repaired_units": 0,
+              "resolved_wrong_gaps": 0,
+              "rows": 500
+            }
+          },
+          "issued_exposure": {
+            "multiple": {
+              "demoted": 0,
+              "neutral": 34,
+              "promoted": 2
+            },
+            "singleton": {
+              "demoted": 0,
+              "neutral": 7,
+              "promoted": 0
+            }
+          },
+          "totals": {
+            "damaged_units": 43,
+            "edits_issued": 43,
+            "exact_lines": 462,
+            "exact_losses": 38,
+            "exact_repairs": 0,
+            "initially_wrong_gaps": 0,
+            "initially_wrong_units": 0,
+            "introduced_correct_gap_errors": 43,
+            "lines_changed": 38,
+            "net_exact_vs_unchanged": -38,
+            "partially_repaired_wrong_gaps": 0,
+            "preserved_initially_exact_lines": 462,
+            "remaining_wrong_gaps": 43,
+            "remaining_wrong_units": 43,
+            "repaired_units": 0,
+            "resolved_wrong_gaps": 0,
+            "rows": 500
+          }
+        },
+        "rfc_vs_allocation": {
+          "correct_gap_error_difference": 0,
+          "exact_line_gains": 1,
+          "exact_line_losses": 2,
+          "lost_exact_repairs": 0,
+          "new_exact_repairs": 0,
+          "same_selected_coordinates": false,
+          "sources_with_equal_correct_gap_errors": 474,
+          "sources_with_fewer_correct_gap_errors": 2,
+          "sources_with_more_correct_gap_errors": 2
+        },
+        "rfc_vs_local": {
+          "correct_gap_error_difference": 0,
+          "exact_line_gains": 1,
+          "exact_line_losses": 2,
+          "lost_exact_repairs": 0,
+          "new_exact_repairs": 0,
+          "same_selected_coordinates": false,
+          "sources_with_equal_correct_gap_errors": 474,
+          "sources_with_fewer_correct_gap_errors": 2,
+          "sources_with_more_correct_gap_errors": 2
+        }
+      },
+      "matched_feasible": true,
+      "natural_all_policies": {
+        "by_initial_wrong_units": {
+          "multiple": {
+            "damaged_units": 0,
+            "edits_issued": 0,
+            "exact_lines": 0,
+            "exact_losses": 0,
+            "exact_repairs": 0,
+            "initially_wrong_gaps": 0,
+            "initially_wrong_units": 0,
+            "introduced_correct_gap_errors": 0,
+            "lines_changed": 0,
+            "partially_repaired_wrong_gaps": 0,
+            "preserved_initially_exact_lines": 0,
+            "remaining_wrong_gaps": 0,
+            "remaining_wrong_units": 0,
+            "repaired_units": 0,
+            "resolved_wrong_gaps": 0,
+            "rows": 0
+          },
+          "one": {
+            "damaged_units": 0,
+            "edits_issued": 0,
+            "exact_lines": 0,
+            "exact_losses": 0,
+            "exact_repairs": 0,
+            "initially_wrong_gaps": 0,
+            "initially_wrong_units": 0,
+            "introduced_correct_gap_errors": 0,
+            "lines_changed": 0,
+            "partially_repaired_wrong_gaps": 0,
+            "preserved_initially_exact_lines": 0,
+            "remaining_wrong_gaps": 0,
+            "remaining_wrong_units": 0,
+            "repaired_units": 0,
+            "resolved_wrong_gaps": 0,
+            "rows": 0
+          },
+          "zero": {
+            "damaged_units": 781,
+            "edits_issued": 781,
+            "exact_lines": 237,
+            "exact_losses": 263,
+            "exact_repairs": 0,
+            "initially_wrong_gaps": 0,
+            "initially_wrong_units": 0,
+            "introduced_correct_gap_errors": 781,
+            "lines_changed": 263,
+            "partially_repaired_wrong_gaps": 0,
+            "preserved_initially_exact_lines": 237,
+            "remaining_wrong_gaps": 781,
+            "remaining_wrong_units": 781,
+            "repaired_units": 0,
+            "resolved_wrong_gaps": 0,
+            "rows": 500
+          }
+        },
+        "totals": {
+          "damaged_units": 781,
+          "edits_issued": 781,
+          "exact_lines": 237,
+          "exact_losses": 263,
+          "exact_repairs": 0,
+          "initially_wrong_gaps": 0,
+          "initially_wrong_units": 0,
+          "introduced_correct_gap_errors": 781,
+          "lines_changed": 263,
+          "net_exact_vs_unchanged": -263,
+          "partially_repaired_wrong_gaps": 0,
+          "preserved_initially_exact_lines": 237,
+          "remaining_wrong_gaps": 781,
+          "remaining_wrong_units": 781,
+          "repaired_units": 0,
+          "resolved_wrong_gaps": 0,
+          "rows": 500
+        }
+      },
+      "pool_exposure": {
+        "multiple": {
+          "demoted": 72,
+          "neutral": 604,
+          "promoted": 2
+        },
+        "singleton": {
+          "demoted": 3,
+          "neutral": 100,
+          "promoted": 0
+        }
+      },
+      "promoted_only_diagnostic": {
+        "by_initial_wrong_units": {
+          "multiple": {
+            "damaged_units": 0,
+            "edits_issued": 0,
+            "exact_lines": 0,
+            "exact_losses": 0,
+            "exact_repairs": 0,
+            "initially_wrong_gaps": 0,
+            "initially_wrong_units": 0,
+            "introduced_correct_gap_errors": 0,
+            "lines_changed": 0,
+            "partially_repaired_wrong_gaps": 0,
+            "preserved_initially_exact_lines": 0,
+            "remaining_wrong_gaps": 0,
+            "remaining_wrong_units": 0,
+            "repaired_units": 0,
+            "resolved_wrong_gaps": 0,
+            "rows": 0
+          },
+          "one": {
+            "damaged_units": 0,
+            "edits_issued": 0,
+            "exact_lines": 0,
+            "exact_losses": 0,
+            "exact_repairs": 0,
+            "initially_wrong_gaps": 0,
+            "initially_wrong_units": 0,
+            "introduced_correct_gap_errors": 0,
+            "lines_changed": 0,
+            "partially_repaired_wrong_gaps": 0,
+            "preserved_initially_exact_lines": 0,
+            "remaining_wrong_gaps": 0,
+            "remaining_wrong_units": 0,
+            "repaired_units": 0,
+            "resolved_wrong_gaps": 0,
+            "rows": 0
+          },
+          "zero": {
+            "damaged_units": 2,
+            "edits_issued": 2,
+            "exact_lines": 498,
+            "exact_losses": 2,
+            "exact_repairs": 0,
+            "initially_wrong_gaps": 0,
+            "initially_wrong_units": 0,
+            "introduced_correct_gap_errors": 2,
+            "lines_changed": 2,
+            "partially_repaired_wrong_gaps": 0,
+            "preserved_initially_exact_lines": 498,
+            "remaining_wrong_gaps": 2,
+            "remaining_wrong_units": 2,
+            "repaired_units": 0,
+            "resolved_wrong_gaps": 0,
+            "rows": 500
+          }
+        },
+        "totals": {
+          "damaged_units": 2,
+          "edits_issued": 2,
+          "exact_lines": 498,
+          "exact_losses": 2,
+          "exact_repairs": 0,
+          "initially_wrong_gaps": 0,
+          "initially_wrong_units": 0,
+          "introduced_correct_gap_errors": 2,
+          "lines_changed": 2,
+          "net_exact_vs_unchanged": -2,
+          "partially_repaired_wrong_gaps": 0,
+          "preserved_initially_exact_lines": 498,
+          "remaining_wrong_gaps": 2,
+          "remaining_wrong_units": 2,
+          "repaired_units": 0,
+          "resolved_wrong_gaps": 0,
+          "rows": 500
+        }
+      },
+      "requested": 43
+    },
+    "corrupt": {
+      "matched": {
+        "allocation": {
+          "by_initial_wrong_units": {
+            "multiple": {
+              "damaged_units": 6,
+              "edits_issued": 125,
+              "exact_lines": 0,
+              "exact_losses": 0,
+              "exact_repairs": 0,
+              "initially_wrong_gaps": 1483,
+              "initially_wrong_units": 1483,
+              "introduced_correct_gap_errors": 6,
+              "lines_changed": 29,
+              "partially_repaired_wrong_gaps": 0,
+              "preserved_initially_exact_lines": 0,
+              "remaining_wrong_gaps": 1370,
+              "remaining_wrong_units": 1370,
+              "repaired_units": 119,
+              "resolved_wrong_gaps": 119,
+              "rows": 126
+            },
+            "one": {
+              "damaged_units": 6,
+              "edits_issued": 9,
+              "exact_lines": 3,
+              "exact_losses": 0,
+              "exact_repairs": 3,
+              "initially_wrong_gaps": 77,
+              "initially_wrong_units": 77,
+              "introduced_correct_gap_errors": 6,
+              "lines_changed": 9,
+              "partially_repaired_wrong_gaps": 0,
+              "preserved_initially_exact_lines": 0,
+              "remaining_wrong_gaps": 80,
+              "remaining_wrong_units": 80,
+              "repaired_units": 3,
+              "resolved_wrong_gaps": 3,
+              "rows": 77
+            },
+            "zero": {
+              "damaged_units": 2,
+              "edits_issued": 2,
+              "exact_lines": 295,
+              "exact_losses": 2,
+              "exact_repairs": 0,
+              "initially_wrong_gaps": 0,
+              "initially_wrong_units": 0,
+              "introduced_correct_gap_errors": 2,
+              "lines_changed": 2,
+              "partially_repaired_wrong_gaps": 0,
+              "preserved_initially_exact_lines": 295,
+              "remaining_wrong_gaps": 2,
+              "remaining_wrong_units": 2,
+              "repaired_units": 0,
+              "resolved_wrong_gaps": 0,
+              "rows": 297
+            }
+          },
+          "issued_exposure": {
+            "multiple": {
+              "demoted": 0,
+              "neutral": 118,
+              "promoted": 15
+            },
+            "singleton": {
+              "demoted": 0,
+              "neutral": 3,
+              "promoted": 0
+            }
+          },
+          "totals": {
+            "damaged_units": 14,
+            "edits_issued": 136,
+            "exact_lines": 298,
+            "exact_losses": 2,
+            "exact_repairs": 3,
+            "initially_wrong_gaps": 1560,
+            "initially_wrong_units": 1560,
+            "introduced_correct_gap_errors": 14,
+            "lines_changed": 40,
+            "net_exact_vs_unchanged": 1,
+            "partially_repaired_wrong_gaps": 0,
+            "preserved_initially_exact_lines": 295,
+            "remaining_wrong_gaps": 1452,
+            "remaining_wrong_units": 1452,
+            "repaired_units": 122,
+            "resolved_wrong_gaps": 122,
+            "rows": 500
+          }
+        },
+        "local": {
+          "by_initial_wrong_units": {
+            "multiple": {
+              "damaged_units": 6,
+              "edits_issued": 124,
+              "exact_lines": 0,
+              "exact_losses": 0,
+              "exact_repairs": 0,
+              "initially_wrong_gaps": 1483,
+              "initially_wrong_units": 1483,
+              "introduced_correct_gap_errors": 6,
+              "lines_changed": 29,
+              "partially_repaired_wrong_gaps": 0,
+              "preserved_initially_exact_lines": 0,
+              "remaining_wrong_gaps": 1371,
+              "remaining_wrong_units": 1371,
+              "repaired_units": 118,
+              "resolved_wrong_gaps": 118,
+              "rows": 126
+            },
+            "one": {
+              "damaged_units": 6,
+              "edits_issued": 9,
+              "exact_lines": 3,
+              "exact_losses": 0,
+              "exact_repairs": 3,
+              "initially_wrong_gaps": 77,
+              "initially_wrong_units": 77,
+              "introduced_correct_gap_errors": 6,
+              "lines_changed": 9,
+              "partially_repaired_wrong_gaps": 0,
+              "preserved_initially_exact_lines": 0,
+              "remaining_wrong_gaps": 80,
+              "remaining_wrong_units": 80,
+              "repaired_units": 3,
+              "resolved_wrong_gaps": 3,
+              "rows": 77
+            },
+            "zero": {
+              "damaged_units": 3,
+              "edits_issued": 3,
+              "exact_lines": 294,
+              "exact_losses": 3,
+              "exact_repairs": 0,
+              "initially_wrong_gaps": 0,
+              "initially_wrong_units": 0,
+              "introduced_correct_gap_errors": 3,
+              "lines_changed": 3,
+              "partially_repaired_wrong_gaps": 0,
+              "preserved_initially_exact_lines": 294,
+              "remaining_wrong_gaps": 3,
+              "remaining_wrong_units": 3,
+              "repaired_units": 0,
+              "resolved_wrong_gaps": 0,
+              "rows": 297
+            }
+          },
+          "issued_exposure": {
+            "multiple": {
+              "demoted": 0,
+              "neutral": 117,
+              "promoted": 15
+            },
+            "singleton": {
+              "demoted": 0,
+              "neutral": 4,
+              "promoted": 0
+            }
+          },
+          "totals": {
+            "damaged_units": 15,
+            "edits_issued": 136,
+            "exact_lines": 297,
+            "exact_losses": 3,
+            "exact_repairs": 3,
+            "initially_wrong_gaps": 1560,
+            "initially_wrong_units": 1560,
+            "introduced_correct_gap_errors": 15,
+            "lines_changed": 41,
+            "net_exact_vs_unchanged": 0,
+            "partially_repaired_wrong_gaps": 0,
+            "preserved_initially_exact_lines": 294,
+            "remaining_wrong_gaps": 1454,
+            "remaining_wrong_units": 1454,
+            "repaired_units": 121,
+            "resolved_wrong_gaps": 121,
+            "rows": 500
+          }
+        },
+        "overlap_sensitivity": {
+          "flagged_rows": {
+            "rfc_vs_allocation": {
+              "correct_gap_error_difference": 0,
+              "exact_line_gains": 0,
+              "exact_line_losses": 2,
+              "lost_exact_repairs": 2,
+              "new_exact_repairs": 0,
+              "sources_with_equal_correct_gap_errors": 35,
+              "sources_with_fewer_correct_gap_errors": 0,
+              "sources_with_more_correct_gap_errors": 0
+            },
+            "rfc_vs_local": {
+              "correct_gap_error_difference": 0,
+              "exact_line_gains": 0,
+              "exact_line_losses": 2,
+              "lost_exact_repairs": 2,
+              "new_exact_repairs": 0,
+              "sources_with_equal_correct_gap_errors": 35,
+              "sources_with_fewer_correct_gap_errors": 0,
+              "sources_with_more_correct_gap_errors": 0
+            },
+            "rows": 35,
+            "source_files": 35
+          },
+          "flagged_source_groups": {
+            "rfc_vs_allocation": {
+              "correct_gap_error_difference": 0,
+              "exact_line_gains": 0,
+              "exact_line_losses": 2,
+              "lost_exact_repairs": 2,
+              "new_exact_repairs": 0,
+              "sources_with_equal_correct_gap_errors": 35,
+              "sources_with_fewer_correct_gap_errors": 0,
+              "sources_with_more_correct_gap_errors": 0
+            },
+            "rfc_vs_local": {
+              "correct_gap_error_difference": 0,
+              "exact_line_gains": 0,
+              "exact_line_losses": 2,
+              "lost_exact_repairs": 2,
+              "new_exact_repairs": 0,
+              "sources_with_equal_correct_gap_errors": 35,
+              "sources_with_fewer_correct_gap_errors": 0,
+              "sources_with_more_correct_gap_errors": 0
+            },
+            "rows": 37,
+            "source_files": 35
+          },
+          "other_source_groups": {
+            "rfc_vs_allocation": {
+              "correct_gap_error_difference": -12,
+              "exact_line_gains": 8,
+              "exact_line_losses": 1,
+              "lost_exact_repairs": 1,
+              "new_exact_repairs": 6,
+              "sources_with_equal_correct_gap_errors": 427,
+              "sources_with_fewer_correct_gap_errors": 14,
+              "sources_with_more_correct_gap_errors": 2
+            },
+            "rfc_vs_local": {
+              "correct_gap_error_difference": -13,
+              "exact_line_gains": 9,
+              "exact_line_losses": 1,
+              "lost_exact_repairs": 1,
+              "new_exact_repairs": 6,
+              "sources_with_equal_correct_gap_errors": 426,
+              "sources_with_fewer_correct_gap_errors": 15,
+              "sources_with_more_correct_gap_errors": 2
+            },
+            "rows": 463,
+            "source_files": 443
+          }
+        },
+        "rfc": {
+          "by_initial_wrong_units": {
+            "multiple": {
+              "damaged_units": 1,
+              "edits_issued": 129,
+              "exact_lines": 0,
+              "exact_losses": 0,
+              "exact_repairs": 0,
+              "initially_wrong_gaps": 1483,
+              "initially_wrong_units": 1483,
+              "introduced_correct_gap_errors": 1,
+              "lines_changed": 35,
+              "partially_repaired_wrong_gaps": 0,
+              "preserved_initially_exact_lines": 0,
+              "remaining_wrong_gaps": 1356,
+              "remaining_wrong_units": 1356,
+              "repaired_units": 128,
+              "resolved_wrong_gaps": 128,
+              "rows": 126
+            },
+            "one": {
+              "damaged_units": 1,
+              "edits_issued": 7,
+              "exact_lines": 6,
+              "exact_losses": 0,
+              "exact_repairs": 6,
+              "initially_wrong_gaps": 77,
+              "initially_wrong_units": 77,
+              "introduced_correct_gap_errors": 1,
+              "lines_changed": 7,
+              "partially_repaired_wrong_gaps": 0,
+              "preserved_initially_exact_lines": 0,
+              "remaining_wrong_gaps": 72,
+              "remaining_wrong_units": 72,
+              "repaired_units": 6,
+              "resolved_wrong_gaps": 6,
+              "rows": 77
+            },
+            "zero": {
+              "damaged_units": 0,
+              "edits_issued": 0,
+              "exact_lines": 297,
+              "exact_losses": 0,
+              "exact_repairs": 0,
+              "initially_wrong_gaps": 0,
+              "initially_wrong_units": 0,
+              "introduced_correct_gap_errors": 0,
+              "lines_changed": 0,
+              "partially_repaired_wrong_gaps": 0,
+              "preserved_initially_exact_lines": 297,
+              "remaining_wrong_gaps": 0,
+              "remaining_wrong_units": 0,
+              "repaired_units": 0,
+              "resolved_wrong_gaps": 0,
+              "rows": 297
+            }
+          },
+          "issued_exposure": {
+            "multiple": {
+              "demoted": 0,
+              "neutral": 4,
+              "promoted": 129
+            },
+            "singleton": {
+              "demoted": 0,
+              "neutral": 0,
+              "promoted": 3
+            }
+          },
+          "totals": {
+            "damaged_units": 2,
+            "edits_issued": 136,
+            "exact_lines": 303,
+            "exact_losses": 0,
+            "exact_repairs": 6,
+            "initially_wrong_gaps": 1560,
+            "initially_wrong_units": 1560,
+            "introduced_correct_gap_errors": 2,
+            "lines_changed": 42,
+            "net_exact_vs_unchanged": 6,
+            "partially_repaired_wrong_gaps": 0,
+            "preserved_initially_exact_lines": 297,
+            "remaining_wrong_gaps": 1428,
+            "remaining_wrong_units": 1428,
+            "repaired_units": 134,
+            "resolved_wrong_gaps": 134,
+            "rows": 500
+          }
+        },
+        "rfc_vs_allocation": {
+          "correct_gap_error_difference": -12,
+          "exact_line_gains": 8,
+          "exact_line_losses": 3,
+          "lost_exact_repairs": 3,
+          "new_exact_repairs": 6,
+          "same_selected_coordinates": false,
+          "sources_with_equal_correct_gap_errors": 462,
+          "sources_with_fewer_correct_gap_errors": 14,
+          "sources_with_more_correct_gap_errors": 2
+        },
+        "rfc_vs_local": {
+          "correct_gap_error_difference": -13,
+          "exact_line_gains": 9,
+          "exact_line_losses": 3,
+          "lost_exact_repairs": 3,
+          "new_exact_repairs": 6,
+          "same_selected_coordinates": false,
+          "sources_with_equal_correct_gap_errors": 461,
+          "sources_with_fewer_correct_gap_errors": 15,
+          "sources_with_more_correct_gap_errors": 2
+        }
+      },
+      "matched_feasible": true,
+      "natural_all_policies": {
+        "by_initial_wrong_units": {
+          "multiple": {
+            "damaged_units": 364,
+            "edits_issued": 1155,
+            "exact_lines": 5,
+            "exact_losses": 0,
+            "exact_repairs": 5,
+            "initially_wrong_gaps": 1483,
+            "initially_wrong_units": 1483,
+            "introduced_correct_gap_errors": 364,
+            "lines_changed": 114,
+            "partially_repaired_wrong_gaps": 0,
+            "preserved_initially_exact_lines": 0,
+            "remaining_wrong_gaps": 1056,
+            "remaining_wrong_units": 1056,
+            "repaired_units": 791,
+            "resolved_wrong_gaps": 791,
+            "rows": 126
+          },
+          "one": {
+            "damaged_units": 128,
+            "edits_issued": 147,
+            "exact_lines": 13,
+            "exact_losses": 0,
+            "exact_repairs": 13,
+            "initially_wrong_gaps": 77,
+            "initially_wrong_units": 77,
+            "introduced_correct_gap_errors": 128,
+            "lines_changed": 55,
+            "partially_repaired_wrong_gaps": 0,
+            "preserved_initially_exact_lines": 0,
+            "remaining_wrong_gaps": 186,
+            "remaining_wrong_units": 186,
+            "repaired_units": 19,
+            "resolved_wrong_gaps": 19,
+            "rows": 77
+          },
+          "zero": {
+            "damaged_units": 279,
+            "edits_issued": 279,
+            "exact_lines": 171,
+            "exact_losses": 126,
+            "exact_repairs": 0,
+            "initially_wrong_gaps": 0,
+            "initially_wrong_units": 0,
+            "introduced_correct_gap_errors": 279,
+            "lines_changed": 126,
+            "partially_repaired_wrong_gaps": 0,
+            "preserved_initially_exact_lines": 171,
+            "remaining_wrong_gaps": 279,
+            "remaining_wrong_units": 279,
+            "repaired_units": 0,
+            "resolved_wrong_gaps": 0,
+            "rows": 297
+          }
+        },
+        "totals": {
+          "damaged_units": 771,
+          "edits_issued": 1581,
+          "exact_lines": 189,
+          "exact_losses": 126,
+          "exact_repairs": 18,
+          "initially_wrong_gaps": 1560,
+          "initially_wrong_units": 1560,
+          "introduced_correct_gap_errors": 771,
+          "lines_changed": 295,
+          "net_exact_vs_unchanged": -108,
+          "partially_repaired_wrong_gaps": 0,
+          "preserved_initially_exact_lines": 171,
+          "remaining_wrong_gaps": 1521,
+          "remaining_wrong_units": 1521,
+          "repaired_units": 810,
+          "resolved_wrong_gaps": 810,
+          "rows": 500
+        }
+      },
+      "pool_exposure": {
+        "multiple": {
+          "demoted": 69,
+          "neutral": 1281,
+          "promoted": 129
+        },
+        "singleton": {
+          "demoted": 3,
+          "neutral": 96,
+          "promoted": 3
+        }
+      },
+      "promoted_only_diagnostic": {
+        "by_initial_wrong_units": {
+          "multiple": {
+            "damaged_units": 1,
+            "edits_issued": 125,
+            "exact_lines": 0,
+            "exact_losses": 0,
+            "exact_repairs": 0,
+            "initially_wrong_gaps": 1483,
+            "initially_wrong_units": 1483,
+            "introduced_correct_gap_errors": 1,
+            "lines_changed": 35,
+            "partially_repaired_wrong_gaps": 0,
+            "preserved_initially_exact_lines": 0,
+            "remaining_wrong_gaps": 1360,
+            "remaining_wrong_units": 1360,
+            "repaired_units": 124,
+            "resolved_wrong_gaps": 124,
+            "rows": 126
+          },
+          "one": {
+            "damaged_units": 1,
+            "edits_issued": 7,
+            "exact_lines": 6,
+            "exact_losses": 0,
+            "exact_repairs": 6,
+            "initially_wrong_gaps": 77,
+            "initially_wrong_units": 77,
+            "introduced_correct_gap_errors": 1,
+            "lines_changed": 7,
+            "partially_repaired_wrong_gaps": 0,
+            "preserved_initially_exact_lines": 0,
+            "remaining_wrong_gaps": 72,
+            "remaining_wrong_units": 72,
+            "repaired_units": 6,
+            "resolved_wrong_gaps": 6,
+            "rows": 77
+          },
+          "zero": {
+            "damaged_units": 0,
+            "edits_issued": 0,
+            "exact_lines": 297,
+            "exact_losses": 0,
+            "exact_repairs": 0,
+            "initially_wrong_gaps": 0,
+            "initially_wrong_units": 0,
+            "introduced_correct_gap_errors": 0,
+            "lines_changed": 0,
+            "partially_repaired_wrong_gaps": 0,
+            "preserved_initially_exact_lines": 297,
+            "remaining_wrong_gaps": 0,
+            "remaining_wrong_units": 0,
+            "repaired_units": 0,
+            "resolved_wrong_gaps": 0,
+            "rows": 297
+          }
+        },
+        "totals": {
+          "damaged_units": 2,
+          "edits_issued": 132,
+          "exact_lines": 303,
+          "exact_losses": 0,
+          "exact_repairs": 6,
+          "initially_wrong_gaps": 1560,
+          "initially_wrong_units": 1560,
+          "introduced_correct_gap_errors": 2,
+          "lines_changed": 42,
+          "net_exact_vs_unchanged": 6,
+          "partially_repaired_wrong_gaps": 0,
+          "preserved_initially_exact_lines": 297,
+          "remaining_wrong_gaps": 1432,
+          "remaining_wrong_units": 1432,
+          "repaired_units": 130,
+          "resolved_wrong_gaps": 130,
+          "rows": 500
+        }
+      },
+      "requested": 136
+    }
+  },
+  "source_files": 478,
+  "version": 1
+}

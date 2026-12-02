@@ -1,0 +1,102 @@
+{
+  "version": "lexinorm-impresso-ocr-reservation-v1",
+  "purpose": "Metadata-only assessment of an English impresso-snippets candidate for a future revised OCR contextual policy. This record does not authorize scoring or claim a blind holdout.",
+  "eligibility": {
+    "status": "open_not_eligible_as_blind_external_split",
+    "reason": "The official final v0.9.5 release states that test ground truth was unmasked and manually corrected after the competition based on inspection of the best system outputs. The test split is therefore publicly released and post-competition-output-informed; it cannot serve as an untouched blind test for a future policy.",
+    "possible_future_use": "Consider only as a named external robustness or replication source after the revised policy, model, thresholds, and preprocessing are frozen. Reassess contamination, overlap, lineage, and permitted use before any payload access or scoring.",
+    "independent_holdout_or_disjointness_claimed": false
+  },
+  "upstream": {
+    "repository": "https://github.com/hipe-eval/HIPE-OCRepair-2026-data",
+    "tag": "v0.9.5",
+    "immutable_commit": "bd463f7e340280473d9e5bab5e231f4922ea1a3b",
+    "tag_ref_type": "direct commit",
+    "release_name": "HIPE-OCRepair-ICDAR-2026 - v0.9.5- Final Competition Data",
+    "release_published_at": "2026-04-20T15:04:51Z",
+    "release_url": "https://github.com/hipe-eval/HIPE-OCRepair-2026-data/releases/tag/v0.9.5",
+    "release_note_evidence": "Release notes say test files are unmasked with corrected ground truth, and all test files were manually reviewed and corrected based on inspection of the best system outputs from the competition.",
+    "recursive_tree_query": true,
+    "recursive_tree_truncated": false
+  },
+  "candidate": {
+    "dataset": "impresso-snippets",
+    "dataset_version": "v1.0 within benchmark v0.9",
+    "language": "en",
+    "split": "test",
+    "source_file": {
+      "path": "data/v0.9/impresso-snippets/en/hipe-ocrepair-bench_v0.9_impresso-snippets_v1.0_test_en.jsonl",
+      "github_blob_url": "https://github.com/hipe-eval/HIPE-OCRepair-2026-data/blob/bd463f7e340280473d9e5bab5e231f4922ea1a3b/data/v0.9/impresso-snippets/en/hipe-ocrepair-bench_v0.9_impresso-snippets_v1.0_test_en.jsonl",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_blob_size_bytes": 247276,
+      "git_blob_sha1": "99404ee6189a4b377a6d600ea17bf6b3e8a3b93c",
+      "lfs_risk": "No LFS pointer is indicated by the tree metadata: this is a regular 100644 blob with a 247276-byte Git blob size. File payload was not opened, so this is a metadata-level observation only."
+    },
+    "corresponding_masked_name_in_same_tree": {
+      "path": "data/v0.9/impresso-snippets/en/hipe-ocrepair-bench_v0.9_impresso-snippets_v1.0_masked-test_en.jsonl",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_blob_size_bytes": 160133,
+      "git_blob_sha1": "c3680d30a36f9b02abf3e5f6b4eb683fa2f8d197",
+      "treatment": "Not selected as an input. Its contents and label masking were not inspected; the final release notes and presence of a masked-test filename do not establish that it remains blind or suitable."
+    },
+    "test_and_ground_truth_layout": "The v0.9.5 release declares the selected test file unmasked with corrected ground truth, so it must be treated as containing both evaluation inputs and reference annotations in one released artifact. Exact fields and per-record layout were not verified by opening payloads. Do not feed the combined file directly to a model; any future input/target separation requires schema verification against the pinned scorer documentation before access.",
+    "declared_document_count": {
+      "value": 100,
+      "source": "Dataset documentation states 100 test paragraphs for each language, including English; organizer guidelines also declare 100 English impresso-snippets test examples.",
+      "observed_document_count": null,
+      "observed_count_status": "Not counted: payload access is explicitly out of scope for this reservation."
+    },
+    "obtain_by_metadata_path": "At the pinned commit, the exact source path is data/v0.9/impresso-snippets/en/hipe-ocrepair-bench_v0.9_impresso-snippets_v1.0_test_en.jsonl. The separate historically named masked-test path is recorded above but is not selected.",
+    "not_yet_testable": [
+      "Whether the 100 declared units are present in the payload and whether records are unique.",
+      "Whether OCR hypotheses and GT are co-located per record and the exact schema/field names at this commit.",
+      "Whether any candidate examples overlap LexiNorm development, prior experiments, model pretraining, or other external corpora.",
+      "Whether source newspapers and article-level lineage permit a genuinely independent split."
+    ]
+  },
+  "documentation_and_license": {
+    "dataset_documentation": {
+      "path": "documentation/README-impresso-snippets.md",
+      "commit_blob_sha1": "523a87d6c554f8f4a71c487f977caa63aef73902",
+      "url": "https://github.com/hipe-eval/HIPE-OCRepair-2026-data/blob/bd463f7e340280473d9e5bab5e231f4922ea1a3b/documentation/README-impresso-snippets.md",
+      "declared_format": "UTF-8 JSON Lines (.jsonl); paragraph-level units, line breaks preserved.",
+      "declared_language_and_scope": "German, English and French; historical newspaper paragraphs sampled from European collections dated 1800-1959.",
+      "declared_license": "CC BY-NC-SA 4.0, as stated in this dataset README.",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "standalone_license_file": "No root LICENSE file was present in the inspected Git tree metadata; license is declared in the dataset documentation."
+    },
+    "organizer_guidelines": {
+      "path": "README-Participation-Guidelines.md",
+      "commit_blob_sha1": "e3f156779e88d6314f253f59804925a65cbf1a8e",
+      "url": "https://github.com/hipe-eval/HIPE-OCRepair-2026-data/blob/bd463f7e340280473d9e5bab5e231f4922ea1a3b/README-Participation-Guidelines.md",
+      "relevant_declared_rules": "Registration was required for competition participation; external resources and pretrained models were permitted if documented in the system report. The guidelines describe masked test GT during the competition and say it would be published after evaluation. The v0.9.5 final release supersedes that masking state by publishing corrected GT."
+    }
+  },
+  "provenance_and_dataset_distinctions": {
+    "impresso_snippets_english": "Upstream documentation supports only the tentative provenance that these are English historical newspaper paragraphs from the multilingual Impresso corpus and various European newspaper/archive collections. It does not identify the English newspaper titles or establish source-level lineage for the selected English test split. Provenance for this English split remains unresolved.",
+    "trove": "Trove/National Library of Australia is mentioned by the organizer documentation for the separate overproof English corpus (Sydney Morning Herald); this is not evidence that impresso-snippets English comes from Trove.",
+    "icdar2017": "The official ICDAR 2017 English benchmark is a separate source/split and is explicitly excluded from this candidate. It must not be conflated with impresso-snippets English.",
+    "british_library_impact_icdar2019_en1": "The previously inventoried ICDAR 2019/IMPACT British Library EN1 archive is a separate source and split, recorded in validation/lexinorm-icdar-english-reservation.json. It is explicitly excluded here. Similar OCR domain or language does not establish source overlap or disjointness.",
+    "lineage": "No claim of source-document independence or disjointness is made. The upstream snippets documentation says newly created for the benchmark; this does not resolve underlying newspaper-title, article, or archive lineage."
+  },
+  "scope_and_audit": {
+    "metadata_sources_read": [
+      "GitHub release metadata for v0.9.5",
+      "Git tag ref and recursive tree metadata at the pinned commit",
+      "documentation/README-impresso-snippets.md at the pinned commit",
+      "README-Participation-Guidelines.md at the pinned commit"
+    ],
+    "payloads_opened": 0,
+    "dataset_text_predictions_scores_or_quality_metrics_read": false,
+    "experiments_or_scoring_performed": false,
+    "independent_acceptance_or_assessment_performed": false,
+    "remaining_blockers": [
+      "The selected final test set is known to be public and its GT was corrected after inspection of competition system outputs; blind-test eligibility fails.",
+      "Specific English newspaper provenance and source lineage are not resolved by the checked documentation.",
+      "No payload-level count, schema, duplicate, overlap, or split-independence checks have been performed.",
+      "The candidate must be reconsidered under a revised policy after freezing all model/policy choices and checking the authorized license and source terms."
+    ]
+  }
+}

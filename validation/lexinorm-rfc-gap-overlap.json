@@ -1,0 +1,53 @@
+{
+  "acl": {
+    "reservation_sha256_lf": "86c582014b2d0b46cb8d635c9fc4da36606e176000b6c7cc35f788dea4cb4f14",
+    "rows": 500,
+    "source_files": 478
+  },
+  "acl_vs_rfc": {
+    "eight_tokens": {
+      "rfc_documents": 0,
+      "rows": 0,
+      "sides": 0,
+      "sides_by_input": {
+        "clean": 0,
+        "corrupt": 0
+      },
+      "source_files": 0
+    },
+    "full_window": {
+      "rfc_documents": 977,
+      "rows": 35,
+      "sides": 64,
+      "sides_by_input": {
+        "clean": 35,
+        "corrupt": 29
+      },
+      "source_files": 35
+    }
+  },
+  "minimum_passage_tokens": 8,
+  "private_sha256": "0855d0c5d22137dd52eb728d15a6a4d926c71923b37256c3de9ef2249de9f165",
+  "rfc": {
+    "canonical_documents": 990,
+    "jsonl_records": 990,
+    "sha256": "9a2576e14d7215e964707c5248973cf8c51a1d0a94d4513d3f43cf76de8525c3"
+  },
+  "software": {
+    "canonical_documents": 508,
+    "jsonl_records": 615,
+    "sha256": "db389a911b011aa82fb194352965226a14548310c1a028f6041b1619c7f2dc65"
+  },
+  "software_vs_rfc": {
+    "eight_tokens": {
+      "distinct_passages": 10,
+      "rfc_documents": 12,
+      "software_documents": 7
+    },
+    "full_document": {
+      "rfc_documents": 0,
+      "software_documents": 0
+    }
+  },
+  "version": 1
+}
