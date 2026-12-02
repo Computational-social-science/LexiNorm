@@ -1,0 +1,28 @@
+{
+  "development_document_records": 14,
+  "development_pages_with_repeated_records": 0,
+  "development_unique_pages": 14,
+  "eligible_disjoint_pages": 1,
+  "eligible_manual_line_pairs": 57,
+  "eligible_work_count": 1,
+  "eligible_works": [
+    "cu31924087948174"
+  ],
+  "named_entity_bytes": 220743,
+  "named_entity_commit": "c78ba8f8efe0ebf4656cdd98505477d392951c3d",
+  "named_entity_git_blob": "c8184f186a125984047cdcbde4f8856416a7e0cb",
+  "named_entity_path": "data/release/v0.4/ajmc-v0.4-dev-en.tsv",
+  "ocr_commit": "d2c4b09d12c2f73f804860938a7259317dca603c",
+  "ocr_line_path_and_blob_sha256": "c23a7d814c10134d5124219a514b90d460d13f44c9ef4c919bf9470f3dd57125",
+  "pages": [
+    {
+      "manual_line_pairs": 57,
+      "page": "0083",
+      "work": "cu31924087948174"
+    }
+  ],
+  "scope": "English v0.4 development metadata joined to pinned manual OCR paths, excluding all training pages",
+  "training_page_exclusion_blob": "5bd6613da6f0a1a0e159012b6a484a51cf0ebdc8",
+  "training_unique_pages_excluded": 59,
+  "version": 1
+}
