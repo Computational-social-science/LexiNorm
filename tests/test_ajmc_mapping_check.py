@@ -37,7 +37,9 @@ def candidate(observed, manual, ids, wrong="no_match"):
         ("Correct", ["Q2"], "exact_pair_qid_agrees"),
         ("Correct", ["Q3"], "exact_pair_qid_disagrees"),
         ("Conflicting", ["Q3"], "exact_pair_qid_unresolved"),
+        ("Conflicting", ["Q4"], "exact_pair_qid_unresolved"),
         ("PossibleNil", ["Q3"], "exact_pair_qid_unresolved"),
+        ("PossibleNil", ["Q5"], "exact_pair_qid_unresolved"),
         ("Nil", ["Q2"], "exact_pair_without_bound_qid"),
         ("Correct", ["Q2", "Q3"], "exact_pair_qid_unresolved"),
     ],
@@ -56,6 +58,34 @@ def test_mapping_disagreement_requires_unambiguous_explicit_ids(target, ids, exp
     )
     assert check.classification(candidate("Name", target, ids), lookup) == expected
     assert len(lookup["Name"]["Correct"]) == 2
+
+
+def test_canonical_wikidata_urls_bind_their_exact_identifier():
+    lookup = check.mapping_index(
+        table(
+            ("Name", "Correct", "http://www.wikidata.org/entity/Q2"),
+            ("Name", "Correct", "https://www.wikidata.org/wiki/Q2"),
+            ("Name", "Correct", "http://www.wikidata.org/wiki/Q2"),
+        )
+    )
+    assert lookup["Name"]["Correct"] == ["Q2", "Q2", "Q2"]
+    assert check.classification(candidate("Name", "Correct", ["Q2"]), lookup) == (
+        "exact_pair_qid_agrees"
+    )
+
+
+@pytest.mark.parametrize(
+    "uri",
+    [
+        "http://www.wikidata.org.example.com/entity/Q2",
+        "https://www.wikidata.org/entity/Q2#Q3",
+        "http://www.wikidata.org/wiki/Q2/other",
+        "ftp://www.wikidata.org/wiki/Q2",
+    ],
+)
+def test_noncanonical_references_fail_closed(uri):
+    with pytest.raises(ValueError, match="Unexpected mapping identity field"):
+        check.mapping_index(table(("Name", "Correct", uri)))
 
 
 def test_matching_preserves_case_whitespace_and_diacritics():
@@ -80,6 +110,7 @@ def test_bound_mapping_audit_and_tamper_controls(monkeypatch):
         candidate("Clean", "Clean", ["Q5"]),
         candidate("Ignored", "Other", [], wrong="unique"),
     ]
+
     def serialize(value):
         return json.dumps(value, sort_keys=True).encode()
 

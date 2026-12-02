@@ -21,6 +21,7 @@ HEADER = (
     "entity_fine_type\twikidata_id\tfrequency"
 )
 QID = re.compile(r"Q[0-9]+")
+QID_URI = re.compile(r"https?://www\.wikidata\.org/(?:entity|wiki)/(Q[0-9]+)")
 CATEGORIES = (
     "no_observed_key",
     "observed_without_manual_target",
@@ -45,7 +46,10 @@ def mapping_index(raw):
             raise ValueError(f"Invalid mapping row {number}")
         observed, reading, _, _, identifier, _ = fields
         if identifier and identifier != "_" and not QID.fullmatch(identifier):
-            raise ValueError(f"Unexpected mapping identity field in row {number}")
+            match = QID_URI.fullmatch(identifier)
+            if match is None:
+                raise ValueError(f"Unexpected mapping identity field in row {number}")
+            identifier = match[1]
         index[observed][reading].append(identifier)
     return index
 
@@ -62,12 +66,14 @@ def classification(entry, index):
     table_ids = {value for value in rows if QID.fullmatch(value)}
     if not observed_ids or not table_ids:
         return "exact_pair_without_bound_qid"
-    if len(observed_ids) == 1 and observed_ids <= table_ids:
-        return "exact_pair_qid_agrees"
     if len(observed_ids) == len(table_ids) == 1 and all(
         QID.fullmatch(value) for value in rows
     ):
-        return "exact_pair_qid_disagrees"
+        return (
+            "exact_pair_qid_agrees"
+            if observed_ids == table_ids
+            else "exact_pair_qid_disagrees"
+        )
     return "exact_pair_qid_unresolved"
 
 
