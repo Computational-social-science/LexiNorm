@@ -1,0 +1,60 @@
+{
+  "reader": "B",
+  "item": "sn84026272-1800-07-26-a-i0003",
+  "page": "3",
+  "page_image_sha256": "d307a3b8ef2bbd6660a53146b5678d83dc8ff076b4f108733e46d74fe5fae9e0",
+  "dimensions": [
+    4102,
+    6164
+  ],
+  "rows": [
+    {
+      "mention": 2,
+      "status": "read",
+      "reading": "Capt. Orne",
+      "bbox": [
+        349,
+        4068,
+        500,
+        260
+      ],
+      "notes": "Read from native JP2 in surrounding printed context. Annotation occurrence located by its flanking printed words."
+    },
+    {
+      "mention": 5,
+      "status": "read",
+      "reading": "Capt. O.",
+      "bbox": [
+        349,
+        4147,
+        470,
+        250
+      ],
+      "notes": "Read from native JP2 in surrounding printed context. Annotation occurrence located by its flanking printed words."
+    },
+    {
+      "mention": 7,
+      "status": "read",
+      "reading": "Melas",
+      "bbox": [
+        441,
+        4231,
+        450,
+        240
+      ],
+      "notes": "Read from native JP2 in surrounding printed context. Annotation occurrence located by its flanking printed words."
+    },
+    {
+      "mention": 9,
+      "status": "read",
+      "reading": "Berthier",
+      "bbox": [
+        1959,
+        951,
+        650,
+        230
+      ],
+      "notes": "Read from native JP2 in surrounding printed context. Annotation occurrence located by its flanking printed words."
+    }
+  ]
+}

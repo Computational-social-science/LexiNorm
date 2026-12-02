@@ -1,0 +1,108 @@
+{
+  "reader": "B",
+  "item": "sn82014385-1810-01-17-a-i0004",
+  "page": "4",
+  "page_image_sha256": "164497d826904c4fdbc056f4aee3e5676e52c47dcd9b0eec65092409590a3b9a",
+  "dimensions": [
+    3280,
+    5232
+  ],
+  "rows": [
+    {
+      "mention": 1,
+      "status": "read",
+      "reading": "Mr. Bigelow",
+      "bbox": [
+        1733,
+        674,
+        580,
+        260
+      ],
+      "notes": "Read from native JP2 in surrounding printed context. Annotation occurrence located by its flanking printed words."
+    },
+    {
+      "mention": 2,
+      "status": "read",
+      "reading": "Rev. Dr. Read",
+      "bbox": [
+        1867,
+        711,
+        600,
+        260
+      ],
+      "notes": "Read from native JP2 in surrounding printed context. Annotation occurrence located by its flanking printed words."
+    },
+    {
+      "mention": 4,
+      "status": "read",
+      "reading": "Mr. Bigelow’s",
+      "bbox": [
+        1934,
+        873,
+        500,
+        240
+      ],
+      "notes": "Read from native JP2 in surrounding printed context. Annotation occurrence located by its flanking printed words."
+    },
+    {
+      "mention": 5,
+      "status": "read",
+      "reading": "Dr. Read",
+      "bbox": [
+        1959,
+        951,
+        650,
+        230
+      ],
+      "notes": "Read from native JP2 in surrounding printed context. Annotation occurrence located by its flanking printed words."
+    },
+    {
+      "mention": 7,
+      "status": "unresolved",
+      "reading": null,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "notes": "Unable to identify this annotation’s exact occurrence in the native print with sufficient boundary certainty; no reading inferred from OCR."
+    },
+    {
+      "mention": 8,
+      "status": "unresolved",
+      "reading": null,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "notes": "Unable to identify this annotation’s exact occurrence in the native print with sufficient boundary certainty; no reading inferred from OCR."
+    },
+    {
+      "mention": 9,
+      "status": "unresolved",
+      "reading": null,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "notes": "Unable to identify this annotation’s exact occurrence in the native print with sufficient boundary certainty; no reading inferred from OCR."
+    },
+    {
+      "mention": 10,
+      "status": "unresolved",
+      "reading": null,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "notes": "Unable to identify this annotation’s exact occurrence in the native print with sufficient boundary certainty; no reading inferred from OCR."
+    }
+  ]
+}
