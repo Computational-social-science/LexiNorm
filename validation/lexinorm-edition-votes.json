@@ -1,0 +1,328 @@
+{
+  "conditions": {
+    "clean": {
+      "altered_by_both": {
+        "focal_positions": 1,
+        "focal_positions_in_high_confidence_pool": 1,
+        "inputs": 1,
+        "paragraph_votes": {
+          "same_work": {
+            "categories": {
+              "zero_both": 1
+            },
+            "histogram": [
+              {
+                "desired": 0,
+                "positions": 1,
+                "rival": 0
+              }
+            ]
+          },
+          "shuffled": {
+            "categories": {
+              "rival_weak": 1
+            },
+            "histogram": [
+              {
+                "desired": 0,
+                "positions": 1,
+                "rival": 1
+              }
+            ]
+          }
+        },
+        "policy_actions": {
+          "combined": {
+            "focal_edit_selected": 1,
+            "focal_left_unchanged": 0,
+            "focal_with_other_edits": 0,
+            "other_edits": 0
+          },
+          "rfc": {
+            "focal_edit_selected": 1,
+            "focal_left_unchanged": 0,
+            "focal_with_other_edits": 0,
+            "other_edits": 0
+          },
+          "shuffled": {
+            "focal_edit_selected": 1,
+            "focal_left_unchanged": 0,
+            "focal_with_other_edits": 0,
+            "other_edits": 0
+          }
+        }
+      }
+    },
+    "merge": {
+      "added_combined_repairs": {
+        "focal_positions": 6,
+        "focal_positions_in_high_confidence_pool": 6,
+        "inputs": 6,
+        "paragraph_votes": {
+          "same_work": {
+            "categories": {
+              "desired_supported": 6
+            },
+            "histogram": [
+              {
+                "desired": 3,
+                "positions": 2,
+                "rival": 0
+              },
+              {
+                "desired": 5,
+                "positions": 1,
+                "rival": 0
+              },
+              {
+                "desired": 7,
+                "positions": 1,
+                "rival": 0
+              },
+              {
+                "desired": 14,
+                "positions": 1,
+                "rival": 0
+              },
+              {
+                "desired": 123,
+                "positions": 1,
+                "rival": 0
+              }
+            ]
+          },
+          "shuffled": {
+            "categories": {
+              "desired_supported": 3,
+              "zero_both": 3
+            },
+            "histogram": [
+              {
+                "desired": 0,
+                "positions": 3,
+                "rival": 0
+              },
+              {
+                "desired": 2,
+                "positions": 2,
+                "rival": 0
+              },
+              {
+                "desired": 50,
+                "positions": 1,
+                "rival": 0
+              }
+            ]
+          }
+        },
+        "policy_actions": {
+          "combined": {
+            "focal_edit_selected": 6,
+            "focal_left_unchanged": 0,
+            "focal_with_other_edits": 0,
+            "other_edits": 0
+          },
+          "rfc": {
+            "focal_edit_selected": 0,
+            "focal_left_unchanged": 6,
+            "focal_with_other_edits": 0,
+            "other_edits": 0
+          },
+          "shuffled": {
+            "focal_edit_selected": 3,
+            "focal_left_unchanged": 3,
+            "focal_with_other_edits": 0,
+            "other_edits": 0
+          }
+        }
+      },
+      "missed_control_only_repairs": {
+        "focal_positions": 4,
+        "focal_positions_in_high_confidence_pool": 4,
+        "inputs": 4,
+        "paragraph_votes": {
+          "same_work": {
+            "categories": {
+              "desired_weak": 2,
+              "zero_both": 2
+            },
+            "histogram": [
+              {
+                "desired": 0,
+                "positions": 2,
+                "rival": 0
+              },
+              {
+                "desired": 1,
+                "positions": 2,
+                "rival": 0
+              }
+            ]
+          },
+          "shuffled": {
+            "categories": {
+              "zero_both": 4
+            },
+            "histogram": [
+              {
+                "desired": 0,
+                "positions": 4,
+                "rival": 0
+              }
+            ]
+          }
+        },
+        "policy_actions": {
+          "combined": {
+            "focal_edit_selected": 0,
+            "focal_left_unchanged": 4,
+            "focal_with_other_edits": 0,
+            "other_edits": 0
+          },
+          "rfc": {
+            "focal_edit_selected": 0,
+            "focal_left_unchanged": 4,
+            "focal_with_other_edits": 0,
+            "other_edits": 0
+          },
+          "shuffled": {
+            "focal_edit_selected": 0,
+            "focal_left_unchanged": 4,
+            "focal_with_other_edits": 0,
+            "other_edits": 0
+          }
+        }
+      }
+    },
+    "split": {
+      "added_combined_repairs": {
+        "focal_positions": 3,
+        "focal_positions_in_high_confidence_pool": 3,
+        "inputs": 3,
+        "paragraph_votes": {
+          "same_work": {
+            "categories": {
+              "desired_supported": 3
+            },
+            "histogram": [
+              {
+                "desired": 2,
+                "positions": 1,
+                "rival": 0
+              },
+              {
+                "desired": 15,
+                "positions": 1,
+                "rival": 0
+              },
+              {
+                "desired": 17,
+                "positions": 1,
+                "rival": 0
+              }
+            ]
+          },
+          "shuffled": {
+            "categories": {
+              "desired_supported": 1,
+              "desired_weak": 1,
+              "zero_both": 1
+            },
+            "histogram": [
+              {
+                "desired": 0,
+                "positions": 1,
+                "rival": 0
+              },
+              {
+                "desired": 1,
+                "positions": 1,
+                "rival": 0
+              },
+              {
+                "desired": 10,
+                "positions": 1,
+                "rival": 0
+              }
+            ]
+          }
+        },
+        "policy_actions": {
+          "combined": {
+            "focal_edit_selected": 3,
+            "focal_left_unchanged": 0,
+            "focal_with_other_edits": 0,
+            "other_edits": 0
+          },
+          "rfc": {
+            "focal_edit_selected": 0,
+            "focal_left_unchanged": 3,
+            "focal_with_other_edits": 0,
+            "other_edits": 0
+          },
+          "shuffled": {
+            "focal_edit_selected": 1,
+            "focal_left_unchanged": 2,
+            "focal_with_other_edits": 0,
+            "other_edits": 0
+          }
+        }
+      },
+      "missed_control_only_repairs": {
+        "focal_positions": 2,
+        "focal_positions_in_high_confidence_pool": 2,
+        "inputs": 2,
+        "paragraph_votes": {
+          "same_work": {
+            "categories": {
+              "zero_both": 2
+            },
+            "histogram": [
+              {
+                "desired": 0,
+                "positions": 2,
+                "rival": 0
+              }
+            ]
+          },
+          "shuffled": {
+            "categories": {
+              "zero_both": 2
+            },
+            "histogram": [
+              {
+                "desired": 0,
+                "positions": 2,
+                "rival": 0
+              }
+            ]
+          }
+        },
+        "policy_actions": {
+          "combined": {
+            "focal_edit_selected": 0,
+            "focal_left_unchanged": 2,
+            "focal_with_other_edits": 0,
+            "other_edits": 0
+          },
+          "rfc": {
+            "focal_edit_selected": 0,
+            "focal_left_unchanged": 2,
+            "focal_with_other_edits": 0,
+            "other_edits": 0
+          },
+          "shuffled": {
+            "focal_edit_selected": 0,
+            "focal_left_unchanged": 2,
+            "focal_with_other_edits": 0,
+            "other_edits": 0
+          }
+        }
+      }
+    }
+  },
+  "edition_report_sha256_lf": "9cabc611d2dd26ecfcb0b0675eb10a923b77dddf87caeccfeafc6e511d7806ee",
+  "edition_verification_sha256_lf": "8fe0f66122eab17544315414c1d5adb9bf57cd976dea6fd4c5bd3ee0e80b29fb",
+  "scope": "Prespecified decisions from the exposed publisher edition replay",
+  "version": 1
+}

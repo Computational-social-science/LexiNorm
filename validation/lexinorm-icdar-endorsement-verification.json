@@ -1,0 +1,18 @@
+{
+  "checked_members": 48,
+  "conditional_status": "PASS",
+  "paired_full_net_sensitivity": {
+    "allocation": [
+      -16,
+      44
+    ],
+    "local": [
+      -16,
+      44
+    ]
+  },
+  "prior_coordinate_witness_checked": true,
+  "private_witness_sha256": "0e83fea94765e70d7d904e5bc56bcde17a8a8a70253cfccbf43ad23c5380a7f6",
+  "report_sha256_lf": "28751412d91cfb9ce0b042a1e7c4a6f10703de93ee0d4a907dac58b98de272ed",
+  "version": 1
+}
