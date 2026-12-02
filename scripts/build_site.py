@@ -146,6 +146,7 @@ OPTIONAL_DOWNLOADS = (
     Path("validation/LEXINORM-NATURAL-SPACING-SOURCE.md"),
     Path("validation/LEXINORM-LEXICON-HISTORY-SOURCE.md"),
     Path("validation/LEXINORM-ENTITY-REFERENCE-SOURCE.md"),
+    Path("validation/lexinorm-ajmc-train-pages.json"),
     SILVER_PROTOCOL,
     SIM_FEASIBILITY,
     SIM_SOURCE,
@@ -2865,6 +2866,13 @@ def setup_attrition(saved, href):
 
 
 def problem_setup_panel(available):
+    entity_pages = Path("validation/lexinorm-ajmc-train-pages.json")
+    entity_counts_verified = (
+        hashlib.sha256(
+            available.get(entity_pages, b"").replace(b"\r\n", b"\n")
+        ).hexdigest()
+        == "2179cc2021a4857a8079fe4eab11bcc8df1f6c576893d086cd5ff56a8371b493"
+    )
     gaps = (
         (
             "SG1 · Can context restore a whole line?",
@@ -2877,13 +2885,21 @@ def problem_setup_panel(available):
         (
             "SG2 · Can we repair wrong names and preserve rare ones?",
             "The policy sees a noisy passage and, in the grounding arm, a frozen authority catalogue. The evaluator holds both the characters attested on the page and the identity of the entity.",
-            "The AjMC source audit linked work identifiers. Alignment of named entities with the same image and corrected line remains open.",
+            (
+                "Seven of 59 AjMC English training pages share work and scan identifiers with 413 manual line pairs. Entity spans on those lines still need verification."
+                if entity_counts_verified
+                else "The AjMC source audit linked work identifiers. Alignment of named entities with the same image and corrected line remains open."
+            ),
             "Compare protection alone, grounding alone and both together. Include valid names absent from the catalogue and namesakes. Score the emitted authority ID, out-of-catalogue decision or abstention separately from the spelling.",
             (
                 Path("validation/LEXINORM-ENTITY-REFERENCE-SOURCE.md"),
                 "Named-entity source audit",
             ),
-            None,
+            (
+                (entity_pages, "Training page counts by work")
+                if entity_counts_verified
+                else None
+            ),
         ),
         (
             "SG3 · How often does correct text change?",

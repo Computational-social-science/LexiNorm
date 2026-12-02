@@ -1,0 +1,39 @@
+{
+  "line_pairs_on_matched_pages": 413,
+  "named_entity_commit": "c78ba8f8efe0ebf4656cdd98505477d392951c3d",
+  "named_entity_git_blob": "5bd6613da6f0a1a0e159012b6a484a51cf0ebdc8",
+  "named_entity_path": "data/release/v0.4/ajmc-v0.4-train-en.tsv",
+  "ocr_commit": "d2c4b09d12c2f73f804860938a7259317dca603c",
+  "ocr_line_pairs": 3364,
+  "ocr_line_path_and_blob_sha256": "c23a7d814c10134d5124219a514b90d460d13f44c9ef4c919bf9470f3dd57125",
+  "ocr_pages_with_pairs": 76,
+  "ocr_paired_works": 5,
+  "ocr_unpaired_paths": {
+    "gt.txt": 0,
+    "png": 0
+  },
+  "overlapping_works": 2,
+  "pages_with_pairs_in_both": 7,
+  "scope": "English v0.4 training metadata and OCR line-pair inventory",
+  "training_document_records": 60,
+  "training_pages_with_repeated_records": 1,
+  "training_unique_pages": 59,
+  "training_work_count": 2,
+  "version": 1,
+  "works": [
+    {
+      "line_pairs_on_matched_pages": 260,
+      "ocr_pages_with_pairs": 8,
+      "pages_with_pairs_in_both": 4,
+      "training_pages": 46,
+      "work": "cu31924087948174"
+    },
+    {
+      "line_pairs_on_matched_pages": 153,
+      "ocr_pages_with_pairs": 15,
+      "pages_with_pairs_in_both": 3,
+      "training_pages": 13,
+      "work": "sophoclesplaysa05campgoog"
+    }
+  ]
+}

@@ -1,6 +1,32 @@
 # SG2 reference-source crosswalk
 
-Metadata-only review updated 2 December 2026. I inspected repository documentation, immutable GitHub tree listings, and HTTP HEAD metadata only. I did not fetch dataset blobs, open OCR text, TEI content, images, entity rows, or corrected targets. This qualifies source availability and work/page identifiers, not a benchmark or a held-out split.
+## English training pages with manual line transcriptions
+
+On 2 December 2026 we checked the work and scan-page identifiers in the document headers of the official AjMC v0.4 English **training** release. The original-source filename and document ID agree within each record. Both fields come from the same release. A page qualifies when both its work identifier and its four-digit scan number match an OCR repository page with at least one complete line-image/transcription pair. Both sides must share the full line identifier. Token labels, entity strings and manual transcriptions were excluded from the calculation. The development and test TSVs remained sealed. [Pinned training release](https://github.com/AjaxMultiCommentary/AjMC-NE-corpus/blob/c78ba8f8efe0ebf4656cdd98505477d392951c3d/data/release/v0.4/ajmc-v0.4-train-en.tsv) · [Pinned line inventory](https://github.com/AjaxMultiCommentary/GT-commentaries-OCR/tree/d2c4b09d12c2f73f804860938a7259317dca603c/data)
+
+| Training work | Unique training pages | Pages with paired manual lines | Complete line pairs on those shared pages |
+| --- | ---: | ---: | ---: |
+| Campbell (`cu31924087948174`) | 46 | 4 | 260 |
+| Jebb (`sophoclesplaysa05campgoog`) | 13 | 3 | 153 |
+| Both | 59 | 7 | 413 |
+
+There were 60 training document records. One page occurred twice. The qualifying scan numbers were 0035, 0040, 0051 and 0063 for Campbell and 0014, 0050 and 0146 for Jebb. The full pinned OCR tree contains 3,364 complete filename pairs on 76 pages in five works. Its README describes 3,356 transcribed lines. The eight-pair difference remains unexplained. The 413 file pairs count all available lines on the shared pages. The number of entity spans with an independently verified reading and referent remains unknown. On these seven training pages, the next source check is a same-line character-span alignment with explicit handling of repeated names, followed by a separately sourced identity witness. [Counts](lexinorm-ajmc-train-pages.json) · [OCR README](https://github.com/AjaxMultiCommentary/GT-commentaries-OCR/blob/d2c4b09d12c2f73f804860938a7259317dca603c/README.md)
+
+For replay, use the training TSV above and the [complete recursive OCR tree](https://api.github.com/repos/AjaxMultiCommentary/GT-commentaries-OCR/git/trees/d2c4b09d12c2f73f804860938a7259317dca603c?recursive=1). The extractor checks the training Git blob and a canonical digest of all 6,728 line paths and corresponding blob identifiers. A second count over the official tree recovered the same seven pages and totals. The earlier conflicting corpus licence statements remain unresolved. [Extractor](ajmc_train_pages.py)
+
+```text
+python -B validation/ajmc_train_pages.py --training TRAIN.tsv --tree GT-tree.json --output FRESH-counts.json
+```
+
+## What the separate correction table contains
+
+The acquisition record below predates a second source finding. HIPE's AjMC release notes define its correction table as an OCR surface, a manually transcribed surface, normalized edit distance, a fine entity type, an optional Wikidata identifier and the frequency of the error pattern across train and development. The Git trees establish that the **released AjMC v0.4 English correction table and the HIPE v2.1 English file are the same 8,621-byte blob** (`9db3fa23b9c9077eba8e188f6823ecc8c2251f03`). HIPE v2.0 and the AjMC preparation directory contain different blobs. The release pair gives documented surface and identity fields for development source qualification. It carries no per-occurrence work, page or line field in the documented schema. Repeated occurrences, NIL entities and namesakes still require case-level provenance. The pooled frequencies prevent use as a fresh independent test. No correction-table rows were needed to establish file identity. [HIPE schema and release notes](https://github.com/hipe-eval/HIPE-2022-data/blob/147f5bc3c7fb7e5c6b024a9ffd6503cd019fb9ea/documentation/README-ajmc.md) · [HIPE v2.1 inventory](https://github.com/hipe-eval/HIPE-2022-data/tree/147f5bc3c7fb7e5c6b024a9ffd6503cd019fb9ea/data/v2.1/ajmc) · [AjMC v0.4 inventory](https://github.com/AjaxMultiCommentary/AjMC-NE-corpus/tree/c78ba8f8efe0ebf4656cdd98505477d392951c3d/data/release/v0.4)
+
+All 60 English training document headers carry the literal licence marker `CC-BY`. The repository README still gives conflicting declarations at the corpus level. For a blind comparison, let the selector consume only the observed passage and any prospectively declared external catalogue. Keep entity-type and linking labels, OCR-noise annotations, the correction table and its pooled frequencies on the evaluation side.
+
+## Initial metadata screen
+
+The initial review used repository documentation, immutable GitHub tree listings and HTTP HEAD metadata. Its observations below describe the state before the English training headers and the cross-release object identity were examined.
 
 ## Finding
 
