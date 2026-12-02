@@ -1,7 +1,8 @@
 from collections import Counter
 
 import pytest
-from ajmc_train_pages import (
+
+from validation.ajmc_train_pages import (
     DOCUMENT,
     GT_COMMIT,
     SOURCE,
