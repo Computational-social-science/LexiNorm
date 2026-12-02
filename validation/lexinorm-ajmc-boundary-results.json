@@ -1,0 +1,2021 @@
+{
+  "bindings": {
+    "context_sha256_lf": "97f6898a842f15c392089e003ef2de0c82bfcacf24f35ab7fcaab196f7572c64",
+    "development_blob": "c8184f186a125984047cdcbde4f8856416a7e0cb",
+    "development_bytes": 220743,
+    "development_disjoint_page_inventory": {
+      "development_document_records": 14,
+      "development_pages_with_repeated_records": 0,
+      "development_unique_pages": 14,
+      "eligible_disjoint_pages": 1,
+      "eligible_manual_line_pairs": 57,
+      "eligible_work_count": 1,
+      "eligible_works": [
+        "cu31924087948174"
+      ],
+      "named_entity_bytes": 220743,
+      "named_entity_commit": "c78ba8f8efe0ebf4656cdd98505477d392951c3d",
+      "named_entity_git_blob": "c8184f186a125984047cdcbde4f8856416a7e0cb",
+      "named_entity_path": "data/release/v0.4/ajmc-v0.4-dev-en.tsv",
+      "ocr_commit": "d2c4b09d12c2f73f804860938a7259317dca603c",
+      "ocr_line_path_and_blob_sha256": "c23a7d814c10134d5124219a514b90d460d13f44c9ef4c919bf9470f3dd57125",
+      "pages": [
+        {
+          "manual_line_pairs": 57,
+          "page": "0083",
+          "work": "cu31924087948174"
+        }
+      ],
+      "scope": "English v0.4 development metadata joined to pinned manual OCR paths, excluding all training pages",
+      "training_page_exclusion_blob": "5bd6613da6f0a1a0e159012b6a484a51cf0ebdc8",
+      "training_unique_pages_excluded": 59,
+      "version": 1
+    },
+    "development_line_blobs": {
+      "cu31924087948174_0083_0": "c5b431b6cba29540b4b284840ff229bce0460886",
+      "cu31924087948174_0083_1": "d6b8a32fef9daa48ab60c8582a19eb65de392726",
+      "cu31924087948174_0083_10": "62976dcc5f8e9964ca42e6dcdaadaf9499d35619",
+      "cu31924087948174_0083_11": "e6cf6682f8caf6294af5fef1e1e59a3c6c2b47ff",
+      "cu31924087948174_0083_12": "a74c75f394c82f3f4d428e2b3bcf660677ac7e2d",
+      "cu31924087948174_0083_13": "7a4679c252a6e00e6e45ed703b148ca0285ef4fe",
+      "cu31924087948174_0083_14": "7e6bda74bc404260271bed88083d360c74ae5f38",
+      "cu31924087948174_0083_15": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "cu31924087948174_0083_16": "9102e480380590d01d0ea6304552651766f2859f",
+      "cu31924087948174_0083_17": "92dacf94b0dbd7cb4018c7c374c738459672af28",
+      "cu31924087948174_0083_18": "669a3aa640160715fd5727c7ca832f4a37d828b3",
+      "cu31924087948174_0083_19": "98314f990176cb045f0997d5caab8787bc3f0f99",
+      "cu31924087948174_0083_2": "130f3a5593c8a813cda590e0cd2be676872efb39",
+      "cu31924087948174_0083_20": "c228f6eabacd287216398de49a69d3cddcd7e877",
+      "cu31924087948174_0083_21": "6bd9378d5f5fa9eab6dd121ac2aede515d736ffd",
+      "cu31924087948174_0083_22": "7acc79ce22dea18364471ddfa90265496e5b465d",
+      "cu31924087948174_0083_23": "9303bc4a66f48656aae839509126bcbcb917a111",
+      "cu31924087948174_0083_24": "883ec3d10a2b7c461fda704a1172d26d16480100",
+      "cu31924087948174_0083_25": "4a72f28cfe3a42efb619547b896452b63372f271",
+      "cu31924087948174_0083_26": "7a0e969c90f65cd29ac097637ffd1e3c82d2ecd8",
+      "cu31924087948174_0083_27": "075373525902ee07a4dcff9cbdc6727e52cda167",
+      "cu31924087948174_0083_28": "85c863a28d7832fec36642b2dcebef17e1406b27",
+      "cu31924087948174_0083_29": "df83c47ebc16491c1ffa3e8fb01a92c1ee50b0fd",
+      "cu31924087948174_0083_3": "cd123c92df26c59058801db425d13a3a1a851d38",
+      "cu31924087948174_0083_30": "8381fbdcf4187694a7e9db2bbeb157ad2fda6ecf",
+      "cu31924087948174_0083_31": "ee1a99b6bb86249cf846acc5deeb4cad0f36f91e",
+      "cu31924087948174_0083_32": "33cc81952c782a901ad43f04e8e07f86a8d6c67c",
+      "cu31924087948174_0083_33": "e57fea1fe2a814852e7c1ac0962b728002cda701",
+      "cu31924087948174_0083_34": "4437615ad16e54c32f7a07131b68e3bad12b6872",
+      "cu31924087948174_0083_35": "ac64d5afdc2f4f037a970c7c69654a780cf3417f",
+      "cu31924087948174_0083_36": "1210f6f0b5fd0ee74d05db4250a1bb07a53417c7",
+      "cu31924087948174_0083_37": "ef28959037b7ebe9b45b18f6558079b0d3cfd4a0",
+      "cu31924087948174_0083_38": "55e10ce2a17ec75682a31eb99f12947356c3c77c",
+      "cu31924087948174_0083_39": "12a15967ebe50d660a5589311c171ec1aa6e384b",
+      "cu31924087948174_0083_4": "4a9679c635e34a5549cbb7572104fc86ef63831a",
+      "cu31924087948174_0083_40": "144d98b89a6a323851f7b6ea63329ff444c95cb1",
+      "cu31924087948174_0083_41": "4b3f9acc26687320b2175b20dedbb3af54eaf523",
+      "cu31924087948174_0083_42": "041df3b12916a193d4f067914319645e9567f410",
+      "cu31924087948174_0083_43": "bcd56399998a8ea21d7ba04d7a39bb3d81b8398d",
+      "cu31924087948174_0083_44": "003dfb88ec8eb69526c0b702592f26e73c718288",
+      "cu31924087948174_0083_45": "bb414eeb78dfd7b833dab98f4b7b1efbbf943059",
+      "cu31924087948174_0083_46": "7ad6b24016f4e9141cff71301cf2ad3cf0b025df",
+      "cu31924087948174_0083_47": "2c0749e308bdb2688b6d5f9cf14de32856a633dd",
+      "cu31924087948174_0083_48": "cce4d3a597316438ba9826aefd5235c84dd016fc",
+      "cu31924087948174_0083_49": "d58cced58ba9e558353700b709bf1031a980e97c",
+      "cu31924087948174_0083_5": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "cu31924087948174_0083_50": "eb35248d110d88c51253bbfcd4bc54881da92f23",
+      "cu31924087948174_0083_51": "0e5e983adb24dc730cb198252693059bedc5b5ce",
+      "cu31924087948174_0083_52": "c028ac321aa82287cbff0b6a2434955b4fb76a43",
+      "cu31924087948174_0083_53": "4485552287964599706707367a52a0ce0e1ca9d1",
+      "cu31924087948174_0083_54": "445aa774af678cc03b83b0530bacb786b050773f",
+      "cu31924087948174_0083_55": "913b687c58762e384f9438cd386dbe1a08b9bb2d",
+      "cu31924087948174_0083_56": "f76e5fc38c5cddd9416a8f07f5d1b1eef5e0a9a2",
+      "cu31924087948174_0083_6": "42a6eb510d0af830ee6c745bc270868391daa976",
+      "cu31924087948174_0083_7": "7ad80225027a26278893c2ea0e8f1b2bae19b6dd",
+      "cu31924087948174_0083_8": "662106aa47c07d2004e1b55849bba69fea061f2f",
+      "cu31924087948174_0083_9": "560731b56bf1c51dd98fee4303136e403d943dab"
+    },
+    "development_path": "data/release/v0.4/ajmc-v0.4-dev-en.tsv",
+    "line_inventory_sha256": "c23a7d814c10134d5124219a514b90d460d13f44c9ef4c919bf9470f3dd57125",
+    "lines_per_page": {
+      "cu31924087948174_0035": 49,
+      "cu31924087948174_0040": 49,
+      "cu31924087948174_0051": 74,
+      "cu31924087948174_0063": 88,
+      "sophoclesplaysa05campgoog_0014": 29,
+      "sophoclesplaysa05campgoog_0050": 40,
+      "sophoclesplaysa05campgoog_0146": 84
+    },
+    "ocr_commit": "d2c4b09d12c2f73f804860938a7259317dca603c",
+    "private_sha256_lf": "dc1e43f84a2985e02572e4b5395d87e55764f0599e7f866a722d130d4388a085",
+    "references_sha256_lf": {
+      "development": "6714bfedfaa71021f537fc13796b8ccf947b9932916c68bad10abd6e12af1400",
+      "training": "b4987414588b455abef4368320fdd12eee5c7f2a72e28d47b4e6b908049c8288"
+    },
+    "training_blob": "5bd6613da6f0a1a0e159012b6a484a51cf0ebdc8",
+    "training_scan_for_development_page": {
+      "cu31924087948174_0083": "cu31924087948174_0063"
+    }
+  },
+  "frames": {
+    "development": {
+      "counts": {
+        "context": {
+          "different": {
+            "abstained": 0,
+            "exact": 0,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "equal": {
+            "abstained": 5,
+            "exact": 4,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "mixed": {
+            "abstained": 0,
+            "exact": 0,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "unresolved": {
+            "abstained": 0,
+            "exact": 0,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          }
+        },
+        "last_word": {
+          "different": {
+            "abstained": 0,
+            "exact": 0,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "equal": {
+            "abstained": 5,
+            "exact": 4,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "mixed": {
+            "abstained": 0,
+            "exact": 0,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "unresolved": {
+            "abstained": 0,
+            "exact": 0,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          }
+        },
+        "unchanged": {
+          "different": {
+            "abstained": 0,
+            "exact": 0,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "equal": {
+            "abstained": 5,
+            "exact": 4,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "mixed": {
+            "abstained": 0,
+            "exact": 0,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "unresolved": {
+            "abstained": 0,
+            "exact": 0,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          }
+        }
+      },
+      "disagreements": [],
+      "distinct_counts": {
+        "context": {
+          "different": {
+            "abstained": 0,
+            "exact": 0,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "equal": {
+            "abstained": 5,
+            "exact": 4,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "mixed": {
+            "abstained": 0,
+            "exact": 0,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "unresolved": {
+            "abstained": 0,
+            "exact": 0,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          }
+        },
+        "last_word": {
+          "different": {
+            "abstained": 0,
+            "exact": 0,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "equal": {
+            "abstained": 5,
+            "exact": 4,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "mixed": {
+            "abstained": 0,
+            "exact": 0,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "unresolved": {
+            "abstained": 0,
+            "exact": 0,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          }
+        },
+        "unchanged": {
+          "different": {
+            "abstained": 0,
+            "exact": 0,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "equal": {
+            "abstained": 5,
+            "exact": 4,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "mixed": {
+            "abstained": 0,
+            "exact": 0,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "unresolved": {
+            "abstained": 0,
+            "exact": 0,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          }
+        }
+      },
+      "distinct_paired": {
+        "last_word_to_context": {
+          "gained": [],
+          "lost": [],
+          "retained": [
+            [
+              "cu31924087948174_0083_13",
+              41,
+              45
+            ],
+            [
+              "cu31924087948174_0083_30",
+              61,
+              66
+            ],
+            [
+              "cu31924087948174_0083_53",
+              0,
+              8
+            ],
+            [
+              "cu31924087948174_0083_55",
+              16,
+              20
+            ]
+          ]
+        },
+        "unchanged_to_context": {
+          "gained": [],
+          "lost": [],
+          "retained": [
+            [
+              "cu31924087948174_0083_13",
+              41,
+              45
+            ],
+            [
+              "cu31924087948174_0083_30",
+              61,
+              66
+            ],
+            [
+              "cu31924087948174_0083_53",
+              0,
+              8
+            ],
+            [
+              "cu31924087948174_0083_55",
+              16,
+              20
+            ]
+          ]
+        },
+        "unchanged_to_last_word": {
+          "gained": [],
+          "lost": [],
+          "retained": [
+            [
+              "cu31924087948174_0083_13",
+              41,
+              45
+            ],
+            [
+              "cu31924087948174_0083_30",
+              61,
+              66
+            ],
+            [
+              "cu31924087948174_0083_53",
+              0,
+              8
+            ],
+            [
+              "cu31924087948174_0083_55",
+              16,
+              20
+            ]
+          ]
+        }
+      },
+      "occurrences": 9,
+      "paired": {
+        "last_word_to_context": {
+          "gained": [],
+          "lost": [],
+          "retained": [
+            [
+              "cu31924087948174_0083",
+              8,
+              18
+            ],
+            [
+              "cu31924087948174_0083",
+              8,
+              24
+            ],
+            [
+              "cu31924087948174_0083",
+              8,
+              25
+            ],
+            [
+              "cu31924087948174_0083",
+              8,
+              28
+            ]
+          ]
+        },
+        "unchanged_to_context": {
+          "gained": [],
+          "lost": [],
+          "retained": [
+            [
+              "cu31924087948174_0083",
+              8,
+              18
+            ],
+            [
+              "cu31924087948174_0083",
+              8,
+              24
+            ],
+            [
+              "cu31924087948174_0083",
+              8,
+              25
+            ],
+            [
+              "cu31924087948174_0083",
+              8,
+              28
+            ]
+          ]
+        },
+        "unchanged_to_last_word": {
+          "gained": [],
+          "lost": [],
+          "retained": [
+            [
+              "cu31924087948174_0083",
+              8,
+              18
+            ],
+            [
+              "cu31924087948174_0083",
+              8,
+              24
+            ],
+            [
+              "cu31924087948174_0083",
+              8,
+              25
+            ],
+            [
+              "cu31924087948174_0083",
+              8,
+              28
+            ]
+          ]
+        }
+      },
+      "rows": [
+        {
+          "arms": {
+            "context": {
+              "coordinate": null,
+              "outcome": "abstained"
+            },
+            "last_word": {
+              "coordinate": null,
+              "outcome": "abstained"
+            },
+            "unchanged": {
+              "coordinate": null,
+              "outcome": "abstained"
+            }
+          },
+          "identity": [
+            "cu31924087948174_0083",
+            8,
+            2
+          ],
+          "reference": [
+            "cu31924087948174_0083_29",
+            28,
+            32
+          ],
+          "stratum": "equal"
+        },
+        {
+          "arms": {
+            "context": {
+              "coordinate": null,
+              "outcome": "abstained"
+            },
+            "last_word": {
+              "coordinate": null,
+              "outcome": "abstained"
+            },
+            "unchanged": {
+              "coordinate": null,
+              "outcome": "abstained"
+            }
+          },
+          "identity": [
+            "cu31924087948174_0083",
+            8,
+            9
+          ],
+          "reference": [
+            "cu31924087948174_0083_33",
+            25,
+            33
+          ],
+          "stratum": "equal"
+        },
+        {
+          "arms": {
+            "context": {
+              "coordinate": null,
+              "outcome": "abstained"
+            },
+            "last_word": {
+              "coordinate": null,
+              "outcome": "abstained"
+            },
+            "unchanged": {
+              "coordinate": null,
+              "outcome": "abstained"
+            }
+          },
+          "identity": [
+            "cu31924087948174_0083",
+            8,
+            10
+          ],
+          "reference": [
+            "cu31924087948174_0083_21",
+            8,
+            18
+          ],
+          "stratum": "equal"
+        },
+        {
+          "arms": {
+            "context": {
+              "coordinate": null,
+              "outcome": "abstained"
+            },
+            "last_word": {
+              "coordinate": null,
+              "outcome": "abstained"
+            },
+            "unchanged": {
+              "coordinate": null,
+              "outcome": "abstained"
+            }
+          },
+          "identity": [
+            "cu31924087948174_0083",
+            8,
+            13
+          ],
+          "reference": [
+            "cu31924087948174_0083_25",
+            25,
+            33
+          ],
+          "stratum": "equal"
+        },
+        {
+          "arms": {
+            "context": {
+              "coordinate": [
+                "cu31924087948174_0083_30",
+                61,
+                66
+              ],
+              "outcome": "exact"
+            },
+            "last_word": {
+              "coordinate": [
+                "cu31924087948174_0083_30",
+                61,
+                66
+              ],
+              "outcome": "exact"
+            },
+            "unchanged": {
+              "coordinate": [
+                "cu31924087948174_0083_30",
+                61,
+                66
+              ],
+              "outcome": "exact"
+            }
+          },
+          "identity": [
+            "cu31924087948174_0083",
+            8,
+            18
+          ],
+          "reference": [
+            "cu31924087948174_0083_30",
+            61,
+            66
+          ],
+          "stratum": "equal"
+        },
+        {
+          "arms": {
+            "context": {
+              "coordinate": null,
+              "outcome": "abstained"
+            },
+            "last_word": {
+              "coordinate": null,
+              "outcome": "abstained"
+            },
+            "unchanged": {
+              "coordinate": null,
+              "outcome": "abstained"
+            }
+          },
+          "identity": [
+            "cu31924087948174_0083",
+            8,
+            21
+          ],
+          "reference": [
+            "cu31924087948174_0083_10",
+            59,
+            63
+          ],
+          "stratum": "equal"
+        },
+        {
+          "arms": {
+            "context": {
+              "coordinate": [
+                "cu31924087948174_0083_13",
+                41,
+                45
+              ],
+              "outcome": "exact"
+            },
+            "last_word": {
+              "coordinate": [
+                "cu31924087948174_0083_13",
+                41,
+                45
+              ],
+              "outcome": "exact"
+            },
+            "unchanged": {
+              "coordinate": [
+                "cu31924087948174_0083_13",
+                41,
+                45
+              ],
+              "outcome": "exact"
+            }
+          },
+          "identity": [
+            "cu31924087948174_0083",
+            8,
+            24
+          ],
+          "reference": [
+            "cu31924087948174_0083_13",
+            41,
+            45
+          ],
+          "stratum": "equal"
+        },
+        {
+          "arms": {
+            "context": {
+              "coordinate": [
+                "cu31924087948174_0083_53",
+                0,
+                8
+              ],
+              "outcome": "exact"
+            },
+            "last_word": {
+              "coordinate": [
+                "cu31924087948174_0083_53",
+                0,
+                8
+              ],
+              "outcome": "exact"
+            },
+            "unchanged": {
+              "coordinate": [
+                "cu31924087948174_0083_53",
+                0,
+                8
+              ],
+              "outcome": "exact"
+            }
+          },
+          "identity": [
+            "cu31924087948174_0083",
+            8,
+            25
+          ],
+          "reference": [
+            "cu31924087948174_0083_53",
+            0,
+            8
+          ],
+          "stratum": "equal"
+        },
+        {
+          "arms": {
+            "context": {
+              "coordinate": [
+                "cu31924087948174_0083_55",
+                16,
+                20
+              ],
+              "outcome": "exact"
+            },
+            "last_word": {
+              "coordinate": [
+                "cu31924087948174_0083_55",
+                16,
+                20
+              ],
+              "outcome": "exact"
+            },
+            "unchanged": {
+              "coordinate": [
+                "cu31924087948174_0083_55",
+                16,
+                20
+              ],
+              "outcome": "exact"
+            }
+          },
+          "identity": [
+            "cu31924087948174_0083",
+            8,
+            28
+          ],
+          "reference": [
+            "cu31924087948174_0083_55",
+            16,
+            20
+          ],
+          "stratum": "equal"
+        }
+      ],
+      "verified_physical_intervals": 9
+    },
+    "training": {
+      "counts": {
+        "context": {
+          "different": {
+            "abstained": 0,
+            "exact": 3,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "equal": {
+            "abstained": 0,
+            "exact": 7,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 5,
+            "wrong_page": 0
+          },
+          "mixed": {
+            "abstained": 0,
+            "exact": 0,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "unresolved": {
+            "abstained": 0,
+            "exact": 0,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          }
+        },
+        "last_word": {
+          "different": {
+            "abstained": 0,
+            "exact": 3,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "equal": {
+            "abstained": 0,
+            "exact": 12,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "mixed": {
+            "abstained": 0,
+            "exact": 0,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "unresolved": {
+            "abstained": 0,
+            "exact": 0,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          }
+        },
+        "unchanged": {
+          "different": {
+            "abstained": 0,
+            "exact": 3,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "equal": {
+            "abstained": 0,
+            "exact": 1,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 11,
+            "wrong_page": 0
+          },
+          "mixed": {
+            "abstained": 0,
+            "exact": 0,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "unresolved": {
+            "abstained": 0,
+            "exact": 0,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          }
+        }
+      },
+      "disagreements": [],
+      "distinct_counts": {
+        "context": {
+          "different": {
+            "abstained": 0,
+            "exact": 2,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "equal": {
+            "abstained": 0,
+            "exact": 6,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 5,
+            "wrong_page": 0
+          },
+          "mixed": {
+            "abstained": 0,
+            "exact": 0,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "unresolved": {
+            "abstained": 0,
+            "exact": 0,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          }
+        },
+        "last_word": {
+          "different": {
+            "abstained": 0,
+            "exact": 2,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "equal": {
+            "abstained": 0,
+            "exact": 11,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "mixed": {
+            "abstained": 0,
+            "exact": 0,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "unresolved": {
+            "abstained": 0,
+            "exact": 0,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          }
+        },
+        "unchanged": {
+          "different": {
+            "abstained": 0,
+            "exact": 2,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "equal": {
+            "abstained": 0,
+            "exact": 1,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 10,
+            "wrong_page": 0
+          },
+          "mixed": {
+            "abstained": 0,
+            "exact": 0,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          },
+          "unresolved": {
+            "abstained": 0,
+            "exact": 0,
+            "mixed": 0,
+            "unresolved": 0,
+            "wrong_interval": 0,
+            "wrong_page": 0
+          }
+        }
+      },
+      "distinct_paired": {
+        "last_word_to_context": {
+          "gained": [],
+          "lost": [
+            [
+              "cu31924087948174_0035_41",
+              16,
+              24
+            ],
+            [
+              "cu31924087948174_0040_15",
+              11,
+              20
+            ],
+            [
+              "cu31924087948174_0051_56",
+              15,
+              19
+            ],
+            [
+              "cu31924087948174_0051_70",
+              4,
+              10
+            ],
+            [
+              "cu31924087948174_0063_60",
+              8,
+              17
+            ]
+          ],
+          "retained": [
+            [
+              "cu31924087948174_0035_29",
+              3,
+              7
+            ],
+            [
+              "cu31924087948174_0040_11",
+              0,
+              9
+            ],
+            [
+              "cu31924087948174_0040_36",
+              4,
+              10
+            ],
+            [
+              "cu31924087948174_0040_8",
+              26,
+              35
+            ],
+            [
+              "sophoclesplaysa05campgoog_0050_19",
+              4,
+              13
+            ],
+            [
+              "sophoclesplaysa05campgoog_0050_30",
+              0,
+              6
+            ],
+            [
+              "sophoclesplaysa05campgoog_0146_46",
+              15,
+              21
+            ],
+            [
+              "sophoclesplaysa05campgoog_0146_50",
+              0,
+              4
+            ]
+          ]
+        },
+        "unchanged_to_context": {
+          "gained": [
+            [
+              "cu31924087948174_0035_29",
+              3,
+              7
+            ],
+            [
+              "cu31924087948174_0040_36",
+              4,
+              10
+            ],
+            [
+              "cu31924087948174_0040_8",
+              26,
+              35
+            ],
+            [
+              "sophoclesplaysa05campgoog_0050_19",
+              4,
+              13
+            ],
+            [
+              "sophoclesplaysa05campgoog_0146_46",
+              15,
+              21
+            ]
+          ],
+          "lost": [],
+          "retained": [
+            [
+              "cu31924087948174_0040_11",
+              0,
+              9
+            ],
+            [
+              "sophoclesplaysa05campgoog_0050_30",
+              0,
+              6
+            ],
+            [
+              "sophoclesplaysa05campgoog_0146_50",
+              0,
+              4
+            ]
+          ]
+        },
+        "unchanged_to_last_word": {
+          "gained": [
+            [
+              "cu31924087948174_0035_29",
+              3,
+              7
+            ],
+            [
+              "cu31924087948174_0035_41",
+              16,
+              24
+            ],
+            [
+              "cu31924087948174_0040_15",
+              11,
+              20
+            ],
+            [
+              "cu31924087948174_0040_36",
+              4,
+              10
+            ],
+            [
+              "cu31924087948174_0040_8",
+              26,
+              35
+            ],
+            [
+              "cu31924087948174_0051_56",
+              15,
+              19
+            ],
+            [
+              "cu31924087948174_0051_70",
+              4,
+              10
+            ],
+            [
+              "cu31924087948174_0063_60",
+              8,
+              17
+            ],
+            [
+              "sophoclesplaysa05campgoog_0050_19",
+              4,
+              13
+            ],
+            [
+              "sophoclesplaysa05campgoog_0146_46",
+              15,
+              21
+            ]
+          ],
+          "lost": [],
+          "retained": [
+            [
+              "cu31924087948174_0040_11",
+              0,
+              9
+            ],
+            [
+              "sophoclesplaysa05campgoog_0050_30",
+              0,
+              6
+            ],
+            [
+              "sophoclesplaysa05campgoog_0146_50",
+              0,
+              4
+            ]
+          ]
+        }
+      },
+      "occurrences": 15,
+      "paired": {
+        "last_word_to_context": {
+          "gained": [],
+          "lost": [
+            [
+              "cu31924087948174_0035",
+              6,
+              20
+            ],
+            [
+              "cu31924087948174_0040",
+              11,
+              30
+            ],
+            [
+              "cu31924087948174_0051",
+              20,
+              10
+            ],
+            [
+              "cu31924087948174_0051",
+              20,
+              18
+            ],
+            [
+              "cu31924087948174_0063",
+              27,
+              3
+            ]
+          ],
+          "retained": [
+            [
+              "cu31924087948174_0035",
+              6,
+              12
+            ],
+            [
+              "cu31924087948174_0040",
+              11,
+              8
+            ],
+            [
+              "cu31924087948174_0040",
+              11,
+              13
+            ],
+            [
+              "cu31924087948174_0040",
+              11,
+              22
+            ],
+            [
+              "sophoclesplaysa05campgoog_0050",
+              19,
+              6
+            ],
+            [
+              "sophoclesplaysa05campgoog_0050",
+              19,
+              11
+            ],
+            [
+              "sophoclesplaysa05campgoog_0146",
+              54,
+              14
+            ],
+            [
+              "sophoclesplaysa05campgoog_0146",
+              54,
+              19
+            ],
+            [
+              "sophoclesplaysa05campgoog_0146",
+              55,
+              14
+            ],
+            [
+              "sophoclesplaysa05campgoog_0146",
+              55,
+              19
+            ]
+          ]
+        },
+        "unchanged_to_context": {
+          "gained": [
+            [
+              "cu31924087948174_0035",
+              6,
+              12
+            ],
+            [
+              "cu31924087948174_0040",
+              11,
+              8
+            ],
+            [
+              "cu31924087948174_0040",
+              11,
+              22
+            ],
+            [
+              "sophoclesplaysa05campgoog_0050",
+              19,
+              11
+            ],
+            [
+              "sophoclesplaysa05campgoog_0146",
+              54,
+              14
+            ],
+            [
+              "sophoclesplaysa05campgoog_0146",
+              55,
+              14
+            ]
+          ],
+          "lost": [],
+          "retained": [
+            [
+              "cu31924087948174_0040",
+              11,
+              13
+            ],
+            [
+              "sophoclesplaysa05campgoog_0050",
+              19,
+              6
+            ],
+            [
+              "sophoclesplaysa05campgoog_0146",
+              54,
+              19
+            ],
+            [
+              "sophoclesplaysa05campgoog_0146",
+              55,
+              19
+            ]
+          ]
+        },
+        "unchanged_to_last_word": {
+          "gained": [
+            [
+              "cu31924087948174_0035",
+              6,
+              12
+            ],
+            [
+              "cu31924087948174_0035",
+              6,
+              20
+            ],
+            [
+              "cu31924087948174_0040",
+              11,
+              8
+            ],
+            [
+              "cu31924087948174_0040",
+              11,
+              22
+            ],
+            [
+              "cu31924087948174_0040",
+              11,
+              30
+            ],
+            [
+              "cu31924087948174_0051",
+              20,
+              10
+            ],
+            [
+              "cu31924087948174_0051",
+              20,
+              18
+            ],
+            [
+              "cu31924087948174_0063",
+              27,
+              3
+            ],
+            [
+              "sophoclesplaysa05campgoog_0050",
+              19,
+              11
+            ],
+            [
+              "sophoclesplaysa05campgoog_0146",
+              54,
+              14
+            ],
+            [
+              "sophoclesplaysa05campgoog_0146",
+              55,
+              14
+            ]
+          ],
+          "lost": [],
+          "retained": [
+            [
+              "cu31924087948174_0040",
+              11,
+              13
+            ],
+            [
+              "sophoclesplaysa05campgoog_0050",
+              19,
+              6
+            ],
+            [
+              "sophoclesplaysa05campgoog_0146",
+              54,
+              19
+            ],
+            [
+              "sophoclesplaysa05campgoog_0146",
+              55,
+              19
+            ]
+          ]
+        }
+      },
+      "rows": [
+        {
+          "arms": {
+            "context": {
+              "coordinate": [
+                "cu31924087948174_0035_29",
+                3,
+                7
+              ],
+              "outcome": "exact"
+            },
+            "last_word": {
+              "coordinate": [
+                "cu31924087948174_0035_29",
+                3,
+                7
+              ],
+              "outcome": "exact"
+            },
+            "unchanged": {
+              "coordinate": [
+                "cu31924087948174_0035_29",
+                0,
+                7
+              ],
+              "outcome": "wrong_interval"
+            }
+          },
+          "identity": [
+            "cu31924087948174_0035",
+            6,
+            12
+          ],
+          "reference": [
+            "cu31924087948174_0035_29",
+            3,
+            7
+          ],
+          "stratum": "equal"
+        },
+        {
+          "arms": {
+            "context": {
+              "coordinate": [
+                "cu31924087948174_0035_41",
+                0,
+                24
+              ],
+              "outcome": "wrong_interval"
+            },
+            "last_word": {
+              "coordinate": [
+                "cu31924087948174_0035_41",
+                16,
+                24
+              ],
+              "outcome": "exact"
+            },
+            "unchanged": {
+              "coordinate": [
+                "cu31924087948174_0035_41",
+                0,
+                24
+              ],
+              "outcome": "wrong_interval"
+            }
+          },
+          "identity": [
+            "cu31924087948174_0035",
+            6,
+            20
+          ],
+          "reference": [
+            "cu31924087948174_0035_41",
+            16,
+            24
+          ],
+          "stratum": "equal"
+        },
+        {
+          "arms": {
+            "context": {
+              "coordinate": [
+                "cu31924087948174_0040_36",
+                4,
+                10
+              ],
+              "outcome": "exact"
+            },
+            "last_word": {
+              "coordinate": [
+                "cu31924087948174_0040_36",
+                4,
+                10
+              ],
+              "outcome": "exact"
+            },
+            "unchanged": {
+              "coordinate": [
+                "cu31924087948174_0040_36",
+                0,
+                10
+              ],
+              "outcome": "wrong_interval"
+            }
+          },
+          "identity": [
+            "cu31924087948174_0040",
+            11,
+            8
+          ],
+          "reference": [
+            "cu31924087948174_0040_36",
+            4,
+            10
+          ],
+          "stratum": "equal"
+        },
+        {
+          "arms": {
+            "context": {
+              "coordinate": [
+                "cu31924087948174_0040_11",
+                0,
+                9
+              ],
+              "outcome": "exact"
+            },
+            "last_word": {
+              "coordinate": [
+                "cu31924087948174_0040_11",
+                0,
+                9
+              ],
+              "outcome": "exact"
+            },
+            "unchanged": {
+              "coordinate": [
+                "cu31924087948174_0040_11",
+                0,
+                9
+              ],
+              "outcome": "exact"
+            }
+          },
+          "identity": [
+            "cu31924087948174_0040",
+            11,
+            13
+          ],
+          "reference": [
+            "cu31924087948174_0040_11",
+            0,
+            9
+          ],
+          "stratum": "equal"
+        },
+        {
+          "arms": {
+            "context": {
+              "coordinate": [
+                "cu31924087948174_0040_8",
+                26,
+                35
+              ],
+              "outcome": "exact"
+            },
+            "last_word": {
+              "coordinate": [
+                "cu31924087948174_0040_8",
+                26,
+                35
+              ],
+              "outcome": "exact"
+            },
+            "unchanged": {
+              "coordinate": [
+                "cu31924087948174_0040_8",
+                0,
+                35
+              ],
+              "outcome": "wrong_interval"
+            }
+          },
+          "identity": [
+            "cu31924087948174_0040",
+            11,
+            22
+          ],
+          "reference": [
+            "cu31924087948174_0040_8",
+            26,
+            35
+          ],
+          "stratum": "equal"
+        },
+        {
+          "arms": {
+            "context": {
+              "coordinate": [
+                "cu31924087948174_0040_15",
+                0,
+                20
+              ],
+              "outcome": "wrong_interval"
+            },
+            "last_word": {
+              "coordinate": [
+                "cu31924087948174_0040_15",
+                11,
+                20
+              ],
+              "outcome": "exact"
+            },
+            "unchanged": {
+              "coordinate": [
+                "cu31924087948174_0040_15",
+                0,
+                20
+              ],
+              "outcome": "wrong_interval"
+            }
+          },
+          "identity": [
+            "cu31924087948174_0040",
+            11,
+            30
+          ],
+          "reference": [
+            "cu31924087948174_0040_15",
+            11,
+            20
+          ],
+          "stratum": "equal"
+        },
+        {
+          "arms": {
+            "context": {
+              "coordinate": [
+                "cu31924087948174_0051_70",
+                0,
+                10
+              ],
+              "outcome": "wrong_interval"
+            },
+            "last_word": {
+              "coordinate": [
+                "cu31924087948174_0051_70",
+                4,
+                10
+              ],
+              "outcome": "exact"
+            },
+            "unchanged": {
+              "coordinate": [
+                "cu31924087948174_0051_70",
+                0,
+                10
+              ],
+              "outcome": "wrong_interval"
+            }
+          },
+          "identity": [
+            "cu31924087948174_0051",
+            20,
+            10
+          ],
+          "reference": [
+            "cu31924087948174_0051_70",
+            4,
+            10
+          ],
+          "stratum": "equal"
+        },
+        {
+          "arms": {
+            "context": {
+              "coordinate": [
+                "cu31924087948174_0051_56",
+                0,
+                19
+              ],
+              "outcome": "wrong_interval"
+            },
+            "last_word": {
+              "coordinate": [
+                "cu31924087948174_0051_56",
+                15,
+                19
+              ],
+              "outcome": "exact"
+            },
+            "unchanged": {
+              "coordinate": [
+                "cu31924087948174_0051_56",
+                0,
+                19
+              ],
+              "outcome": "wrong_interval"
+            }
+          },
+          "identity": [
+            "cu31924087948174_0051",
+            20,
+            18
+          ],
+          "reference": [
+            "cu31924087948174_0051_56",
+            15,
+            19
+          ],
+          "stratum": "equal"
+        },
+        {
+          "arms": {
+            "context": {
+              "coordinate": [
+                "cu31924087948174_0063_60",
+                0,
+                17
+              ],
+              "outcome": "wrong_interval"
+            },
+            "last_word": {
+              "coordinate": [
+                "cu31924087948174_0063_60",
+                8,
+                17
+              ],
+              "outcome": "exact"
+            },
+            "unchanged": {
+              "coordinate": [
+                "cu31924087948174_0063_60",
+                0,
+                17
+              ],
+              "outcome": "wrong_interval"
+            }
+          },
+          "identity": [
+            "cu31924087948174_0063",
+            27,
+            3
+          ],
+          "reference": [
+            "cu31924087948174_0063_60",
+            8,
+            17
+          ],
+          "stratum": "equal"
+        },
+        {
+          "arms": {
+            "context": {
+              "coordinate": [
+                "sophoclesplaysa05campgoog_0050_30",
+                0,
+                6
+              ],
+              "outcome": "exact"
+            },
+            "last_word": {
+              "coordinate": [
+                "sophoclesplaysa05campgoog_0050_30",
+                0,
+                6
+              ],
+              "outcome": "exact"
+            },
+            "unchanged": {
+              "coordinate": [
+                "sophoclesplaysa05campgoog_0050_30",
+                0,
+                6
+              ],
+              "outcome": "exact"
+            }
+          },
+          "identity": [
+            "sophoclesplaysa05campgoog_0050",
+            19,
+            6
+          ],
+          "reference": [
+            "sophoclesplaysa05campgoog_0050_30",
+            0,
+            6
+          ],
+          "stratum": "different"
+        },
+        {
+          "arms": {
+            "context": {
+              "coordinate": [
+                "sophoclesplaysa05campgoog_0050_19",
+                4,
+                13
+              ],
+              "outcome": "exact"
+            },
+            "last_word": {
+              "coordinate": [
+                "sophoclesplaysa05campgoog_0050_19",
+                4,
+                13
+              ],
+              "outcome": "exact"
+            },
+            "unchanged": {
+              "coordinate": [
+                "sophoclesplaysa05campgoog_0050_19",
+                0,
+                13
+              ],
+              "outcome": "wrong_interval"
+            }
+          },
+          "identity": [
+            "sophoclesplaysa05campgoog_0050",
+            19,
+            11
+          ],
+          "reference": [
+            "sophoclesplaysa05campgoog_0050_19",
+            4,
+            13
+          ],
+          "stratum": "equal"
+        },
+        {
+          "arms": {
+            "context": {
+              "coordinate": [
+                "sophoclesplaysa05campgoog_0146_46",
+                15,
+                21
+              ],
+              "outcome": "exact"
+            },
+            "last_word": {
+              "coordinate": [
+                "sophoclesplaysa05campgoog_0146_46",
+                15,
+                21
+              ],
+              "outcome": "exact"
+            },
+            "unchanged": {
+              "coordinate": [
+                "sophoclesplaysa05campgoog_0146_46",
+                0,
+                21
+              ],
+              "outcome": "wrong_interval"
+            }
+          },
+          "identity": [
+            "sophoclesplaysa05campgoog_0146",
+            54,
+            14
+          ],
+          "reference": [
+            "sophoclesplaysa05campgoog_0146_46",
+            15,
+            21
+          ],
+          "stratum": "equal"
+        },
+        {
+          "arms": {
+            "context": {
+              "coordinate": [
+                "sophoclesplaysa05campgoog_0146_50",
+                0,
+                4
+              ],
+              "outcome": "exact"
+            },
+            "last_word": {
+              "coordinate": [
+                "sophoclesplaysa05campgoog_0146_50",
+                0,
+                4
+              ],
+              "outcome": "exact"
+            },
+            "unchanged": {
+              "coordinate": [
+                "sophoclesplaysa05campgoog_0146_50",
+                0,
+                4
+              ],
+              "outcome": "exact"
+            }
+          },
+          "identity": [
+            "sophoclesplaysa05campgoog_0146",
+            54,
+            19
+          ],
+          "reference": [
+            "sophoclesplaysa05campgoog_0146_50",
+            0,
+            4
+          ],
+          "stratum": "different"
+        },
+        {
+          "arms": {
+            "context": {
+              "coordinate": [
+                "sophoclesplaysa05campgoog_0146_46",
+                15,
+                21
+              ],
+              "outcome": "exact"
+            },
+            "last_word": {
+              "coordinate": [
+                "sophoclesplaysa05campgoog_0146_46",
+                15,
+                21
+              ],
+              "outcome": "exact"
+            },
+            "unchanged": {
+              "coordinate": [
+                "sophoclesplaysa05campgoog_0146_46",
+                0,
+                21
+              ],
+              "outcome": "wrong_interval"
+            }
+          },
+          "identity": [
+            "sophoclesplaysa05campgoog_0146",
+            55,
+            14
+          ],
+          "reference": [
+            "sophoclesplaysa05campgoog_0146_46",
+            15,
+            21
+          ],
+          "stratum": "equal"
+        },
+        {
+          "arms": {
+            "context": {
+              "coordinate": [
+                "sophoclesplaysa05campgoog_0146_50",
+                0,
+                4
+              ],
+              "outcome": "exact"
+            },
+            "last_word": {
+              "coordinate": [
+                "sophoclesplaysa05campgoog_0146_50",
+                0,
+                4
+              ],
+              "outcome": "exact"
+            },
+            "unchanged": {
+              "coordinate": [
+                "sophoclesplaysa05campgoog_0146_50",
+                0,
+                4
+              ],
+              "outcome": "exact"
+            }
+          },
+          "identity": [
+            "sophoclesplaysa05campgoog_0146",
+            55,
+            19
+          ],
+          "reference": [
+            "sophoclesplaysa05campgoog_0146_50",
+            0,
+            4
+          ],
+          "stratum": "different"
+        }
+      ],
+      "verified_physical_intervals": 13
+    }
+  },
+  "gate": {
+    "development_retains_all_exacts": true,
+    "known_noisy_intervals_recovered": [
+      [
+        "sophoclesplaysa05campgoog_0050_30",
+        0,
+        6
+      ],
+      [
+        "sophoclesplaysa05campgoog_0146_50",
+        0,
+        4
+      ]
+    ],
+    "left_context_attribution": "FAIL",
+    "primary": "PASS",
+    "recovers_both_known_noisy_intervals": true,
+    "training_beats_last_word": false,
+    "training_net_exact_gain": true,
+    "training_retains_all_exacts": true
+  },
+  "version": 1
+}

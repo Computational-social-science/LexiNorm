@@ -52,4 +52,12 @@ theorem last_word_cannot_restore_multiword {last first stop : Nat}
   have h : last = first := congrArg Prod.fst eq
   omega
 
+theorem exclusive_page_unique {α : Type} (support : α → Nat) {p q : α}
+    (qEnough : 3 ≤ support q) (zeroElsewhere : ∀ x, x ≠ p → support x = 0) :
+    q = p := by
+  by_cases h : q = p
+  · exact h
+  · have hz := zeroElsewhere q h
+    omega
+
 end LexiNorm.EntityLocation

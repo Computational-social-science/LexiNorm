@@ -1,0 +1,237 @@
+{
+  "confirmed": {
+    "development": {
+      "crossline": 0,
+      "right_only": 0
+    },
+    "training": {
+      "crossline": 0,
+      "right_only": 0
+    }
+  },
+  "decisions": {
+    "attribution": "UNSUPPORTED",
+    "development": "FAIL"
+  },
+  "development_wrong_right_only_issuances_removed": 0,
+  "report_sha256_lf": "97f6898a842f15c392089e003ef2de0c82bfcacf24f35ab7fcaab196f7572c64",
+  "reviews": [
+    {
+      "arms": [
+        "crossline"
+      ],
+      "end": 13,
+      "frame": "training",
+      "line": "sophoclesplaysa05campgoog_0050_19",
+      "mentions": [
+        [
+          19,
+          11
+        ]
+      ],
+      "note": "The shrine context fixes this occurrence of Eumenides. The interval includes the preceding definite article. The printed title refers to the mythological group in this passage.",
+      "observed": "Eumenides",
+      "page": "sophoclesplaysa05campgoog_0050",
+      "png_git_blob": "519ec69fc183abe51d1b43e424af2a56fad6699b",
+      "reading": "the Eumenides",
+      "reference_end": 13,
+      "reference_reading": "Eumenides",
+      "reference_start": 4,
+      "start": 0,
+      "status": "wrong_interval"
+    },
+    {
+      "arms": [
+        "right_only"
+      ],
+      "end": 7,
+      "frame": "training",
+      "line": "cu31924087948174_0035_29",
+      "mentions": [
+        [
+          6,
+          12
+        ]
+      ],
+      "note": "The slaughter of cattle fixes this occurrence of Ajax. The interval includes the preceding preposition. The possessive apostrophe follows the person span.",
+      "observed": "Ajax",
+      "page": "cu31924087948174_0035",
+      "png_git_blob": "08b9e3c306fd9d39744903042485460130571b23",
+      "reading": "of Ajax",
+      "reference_end": 7,
+      "reference_reading": "Ajax",
+      "reference_start": 3,
+      "start": 0,
+      "status": "wrong_interval"
+    },
+    {
+      "arms": [
+        "right_only"
+      ],
+      "end": 24,
+      "frame": "training",
+      "line": "cu31924087948174_0035_41",
+      "mentions": [
+        [
+          6,
+          20
+        ]
+      ],
+      "note": "The admission attributed to Odysseus fixes this occurrence. The interval includes the preceding continuation of herself and the words draws from.",
+      "observed": "Odysseus",
+      "page": "cu31924087948174_0035",
+      "png_git_blob": "213d25318c30275bedf90111d1efe38f5d444ca9",
+      "reading": "self draws from Odysseus",
+      "reference_end": 24,
+      "reference_reading": "Odysseus",
+      "reference_start": 16,
+      "start": 0,
+      "status": "wrong_interval"
+    },
+    {
+      "arms": [
+        "right_only"
+      ],
+      "end": 20,
+      "frame": "training",
+      "line": "cu31924087948174_0040_15",
+      "mentions": [
+        [
+          11,
+          30
+        ]
+      ],
+      "note": "The neighboring reference to Theodectes fixes Astydamas. The interval includes the last part of Theodectes and the conjunction.",
+      "observed": "Astydamas",
+      "page": "cu31924087948174_0040",
+      "png_git_blob": "04b7f015a49517b14833ad7029a423a57676ade5",
+      "reading": "dectes and Astydamas",
+      "reference_end": 20,
+      "reference_reading": "Astydamas",
+      "reference_start": 11,
+      "start": 0,
+      "status": "wrong_interval"
+    },
+    {
+      "arms": [
+        "right_only"
+      ],
+      "end": 10,
+      "frame": "training",
+      "line": "cu31924087948174_0040_36",
+      "mentions": [
+        [
+          11,
+          8
+        ]
+      ],
+      "note": "The Watchman alternative in the Antigone fixes this occurrence of Haemon. The interval includes the preceding conjunction.",
+      "observed": "Haemon",
+      "page": "cu31924087948174_0040",
+      "png_git_blob": "e6f93ae3534f862431d311c6f4250c00dbf1c822",
+      "reading": "and Haemon",
+      "reference_end": 10,
+      "reference_reading": "Haemon",
+      "reference_start": 4,
+      "start": 0,
+      "status": "wrong_interval"
+    },
+    {
+      "arms": [
+        "right_only"
+      ],
+      "end": 35,
+      "frame": "training",
+      "line": "cu31924087948174_0040_8",
+      "mentions": [
+        [
+          11,
+          22
+        ]
+      ],
+      "note": "The following list of Greek play titles fixes this occurrence of Aeschylus. The interval includes the preceding introductory clause.",
+      "observed": "Aeschylus",
+      "page": "cu31924087948174_0040",
+      "png_git_blob": "f9ec4eefa99cae4dfafac2b45eef780ab6442a5d",
+      "reading": "Amongst the lost plays of Aeschylus",
+      "reference_end": 35,
+      "reference_reading": "Aeschylus",
+      "reference_start": 26,
+      "start": 0,
+      "status": "wrong_interval"
+    },
+    {
+      "arms": [
+        "right_only"
+      ],
+      "end": 19,
+      "frame": "training",
+      "line": "cu31924087948174_0051_56",
+      "mentions": [
+        [
+          20,
+          18
+        ]
+      ],
+      "note": "The statement about the nature of Ajax fixes this occurrence. The interval includes the tail of the preceding citation.",
+      "observed": "Ajax",
+      "page": "cu31924087948174_0051",
+      "png_git_blob": "d40e4f7421348c4b5560da4348a8b34f9f2f7e69",
+      "reading": "with 176 foll. Ajax",
+      "reference_end": 19,
+      "reference_reading": "Ajax",
+      "reference_start": 15,
+      "start": 0,
+      "status": "wrong_interval"
+    },
+    {
+      "arms": [
+        "right_only"
+      ],
+      "end": 10,
+      "frame": "training",
+      "line": "cu31924087948174_0051_70",
+      "mentions": [
+        [
+          20,
+          10
+        ]
+      ],
+      "note": "The next words about rallying Ajax fix this occurrence of Athena. The interval includes the preceding printed reference number.",
+      "observed": "Athena",
+      "page": "cu31924087948174_0051",
+      "png_git_blob": "fe46113519ca2d0fab3b3cd61f23ed2932a2e071",
+      "reading": "90. Athena",
+      "reference_end": 10,
+      "reference_reading": "Athena",
+      "reference_start": 4,
+      "start": 0,
+      "status": "wrong_interval"
+    },
+    {
+      "arms": [
+        "right_only"
+      ],
+      "end": 17,
+      "frame": "training",
+      "line": "cu31924087948174_0063_60",
+      "mentions": [
+        [
+          27,
+          3
+        ]
+      ],
+      "note": "The alphabetical-order context fixes this occurrence of Hesychius. The interval includes the previous word ending and the following preposition before the name.",
+      "observed": "Hesychius",
+      "page": "cu31924087948174_0063",
+      "png_git_blob": "4850906a076ff93e22e1518654a3062e688b97f9",
+      "reading": "ring in Hesychius",
+      "reference_end": 17,
+      "reference_reading": "Hesychius",
+      "reference_start": 8,
+      "start": 0,
+      "status": "wrong_interval"
+    }
+  ],
+  "version": 1
+}

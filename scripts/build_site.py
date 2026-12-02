@@ -137,6 +137,17 @@ AJMC_ENTITY_CHECKER = Path("validation/lexinorm-ajmc-entity-checker.json")
 AJMC_MAPPING = Path("validation/lexinorm-ajmc-mapping.json")
 AJMC_PERSON_ATTRITION = Path("validation/lexinorm-ajmc-person-attrition.json")
 AJMC_PHYSICAL_INTERVALS = Path("validation/lexinorm-ajmc-physical-intervals.json")
+AJMC_CONTEXT_PROTOCOL = Path("validation/LEXINORM-ENTITY-CONTEXT-PROTOCOL.md")
+AJMC_CONTEXT_REPORT = Path("validation/LEXINORM-ENTITY-CONTEXT-RESULTS.md")
+AJMC_DEV_PAGES = Path("validation/lexinorm-ajmc-dev-pages.json")
+AJMC_CONTEXT_RESULT = Path("validation/lexinorm-ajmc-context.json")
+AJMC_CONTEXT_REVIEW = Path("validation/lexinorm-ajmc-context-review.json")
+AJMC_DEV_PERSON_REFERENCE = Path("validation/lexinorm-ajmc-dev-person-reference.json")
+AJMC_DEV_COORDINATE_CHECK = Path("validation/lexinorm-ajmc-dev-coordinate-check.json")
+AJMC_BOUNDARY_PROTOCOL = Path("validation/LEXINORM-ENTITY-BOUNDARY-PROTOCOL.md")
+AJMC_BOUNDARY_RESULT = Path("validation/lexinorm-ajmc-boundary-results.json")
+AJMC_RIGHT_REFERENCE = Path("validation/lexinorm-ajmc-right-person-reference.json")
+AJMC_LINE_ORDER = Path("validation/LEXINORM-ENTITY-LINE-ORDER.md")
 AJMC_ILLUSTRATIONS = {
     Path("validation/figures/ajmc/sophoclesplaysa05campgoog_0014_13.png"): (
         "81edc098458576baf788b58d0cc025660a8d9a50",
@@ -174,6 +185,17 @@ OPTIONAL_DOWNLOADS = (
     AJMC_MAPPING,
     AJMC_PERSON_ATTRITION,
     AJMC_PHYSICAL_INTERVALS,
+    AJMC_CONTEXT_PROTOCOL,
+    AJMC_CONTEXT_REPORT,
+    AJMC_DEV_PAGES,
+    AJMC_CONTEXT_RESULT,
+    AJMC_CONTEXT_REVIEW,
+    AJMC_DEV_PERSON_REFERENCE,
+    AJMC_DEV_COORDINATE_CHECK,
+    AJMC_BOUNDARY_PROTOCOL,
+    AJMC_BOUNDARY_RESULT,
+    AJMC_RIGHT_REFERENCE,
+    AJMC_LINE_ORDER,
     *AJMC_ILLUSTRATIONS,
     SILVER_PROTOCOL,
     SIM_FEASIBILITY,
@@ -3274,6 +3296,347 @@ def ajmc_entity_panel(files, link_root="evidence/"):
     )
 
 
+def ajmc_context_interval(record):
+    page, line, start, end = (record[key] for key in ("page", "line", "start", "end"))
+    if (
+        not isinstance(page, str)
+        or not page
+        or not isinstance(line, str)
+        or not line.startswith(page + "_")
+        or not bounded_count(start, 100_000)
+        or not bounded_count(end, 100_000)
+        or start >= end
+    ):
+        raise ValueError("Invalid AjMC review interval")
+    return (page, line, start, end)
+
+
+def ajmc_context_review_counts(frames, reviews):
+    expected = {}
+    for frame, results in frames.items():
+        for arm in ("crossline", "right_only"):
+            selected = results["comparison"][arm]["print_review"]
+            if not isinstance(selected, list):
+                raise ValueError("Invalid AjMC review selection")
+            intervals = {ajmc_context_interval(item) for item in selected}
+            if len(intervals) != len(selected):
+                raise ValueError("Duplicate AjMC review selection")
+            expected[frame, arm] = intervals
+    seen = set()
+    counts = {frame: {"crossline": 0, "right_only": 0} for frame in frames}
+    for review in reviews:
+        frame = review["frame"]
+        interval = ajmc_context_interval(review)
+        arms = review["arms"]
+        status = review["status"]
+        if (
+            (frame, interval) in seen
+            or not isinstance(arms, list)
+            or not arms
+            or len(arms) != len(set(arms))
+            or status not in ("confirmed", "wrong_interval", "clean", "unresolved")
+        ):
+            raise ValueError("Invalid AjMC print review decision")
+        seen.add((frame, interval))
+        for arm in arms:
+            expected[frame, arm].remove(interval)
+            if status == "confirmed":
+                counts[frame][arm] += 1
+    if any(expected.values()):
+        raise ValueError("AjMC print review is incomplete")
+    return counts
+
+
+def ajmc_context_rows(frame, confirmed, label):
+    baseline = ajmc_locator_counts(frame["total"]["baseline"])
+    maximum = baseline["mentions"]
+    rows = []
+    for arm, name in (
+        ("baseline", "Same line"),
+        ("crossline", "Previous line + right context"),
+        ("right_only", "Right context only"),
+    ):
+        counts = ajmc_locator_counts(frame["total"][arm])
+        print_count = "—"
+        if counts["mentions"] != maximum:
+            raise ValueError("AjMC context arms have different denominators")
+        if arm != "baseline":
+            comparison = frame["comparison"][arm]
+            added, lost = (
+                comparison["added_provisional"],
+                comparison["lost_baseline_provisional"],
+            )
+            added_different = comparison["added_differing_mentions"]
+            person_intervals = comparison["added_differing_person_intervals"]
+            reviewed = comparison["print_review"]
+            beyond_cap = comparison["beyond_print_cap"]
+            verified = confirmed[arm]
+            if (
+                not bounded_count(added, maximum)
+                or not bounded_count(lost, maximum)
+                or not bounded_count(added_different, added)
+                or not bounded_count(person_intervals, added_different)
+                or not bounded_count(beyond_cap, person_intervals)
+                or len(reviewed) + beyond_cap != person_intervals
+                or not bounded_count(verified, min(len(reviewed), person_intervals))
+                or counts["correct_unique"] < baseline["correct_unique"]
+                or counts["wrong_unique"] < baseline["wrong_unique"]
+                or comparison["unique_wrong_page_delta"]
+                != counts["wrong_unique"] - baseline["wrong_unique"]
+                or added - lost
+                != counts["provisional_changed"]
+                + counts["provisional_equal"]
+                - baseline["provisional_changed"]
+                - baseline["provisional_equal"]
+            ):
+                raise ValueError("AjMC context comparisons disagree")
+            print_count = str(verified)
+        rows.append(
+            f'<tr><td>{label}</td><th scope="row">{name}</th>'
+            f'<td>{maximum:,}</td><td>{counts["correct_unique"]:,}</td>'
+            f'<td>{counts["wrong_unique"]:,}</td>'
+            f'<td>{counts["provisional_changed"]:,}</td><td>{print_count}</td></tr>'
+        )
+    return "".join(rows)
+
+
+def ajmc_development_coordinates(files, context_sha):
+    try:
+        record, _ = ajmc_json(files, AJMC_DEV_COORDINATE_CHECK)
+        reference, reference_sha = ajmc_json(files, AJMC_DEV_PERSON_REFERENCE)
+        if (
+            record["bindings"]
+            != {"report_sha256_lf": context_sha, "reference_sha256_lf": reference_sha}
+            or record["page"] != reference["page"]
+        ):
+            return ""
+        denominators = {
+            status: sum(row["status"] == status for row in reference["rows"])
+            for status in ("equal", "different", "unresolved")
+        }
+        if (
+            record["denominators"] != denominators
+            or sum(denominators.values()) != record["sampled_people"]
+        ):
+            return ""
+        resolved = denominators["equal"] + denominators["different"]
+        outcomes = []
+        for arm, label in (
+            ("baseline", "same line"),
+            ("crossline", "previous line and right context"),
+            ("right_only", "right context only"),
+        ):
+            counts = record["by_arm"][arm]
+            if any(
+                not all(bounded_count(value, size) for value in counts[s].values())
+                or sum(counts[s].values()) != size
+                for s, size in denominators.items()
+            ):
+                return ""
+            exact = sum(counts[s]["exact_coordinate"] for s in ("equal", "different"))
+            outcomes.append(f"{exact}/{resolved} for {label}")
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return ""
+    noisy_note = (
+        f' The reference contains {denominators["different"]} OCR spelling errors.'
+        if denominators["different"]
+        else " The reference contains zero confirmed OCR spelling errors, so noisy-name recall is undefined."
+    )
+    return f'<p><strong>Independent development coordinates.</strong> Exact locations were {", ".join(outcomes)}.{noisy_note}</p>'
+
+
+def ajmc_boundary_panel(files, context_sha):
+    try:
+        report, _ = ajmc_json(files, AJMC_BOUNDARY_RESULT)
+        training_reference, training_sha = ajmc_json(files, AJMC_RIGHT_REFERENCE)
+        development_reference, development_sha = ajmc_json(
+            files, AJMC_DEV_PERSON_REFERENCE
+        )
+        bindings = report["bindings"]
+        if (
+            bindings["context_sha256_lf"] != context_sha
+            or training_reference["context_sha256_lf"] != context_sha
+            or bindings["references_sha256_lf"]
+            != {"training": training_sha, "development": development_sha}
+        ):
+            return ""
+        gate = report["gate"]
+        primary, attribution = gate["primary"], gate["left_context_attribution"]
+        if primary not in ("PASS", "FAIL") or attribution not in ("PASS", "FAIL"):
+            return ""
+        cells = {}
+        for frame, reference in (
+            ("training", training_reference),
+            ("development", development_reference),
+        ):
+            summary = report["frames"][frame]
+            verified = {
+                (row["line"], row["start"], row["end"])
+                for row in reference["rows"]
+                if row["status"] in ("equal", "different")
+            }
+            denominator = len(verified)
+            if (
+                summary["occurrences"] != len(reference["rows"])
+                or summary["verified_physical_intervals"] != denominator
+            ):
+                return ""
+            for arm in ("unchanged", "last_word", "context"):
+                strata = summary["distinct_counts"][arm]
+                values = [
+                    value for outcomes in strata.values() for value in outcomes.values()
+                ]
+                if (
+                    not all(bounded_count(n, denominator) for n in values)
+                    or sum(values) != denominator
+                ):
+                    return ""
+                cells[frame, arm] = (
+                    f'{sum(outcomes["exact"] for outcomes in strata.values())}/{denominator}'
+                )
+        recovered = len(gate["known_noisy_intervals_recovered"])
+        if not bounded_count(recovered, 2):
+            return ""
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return ""
+    rows = "".join(
+        f'<tr><th scope="row">{label}</th><td>{cells["training", arm]}</td>'
+        f'<td>{cells["development", arm]}</td></tr>'
+        for arm, label in (
+            ("unchanged", "Unchanged interval"),
+            ("last_word", "Last word"),
+            ("context", "Preceding OCR context"),
+        )
+    )
+    return (
+        '<details id="entity-boundary-evidence"><summary>Inspect the left-boundary comparison</summary>'
+        f"<p>Training regression gate <strong>{primary}</strong>. Left-context attribution "
+        f"<strong>{attribution}</strong>. The context arm located {recovered}/2 known "
+        "noisy training intervals exactly. The regression cases are <em>Pindar</em> and <em>Ter.</em>.</p>"
+        '<div class="table-wrap" role="region" aria-label="Left-boundary comparison" tabindex="0">'
+        "<table><caption>Exact physical intervals after deduplicating repeated annotations</caption>"
+        '<thead><tr><th scope="col">Boundary rule</th><th scope="col">Selected training intervals</th>'
+        '<th scope="col">Independently read development intervals</th></tr></thead>'
+        f"<tbody>{rows}</tbody></table></div></details>"
+    )
+
+
+def ajmc_context_boundary_example(reviews):
+    for row in reviews:
+        if (
+            row["line"] != "sophoclesplaysa05campgoog_0050_19"
+            or row["status"] != "wrong_interval"
+        ):
+            continue
+        proposed, expected = row.get("reading"), row.get("reference_reading")
+        reference_start, reference_end = row.get("reference_start"), row.get(
+            "reference_end"
+        )
+        if (
+            not isinstance(proposed, str)
+            or not isinstance(expected, str)
+            or len(proposed) != row["end"] - row["start"]
+            or not bounded_count(reference_start, row["end"])
+            or not bounded_count(reference_end, row["end"])
+        ):
+            return ""
+        lo = reference_start - row["start"]
+        hi = reference_end - row["start"]
+        if not 0 < lo < hi <= len(proposed) or proposed[lo:hi] != expected:
+            return ""
+        source = (
+            "https://github.com/AjaxMultiCommentary/GT-commentaries-OCR/blob/"
+            "d2c4b09d12c2f73f804860938a7259317dca603c/data/sophoclesplaysa05campgoog/"
+            "GT-pairs/sophoclesplaysa05campgoog_0050_19.png"
+        )
+        return (
+            "<details><summary>Inspect a correct-page boundary error</summary>"
+            "<p>The locator found the correct line but included the article outside the name.</p>"
+            f"<dl><dt>Proposed interval</dt><dd><mark>{escape(proposed)}</mark></dd>"
+            f"<dt>Print-verified interval</dt><dd>{escape(proposed[:lo])}"
+            f"<mark>{escape(expected)}</mark>{escape(proposed[hi:])}</dd></dl>"
+            f'<p><a href="{source}">Pinned printed line</a></p></details>'
+        )
+    return ""
+
+
+def ajmc_context_panel(files, link_root="evidence/"):
+    """Show the cross-line comparison only with a matching independent print review."""
+    try:
+        report, report_sha = ajmc_json(files, AJMC_CONTEXT_RESULT)
+        review, _ = ajmc_json(files, AJMC_CONTEXT_REVIEW)
+        if (
+            review["report_sha256_lf"] != report_sha
+            or not isinstance(report["bindings"], dict)
+            or not isinstance(review["reviews"], list)
+        ):
+            return ""
+        development = review["decisions"]["development"]
+        attribution = review["decisions"]["attribution"]
+        if development not in ("PASS", "FAIL", "INDETERMINATE") or attribution not in (
+            "SUPPORTED",
+            "UNSUPPORTED",
+            "INDETERMINATE",
+        ):
+            return ""
+        frames = report["frames"]
+        if frames.keys() != {"training", "development"}:
+            return ""
+        confirmed = ajmc_context_review_counts(frames, review["reviews"])
+        if confirmed != review["confirmed"] or any(
+            type(count) is not int
+            for frame in review["confirmed"].values()
+            for count in frame.values()
+        ):
+            return ""
+        rows = "".join(
+            ajmc_context_rows(frames[frame], confirmed[frame], label)
+            for frame, label in (
+                ("training", "Training"),
+                ("development", "Development"),
+            )
+        )
+        example = ajmc_context_boundary_example(review["reviews"])
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return ""
+    coordinates = ajmc_development_coordinates(files, report_sha)
+    boundary = ajmc_boundary_panel(files, report_sha)
+    root = escape(link_root, quote=True)
+    links = " · ".join(
+        f'<a href="{root}{path.as_posix()}">{label}</a>'
+        for path, label in (
+            (AJMC_CONTEXT_PROTOCOL, "Protocol"),
+            (AJMC_CONTEXT_REPORT, "Results and print checks"),
+            (AJMC_DEV_PAGES, "Development page reservation"),
+            (AJMC_CONTEXT_RESULT, "Localization counts"),
+            (AJMC_CONTEXT_REVIEW, "Independent review"),
+            (AJMC_DEV_PERSON_REFERENCE, "Independent development person reference"),
+            (AJMC_DEV_COORDINATE_CHECK, "Development line-coordinate check"),
+            (AJMC_BOUNDARY_PROTOCOL, "Left-boundary protocol"),
+            (AJMC_BOUNDARY_RESULT, "Left-boundary results"),
+            (AJMC_RIGHT_REFERENCE, "Training print reference"),
+            (AJMC_LINE_ORDER, "Original page line order"),
+        )
+        if path in files
+        and (path != AJMC_DEV_COORDINATE_CHECK or coordinates)
+        and (path != AJMC_BOUNDARY_RESULT or boundary)
+    )
+    return (
+        '<div class="attrition" id="entity-context-evidence">'
+        "<h3>Can the preceding line recover missed names?</h3>"
+        f"<p>Page-disjoint development comparison <strong>{development}</strong>. "
+        f"Added value of preceding-line evidence <strong>{attribution}</strong>.</p>"
+        '<div class="table-wrap" role="region" aria-label="Entity localization comparison" tabindex="0">'
+        "<table><caption>Masked localization and printed verification by frame and arm</caption>"
+        '<thead><tr><th scope="col">Frame</th><th scope="col">Context</th>'
+        '<th scope="col">Mentions</th><th scope="col">Unique correct-page</th>'
+        '<th scope="col">Unique wrong-page</th><th scope="col">Provisional differing mentions</th>'
+        '<th scope="col">Added person intervals confirmed in capped print review</th></tr></thead>'
+        f"<tbody>{rows}</tbody></table></div>{example}"
+        f"{coordinates}{boundary}<p>{links}</p></div>"
+    )
+
+
 def problem_setup_panel(available):
     entity_pages = Path("validation/lexinorm-ajmc-train-pages.json")
     entity_counts_verified = (
@@ -3394,6 +3757,7 @@ def problem_setup_panel(available):
         f"{attrition}"
         f'<div class="problem-questions">{"".join(questions)}</div>'
         f"{ajmc_entity_panel(available)}"
+        f"{ajmc_context_panel(available)}"
         '<p><a href="evidence/validation/LEXINORM-PROBLEM-SETUP.md">Input, reference, metrics and acceptance criteria</a></p>'
         "</section>"
     )

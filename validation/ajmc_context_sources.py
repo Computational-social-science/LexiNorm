@@ -20,70 +20,48 @@ else:
     from ajmc_context_study import nearest_controls
     from ajmc_span_locator import wrong_pages
 
-DEV_BLOB = "c8184f186a125984047cdcbde4f8856416a7e0cb"
-DEV_BYTES = 220743
-DEV_PAGES = {("cu31924087948174", "0083")}
-DEV_RAW_URL = (
-    "https://raw.githubusercontent.com/AjaxMultiCommentary/AjMC-NE-corpus/"
-    f"{inventory.NE_COMMIT}/{development.NE_PATH}"
-)
+DEV_BLOB = development.DEV_BLOB
+DEV_BYTES = development.DEV_BYTES
 
 
-def page_lines(data_dir, pages, tree):
+def transcription_manifest(pages, tree):
+    images = {row["path"] for row in tree["tree"] if row["path"].endswith(".png")}
     selected = {}
-    selected_pages = set()
-    pairs, _ = inventory.ground_truth(tree)
     for row in tree["tree"]:
         match = inventory.LINE.fullmatch(row["path"])
         if not match or match["side"] != "gt.txt":
             continue
-        work, page, line, _ = match.groups()
-        key = (work, page)
-        if key not in pages:
-            continue
-        if key not in pairs:
-            raise ValueError("Selected page lacks paired scan lines")
-        selected_pages.add(key)
-        name = f"{work}_{page}_{line}.gt.txt"
-        local = Path(data_dir) / "lines" / name
-        expected = {"path": row["path"], "sha": row["sha"]}
-        raw = fetch_ajmc_lines.checked_bytes(name, local.read_bytes(), expected)
+        page = (match["work"], match["page"])
+        if page in pages and row["path"].removesuffix(".gt.txt") + ".png" in images:
+            selected[Path(row["path"]).name] = row
+    return selected
+
+
+def page_lines(data_dir, pages, tree):
+    output = {}
+    for name, row in transcription_manifest(pages, tree).items():
+        source = (Path(data_dir) / "lines" / name).read_bytes()
+        raw = fetch_ajmc_lines.checked_bytes(name, source, row)
+        if len(raw) != row["size"]:
+            raise ValueError(f"Wrong byte length for {name}")
         text = raw.decode("utf-8-sig").removesuffix("\n").removesuffix("\r")
         if "\n" in text or "\r" in text:
             raise ValueError(f"Multiple physical lines in {name}")
-        selected.setdefault(f"{work}_{page}", {})[name.removesuffix(".gt.txt")] = text
-    if selected_pages != pages:
-        raise ValueError("Selected page line inventory differs")
-    return selected
+        line = name.removesuffix(".gt.txt")
+        output.setdefault(line.rsplit("_", 1)[0], {})[line] = text
+    return output
 
 
 def fetch_development_lines(data_dir, dev_record, tree, opener=urlopen):
     pages = {(row["work"], row["page"]) for row in dev_record["pages"]}
-    if pages != DEV_PAGES:
-        raise ValueError("Pinned disjoint development page set differs")
-    selected = {}
-    paired, _ = inventory.ground_truth(tree)
-    for row in tree["tree"]:
-        match = inventory.LINE.fullmatch(row["path"])
-        if not match or match["side"] != "gt.txt":
-            continue
-        work, page, line, _ = match.groups()
-        key = (work, page)
-        if key not in pages:
-            continue
-        if key not in paired:
-            raise ValueError("Development transcription lacks paired image")
-        name = f"{work}_{page}_{line}.gt.txt"
-        record = {"path": row["path"], "sha": row["sha"]}
-        _, raw = fetch_ajmc_lines.download(
-            name, record, Path(data_dir) / "lines", opener=opener
-        )
-        selected.setdefault(f"{work}_{page}", {})[name.removesuffix(".gt.txt")] = (
-            raw.decode("utf-8-sig").removesuffix("\n").removesuffix("\r")
-        )
-    if sum(len(lines) for lines in selected.values()) != 57:
-        raise ValueError("Development page transcription count differs")
-    return selected
+    manifest = transcription_manifest(pages, tree)
+    if len(manifest) != dev_record["eligible_manual_line_pairs"]:
+        raise ValueError("Development paired-manual-line inventory differs")
+    destination = Path(data_dir) / "lines"
+    destination.mkdir(parents=True, exist_ok=True)
+    for name, row in manifest.items():
+        fetch_ajmc_lines.download(name, row, destination, opener=opener)
+    return len(manifest)
 
 
 def frames(data_dir=".local-data/ajmc-source"):
@@ -99,17 +77,9 @@ def frames(data_dir=".local-data/ajmc-source"):
     tree = json.loads(tree_raw)
     dev_record = development.run(dev_raw, tree_raw, train_raw)
     train_frame, train_lines, train_bindings = training_sources.load_frame(data_dir)
-    train_pages = {tuple(key.rsplit("_", 1)) for key in train_lines}
     dev_pages = {(row["work"], row["page"]) for row in dev_record["pages"]}
-    if train_pages & dev_pages:
-        raise ValueError("Development source shares a page with training")
-    extra_training = {
-        tuple(row)
-        for row in inventory.training_pages(train_raw)
-        if tuple(row) not in train_pages
-    }
-    if extra_training & dev_pages:
-        raise ValueError("Development page is not disjoint from full training frame")
+    if inventory.training_pages(train_raw).keys() & dev_pages:
+        raise ValueError("Development page overlaps the training frame")
     dev_lines = page_lines(data_dir, dev_pages, tree)
     train_scan = nearest_controls(dev_lines, train_lines)
     if set(train_scan) != set(dev_lines):
@@ -123,13 +93,8 @@ def frames(data_dir=".local-data/ajmc-source"):
         "development_disjoint_page_inventory": dev_record,
         "training_scan_for_development_page": train_scan,
         "development_line_blobs": {
-            row["path"].rsplit("/", 1)[-1].removesuffix(".gt.txt"): row["sha"]
-            for row in tree["tree"]
-            if row["path"].endswith(".gt.txt")
-            and any(
-                f"/{work}/GT-pairs/{work}_{page}_" in row["path"]
-                for work, page in dev_pages
-            )
+            name.removesuffix(".gt.txt"): row["sha"]
+            for name, row in transcription_manifest(dev_pages, tree).items()
         },
     }
     return bindings, {
@@ -154,14 +119,7 @@ def main():
             parser.error("Development source does not match official pinned blob")
         record = development.run(dev_raw, tree_raw, train_raw)
         acquired = fetch_development_lines(data_dir, record, json.loads(tree_raw))
-        print(
-            json.dumps(
-                {
-                    "fetched_development_pages": sorted(acquired),
-                    "page_count": len(acquired),
-                }
-            )
-        )
+        print(json.dumps({"verified_development_transcriptions": acquired}))
         return
     bindings, result = frames(args.data_dir)
     print(

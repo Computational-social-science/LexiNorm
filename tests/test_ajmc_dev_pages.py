@@ -51,6 +51,8 @@ def test_excludes_every_training_page_and_counts_only_manual_paths(monkeypatch):
         if "/GT-pairs/" in entry["path"]
     )
     monkeypatch.setattr(inventory, "NE_BLOB", inventory.git_blob(training))
+    monkeypatch.setattr(study, "DEV_BLOB", inventory.git_blob(development))
+    monkeypatch.setattr(study, "DEV_BYTES", len(development))
     monkeypatch.setattr(
         inventory,
         "GT_LINE_LIST",

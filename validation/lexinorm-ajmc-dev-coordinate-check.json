@@ -1,0 +1,183 @@
+{
+  "bindings": {
+    "reference_sha256_lf": "6714bfedfaa71021f537fc13796b8ccf947b9932916c68bad10abd6e12af1400",
+    "report_sha256_lf": "97f6898a842f15c392089e003ef2de0c82bfcacf24f35ab7fcaab196f7572c64"
+  },
+  "by_arm": {
+    "baseline": {
+      "different": {
+        "abstained": 0,
+        "disqualified_wrong_page": 0,
+        "exact_coordinate": 0,
+        "unverified_coordinate": 0,
+        "wrong_coordinate": 0
+      },
+      "equal": {
+        "abstained": 6,
+        "disqualified_wrong_page": 0,
+        "exact_coordinate": 3,
+        "unverified_coordinate": 0,
+        "wrong_coordinate": 0
+      },
+      "unresolved": {
+        "abstained": 0,
+        "disqualified_wrong_page": 0,
+        "exact_coordinate": 0,
+        "unverified_coordinate": 0,
+        "wrong_coordinate": 0
+      }
+    },
+    "crossline": {
+      "different": {
+        "abstained": 0,
+        "disqualified_wrong_page": 0,
+        "exact_coordinate": 0,
+        "unverified_coordinate": 0,
+        "wrong_coordinate": 0
+      },
+      "equal": {
+        "abstained": 6,
+        "disqualified_wrong_page": 0,
+        "exact_coordinate": 3,
+        "unverified_coordinate": 0,
+        "wrong_coordinate": 0
+      },
+      "unresolved": {
+        "abstained": 0,
+        "disqualified_wrong_page": 0,
+        "exact_coordinate": 0,
+        "unverified_coordinate": 0,
+        "wrong_coordinate": 0
+      }
+    },
+    "right_only": {
+      "different": {
+        "abstained": 0,
+        "disqualified_wrong_page": 0,
+        "exact_coordinate": 0,
+        "unverified_coordinate": 0,
+        "wrong_coordinate": 0
+      },
+      "equal": {
+        "abstained": 5,
+        "disqualified_wrong_page": 0,
+        "exact_coordinate": 4,
+        "unverified_coordinate": 0,
+        "wrong_coordinate": 0
+      },
+      "unresolved": {
+        "abstained": 0,
+        "disqualified_wrong_page": 0,
+        "exact_coordinate": 0,
+        "unverified_coordinate": 0,
+        "wrong_coordinate": 0
+      }
+    }
+  },
+  "denominators": {
+    "different": 0,
+    "equal": 9,
+    "unresolved": 0
+  },
+  "exact_among_different": {
+    "baseline": null,
+    "crossline": null,
+    "right_only": null
+  },
+  "page": "cu31924087948174_0083",
+  "rows": [
+    {
+      "arms": {
+        "baseline": "abstained",
+        "crossline": "abstained",
+        "right_only": "abstained"
+      },
+      "document": 8,
+      "mention": 2,
+      "reference_status": "equal"
+    },
+    {
+      "arms": {
+        "baseline": "abstained",
+        "crossline": "abstained",
+        "right_only": "abstained"
+      },
+      "document": 8,
+      "mention": 9,
+      "reference_status": "equal"
+    },
+    {
+      "arms": {
+        "baseline": "abstained",
+        "crossline": "abstained",
+        "right_only": "abstained"
+      },
+      "document": 8,
+      "mention": 10,
+      "reference_status": "equal"
+    },
+    {
+      "arms": {
+        "baseline": "abstained",
+        "crossline": "abstained",
+        "right_only": "abstained"
+      },
+      "document": 8,
+      "mention": 13,
+      "reference_status": "equal"
+    },
+    {
+      "arms": {
+        "baseline": "exact_coordinate",
+        "crossline": "exact_coordinate",
+        "right_only": "exact_coordinate"
+      },
+      "document": 8,
+      "mention": 18,
+      "reference_status": "equal"
+    },
+    {
+      "arms": {
+        "baseline": "abstained",
+        "crossline": "abstained",
+        "right_only": "abstained"
+      },
+      "document": 8,
+      "mention": 21,
+      "reference_status": "equal"
+    },
+    {
+      "arms": {
+        "baseline": "exact_coordinate",
+        "crossline": "exact_coordinate",
+        "right_only": "exact_coordinate"
+      },
+      "document": 8,
+      "mention": 24,
+      "reference_status": "equal"
+    },
+    {
+      "arms": {
+        "baseline": "abstained",
+        "crossline": "abstained",
+        "right_only": "exact_coordinate"
+      },
+      "document": 8,
+      "mention": 25,
+      "reference_status": "equal"
+    },
+    {
+      "arms": {
+        "baseline": "exact_coordinate",
+        "crossline": "exact_coordinate",
+        "right_only": "exact_coordinate"
+      },
+      "document": 8,
+      "mention": 28,
+      "reference_status": "equal"
+    }
+  ],
+  "sampled_people": 9,
+  "total_annotated_people": 9,
+  "version": 1
+}

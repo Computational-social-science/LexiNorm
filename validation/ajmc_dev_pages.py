@@ -2,7 +2,6 @@
 
 import argparse
 import json
-from collections import Counter
 from pathlib import Path
 
 if __package__:
@@ -13,25 +12,21 @@ else:
 NE_COMMIT = inventory.NE_COMMIT
 NE_PATH = inventory.NE_PATH.replace("train-en", "dev-en")
 GT_COMMIT = inventory.GT_COMMIT
+DEV_BLOB = "c8184f186a125984047cdcbde4f8856416a7e0cb"
+DEV_BYTES = 220743
 
 
 def run(dev_tsv, tree, train_tsv):
     if inventory.git_blob(train_tsv) != inventory.NE_BLOB:
         raise ValueError("Training page exclusion frame differs from pinned input")
+    if len(dev_tsv) != DEV_BYTES or inventory.git_blob(dev_tsv) != DEV_BLOB:
+        raise ValueError("Development source differs from pinned input")
     training = inventory.training_pages(train_tsv)
     development = inventory.training_pages(dev_tsv)
     listing = json.loads(tree)
     paired, _ = inventory.ground_truth(listing)
     matched = (development.keys() - training.keys()) & paired.keys()
-    counts = Counter()
-    for row in listing["tree"]:
-        match = inventory.LINE.fullmatch(row["path"])
-        if match and match["side"] == "gt.txt":
-            key = (match["work"], match["page"])
-            if key in matched:
-                counts[key] += 1
-    if set(counts) != matched:
-        raise ValueError("Paired page and physical line inventory disagree")
+    counts = {key: paired[key] for key in matched}
     works = sorted({work for work, _ in matched})
     pages = [
         {"work": work, "page": page, "manual_line_pairs": counts[(work, page)]}
