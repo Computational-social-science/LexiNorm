@@ -60,4 +60,7 @@ theorem exclusive_page_unique {α : Type} (support : α → Nat) {p q : α}
   · have hz := zeroElsewhere q h
     omega
 
+theorem exact_gain_over_copy (kept harmed repaired : Int) :
+    (kept + repaired) - (kept + harmed) = repaired - harmed := by omega
+
 end LexiNorm.EntityLocation

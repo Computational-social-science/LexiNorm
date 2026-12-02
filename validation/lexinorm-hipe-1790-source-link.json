@@ -1,0 +1,667 @@
+{
+  "candidate_page": "1",
+  "exclusive_by_page": {
+    "1": 57,
+    "2": 0,
+    "3": 0,
+    "4": 0
+  },
+  "hipe_commit": "147f5bc3c7fb7e5c6b024a9ffd6503cd019fb9ea",
+  "hipe_git_blob": "374234193af3e4583c1ad18ed25c52dfbd07633a",
+  "hipe_path": "data/v2.1/hipe2020/en/HIPE-2022-v2.1-hipe2020-dev-en.tsv",
+  "informative_distinct_blocks": 132,
+  "item": "sn83030483-1790-03-03-a-i0001",
+  "matches": [
+    {
+      "block_ordinal": 0,
+      "pages": []
+    },
+    {
+      "block_ordinal": 1,
+      "pages": []
+    },
+    {
+      "block_ordinal": 2,
+      "pages": []
+    },
+    {
+      "block_ordinal": 3,
+      "pages": []
+    },
+    {
+      "block_ordinal": 4,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 5,
+      "pages": []
+    },
+    {
+      "block_ordinal": 6,
+      "pages": []
+    },
+    {
+      "block_ordinal": 7,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 8,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 9,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 10,
+      "pages": []
+    },
+    {
+      "block_ordinal": 11,
+      "pages": []
+    },
+    {
+      "block_ordinal": 12,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 13,
+      "pages": []
+    },
+    {
+      "block_ordinal": 14,
+      "pages": []
+    },
+    {
+      "block_ordinal": 15,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 16,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 17,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 18,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 19,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 20,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 21,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 22,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 23,
+      "pages": []
+    },
+    {
+      "block_ordinal": 24,
+      "pages": []
+    },
+    {
+      "block_ordinal": 25,
+      "pages": []
+    },
+    {
+      "block_ordinal": 26,
+      "pages": []
+    },
+    {
+      "block_ordinal": 27,
+      "pages": []
+    },
+    {
+      "block_ordinal": 28,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 29,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 30,
+      "pages": []
+    },
+    {
+      "block_ordinal": 32,
+      "pages": []
+    },
+    {
+      "block_ordinal": 33,
+      "pages": []
+    },
+    {
+      "block_ordinal": 34,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 35,
+      "pages": []
+    },
+    {
+      "block_ordinal": 36,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 37,
+      "pages": []
+    },
+    {
+      "block_ordinal": 38,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 39,
+      "pages": []
+    },
+    {
+      "block_ordinal": 40,
+      "pages": []
+    },
+    {
+      "block_ordinal": 41,
+      "pages": []
+    },
+    {
+      "block_ordinal": 42,
+      "pages": []
+    },
+    {
+      "block_ordinal": 43,
+      "pages": []
+    },
+    {
+      "block_ordinal": 44,
+      "pages": []
+    },
+    {
+      "block_ordinal": 45,
+      "pages": []
+    },
+    {
+      "block_ordinal": 46,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 47,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 48,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 50,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 51,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 52,
+      "pages": []
+    },
+    {
+      "block_ordinal": 53,
+      "pages": []
+    },
+    {
+      "block_ordinal": 54,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 55,
+      "pages": []
+    },
+    {
+      "block_ordinal": 56,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 57,
+      "pages": []
+    },
+    {
+      "block_ordinal": 58,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 59,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 61,
+      "pages": []
+    },
+    {
+      "block_ordinal": 62,
+      "pages": []
+    },
+    {
+      "block_ordinal": 63,
+      "pages": []
+    },
+    {
+      "block_ordinal": 64,
+      "pages": []
+    },
+    {
+      "block_ordinal": 65,
+      "pages": []
+    },
+    {
+      "block_ordinal": 66,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 67,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 68,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 69,
+      "pages": []
+    },
+    {
+      "block_ordinal": 70,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 71,
+      "pages": []
+    },
+    {
+      "block_ordinal": 72,
+      "pages": []
+    },
+    {
+      "block_ordinal": 73,
+      "pages": []
+    },
+    {
+      "block_ordinal": 74,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 75,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 76,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 77,
+      "pages": []
+    },
+    {
+      "block_ordinal": 78,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 79,
+      "pages": []
+    },
+    {
+      "block_ordinal": 80,
+      "pages": []
+    },
+    {
+      "block_ordinal": 81,
+      "pages": []
+    },
+    {
+      "block_ordinal": 82,
+      "pages": []
+    },
+    {
+      "block_ordinal": 83,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 84,
+      "pages": []
+    },
+    {
+      "block_ordinal": 85,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 86,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 87,
+      "pages": []
+    },
+    {
+      "block_ordinal": 88,
+      "pages": []
+    },
+    {
+      "block_ordinal": 89,
+      "pages": []
+    },
+    {
+      "block_ordinal": 90,
+      "pages": []
+    },
+    {
+      "block_ordinal": 91,
+      "pages": []
+    },
+    {
+      "block_ordinal": 92,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 94,
+      "pages": []
+    },
+    {
+      "block_ordinal": 95,
+      "pages": []
+    },
+    {
+      "block_ordinal": 97,
+      "pages": []
+    },
+    {
+      "block_ordinal": 98,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 99,
+      "pages": []
+    },
+    {
+      "block_ordinal": 100,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 101,
+      "pages": []
+    },
+    {
+      "block_ordinal": 102,
+      "pages": []
+    },
+    {
+      "block_ordinal": 103,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 104,
+      "pages": []
+    },
+    {
+      "block_ordinal": 105,
+      "pages": []
+    },
+    {
+      "block_ordinal": 106,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 107,
+      "pages": []
+    },
+    {
+      "block_ordinal": 108,
+      "pages": []
+    },
+    {
+      "block_ordinal": 109,
+      "pages": []
+    },
+    {
+      "block_ordinal": 110,
+      "pages": []
+    },
+    {
+      "block_ordinal": 111,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 112,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 113,
+      "pages": []
+    },
+    {
+      "block_ordinal": 114,
+      "pages": []
+    },
+    {
+      "block_ordinal": 115,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 116,
+      "pages": []
+    },
+    {
+      "block_ordinal": 117,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 118,
+      "pages": []
+    },
+    {
+      "block_ordinal": 119,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 121,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 122,
+      "pages": []
+    },
+    {
+      "block_ordinal": 123,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 124,
+      "pages": []
+    },
+    {
+      "block_ordinal": 125,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 126,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 127,
+      "pages": []
+    },
+    {
+      "block_ordinal": 128,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 130,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 131,
+      "pages": []
+    },
+    {
+      "block_ordinal": 133,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 134,
+      "pages": []
+    },
+    {
+      "block_ordinal": 135,
+      "pages": []
+    },
+    {
+      "block_ordinal": 136,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "block_ordinal": 137,
+      "pages": []
+    },
+    {
+      "block_ordinal": 138,
+      "pages": []
+    },
+    {
+      "block_ordinal": 139,
+      "pages": [
+        "1"
+      ]
+    }
+  ],
+  "missed": 75,
+  "page_ocr_sha256": {
+    "1": "b1ecc7171990d0e81e42c8b9c8e1719e119f34e35b9ba385ee840982a26cb4c5",
+    "2": "6b6b939c1778cbdb05bc7bed5c051a149d973aa094ed09f2b7b558c27f9e099f",
+    "3": "5535064439039abb79e1f718232ed87d6778b39c113836c70c21e20ffadc409f",
+    "4": "17ada2d8edebb6ef474cdccf1cc363a7d5b707abf3b4b89ccb653410597a1cd9"
+  },
+  "shared": 0,
+  "version": 1
+}
