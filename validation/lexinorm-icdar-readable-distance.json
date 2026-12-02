@@ -1,0 +1,4337 @@
+{
+  "arms": {
+    "allocation": {
+      "edits": {
+        "delete_space": {
+          "excluded": 0,
+          "kept": 19
+        },
+        "insert_space": {
+          "excluded": 0,
+          "kept": 5
+        }
+      },
+      "marker_free_distance": 13268,
+      "member_outcomes_vs_copy": {
+        "negative": 12,
+        "positive": 2,
+        "tied": 34
+      },
+      "readable_distance": 13361
+    },
+    "copy": {
+      "edits": {
+        "delete_space": {
+          "excluded": 0,
+          "kept": 0
+        },
+        "insert_space": {
+          "excluded": 0,
+          "kept": 0
+        }
+      },
+      "marker_free_distance": 13259,
+      "member_outcomes_vs_copy": {
+        "negative": 0,
+        "positive": 0,
+        "tied": 48
+      },
+      "readable_distance": 13351
+    },
+    "local": {
+      "edits": {
+        "delete_space": {
+          "excluded": 0,
+          "kept": 19
+        },
+        "insert_space": {
+          "excluded": 0,
+          "kept": 5
+        }
+      },
+      "marker_free_distance": 13268,
+      "member_outcomes_vs_copy": {
+        "negative": 12,
+        "positive": 2,
+        "tied": 34
+      },
+      "readable_distance": 13361
+    },
+    "rfc": {
+      "edits": {
+        "delete_space": {
+          "excluded": 0,
+          "kept": 22
+        },
+        "insert_space": {
+          "excluded": 0,
+          "kept": 2
+        }
+      },
+      "marker_free_distance": 13269,
+      "member_outcomes_vs_copy": {
+        "negative": 9,
+        "positive": 4,
+        "tied": 35
+      },
+      "readable_distance": 13360
+    },
+    "unrestricted": {
+      "edits": {
+        "delete_space": {
+          "excluded": 0,
+          "kept": 594
+        },
+        "insert_space": {
+          "excluded": 0,
+          "kept": 423
+        }
+      },
+      "marker_free_distance": 13847,
+      "member_outcomes_vs_copy": {
+        "negative": 43,
+        "positive": 4,
+        "tied": 1
+      },
+      "readable_distance": 13965
+    }
+  },
+  "bindings": {
+    "endorsement_report_sha256_lf": "28751412d91cfb9ce0b042a1e7c4a6f10703de93ee0d4a907dac58b98de272ed",
+    "endorsement_verification_sha256_lf": "d79dd4fe4b0f85c1f87078429cf15746b45047452041b1c92969fb9d71c15fa9",
+    "listing_sha256": "e6136246ad2afaebd9a9ba295265780481e25ff0bcb5602b38ffc6c7a890a5b6",
+    "private_witness_sha256": "0e83fea94765e70d7d904e5bc56bcde17a8a8a70253cfccbf43ad23c5380a7f6",
+    "reservation_sha256_lf": "54d97e414dea2ff596531e81395a6176139d418a4b7a8aeea533e9f34342d884"
+  },
+  "contrasts": {
+    "allocation": {
+      "distance_reduction": 1,
+      "marker_free_distance_reduction": -1,
+      "member_outcomes": {
+        "negative": 9,
+        "positive": 10,
+        "tied": 29
+      }
+    },
+    "copy": {
+      "distance_reduction": -9,
+      "marker_free_distance_reduction": -10,
+      "member_outcomes": {
+        "negative": 9,
+        "positive": 4,
+        "tied": 35
+      }
+    },
+    "local": {
+      "distance_reduction": 1,
+      "marker_free_distance_reduction": -1,
+      "member_outcomes": {
+        "negative": 9,
+        "positive": 10,
+        "tied": 29
+      }
+    }
+  },
+  "criteria": {
+    "allocation": true,
+    "copy": false,
+    "local": true
+  },
+  "marker_free_members": 47,
+  "marker_free_reference_chars": 61816,
+  "members": [
+    {
+      "arms": {
+        "allocation": {
+          "distance": 27,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 27,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 27,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 27,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 57,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 13
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 23
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/0.txt",
+      "readable_runs": 1,
+      "reference_chars": 1560,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 54,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 1
+            }
+          }
+        },
+        "copy": {
+          "distance": 53,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 54,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 1
+            }
+          }
+        },
+        "rfc": {
+          "distance": 53,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 61,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 9
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 3
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/1.txt",
+      "readable_runs": 1,
+      "reference_chars": 1212,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 69,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 69,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 69,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 69,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 88,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 11
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 8
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/10.txt",
+      "readable_runs": 1,
+      "reference_chars": 1405,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 1317,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 1317,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 1317,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 1317,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 1
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 1315,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 30
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 23
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/11.txt",
+      "readable_runs": 1,
+      "reference_chars": 1729,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 1,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 686,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 687,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 686,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 687,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 711,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 22
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 23
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/12.txt",
+      "readable_runs": 1,
+      "reference_chars": 2369,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 795,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 2
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 795,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 795,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 2
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 795,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 808,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 14
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 13
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/13.txt",
+      "readable_runs": 1,
+      "reference_chars": 1362,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 464,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 2
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 464,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 464,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 2
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 464,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 476,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 28
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 24
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/14.txt",
+      "readable_runs": 1,
+      "reference_chars": 2056,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 489,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 1
+            }
+          }
+        },
+        "copy": {
+          "distance": 487,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 489,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 1
+            }
+          }
+        },
+        "rfc": {
+          "distance": 487,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 503,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 22
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 19
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/15.txt",
+      "readable_runs": 1,
+      "reference_chars": 2968,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 67,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 67,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 67,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 67,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 88,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 11
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 10
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/16.txt",
+      "readable_runs": 1,
+      "reference_chars": 1566,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 713,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 713,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 713,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 713,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 723,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 5
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 8
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/17.txt",
+      "readable_runs": 1,
+      "reference_chars": 1770,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 139,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 2
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 141,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 139,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 2
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 140,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 137,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 11
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 5
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/18.txt",
+      "readable_runs": 1,
+      "reference_chars": 666,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 1,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 43,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 43,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 43,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 44,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 55,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 7
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 6
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/19.txt",
+      "readable_runs": 1,
+      "reference_chars": 1120,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 1
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 95,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 95,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 95,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 95,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 99,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 3
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 1
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/2.txt",
+      "readable_runs": 1,
+      "reference_chars": 937,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 64,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 63,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 64,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 64,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 73,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 9
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 3
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/20.txt",
+      "readable_runs": 1,
+      "reference_chars": 1268,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 1
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 204,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 204,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 204,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 204,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 211,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 2
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 7
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/21.txt",
+      "readable_runs": 1,
+      "reference_chars": 810,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 244,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 244,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 244,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 244,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 245,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 3
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 1
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/22.txt",
+      "readable_runs": 1,
+      "reference_chars": 324,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 552,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 1
+            }
+          }
+        },
+        "copy": {
+          "distance": 552,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 552,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 1
+            }
+          }
+        },
+        "rfc": {
+          "distance": 552,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 572,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 32
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 28
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/23.txt",
+      "readable_runs": 1,
+      "reference_chars": 2752,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 630,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 629,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 630,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 631,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 2
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 641,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 10
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 6
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/24.txt",
+      "readable_runs": 1,
+      "reference_chars": 1532,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 2
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 61,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 61,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 61,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 61,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 71,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 8
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 6
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/25.txt",
+      "readable_runs": 1,
+      "reference_chars": 1128,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 57,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 57,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 57,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 58,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 84,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 11
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 16
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/26.txt",
+      "readable_runs": 1,
+      "reference_chars": 1433,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 1
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 1102,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 1102,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 1102,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 1102,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 1105,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 14
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 8
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/27.txt",
+      "readable_runs": 1,
+      "reference_chars": 1440,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 62,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 62,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 62,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 62,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 71,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 9
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 4
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/28.txt",
+      "readable_runs": 1,
+      "reference_chars": 818,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 61,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 61,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 61,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 61,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 79,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 17
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 7
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/29.txt",
+      "readable_runs": 1,
+      "reference_chars": 1437,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 63,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 63,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 63,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 62,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 1
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 69,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 9
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 6
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/3.txt",
+      "readable_runs": 1,
+      "reference_chars": 765,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 1,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 3,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 3,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 3,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 3,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 3,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/30.txt",
+      "readable_runs": 1,
+      "reference_chars": 24,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 71,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 71,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 71,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 71,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 96,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 16
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 9
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/31.txt",
+      "readable_runs": 1,
+      "reference_chars": 1486,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 258,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 258,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 258,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 258,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 275,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 16
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 22
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/32.txt",
+      "readable_runs": 1,
+      "reference_chars": 1690,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 209,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 209,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 209,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 209,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 221,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 5
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 7
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/33.txt",
+      "readable_runs": 1,
+      "reference_chars": 1326,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 22,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 22,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 22,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 22,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 33,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 7
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 4
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/34.txt",
+      "readable_runs": 1,
+      "reference_chars": 533,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 1216,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 1216,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 1216,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 1215,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 3
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 1215,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 13
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 7
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/35.txt",
+      "readable_runs": 1,
+      "reference_chars": 1632,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 2,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 1
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 93,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 93,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 93,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 93,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 112,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 13
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 8
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/36.txt",
+      "readable_runs": 1,
+      "reference_chars": 1471,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 902,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 902,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 902,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 902,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 2
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 901,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 8
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 3
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/37.txt",
+      "readable_runs": 1,
+      "reference_chars": 1463,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 1,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 1
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 149,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 149,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 149,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 149,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 150,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 8
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 4
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/38.txt",
+      "readable_runs": 1,
+      "reference_chars": 658,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 416,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 415,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 416,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 415,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 437,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 14
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 13
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/39.txt",
+      "readable_runs": 1,
+      "reference_chars": 1002,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 351,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 351,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 351,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 351,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 375,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 24
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 12
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/4.txt",
+      "readable_runs": 1,
+      "reference_chars": 1024,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 88,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 87,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 88,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 87,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 99,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 8
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 4
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/40.txt",
+      "readable_runs": 1,
+      "reference_chars": 1171,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 89,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 89,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 89,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 92,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 3
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 98,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 10
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/41.txt",
+      "readable_runs": 1,
+      "reference_chars": 1280,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 3
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 552,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 1
+            }
+          }
+        },
+        "copy": {
+          "distance": 551,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 552,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 1
+            }
+          }
+        },
+        "rfc": {
+          "distance": 551,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 571,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 14
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 19
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/42.txt",
+      "readable_runs": 1,
+      "reference_chars": 1948,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 50,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 50,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 50,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 50,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 64,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 11
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 3
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/43.txt",
+      "readable_runs": 1,
+      "reference_chars": 1197,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 72,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 71,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 72,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 71,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 100,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 21
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 12
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/44.txt",
+      "readable_runs": 1,
+      "reference_chars": 1733,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 73,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 72,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 73,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 74,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 2
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 89,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 12
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 5
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/45.txt",
+      "readable_runs": 1,
+      "reference_chars": 1797,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 2
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 255,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 255,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 255,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 255,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 259,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 11
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 1
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/46.txt",
+      "readable_runs": 1,
+      "reference_chars": 484,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 67,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 67,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 67,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 68,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 77,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 9
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 3
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/47.txt",
+      "readable_runs": 1,
+      "reference_chars": 1171,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 1
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 70,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 70,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 70,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 70,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 79,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 10
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 2
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/5.txt",
+      "readable_runs": 1,
+      "reference_chars": 1187,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 1,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 93,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 1
+            }
+          }
+        },
+        "copy": {
+          "distance": 92,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 93,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 1
+            }
+          }
+        },
+        "rfc": {
+          "distance": 91,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 118,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 18
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 10
+            }
+          }
+        }
+      },
+      "marker_free": false,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/6.txt",
+      "readable_runs": 2,
+      "reference_chars": 1256,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 1,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 57,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 57,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 57,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 58,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 77,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 13
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 7
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/7.txt",
+      "readable_runs": 1,
+      "reference_chars": 1244,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 1
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 55,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 54,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 55,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 55,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 2
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 66,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 10
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 5
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/8.txt",
+      "readable_runs": 1,
+      "reference_chars": 1283,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 1,
+          "worsens": 1
+        }
+      }
+    },
+    {
+      "arms": {
+        "allocation": {
+          "distance": 92,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "copy": {
+          "distance": 91,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "local": {
+          "distance": 92,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 1
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "rfc": {
+          "distance": 91,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 0
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 0
+            }
+          }
+        },
+        "unrestricted": {
+          "distance": 108,
+          "edits": {
+            "delete_space": {
+              "excluded": 0,
+              "kept": 13
+            },
+            "insert_space": {
+              "excluded": 0,
+              "kept": 5
+            }
+          }
+        }
+      },
+      "marker_free": true,
+      "path": "evaluation_4M_without_Finnish/EN/EN1/9.txt",
+      "readable_runs": 1,
+      "reference_chars": 585,
+      "rfc_isolated": {
+        "scorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        },
+        "unscorable": {
+          "improves": 0,
+          "masked": 0,
+          "unchanged": 0,
+          "worsens": 0
+        }
+      }
+    }
+  ],
+  "readable_reference_chars": 63072,
+  "rfc_isolated": {
+    "scorable": {
+      "improves": 3,
+      "masked": 0,
+      "unchanged": 0,
+      "worsens": 0
+    },
+    "unscorable": {
+      "improves": 3,
+      "masked": 0,
+      "unchanged": 3,
+      "worsens": 15
+    }
+  },
+  "status": "FAIL",
+  "version": 1
+}

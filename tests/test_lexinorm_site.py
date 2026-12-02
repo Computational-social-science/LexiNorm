@@ -1,6 +1,7 @@
 import importlib.util
 import json
 import re
+from hashlib import sha256
 from pathlib import Path
 
 import pytest
@@ -943,6 +944,258 @@ def test_setup_attrition_rejects_impossible_blind_repair_count():
     record["sides"]["corrupt"]["arms"]["pooled"]["outcomes"]["wrong_reachable"] = 0
     with pytest.raises(ValueError, match="nested exact-repair"):
         site.setup_attrition(record, "unused")
+
+
+def test_natural_spacing_rejects_missing_stale_or_mismatched_outcomes():
+    assert site.natural_spacing_panel({}) == ""
+    files = {site.ICDAR_ENDORSEMENT_PROTOCOL: b"Frozen protocol"}
+    body = site.natural_spacing_panel(files)
+    assert "ICDAR comparison awaits verified outcome data." in body
+    assert "<table>" not in body
+
+    for raw, audit in ((b"{", b"{}"), (b"{}", b"[]")):
+        files.update(
+            {
+                site.EDITION_VOTES_RESULT: raw,
+                site.EDITION_VOTES_VERIFICATION: audit,
+                site.ICDAR_ENDORSEMENT_RESULT: raw,
+                site.ICDAR_ENDORSEMENT_VERIFICATION: audit,
+            }
+        )
+        body = site.natural_spacing_panel(files)
+        assert "Publisher diagnosis awaits verified outcome data." in body
+        assert "ICDAR comparison awaits verified outcome data." in body
+        assert site.ICDAR_ENDORSEMENT_RESULT not in files
+        assert site.EDITION_VOTES_RESULT not in files
+
+
+def test_natural_spacing_displays_only_attested_counts():
+    def encode(record):
+        return json.dumps(record).encode()
+
+    def group(*items):
+        total = sum(positions for _, positions in items)
+        return {
+            "inputs": total,
+            "focal_positions": total,
+            "focal_positions_in_high_confidence_pool": total,
+            "paragraph_votes": {
+                "same_work": {
+                    "histogram": [
+                        {"desired": desired, "rival": 0, "positions": positions}
+                        for desired, positions in items
+                    ]
+                }
+            },
+        }
+
+    conditions = {
+        "clean": {"altered_by_both": group((0, 1))},
+        "split": {"missed_control_only_repairs": group((0, 2))},
+        "merge": {"missed_control_only_repairs": group((0, 2), (1, 2))},
+    }
+    previous_report = b"frozen edition report\n"
+    previous_audit = b"verified edition report\n"
+    vote_raw = encode(
+        {
+            "version": 1,
+            "conditions": conditions,
+            "edition_report_sha256_lf": sha256(previous_report).hexdigest(),
+            "edition_verification_sha256_lf": sha256(previous_audit).hexdigest(),
+        }
+    )
+    vote_audit = encode(
+        {
+            "version": 1,
+            "conditions": conditions,
+            "checked_works": 96,
+            "checked_condition_inputs": 288,
+            "diagnosis_sha256_lf": sha256(vote_raw).hexdigest(),
+        }
+    )
+
+    def counts(gains=0, losses=0, unknown=0):
+        return {
+            "gains": gains,
+            "losses": losses,
+            "unscorable_edits": unknown,
+            "edits": gains + losses + unknown,
+            "net": gains - losses,
+        }
+
+    def directions(first):
+        return {"insert_space": first, "delete_space": counts()}
+
+    states = {
+        "copy": counts(),
+        "rfc": counts(2, 1, 1),
+        "local": counts(1, 2, 1),
+        "allocation": counts(1, 2, 1),
+    }
+    icdar_raw = encode(
+        {
+            "version": 1,
+            "status": "FAIL",
+            "rfc_issuance": 4,
+            "members": [{"path": f"member-{n}"} for n in range(48)],
+            "private_witness_sha256": "a" * 64,
+            "arms": {
+                name: {"directions": directions(row)} for name, row in states.items()
+            },
+            "paired_against_controls": {
+                name: {
+                    "only_rfc": directions(counts(1, 0, 1)),
+                    "only_control": directions(counts(0, 1, 1)),
+                }
+                for name in ("local", "allocation")
+            },
+        }
+    )
+    audit = {
+        "version": 1,
+        "checked_members": 48,
+        "report_sha256_lf": sha256(icdar_raw).hexdigest(),
+        "private_witness_sha256": "a" * 64,
+        "conditional_status": "FAIL",
+        "paired_full_net_sensitivity": {"local": [0, 4], "allocation": [0, 4]},
+    }
+    files = {
+        site.EDITION_CONTEXT_RESULT: previous_report,
+        site.EDITION_CONTEXT_VERIFICATION: previous_audit,
+        site.EDITION_VOTES_RESULT: vote_raw,
+        site.EDITION_VOTES_VERIFICATION: vote_audit,
+        site.ICDAR_ENDORSEMENT_RESULT: icdar_raw,
+        site.ICDAR_ENDORSEMENT_VERIFICATION: encode(audit),
+        site.BLN600_FRAME_REPORT: b"Source grouping",
+    }
+    body = site.natural_spacing_panel(files.copy())
+    assert "4/6 had no occurrence" in body
+    assert "2/6 had one" in body
+    assert "0 versus 0" in body
+    assert "Local ranking at equal issuance" in body
+    assert "Unscorable edits" in body
+    assert "Registered ICDAR result <strong>FAIL</strong>" in body
+    assert f'href="evidence/{site.BLN600_FRAME_REPORT.as_posix()}"' in body
+
+    for field, stale in (
+        ("report_sha256_lf", "0" * 64),
+        ("paired_full_net_sensitivity", {"local": [1, 3], "allocation": [1, 3]}),
+        ("checked_members", 47),
+    ):
+        corrupted = {
+            **files,
+            site.ICDAR_ENDORSEMENT_VERIFICATION: encode({**audit, field: stale}),
+        }
+        body = site.natural_spacing_panel(corrupted)
+        assert "ICDAR comparison awaits verified outcome data." in body
+        assert "<table>" not in body
+        assert site.ICDAR_ENDORSEMENT_VERIFICATION not in corrupted
+
+
+def test_readable_distance_binds_anchor_scope_and_recount():
+    def encode(value):
+        return json.dumps(value).encode()
+
+    paths = [{"path": f"file-{i}"} for i in range(48)]
+    listing = "a" * 64
+    witness = "b" * 64
+    earlier = encode(
+        {
+            "members": paths,
+            "rfc_issuance": 24,
+            "bindings": {"listing_sha256": listing},
+            "private_witness_sha256": witness,
+        }
+    )
+    earlier_audit = b"bound audit\n"
+    scores = {"copy": 12, "rfc": 11, "local": 10, "allocation": 10, "unrestricted": 18}
+    distances = {name: {"readable_distance": value} for name, value in scores.items()}
+    distances["rfc"]["edits"] = {
+        "insert_space": {"kept": 10, "excluded": 12},
+        "delete_space": {"kept": 2, "excluded": 0},
+    }
+    report = encode(
+        {
+            "version": 1,
+            "status": "FAIL",
+            "bindings": {
+                "listing_sha256": listing,
+                "private_witness_sha256": witness,
+                "endorsement_report_sha256_lf": sha256(earlier).hexdigest(),
+                "endorsement_verification_sha256_lf": sha256(earlier_audit).hexdigest(),
+            },
+            "members": [
+                {
+                    **entry,
+                    "reference_chars": 20,
+                    "readable_runs": 1,
+                    "arms": {
+                        name: {"distance": distance if i == 0 else 0}
+                        for name, distance in scores.items()
+                    },
+                }
+                for i, entry in enumerate(paths)
+            ],
+            "readable_reference_chars": 960,
+            "arms": distances,
+            "rfc_isolated": {
+                "scorable": {"improves": 3, "unchanged": 0, "worsens": 0, "masked": 0},
+                "unscorable": {
+                    "improves": 1,
+                    "unchanged": 5,
+                    "worsens": 3,
+                    "masked": 12,
+                },
+            },
+            "criteria": {"copy": True, "local": False, "allocation": False},
+            "contrasts": {
+                name: {"distance_reduction": scores[name] - scores["rfc"]}
+                for name in ("copy", "local", "allocation")
+            },
+        }
+    )
+    audit = {
+        "version": 1,
+        "status": "FAIL",
+        "checked_members": 48,
+        "checked_readable_runs": 48,
+        "checked_isolated_rfc_edits": 24,
+        "private_witness_sha256": witness,
+        "readable_report_sha256_lf": sha256(report).hexdigest(),
+        "rfc_interactions": {"sum_isolated_reduction": 1, "joint_reduction": 1},
+    }
+    files = {
+        site.ICDAR_ENDORSEMENT_RESULT: earlier,
+        site.ICDAR_ENDORSEMENT_VERIFICATION: earlier_audit,
+        site.READABLE_DISTANCE_RESULT: report,
+        site.READABLE_DISTANCE_VERIFICATION: encode(audit),
+    }
+    body = site.readable_distance_panel(files)
+    assert "960 reference characters" in body
+    assert "12 of 24 edits fall within readable runs" in body
+    assert "RFC endorsement</th><td>11</td><td>+1</td>" in body
+    assert "Registered readable-distance result <strong>FAIL</strong>" in body
+    for field, value in (("checked_isolated_rfc_edits", 23), ("checked_members", 47)):
+        invalid = {
+            **files,
+            site.READABLE_DISTANCE_VERIFICATION: encode({**audit, field: value}),
+        }
+        with pytest.raises(ValueError, match="attestation differs"):
+            site.readable_distance_panel(invalid)
+    with pytest.raises(ValueError, match="attestation differs"):
+        site.readable_distance_panel(
+            {**files, site.ICDAR_ENDORSEMENT_RESULT: earlier + b" "}
+        )
+    fallback = site.natural_spacing_panel(
+        {site.READABLE_DISTANCE_PROTOCOL: b"protocol"},
+        link_root="https://example.org/frozen/",
+    )
+    assert "Readable-distance comparison awaits verified outcome data." in fallback
+    assert (
+        f"https://example.org/frozen/{site.READABLE_DISTANCE_PROTOCOL.as_posix()}"
+        in fallback
+    )
+    assert "<table>" not in fallback
 
 
 def test_full_explorer_uses_case_pair_outcomes_without_inventing_merge_cases():

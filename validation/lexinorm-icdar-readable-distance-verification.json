@@ -1,0 +1,14 @@
+{
+  "checked_isolated_rfc_edits": 24,
+  "checked_members": 48,
+  "checked_readable_runs": 49,
+  "private_witness_sha256": "0e83fea94765e70d7d904e5bc56bcde17a8a8a70253cfccbf43ad23c5380a7f6",
+  "readable_report_sha256_lf": "bb52a4fac13c5572122183e0ae0ca481414651f91b20b95f57ee983671b6ab8e",
+  "rfc_interactions": {
+    "joint_reduction": -9,
+    "members_with_nonadditive_effects": 0,
+    "sum_isolated_reduction": -9
+  },
+  "status": "FAIL",
+  "version": 1
+}

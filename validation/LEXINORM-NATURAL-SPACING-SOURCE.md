@@ -2,6 +2,8 @@
 
 Assessment date: 2 December 2026. Scope was source metadata and official documentation only. No corpus archive was downloaded, and no LexiNorm output was scored. This record does not create a blind holdout.
 
+The subsequent archive audit verified all 600 pair identifiers and froze a whole-newspaper-family split without reading transcription or OCR payloads. Its 580 holdout excerpts come from three families. It preserves the unresolved crosswalk to the British Library material in ICDAR. [Subsequent frame and scope](LEXINORM-BLN600-FRAME.md)
+
 ## Decision
 
 No blind prospective reserve is qualified from the examined sources. BLN600 does have a reproducible, immutable v2 source locator and provider checksums, so public availability alone is not a reason to exclude it from a future, frozen external evaluation. Before it can be called source-disjoint from LexiNorm development, the document identifiers in its metadata must be checked against the already used English sources; that check requires archive metadata not exposed in the DOI API record. The archive payload was not fetched and no scoring was performed.

@@ -89,6 +89,22 @@ EDITION_CONTEXT_RESULT = Path("validation/lexinorm-edition-context-results.json"
 EDITION_CONTEXT_VERIFICATION = Path(
     "validation/lexinorm-edition-context-verification.json"
 )
+BOUNDARY_EVIDENCE_REPORT = Path("validation/LEXINORM-BOUNDARY-EVIDENCE-RESULTS.md")
+EDITION_VOTES_PROTOCOL = Path("validation/LEXINORM-VOTE-DIAGNOSIS-PROTOCOL.md")
+EDITION_VOTES_RESULT = Path("validation/lexinorm-edition-votes.json")
+EDITION_VOTES_VERIFICATION = Path("validation/lexinorm-edition-votes-verification.json")
+ICDAR_ENDORSEMENT_PROTOCOL = Path("validation/LEXINORM-ICDAR-ENDORSEMENT-PROTOCOL.md")
+ICDAR_ENDORSEMENT_RESULT = Path("validation/lexinorm-icdar-endorsement.json")
+ICDAR_ENDORSEMENT_VERIFICATION = Path(
+    "validation/lexinorm-icdar-endorsement-verification.json"
+)
+READABLE_DISTANCE_PROTOCOL = Path("validation/LEXINORM-READABLE-DISTANCE-PROTOCOL.md")
+READABLE_DISTANCE_RESULT = Path("validation/lexinorm-icdar-readable-distance.json")
+READABLE_DISTANCE_VERIFICATION = Path(
+    "validation/lexinorm-icdar-readable-distance-verification.json"
+)
+BLN600_FRAME = Path("validation/lexinorm-bln600-frame.json")
+BLN600_FRAME_REPORT = Path("validation/LEXINORM-BLN600-FRAME.md")
 SPACING_DEVELOPMENT = Path("validation/lexinorm-acl-spacing-factorial-development.json")
 SPACING_TEST = Path("validation/lexinorm-acl-spacing-factorial-test.json")
 SPACING_REPORT = Path("validation/LEXINORM-SPACING-FACTORIAL-RESULTS.md")
@@ -134,6 +150,18 @@ OPTIONAL_DOWNLOADS = (
     EDITION_CONTEXT_REPORT,
     EDITION_CONTEXT_RESULT,
     EDITION_CONTEXT_VERIFICATION,
+    BOUNDARY_EVIDENCE_REPORT,
+    EDITION_VOTES_PROTOCOL,
+    EDITION_VOTES_RESULT,
+    EDITION_VOTES_VERIFICATION,
+    ICDAR_ENDORSEMENT_PROTOCOL,
+    ICDAR_ENDORSEMENT_RESULT,
+    ICDAR_ENDORSEMENT_VERIFICATION,
+    READABLE_DISTANCE_PROTOCOL,
+    READABLE_DISTANCE_RESULT,
+    READABLE_DISTANCE_VERIFICATION,
+    BLN600_FRAME,
+    BLN600_FRAME_REPORT,
     Path("validation/LEXINORM-CLEAN-CENSUS-PROTOCOL.md"),
     Path("validation/LEXINORM-EDITVETO-SOURCE.md"),
     Path("validation/lexinorm-clean-passage-ceiling.json"),
@@ -1973,6 +2001,340 @@ def clean_passage_panel(root, available):
     )
 
 
+def known_boundary_failures(files):
+    raw = files[EDITION_VOTES_RESULT].replace(b"\r\n", b"\n")
+    report = json.loads(raw)
+    audit = json.loads(files[EDITION_VOTES_VERIFICATION])
+    conditions = report["conditions"]
+    if (
+        report["version"] != 1
+        or audit["version"] != 1
+        or audit["diagnosis_sha256_lf"] != hashlib.sha256(raw).hexdigest()
+        or audit["conditions"] != conditions
+        or (audit["checked_works"], audit["checked_condition_inputs"]) != (96, 288)
+        or any(
+            report[key]
+            != hashlib.sha256(files[path].replace(b"\r\n", b"\n")).hexdigest()
+            for key, path in (
+                ("edition_report_sha256_lf", EDITION_CONTEXT_RESULT),
+                ("edition_verification_sha256_lf", EDITION_CONTEXT_VERIFICATION),
+            )
+        )
+    ):
+        raise ValueError("Edition vote evidence differs")
+    clean = conditions["clean"]["altered_by_both"]
+    clean_histogram = clean["paragraph_votes"]["same_work"]["histogram"]
+    if (
+        clean["inputs"] != 1
+        or clean["focal_positions"] != 1
+        or clean_histogram != [{"desired": 0, "rival": 0, "positions": 1}]
+    ):
+        raise ValueError("Unexpected extent of the known clean-passage failure")
+    absent = single = total = 0
+    for direction in ("split", "merge"):
+        group = conditions[direction]["missed_control_only_repairs"]
+        total += group["inputs"]
+        if not (
+            group["inputs"]
+            == group["focal_positions"]
+            == group["focal_positions_in_high_confidence_pool"]
+        ):
+            raise ValueError("Unexpected eligibility in the diagnostic")
+        for row in group["paragraph_votes"]["same_work"]["histogram"]:
+            if (
+                row["rival"] != 0
+                or row["desired"] not in (0, 1)
+                or type(row["positions"]) is not int
+                or row["positions"] <= 0
+            ):
+                raise ValueError("Unexpected support in the missed repairs")
+            if row["desired"] == 0:
+                absent += row["positions"]
+            else:
+                single += row["positions"]
+    if total != absent + single or total == 0:
+        raise ValueError("Incomplete diagnostic histogram")
+    return (
+        "<h3>Why did the publisher-passage rule miss cases?</h3>"
+        "<p>Other eligible paragraphs in the same XHTML resource contained neither "
+        "spelling at the known false split (0 versus 0). For repairs found only by "
+        f"the old controls, {absent}/{total} had no occurrence of the intended spelling "
+        f"and {single}/{total} had one. All {total} edits were eligible. "
+        "The same-work rule required at least two distinct supporting paragraphs.</p>"
+    )
+
+
+def natural_ocr_comparison(files):
+    raw = files[ICDAR_ENDORSEMENT_RESULT].replace(b"\r\n", b"\n")
+    report = json.loads(raw)
+    audit = json.loads(files[ICDAR_ENDORSEMENT_VERIFICATION])
+    status = report["status"]
+    budget = report["rfc_issuance"]
+    if (
+        report["version"] != 1
+        or audit["version"] != 1
+        or audit["checked_members"] != 48
+        or len(report["members"]) != 48
+        or len({member["path"] for member in report["members"]}) != 48
+        or audit["report_sha256_lf"] != hashlib.sha256(raw).hexdigest()
+        or audit["private_witness_sha256"] != report["private_witness_sha256"]
+        or not re.fullmatch(r"[0-9a-f]{64}", report["private_witness_sha256"])
+        or audit["conditional_status"] != status
+        or type(budget) is not int
+        or budget < 0
+        or status not in ({"PASS", "FAIL"} if budget else {"INDETERMINATE"})
+    ):
+        raise ValueError("ICDAR endorsement evidence differs")
+    rows = []
+    arm_nets = {}
+    policies = [("copy", "Unchanged OCR"), ("rfc", "RFC endorsement")]
+    if budget:
+        policies += [
+            ("local", "Local ranking at equal issuance"),
+            ("allocation", "Allocation control at equal issuance"),
+        ]
+    for arm, label in policies:
+        directions = report["arms"][arm]["directions"]
+        if set(directions) != {"insert_space", "delete_space"}:
+            raise ValueError("ICDAR edit directions differ")
+        metrics = ("gains", "losses", "unscorable_edits", "edits")
+        if any(
+            type(row[key]) is not int or row[key] < 0
+            for row in directions.values()
+            for key in metrics
+        ):
+            raise ValueError("Invalid ICDAR counts")
+        gains, losses, unknown, issued = (
+            sum(row[key] for row in directions.values()) for key in metrics
+        )
+        net = gains - losses
+        if (
+            gains + losses + unknown != issued
+            or issued != (0 if arm == "copy" else budget)
+            or net != sum(row["net"] for row in directions.values())
+        ):
+            raise ValueError("ICDAR issuance or balance differs")
+        arm_nets[arm] = net
+        rows.append(
+            f'<tr><th scope="row">{label}</th><td>{issued}</td><td>{gains}</td>'
+            f"<td>{losses}</td><td>{unknown}</td><td>{net:+d}</td></tr>"
+        )
+    sensitivity = {}
+    for arm in ("local", "allocation") if budget else ():
+        pair = report["paired_against_controls"][arm]
+        rfc_only = pair["only_rfc"].values()
+        control_only = pair["only_control"].values()
+        difference = sum(row["gains"] - row["losses"] for row in rfc_only) - sum(
+            row["gains"] - row["losses"] for row in control_only
+        )
+        unknown = sum(row["unscorable_edits"] for row in (*rfc_only, *control_only))
+        if difference != arm_nets["rfc"] - arm_nets[arm]:
+            raise ValueError("ICDAR paired balance differs")
+        sensitivity[arm] = [difference - unknown, difference + unknown]
+    if audit["paired_full_net_sensitivity"] != sensitivity:
+        raise ValueError("ICDAR paired recount differs")
+    return (
+        "<h3>Can RFC evidence repair natural OCR errors?</h3>"
+        "<p>The 48 ICDAR English members were already used to score the unrestricted policy. "
+        "This comparison reuses their organizer-provided alignments.</p>"
+        '<div class="table-wrap" role="region" aria-label="ICDAR English comparison" tabindex="0"><table>'
+        "<caption>Space insertions and deletions at aligned letter anchors</caption>"
+        '<thead><tr><th scope="col">Policy</th><th scope="col">Edits</th>'
+        '<th scope="col">Repairs</th><th scope="col">Correct gaps broken</th>'
+        '<th scope="col">Unscorable edits</th><th scope="col">Net repairs</th></tr></thead>'
+        f'<tbody>{"".join(rows)}</tbody></table></div>'
+        f"<p>Registered ICDAR result <strong>{status}</strong>.</p>"
+    )
+
+
+def readable_distance_panel(files):
+    raw = files[READABLE_DISTANCE_RESULT].replace(b"\r\n", b"\n")
+    report = json.loads(raw)
+    audit = json.loads(files[READABLE_DISTANCE_VERIFICATION])
+    endorsement_raw = files[ICDAR_ENDORSEMENT_RESULT].replace(b"\r\n", b"\n")
+    endorsement = json.loads(endorsement_raw)
+    earlier_audit_raw = files[ICDAR_ENDORSEMENT_VERIFICATION].replace(b"\r\n", b"\n")
+    paths = [row["path"] for row in report["members"]]
+    bindings = report["bindings"]
+    if (
+        report["version"] != 1
+        or audit["version"] != 1
+        or audit["readable_report_sha256_lf"] != hashlib.sha256(raw).hexdigest()
+        or bindings["endorsement_report_sha256_lf"]
+        != hashlib.sha256(endorsement_raw).hexdigest()
+        or bindings["endorsement_verification_sha256_lf"]
+        != hashlib.sha256(earlier_audit_raw).hexdigest()
+        or bindings["private_witness_sha256"] != audit["private_witness_sha256"]
+        or audit["private_witness_sha256"] != endorsement["private_witness_sha256"]
+        or bindings["listing_sha256"] != endorsement["bindings"]["listing_sha256"]
+        or paths != [row["path"] for row in endorsement["members"]]
+        or len(set(paths)) != len(paths)
+        or len(paths) != audit["checked_members"]
+        or len(paths) != 48
+        or endorsement["rfc_issuance"] != 24
+        or audit["checked_isolated_rfc_edits"] != 24
+        or sum(row["readable_runs"] for row in report["members"])
+        != audit["checked_readable_runs"]
+    ):
+        raise ValueError("Readable-distance attestation differs")
+    reference = report["readable_reference_chars"]
+    if (
+        not bounded_count(reference, 198684)
+        or sum(row["reference_chars"] for row in report["members"]) != reference
+    ):
+        raise ValueError("Readable reference coverage differs")
+    isolated = report["rfc_isolated"]
+    outcomes = ("improves", "unchanged", "worsens", "masked")
+    for group, count in (("scorable", 3), ("unscorable", 21)):
+        values = isolated[group]
+        if (
+            set(values) != set(outcomes)
+            or not all(bounded_count(value, count) for value in values.values())
+            or sum(values.values()) != count
+        ):
+            raise ValueError("Isolated RFC classifications differ")
+    arms = report["arms"]
+    rfc_edits = arms["rfc"]["edits"]
+    kept = sum(row["kept"] for row in rfc_edits.values())
+    masked = sum(row["excluded"] for row in rfc_edits.values())
+    if (
+        kept + masked != 24
+        or masked != sum(row["masked"] for row in isolated.values())
+        or sum(row["improves"] - row["worsens"] for row in isolated.values())
+        != audit["rfc_interactions"]["sum_isolated_reduction"]
+    ):
+        raise ValueError("Readable RFC coverage differs")
+    copy = arms["copy"]["readable_distance"]
+    rfc = arms["rfc"]["readable_distance"]
+    rows = []
+    for name, label in (
+        ("copy", "Unchanged OCR"),
+        ("rfc", "RFC endorsement"),
+        ("local", "Local ranking at equal issuance"),
+        ("allocation", "Allocation control at equal issuance"),
+        ("unrestricted", "Unrestricted local ranking"),
+    ):
+        distance = arms[name]["readable_distance"]
+        if (
+            type(distance) is not int
+            or distance < 0
+            or distance
+            != sum(row["arms"][name]["distance"] for row in report["members"])
+        ):
+            raise ValueError("Readable distance totals differ")
+        rows.append(
+            f'<tr><th scope="row">{label}</th><td>{distance:,}</td><td>{copy - distance:+,d}</td></tr>'
+        )
+    criteria = {}
+    for name in ("copy", "local", "allocation"):
+        reduction = arms[name]["readable_distance"] - rfc
+        if report["contrasts"][name]["distance_reduction"] != reduction:
+            raise ValueError("Readable contrast differs")
+        criteria[name] = reduction > 0
+    status = (
+        "INDETERMINATE"
+        if not reference or not kept
+        else "PASS" if all(criteria.values()) else "FAIL"
+    )
+    if (
+        report["criteria"] != criteria
+        or report["status"] != status
+        or audit["status"] != status
+        or audit["rfc_interactions"]["joint_reduction"] != copy - rfc
+    ):
+        raise ValueError("Readable-distance criterion differs")
+    if not reference or not kept:
+        return "<p>Readable-distance comparison is indeterminate because readable reference coverage or RFC issuance is empty.</p>"
+    isolated_rows = "".join(
+        f'<tr><th scope="row">{label}</th>'
+        + "".join(f"<td>{isolated[group][outcome]}</td>" for outcome in outcomes)
+        + "</tr>"
+        for group, label in (
+            ("scorable", "Anchor scorable"),
+            ("unscorable", "Anchor unscorable"),
+        )
+    )
+    return (
+        "<h3>Do the same edits improve readable transcription?</h3>"
+        "<p>This secondary analysis reuses all 48 exposed ICDAR files. "
+        "Character edit distances are summed within readable alignment runs. "
+        "They measure transcription change under each policy. The aligned-gap comparison "
+        "above requires matching letters on both sides of each edited boundary.</p>"
+        '<div class="table-wrap" role="region" aria-label="Readable transcription comparison" tabindex="0"><table>'
+        f"<caption>Summed edit distance over {reference:,} reference characters</caption>"
+        '<thead><tr><th scope="col">Policy</th><th scope="col">Distance</th>'
+        '<th scope="col">Reduction versus unchanged OCR</th></tr></thead>'
+        f'<tbody>{"".join(rows)}</tbody></table></div>'
+        "<details><summary>Inspect the effect of each RFC edit in isolation</summary>"
+        '<div class="table-wrap" role="region" aria-label="Isolated RFC edits" tabindex="0"><table>'
+        f"<caption>{kept} of 24 edits fall within readable runs</caption>"
+        '<thead><tr><th scope="col">Earlier anchor label</th>'
+        '<th scope="col">Improves</th><th scope="col">Unchanged</th>'
+        '<th scope="col">Worsens</th><th scope="col">Masked</th></tr></thead>'
+        f"<tbody>{isolated_rows}</tbody></table></div></details>"
+        f"<p>Registered readable-distance result <strong>{status}</strong>.</p>"
+    )
+
+
+def natural_spacing_panel(files, link_root="evidence/"):
+    references = (
+        (BOUNDARY_EVIDENCE_REPORT, "Results and scope"),
+        (EDITION_VOTES_PROTOCOL, "Publisher diagnosis protocol"),
+        (EDITION_VOTES_RESULT, "Publisher diagnosis counts"),
+        (EDITION_VOTES_VERIFICATION, "Publisher diagnosis verification"),
+        (ICDAR_ENDORSEMENT_PROTOCOL, "ICDAR protocol"),
+        (ICDAR_ENDORSEMENT_RESULT, "ICDAR comparison counts"),
+        (ICDAR_ENDORSEMENT_VERIFICATION, "ICDAR independent recount"),
+        (READABLE_DISTANCE_PROTOCOL, "Readable-distance protocol"),
+        (READABLE_DISTANCE_RESULT, "Readable-distance comparison counts"),
+        (READABLE_DISTANCE_VERIFICATION, "Readable-distance independent recount"),
+        (BLN600_FRAME, "BLN600 source frame"),
+        (BLN600_FRAME_REPORT, "BLN600 source grouping"),
+        (
+            Path("validation/LEXINORM-NATURAL-SPACING-SOURCE.md"),
+            "Natural OCR source assessment",
+        ),
+    )
+    if not any(path in files for path, _ in references[:-1]):
+        return ""
+    displays = []
+    for render, data, audit, label in (
+        (
+            known_boundary_failures,
+            EDITION_VOTES_RESULT,
+            EDITION_VOTES_VERIFICATION,
+            "Publisher diagnosis",
+        ),
+        (
+            natural_ocr_comparison,
+            ICDAR_ENDORSEMENT_RESULT,
+            ICDAR_ENDORSEMENT_VERIFICATION,
+            "ICDAR comparison",
+        ),
+        (
+            readable_distance_panel,
+            READABLE_DISTANCE_RESULT,
+            READABLE_DISTANCE_VERIFICATION,
+            "Readable-distance comparison",
+        ),
+    ):
+        try:
+            displays.append(render(files))
+        except (KeyError, TypeError, ValueError, AttributeError):
+            files.pop(data, None)
+            files.pop(audit, None)
+            displays.append(f"<p>{label} awaits verified outcome data.</p>")
+    links = " · ".join(
+        f'<a href="{escape(link_root, quote=True)}{path.as_posix()}">{label}</a>'
+        for path, label in references
+        if path in files
+    )
+    return (
+        '<section class="panel" id="natural-spacing"><h2>Evidence for spacing decisions</h2>'
+        f'{"".join(displays)}{f"<p>{links}</p>" if links else ""}</section>'
+    )
+
+
 def intake_panels(source, available):
     data = json.loads(source)
     status = data["status"]
@@ -2825,6 +3187,7 @@ def pages(root):
         + memory_panel(files)
         + ranked_gap_panel(root, files)
         + clean_passage_panel(root, files)
+        + natural_spacing_panel(files)
         + context
     )
     progress_path = root / BOUNDARY_WORK
