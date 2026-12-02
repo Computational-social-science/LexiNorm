@@ -1,0 +1,8 @@
+{
+  "checked_members": 48,
+  "checked_rfc_edits": 24,
+  "guard_report_sha256_lf": "3fe91078a38cf235200cfb0ff0ce1b3c8608ba98735cf20d66ee8c30f45b19a8",
+  "private_witness_sha256": "0e83fea94765e70d7d904e5bc56bcde17a8a8a70253cfccbf43ad23c5380a7f6",
+  "status": "FAIL",
+  "version": 1
+}

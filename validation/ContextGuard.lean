@@ -46,6 +46,31 @@ theorem direction_matched_budget
     guardInsert + guardDelete = baselineInsert + baselineDelete := by
   omega
 
+/-- The readable distance can decrease by at most one for each omitted toggle.
+    The list contains the distance reductions along a path of removals. -/
+theorem removal_bound (deltas : List Int) (h : ∀ x ∈ deltas, x ≤ 1) :
+    deltas.sum ≤ (deltas.length : Int) := by
+  induction deltas with
+  | nil => simp
+  | cons a l ih =>
+    have head := h a (by simp)
+    have tail := ih (fun x hx => h x (by simp [hx]))
+    simp only [List.sum_cons, List.length_cons]
+    omega
+
+/-- Post hoc corollary for this fixed frame. A larger budget is possible on
+    other proposals or sources. At the ceiling, all helpful and neutral
+    toggles must be retained under the separately verified additivity. -/
+theorem improving_budget (helpful neutral harmful : Nat)
+    (helpfulCap : helpful ≤ 6) (neutralCap : neutral ≤ 3)
+    (improves : harmful < helpful) :
+    helpful + neutral + harmful ≤ 14 ∧
+      (helpful + neutral + harmful = 14 →
+        helpful = 6 ∧ neutral = 3 ∧ harmful = 5) := by
+  omega
+
+example : (15 * 14 * 13 * 12 * 11 : Nat) / (5 * 4 * 3 * 2 * 1) = 3003 := by decide
+
 -- Applying retained edits together can interact through the optimal alignment.
 -- This isolated-effect theorem does not establish a joint distance improvement.
 -- The joined strings still require a separate measurement.

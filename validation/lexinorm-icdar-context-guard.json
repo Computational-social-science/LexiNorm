@@ -1,0 +1,5833 @@
+{
+  "arms": {
+    "copy": {
+      "anchor_gains": 0,
+      "anchor_losses": 0,
+      "anchor_unscorable": 0,
+      "distance": 13351,
+      "issued": {
+        "delete_space": 0,
+        "insert_space": 0
+      },
+      "member_outcomes": {
+        "improved": 0,
+        "tied": 48,
+        "worsened": 0
+      },
+      "readable": {
+        "delete_space": 0,
+        "insert_space": 0
+      },
+      "reduction": 0
+    },
+    "guard": {
+      "anchor_gains": 3,
+      "anchor_losses": 0,
+      "anchor_unscorable": 18,
+      "distance": 13359,
+      "issued": {
+        "delete_space": 19,
+        "insert_space": 2
+      },
+      "member_outcomes": {
+        "improved": 3,
+        "tied": 38,
+        "worsened": 7
+      },
+      "readable": {
+        "delete_space": 19,
+        "insert_space": 2
+      },
+      "reduction": -8
+    },
+    "hash": {
+      "anchor_gains": 2,
+      "anchor_losses": 0,
+      "anchor_unscorable": 19,
+      "distance": 13361,
+      "issued": {
+        "delete_space": 19,
+        "insert_space": 2
+      },
+      "member_outcomes": {
+        "improved": 3,
+        "tied": 36,
+        "worsened": 9
+      },
+      "readable": {
+        "delete_space": 19,
+        "insert_space": 2
+      },
+      "reduction": -10
+    },
+    "native": {
+      "anchor_gains": 3,
+      "anchor_losses": 0,
+      "anchor_unscorable": 18,
+      "distance": 13358,
+      "issued": {
+        "delete_space": 19,
+        "insert_space": 2
+      },
+      "member_outcomes": {
+        "improved": 5,
+        "tied": 35,
+        "worsened": 8
+      },
+      "readable": {
+        "delete_space": 19,
+        "insert_space": 2
+      },
+      "reduction": -7
+    },
+    "rfc": {
+      "anchor_gains": 3,
+      "anchor_losses": 0,
+      "anchor_unscorable": 21,
+      "distance": 13360,
+      "issued": {
+        "delete_space": 22,
+        "insert_space": 2
+      },
+      "member_outcomes": {
+        "improved": 4,
+        "tied": 35,
+        "worsened": 9
+      },
+      "readable": {
+        "delete_space": 22,
+        "insert_space": 2
+      },
+      "reduction": -9
+    }
+  },
+  "bindings": {
+    "context_dictionary_sha256": "82b313f28d10abc16d456df0354f55e02692768e287242b469463fa02105cbd4",
+    "endorsement_report_sha256_lf": "28751412d91cfb9ce0b042a1e7c4a6f10703de93ee0d4a907dac58b98de272ed",
+    "endorsement_verification_sha256_lf": "d79dd4fe4b0f85c1f87078429cf15746b45047452041b1c92969fb9d71c15fa9",
+    "listing_sha256": "e6136246ad2afaebd9a9ba295265780481e25ff0bcb5602b38ffc6c7a890a5b6",
+    "private_witness_sha256": "0e83fea94765e70d7d904e5bc56bcde17a8a8a70253cfccbf43ad23c5380a7f6",
+    "readable_report_sha256_lf": "bb52a4fac13c5572122183e0ae0ca481414651f91b20b95f57ee983671b6ab8e",
+    "reservation_sha256_lf": "54d97e414dea2ff596531e81395a6176139d418a4b7a8aeea533e9f34342d884"
+  },
+  "criteria": {
+    "all_issued_readable": true,
+    "beats_copy": false,
+    "beats_hash": true,
+    "beats_native": false,
+    "direction_matched": true,
+    "retains_three_helpful": true,
+    "selective": true
+  },
+  "guard_isolated": {
+    "improves": 5,
+    "masked": 0,
+    "unchanged": 3,
+    "worsens": 13
+  },
+  "members": [
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 27,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 27,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 27,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 27,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 27,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/0.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1560
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 53,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 53,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 53,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 53,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 53,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/1.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1212
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 69,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 69,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 69,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 69,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 69,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/10.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1405
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 1317,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 1,
+          "distance": 1317,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 1
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 1
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 1,
+          "distance": 1317,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 1
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 1
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 1,
+          "distance": 1317,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 1
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 1
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 1,
+          "distance": 1317,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 1
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 1
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 1,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/11.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 1,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1729
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 687,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 687,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 687,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 687,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 687,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/12.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 2369
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 795,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 795,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 795,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 795,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 795,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/13.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1362
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 464,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 464,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 464,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 464,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 464,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/14.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 2056
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 487,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 487,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 487,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 487,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 487,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/15.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 2968
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 67,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 67,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 67,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 67,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 67,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/16.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1566
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 713,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 713,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 713,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 713,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 713,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/17.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1770
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 141,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 1,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 140,
+          "issued": {
+            "delete_space": 1,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 1,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 1,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 140,
+          "issued": {
+            "delete_space": 1,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 1,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 1,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 140,
+          "issued": {
+            "delete_space": 1,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 1,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 1,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 140,
+          "issued": {
+            "delete_space": 1,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 1,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 1,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/18.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 1,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 666
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 43,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 1,
+          "distance": 44,
+          "issued": {
+            "delete_space": 1,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 1,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 1,
+          "distance": 44,
+          "issued": {
+            "delete_space": 1,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 1,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 1,
+          "distance": 44,
+          "issued": {
+            "delete_space": 1,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 1,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 1,
+          "distance": 44,
+          "issued": {
+            "delete_space": 1,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 1,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 1
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/19.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 1,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1120
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 95,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 95,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 95,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 95,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 95,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/2.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 937
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 63,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 1,
+          "distance": 64,
+          "issued": {
+            "delete_space": 1,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 1,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 1,
+          "distance": 64,
+          "issued": {
+            "delete_space": 1,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 1,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 1,
+          "distance": 64,
+          "issued": {
+            "delete_space": 1,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 1,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 1,
+          "distance": 64,
+          "issued": {
+            "delete_space": 1,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 1,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 1
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/20.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 1,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1268
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 204,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 204,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 204,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 204,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 204,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/21.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 810
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 244,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 244,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 244,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 244,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 244,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/22.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 324
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 552,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 552,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 552,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 552,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 552,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/23.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 2752
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 629,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 2,
+          "distance": 631,
+          "issued": {
+            "delete_space": 2,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 2,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 2,
+          "distance": 631,
+          "issued": {
+            "delete_space": 2,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 2,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 2,
+          "distance": 631,
+          "issued": {
+            "delete_space": 2,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 2,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 2,
+          "distance": 631,
+          "issued": {
+            "delete_space": 2,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 2,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 2
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/24.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 2,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1532
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 61,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 61,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 61,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 61,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 61,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/25.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1128
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 57,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 57,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 1,
+          "distance": 58,
+          "issued": {
+            "delete_space": 1,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 1,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 1,
+          "distance": 58,
+          "issued": {
+            "delete_space": 1,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 1,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 1,
+          "distance": 58,
+          "issued": {
+            "delete_space": 1,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 1,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/26.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 1,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1433
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 1102,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 1102,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 1102,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 1102,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 1102,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/27.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1440
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 62,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 62,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 62,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 62,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 62,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/28.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 818
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 61,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 61,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 61,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 61,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 61,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/29.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1437
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 63,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 1,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 62,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 1
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 1
+          }
+        },
+        "hash": {
+          "anchor_gains": 1,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 62,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 1
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 1
+          }
+        },
+        "native": {
+          "anchor_gains": 1,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 62,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 1
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 1
+          }
+        },
+        "rfc": {
+          "anchor_gains": 1,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 62,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 1
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 1
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 1,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/3.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 1,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 765
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 3,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 3,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 3,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 3,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 3,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/30.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 24
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 71,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 71,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 71,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 71,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 71,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/31.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1486
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 258,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 258,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 258,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 258,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 258,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/32.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1690
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 209,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 209,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 209,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 209,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 209,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/33.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1326
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 22,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 22,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 22,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 22,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 22,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/34.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 533
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 1216,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 2,
+          "distance": 1216,
+          "issued": {
+            "delete_space": 2,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 2,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 3,
+          "distance": 1215,
+          "issued": {
+            "delete_space": 3,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 3,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 3,
+          "distance": 1215,
+          "issued": {
+            "delete_space": 3,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 3,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 3,
+          "distance": 1215,
+          "issued": {
+            "delete_space": 3,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 3,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 1,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 1
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/35.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 1,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 2,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1632
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 93,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 93,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 93,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 93,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 93,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/36.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1471
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 902,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 2,
+          "distance": 902,
+          "issued": {
+            "delete_space": 2,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 2,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 1,
+          "distance": 903,
+          "issued": {
+            "delete_space": 1,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 1,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 1,
+          "distance": 901,
+          "issued": {
+            "delete_space": 1,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 1,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 2,
+          "distance": 902,
+          "issued": {
+            "delete_space": 2,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 2,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 1,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 1
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/37.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 1,
+            "discordant": 1,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1463
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 149,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 149,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 149,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 149,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 149,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/38.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 658
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 415,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 415,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 415,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 415,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 415,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/39.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1002
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 351,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 351,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 351,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 351,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 351,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/4.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1024
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 87,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 87,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 87,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 87,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 87,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/40.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1171
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 89,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 3,
+          "distance": 92,
+          "issued": {
+            "delete_space": 3,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 3,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 3,
+          "distance": 92,
+          "issued": {
+            "delete_space": 3,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 3,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 3,
+          "distance": 92,
+          "issued": {
+            "delete_space": 3,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 3,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 3,
+          "distance": 92,
+          "issued": {
+            "delete_space": 3,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 3,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 3
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/41.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 3,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1280
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 551,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 551,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 551,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 551,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 551,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/42.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1948
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 50,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 50,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 50,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 50,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 50,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/43.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1197
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 71,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 71,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 71,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 71,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 71,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/44.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1733
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 72,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 2,
+          "distance": 74,
+          "issued": {
+            "delete_space": 2,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 2,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 2,
+          "distance": 74,
+          "issued": {
+            "delete_space": 2,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 2,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 2,
+          "distance": 74,
+          "issued": {
+            "delete_space": 2,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 2,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 2,
+          "distance": 74,
+          "issued": {
+            "delete_space": 2,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 2,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 2
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/45.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 2,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1797
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 255,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 255,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 255,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 255,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 255,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/46.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 484
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 67,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 1,
+          "distance": 68,
+          "issued": {
+            "delete_space": 1,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 1,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 67,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 1,
+          "distance": 68,
+          "issued": {
+            "delete_space": 1,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 1,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 1,
+          "distance": 68,
+          "issued": {
+            "delete_space": 1,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 1,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 1
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/47.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 1,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1171
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 70,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 1,
+          "distance": 70,
+          "issued": {
+            "delete_space": 1,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 1,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 1,
+          "distance": 70,
+          "issued": {
+            "delete_space": 1,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 1,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 70,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 1,
+          "distance": 70,
+          "issued": {
+            "delete_space": 1,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 1,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 1,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/5.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 1,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1187
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 92,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 1,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 91,
+          "issued": {
+            "delete_space": 1,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 1,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 92,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 1,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 91,
+          "issued": {
+            "delete_space": 1,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 1,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 1,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 91,
+          "issued": {
+            "delete_space": 1,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 1,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 1,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/6.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 1,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1256
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 57,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 57,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 1,
+          "distance": 58,
+          "issued": {
+            "delete_space": 1,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 1,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 57,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 1,
+          "distance": 58,
+          "issued": {
+            "delete_space": 1,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 1,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/7.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 1,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1244
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 54,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 2,
+          "distance": 55,
+          "issued": {
+            "delete_space": 2,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 2,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 2,
+          "distance": 55,
+          "issued": {
+            "delete_space": 2,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 2,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 2,
+          "distance": 55,
+          "issued": {
+            "delete_space": 2,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 2,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 2,
+          "distance": 55,
+          "issued": {
+            "delete_space": 2,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 2,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 1,
+        "worsens": 1
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/8.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 1,
+            "discordant": 1,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 1283
+    },
+    {
+      "arms": {
+        "copy": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 91,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "guard": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 91,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "hash": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 91,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "native": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 91,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        },
+        "rfc": {
+          "anchor_gains": 0,
+          "anchor_losses": 0,
+          "anchor_unscorable": 0,
+          "distance": 91,
+          "issued": {
+            "delete_space": 0,
+            "insert_space": 0
+          },
+          "readable": {
+            "delete_space": 0,
+            "insert_space": 0
+          }
+        }
+      },
+      "guard_isolated": {
+        "improves": 0,
+        "masked": 0,
+        "unchanged": 0,
+        "worsens": 0
+      },
+      "path": "evaluation_4M_without_Finnish/EN/EN1/9.txt",
+      "proxy": {
+        "delete_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        },
+        "insert_space": {
+          "incomplete": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "low_coverage": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          },
+          "retained": {
+            "concordant": 0,
+            "discordant": 0,
+            "unreadable": 0
+          }
+        }
+      },
+      "readable_reference_chars": 585
+    }
+  ],
+  "proxy": {
+    "delete_space": {
+      "incomplete": {
+        "concordant": 0,
+        "discordant": 0,
+        "unreadable": 0
+      },
+      "low_coverage": {
+        "concordant": 2,
+        "discordant": 1,
+        "unreadable": 0
+      },
+      "retained": {
+        "concordant": 14,
+        "discordant": 5,
+        "unreadable": 0
+      }
+    },
+    "insert_space": {
+      "incomplete": {
+        "concordant": 0,
+        "discordant": 0,
+        "unreadable": 0
+      },
+      "low_coverage": {
+        "concordant": 0,
+        "discordant": 0,
+        "unreadable": 0
+      },
+      "retained": {
+        "concordant": 1,
+        "discordant": 1,
+        "unreadable": 0
+      }
+    }
+  },
+  "readable_reference_chars": 63072,
+  "status": "FAIL",
+  "version": 1
+}

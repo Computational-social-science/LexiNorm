@@ -1,0 +1,10 @@
+{
+  "checked_local_subsets": 84,
+  "checked_members": 48,
+  "distribution_method": "atom_factors",
+  "frontier_sha256_lf": "46f6de2dfe8c59665d8df005ac549ef31adf0a7dd558e6c30e9002a5b1244982",
+  "guard_sha256_lf": "3fe91078a38cf235200cfb0ff0ce1b3c8608ba98735cf20d66ee8c30f45b19a8",
+  "nonadditive_local_subsets": 0,
+  "verified": true,
+  "version": 1
+}

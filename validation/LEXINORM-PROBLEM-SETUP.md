@@ -50,6 +50,8 @@ The next registered comparison queried 990 RFC documents for local usage of the 
 
 ## What would close each gap
 
+The natural-English OCR study gives an example of an unattainable operating point. A blind four-neighbour lexical rule selected two insertions and 19 deletions from 24 earlier proposals. On the 48 exposed files it raised readable text distance from 13,351 to 13,359. Even the lowest distance over **every** one of the 1,540 subsets with these directional counts was 13,357. This locates a limitation of the action budget before attributing error to a particular ranking model. With direction free, a post hoc analysis found 14 to be the greatest issuance at which this pool could improve the text. This finite ceiling is measured against the reference and supplies no threshold for other corpora. [Full comparison](LEXINORM-BOUNDARY-EVIDENCE-RESULTS.md#can-the-words-around-a-proposal-identify-safe-edits)
+
 The proposal has five stages within a prediction and a sixth between versions. Their outputs support different tests.
 
 | Proposed stage | Observable output | Test that localizes a failure |

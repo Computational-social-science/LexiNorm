@@ -43,6 +43,31 @@ The 3 edits accepted as gains by the original anchor test each reduced distance 
 
 The readable-transcription gate **failed**. RFC beat either equal-issuance control by one distance unit overall, but copying beat RFC by nine. A one-character change in distance measures proximity to this transcription. It does not uniquely adjudicate the linguistically intended spacing in a passage with other OCR errors. The discrepancy between the two registered endpoints is large enough to change the deployment decision. Retain the incumbent. For the next policy comparison, predeclare a reference-blind way of identifying mixed-character corruption using the observed text, compare it at positive matched issuance, and retain a whole-readable-text endpoint alongside anchor accuracy.
 
+## Can the words around a proposal identify safe edits?
+
+We tested the input-only lexical check on the same 24 RFC proposals. All had two neighbouring fields on either side. The rule accepted 21 edits in 14 of the 48 members (two insertions and 19 deletions). All 21 were readable. It retained five of the six individually helpful edits, all three neutral edits and 13 of the 15 detrimental edits. Of the seven proposals with a letter disagreement at either original flank, only one was rejected. The other two rejections had matching flanks. This signal had limited discrimination among these proposed boundaries. [Frozen rule and comparator definitions](LEXINORM-CONTEXT-GUARD-PROTOCOL.md) · [Member counts](lexinorm-icdar-context-guard.json) · [Independent reconstruction](lexinorm-icdar-context-guard-verification.json)
+
+| Policy | Edits | Joint character distance | Members improved / tied / worsened against copy |
+| --- | ---: | ---: | --- |
+| Copy | 0 | 13,351 | 0 / 48 / 0 |
+| All RFC proposals | 24 | 13,360 | 4 / 35 / 9 |
+| Four-neighbour lexical check | 21 | 13,359 | 3 / 38 / 7 |
+| Native confidence at the same directional counts | 21 | 13,358 | 5 / 35 / 8 |
+| Frozen hash ordering at the same directional counts | 21 | 13,361 | 3 / 36 / 9 |
+
+The registered development gate **failed** on both the comparison with copy and the comparison with native confidence. The original anchor test still showed three gains and no losses, with 18 of the accepted edits outside its scope. Holding the two insertions and 19 deletions fixed gives exactly 1,540 possible subsets of the 24 proposals. The best distance was **13,357**, six above copying, and the worst was 13,363. Of these subsets, 665 had a smaller distance than the lexical check, 540 tied it and 335 had a larger distance. No choice at that directional budget improves this transcription. This is an exhaustive finite comparison on an exposed frame. [Exact distribution](lexinorm-context-frontier.json) · [Independent verification](lexinorm-context-frontier-verification.json)
+
+**How much editing could this pool support?** This post hoc calculation allows either edit direction. Starting from all 24 edits, reversing one toggle can reduce the summed distance by at most one. The full policy was nine units worse than copying. Any strictly beneficial subset therefore had to omit at least ten edits and could issue at most **14**. The independent recount scored every one of the 84 within-file subsets and found that the joint effect equalled the sum of the isolated effects in every case. On these data the bound is attained: take all six helpful edits, the three neutral ones and any five of the 15 detrimental ones. Exactly **3,003** subsets of size 14 improve on copy, each by one unit. The largest feasible number of edits depends on this pool and the hidden references. A selector must still identify useful proposals from the observed input. [Single-step bound](ReadableEditDistance.lean) · [Budget corollary](ContextGuard.lean)
+
+The registered rule was frozen at `9de8b5d` and both measurement routes at `4d2ba18`. With the environment and original artifacts specified below, replay the four commands into fresh files. Each independent verifier rejects a changed report. The direct calculation combines within-file joint costs. The second calculation tests additivity on all local subsets before using it to reconstruct the distribution. Its planted interaction requires a different counting route.
+
+```text
+python -B validation/icdar_context_guard.py --output OUT/guard.json
+python -B validation/verify_icdar_context_guard.py --report OUT/guard.json --output OUT/guard-check.json
+python -B validation/context_budget_frontier.py --guard OUT/guard.json --output OUT/frontier.json
+python -B validation/verify_context_frontier.py --guard OUT/guard.json --frontier OUT/frontier.json --output OUT/frontier-check.json
+```
+
 ## What a new source can establish
 
 The BLN600 v2 archive checksum and a one-to-one metadata join establish 600 candidate OCR/transcription pairs. The prospective split reserves three newspaper families comprising 580 excerpts and 271 title/date groups. The other three families comprise 20 excerpts. Seven source labels reduce to six families after grouping a documented newspaper title change. The holdout has eight excerpts from one title and 360 from another. Report each family's result and define the weighting before evaluation. Opaque ICDAR filenames leave possible overlap of British Library issues and digitization ancestry unresolved. The OCR, human transcriptions and images within the BLN600 archive have remained sealed during this intake. [Frame, rights and lineage](LEXINORM-BLN600-FRAME.md)

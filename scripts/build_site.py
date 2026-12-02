@@ -8,6 +8,7 @@ import sys
 from collections import Counter
 from html import escape
 from importlib.util import module_from_spec, spec_from_file_location
+from math import comb
 from pathlib import Path
 from string import Template
 
@@ -103,6 +104,22 @@ READABLE_DISTANCE_RESULT = Path("validation/lexinorm-icdar-readable-distance.jso
 READABLE_DISTANCE_VERIFICATION = Path(
     "validation/lexinorm-icdar-readable-distance-verification.json"
 )
+CONTEXT_GUARD_PROTOCOL = Path("validation/LEXINORM-CONTEXT-GUARD-PROTOCOL.md")
+CONTEXT_GUARD_PROOF = Path("validation/ContextGuard.lean")
+CONTEXT_GUARD_RESULT = Path("validation/lexinorm-icdar-context-guard.json")
+CONTEXT_GUARD_VERIFICATION = Path(
+    "validation/lexinorm-icdar-context-guard-verification.json"
+)
+CONTEXT_FRONTIER_RESULT = Path("validation/lexinorm-context-frontier.json")
+CONTEXT_FRONTIER_VERIFICATION = Path(
+    "validation/lexinorm-context-frontier-verification.json"
+)
+CONTEXT_GUARD_FILES = (
+    CONTEXT_GUARD_RESULT,
+    CONTEXT_GUARD_VERIFICATION,
+    CONTEXT_FRONTIER_RESULT,
+    CONTEXT_FRONTIER_VERIFICATION,
+)
 BLN600_FRAME = Path("validation/lexinorm-bln600-frame.json")
 BLN600_FRAME_REPORT = Path("validation/LEXINORM-BLN600-FRAME.md")
 SPACING_DEVELOPMENT = Path("validation/lexinorm-acl-spacing-factorial-development.json")
@@ -160,6 +177,9 @@ OPTIONAL_DOWNLOADS = (
     READABLE_DISTANCE_PROTOCOL,
     READABLE_DISTANCE_RESULT,
     READABLE_DISTANCE_VERIFICATION,
+    CONTEXT_GUARD_PROTOCOL,
+    CONTEXT_GUARD_PROOF,
+    *CONTEXT_GUARD_FILES,
     BLN600_FRAME,
     BLN600_FRAME_REPORT,
     Path("validation/LEXINORM-CLEAN-CENSUS-PROTOCOL.md"),
@@ -2276,6 +2296,264 @@ def readable_distance_panel(files):
     )
 
 
+GUARD_POLICIES = {
+    "copy": "Unchanged OCR",
+    "rfc": "Full RFC endorsement",
+    "guard": "Neighbouring-word guard",
+    "native": "Native ranking, same edit counts",
+    "hash": "Hash draw, same edit counts",
+}
+GUARD_DIRECTIONS = ("insert_space", "delete_space")
+
+
+def guard_arm_summary(rows, copy_rows, pool):
+    counts = {
+        kind: {side: 0 for side in GUARD_DIRECTIONS} for kind in ("issued", "readable")
+    }
+    outcomes = Counter(improved=0, tied=0, worsened=0)
+    anchors = dict.fromkeys(("anchor_gains", "anchor_losses", "anchor_unscorable"), 0)
+    distance = reduction = coverage = 0
+    for row, base, possible in zip(rows, copy_rows, pool, strict=True):
+        delta = base["distance"] - row["distance"]
+        if not bounded_count(row["distance"], 198684):
+            raise ValueError("Invalid guard member distance")
+        for side in GUARD_DIRECTIONS:
+            issued, readable = row["issued"][side], row["readable"][side]
+            if not bounded_count(issued, possible["issued"][side]) or not bounded_count(
+                readable, issued
+            ):
+                raise ValueError("Invalid guard member issuance")
+            counts["issued"][side] += issued
+            counts["readable"][side] += readable
+        total = sum(row["issued"].values())
+        if (
+            set(row["issued"]) != set(GUARD_DIRECTIONS)
+            or set(row["readable"]) != set(GUARD_DIRECTIONS)
+            or any(not bounded_count(row[key], total) for key in anchors)
+            or sum(row[key] for key in anchors) != total
+            or abs(delta) > sum(row["readable"].values())
+        ):
+            raise ValueError("Invalid guard member outcomes")
+        for key in anchors:
+            anchors[key] += row[key]
+        distance += row["distance"]
+        reduction += delta
+        coverage += bool(total)
+        outcomes["improved" if delta > 0 else "worsened" if delta < 0 else "tied"] += 1
+    return {
+        **counts,
+        **anchors,
+        "distance": distance,
+        "reduction": reduction,
+        "member_outcomes": dict(outcomes),
+    }, coverage
+
+
+def check_guard_frontier(frontier, arms):
+    budget, pool = arms["guard"]["issued"], arms["rfc"]["issued"]
+    selected, copy = arms["guard"]["distance"], arms["copy"]["distance"]
+    expected = comb(pool["insert_space"], budget["insert_space"]) * comb(
+        pool["delete_space"], budget["delete_space"]
+    )
+    bins = {}
+    for row in frontier["distance_counts"]:
+        distance, count = row["distance"], row["subsets"]
+        if (
+            not bounded_count(distance, 198684)
+            or abs(distance - copy) > sum(budget.values())
+            or not bounded_count(count, expected)
+            or count == 0
+            or distance in bins
+        ):
+            raise ValueError("Invalid matched subset distribution")
+        bins[distance] = count
+    better = sum(count for distance, count in bins.items() if distance < selected)
+    equal = bins.get(selected, 0)
+    if (
+        not equal
+        or list(bins) != sorted(bins)
+        or sum(bins.values()) != expected
+        or bins.get(arms["native"]["distance"], 0) == 0
+        or bins.get(arms["hash"]["distance"], 0) == 0
+        or frontier["budget"] != budget
+        or frontier["pool"] != pool
+        or frontier["subset_count"] != expected
+        or frontier["all_budgets_subset_count"] != 2 ** sum(pool.values())
+        or frontier["copy_distance"] != copy
+        or frontier["full_rfc_distance"] != arms["rfc"]["distance"]
+        or frontier["guard_distance"] != selected
+        or frontier["best_distance"] != min(bins)
+        or frontier["worst_distance"] != max(bins)
+        or frontier["better_than_guard"] != better
+        or frontier["equal_to_guard"] != equal
+        or frontier["worse_than_guard"] != expected - better - equal
+        or frontier["beat_copy"]
+        != sum(n for distance, n in bins.items() if distance < copy)
+    ):
+        raise ValueError("Matched subset distribution differs")
+    return bins
+
+
+def context_guard_panel(files):
+    guard_raw, _, frontier_raw, _ = (
+        files[path].replace(b"\r\n", b"\n") for path in CONTEXT_GUARD_FILES
+    )
+    report, audit, frontier, frontier_audit = (
+        json.loads(files[path]) for path in CONTEXT_GUARD_FILES
+    )
+    readable_raw = files[READABLE_DISTANCE_RESULT].replace(b"\r\n", b"\n")
+    prior = json.loads(readable_raw)
+    guard_sha = hashlib.sha256(guard_raw).hexdigest()
+    readable_sha = hashlib.sha256(readable_raw).hexdigest()
+    bindings = report["bindings"]
+    source = prior["bindings"]
+    witness = source["private_witness_sha256"]
+    members = report["members"]
+    if (
+        any(item["version"] != 1 for item in (report, audit, frontier, frontier_audit))
+        or audit["guard_report_sha256_lf"] != guard_sha
+        or audit["private_witness_sha256"] != witness
+        or audit["checked_rfc_edits"] != 24
+        or bindings["readable_report_sha256_lf"] != readable_sha
+        or any(bindings[key] != value for key, value in source.items())
+        or frontier["bindings"]
+        != {
+            "guard_sha256_lf": guard_sha,
+            "readable_sha256_lf": readable_sha,
+            "witness_sha256": witness,
+            "listing_sha256": source["listing_sha256"],
+        }
+        or frontier_audit["verified"] is not True
+        or frontier_audit["frontier_sha256_lf"]
+        != hashlib.sha256(frontier_raw).hexdigest()
+        or frontier_audit["guard_sha256_lf"] != guard_sha
+        or frontier_audit["checked_local_subsets"] != frontier["local_subsets_measured"]
+        or len(members) != 48
+        or any(
+            count != len(members)
+            for count in (
+                audit["checked_members"],
+                frontier["members"],
+                frontier_audit["checked_members"],
+            )
+        )
+    ):
+        raise ValueError("Context guard evidence attestation differs")
+    copy_rows = [member["arms"]["copy"] for member in members]
+    pool_rows = [member["arms"]["rfc"] for member in members]
+    for member, before in zip(members, prior["members"], strict=True):
+        old_issuance = {
+            side: counts["kept"] + counts["excluded"]
+            for side, counts in before["arms"]["rfc"]["edits"].items()
+        }
+        if (
+            member["path"] != before["path"]
+            or member["readable_reference_chars"] != before["reference_chars"]
+            or member["arms"]["rfc"]["issued"] != old_issuance
+            or any(
+                member["arms"][name]["distance"] != before["arms"][name]["distance"]
+                for name in ("copy", "rfc")
+            )
+            or any(member["arms"]["copy"]["issued"].values())
+        ):
+            raise ValueError("Frozen context guard member differs")
+    reference = sum(member["readable_reference_chars"] for member in members)
+    if (
+        not bounded_count(reference, 198684)
+        or report["readable_reference_chars"] != reference
+    ):
+        raise ValueError("Context guard reference coverage differs")
+    arms, coverage = {}, {}
+    for name in GUARD_POLICIES:
+        arms[name], coverage[name] = guard_arm_summary(
+            [member["arms"][name] for member in members], copy_rows, pool_rows
+        )
+    kept = arms["guard"]
+    selected = sum(kept["issued"].values())
+    isolated = {
+        key: sum(row["guard_isolated"][key] for row in members)
+        for key in ("improves", "unchanged", "worsens", "masked")
+    }
+    helpful = sum(row["improves"] for row in prior["rfc_isolated"].values())
+    if (
+        arms != report["arms"]
+        or sum(arms["rfc"]["issued"].values()) != 24
+        or isolated != report["guard_isolated"]
+        or not all(bounded_count(value, selected) for value in isolated.values())
+        or sum(isolated.values()) != selected
+        or isolated["improves"] > helpful
+        or isolated["masked"] != selected - sum(kept["readable"].values())
+    ):
+        raise ValueError("Context guard totals differ")
+    criteria = {
+        "selective": 0 < selected < 24,
+        "all_issued_readable": all(
+            row["issued"] == row["readable"] for row in arms.values()
+        ),
+        "direction_matched": all(
+            kept["issued"] == arms[name]["issued"] for name in ("native", "hash")
+        ),
+        **{
+            f"beats_{name}": kept["distance"] < arms[name]["distance"]
+            for name in ("copy", "native", "hash")
+        },
+        "retains_three_helpful": isolated["improves"] >= 3,
+    }
+    if not (
+        reference and criteria["all_issued_readable"] and criteria["direction_matched"]
+    ):
+        status = "INDETERMINATE"
+    else:
+        status = "PASS" if all(criteria.values()) else "FAIL"
+    if (
+        report["criteria"] != criteria
+        or report["status"] != status
+        or audit["status"] != status
+    ):
+        raise ValueError("Context guard verdict differs")
+    bins = check_guard_frontier(frontier, arms)
+    rows = "".join(
+        f'<tr><th scope="row">{label}</th><td>{row["issued"]["insert_space"]}</td>'
+        f'<td>{row["issued"]["delete_space"]}</td><td>{coverage[name]}</td>'
+        f'<td>{row["distance"]:,}</td><td>{row["reduction"]:+,d}</td></tr>'
+        for name, label in GUARD_POLICIES.items()
+        for row in (arms[name],)
+    )
+    peak = max(bins.values())
+    bin_rows = "".join(
+        f'<tr><th scope="row">{distance:,}{" (lexical rule)" if distance == kept["distance"] else ""}</th>'
+        f'<td>{distance - arms["copy"]["distance"]:+,d}</td>'
+        f'<td><meter aria-hidden="true" min="0" max="{peak}" value="{count}"></meter> {count:,}</td></tr>'
+        for distance, count in bins.items()
+    )
+    return (
+        "<h3>Can neighbouring words identify safer OCR edits?</h3>"
+        "<p>The rule recognizes at least three of four surrounding words before accepting an RFC "
+        "proposal. This development comparison uses the same 48 previously exposed files.</p>"
+        '<div class="table-wrap" role="region" aria-label="Context guard comparison" tabindex="0"><table>'
+        "<caption>Policies within the original 24 RFC proposals</caption>"
+        '<thead><tr><th scope="col">Policy</th><th scope="col">Insertions</th>'
+        '<th scope="col">Deletions</th><th scope="col">Files edited</th>'
+        '<th scope="col">Distance</th><th scope="col">Reduction versus copy</th></tr></thead>'
+        f"<tbody>{rows}</tbody></table></div>"
+        f"<p>Registered development result <strong>{status}</strong>. "
+        f'The guard retained {isolated["improves"]} of {helpful} RFC edits that individually '
+        f'improved distance. Its remaining edits included {isolated["unchanged"]} neutral and '
+        f'{isolated["worsens"]} worsening isolated outcomes.</p>'
+        "<details><summary>Find what was attainable at the same edit counts</summary>"
+        f'<p>{frontier["beat_copy"]:,} of {frontier["subset_count"]:,} subsets beat copying. '
+        f'{frontier["better_than_guard"]:,} achieved a smaller distance than the guard. '
+        f'Attainable distances ranged from {frontier["best_distance"]:,} to '
+        f'{frontier["worst_distance"]:,}. These counts describe the frozen proposals with their '
+        "references revealed.</p>"
+        '<div class="table-wrap" role="region" aria-label="Matched subset distribution" tabindex="0"><table>'
+        "<caption>Joint distance over every direction-matched subset</caption>"
+        '<thead><tr><th scope="col">Distance</th><th scope="col">Difference from copy</th>'
+        '<th scope="col">Subsets</th></tr></thead>'
+        f"<tbody>{bin_rows}</tbody></table></div></details>"
+    )
+
+
 def natural_spacing_panel(files, link_root="evidence/"):
     references = (
         (BOUNDARY_EVIDENCE_REPORT, "Results and scope"),
@@ -2288,6 +2566,12 @@ def natural_spacing_panel(files, link_root="evidence/"):
         (READABLE_DISTANCE_PROTOCOL, "Readable-distance protocol"),
         (READABLE_DISTANCE_RESULT, "Readable-distance comparison counts"),
         (READABLE_DISTANCE_VERIFICATION, "Readable-distance independent recount"),
+        (CONTEXT_GUARD_PROTOCOL, "Context guard protocol"),
+        (CONTEXT_GUARD_PROOF, "Context guard Lean proof"),
+        (CONTEXT_GUARD_RESULT, "Context guard comparison counts"),
+        (CONTEXT_GUARD_VERIFICATION, "Context guard independent recount"),
+        (CONTEXT_FRONTIER_RESULT, "Matched subset results"),
+        (CONTEXT_FRONTIER_VERIFICATION, "Matched subset independent verification"),
         (BLN600_FRAME, "BLN600 source frame"),
         (BLN600_FRAME_REPORT, "BLN600 source grouping"),
         (
@@ -2324,6 +2608,17 @@ def natural_spacing_panel(files, link_root="evidence/"):
             files.pop(data, None)
             files.pop(audit, None)
             displays.append(f"<p>{label} awaits verified outcome data.</p>")
+    if CONTEXT_GUARD_PROTOCOL in files or any(
+        path in files for path in CONTEXT_GUARD_FILES
+    ):
+        try:
+            displays.append(context_guard_panel(files))
+        except (KeyError, TypeError, ValueError, AttributeError):
+            for path in CONTEXT_GUARD_FILES:
+                files.pop(path, None)
+            displays.append(
+                "<p>Context guard comparison awaits verified outcome data.</p>"
+            )
     links = " · ".join(
         f'<a href="{escape(link_root, quote=True)}{path.as_posix()}">{label}</a>'
         for path, label in references

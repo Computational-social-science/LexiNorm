@@ -1,0 +1,60 @@
+{
+  "all_budgets_subset_count": 16777216,
+  "beat_copy": 0,
+  "best_distance": 13357,
+  "better_than_guard": 665,
+  "bindings": {
+    "guard_sha256_lf": "3fe91078a38cf235200cfb0ff0ce1b3c8608ba98735cf20d66ee8c30f45b19a8",
+    "listing_sha256": "e6136246ad2afaebd9a9ba295265780481e25ff0bcb5602b38ffc6c7a890a5b6",
+    "readable_sha256_lf": "bb52a4fac13c5572122183e0ae0ca481414651f91b20b95f57ee983671b6ab8e",
+    "witness_sha256": "0e83fea94765e70d7d904e5bc56bcde17a8a8a70253cfccbf43ad23c5380a7f6"
+  },
+  "budget": {
+    "delete_space": 19,
+    "insert_space": 2
+  },
+  "copy_distance": 13351,
+  "distance_counts": [
+    {
+      "distance": 13357,
+      "subsets": 455
+    },
+    {
+      "distance": 13358,
+      "subsets": 210
+    },
+    {
+      "distance": 13359,
+      "subsets": 540
+    },
+    {
+      "distance": 13360,
+      "subsets": 150
+    },
+    {
+      "distance": 13361,
+      "subsets": 155
+    },
+    {
+      "distance": 13362,
+      "subsets": 20
+    },
+    {
+      "distance": 13363,
+      "subsets": 10
+    }
+  ],
+  "equal_to_guard": 540,
+  "full_rfc_distance": 13360,
+  "guard_distance": 13359,
+  "local_subsets_measured": 84,
+  "members": 48,
+  "pool": {
+    "delete_space": 22,
+    "insert_space": 2
+  },
+  "subset_count": 1540,
+  "version": 1,
+  "worse_than_guard": 335,
+  "worst_distance": 13363
+}
