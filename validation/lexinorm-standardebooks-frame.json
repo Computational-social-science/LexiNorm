@@ -1,0 +1,3849 @@
+{
+ "schema_version": 1,
+ "purpose": "Prospective clean-text preservation stress-test sampling frame. Metadata-only reservation, not an evaluation.",
+ "population": {
+  "name": "First 100 public repositories in the Standard Ebooks GitHub organization repository listing, sorted by created_at ascending.",
+  "snapshot_complete": true,
+  "snapshot_unit": "repository",
+  "snapshot_total": 100,
+  "ordered_by": "GitHub public organization repository listing sort=created,direction=asc,per_page=100,page=1",
+  "snapshot_url": "https://api.github.com/orgs/standardebooks/repos?type=public&sort=created&direction=asc&per_page=100&page=1",
+  "pagination_next": [
+   "<https://api.github.com/organizations/10159941/repos?type=public&sort=created&direction=asc&per_page=100&page=2>; rel=\"next\", <https://api.github.com/organizations/10159941/repos?type=public&sort=created&direction=asc&per_page=100&page=16>; rel=\"last\""
+  ],
+  "captured_at_utc": "2026-12-02T08:28:35.6140133Z",
+  "immutable_snapshot": false,
+  "eligible_count": 99,
+  "eligibility_rule": "repo name contains underscore, archived=false, fork=false, description begins exactly “Epub source for the Standard Ebooks edition of”.",
+  "english_verified": false,
+  "scope": "This finite early-repository stratum only. It does not represent the complete Standard Ebooks catalogue. Repository metadata does not verify ebook text language.",
+  "all_page_metadata": [
+   {
+    "id": 33149077,
+    "full_name": "standardebooks/tools",
+    "created_at": "2015-03-30T21:24:17Z",
+    "archived": false,
+    "fork": false,
+    "description": "The Standard Ebooks toolset for producing our ebook files.",
+    "html_url": "https://github.com/standardebooks/tools",
+    "language": "HTML"
+   },
+   {
+    "id": 33151783,
+    "full_name": "standardebooks/james-joyce_dubliners",
+    "created_at": "2015-03-30T22:30:30Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Dubliners, by James Joyce",
+    "html_url": "https://github.com/standardebooks/james-joyce_dubliners",
+    "language": "HTML"
+   },
+   {
+    "id": 34022572,
+    "full_name": "standardebooks/robert-louis-stevenson_the-strange-case-of-dr-jekyll-and-mr-hyde",
+    "created_at": "2015-04-15T22:52:24Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Strange Case of Dr. Jekyll and Mr. Hyde, by Robert Louis Stevenson",
+    "html_url": "https://github.com/standardebooks/robert-louis-stevenson_the-strange-case-of-dr-jekyll-and-mr-hyde",
+    "language": "HTML"
+   },
+   {
+    "id": 35385424,
+    "full_name": "standardebooks/hermann-hesse_siddhartha_various-translators",
+    "created_at": "2015-05-10T19:47:02Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Siddhartha, by Hermann Hesse. Translated by Gunther Olesch, Anke Dreher, Amy Coulter, Stefan Langer, and Semyon Chaichenets",
+    "html_url": "https://github.com/standardebooks/hermann-hesse_siddhartha_various-translators",
+    "language": "HTML"
+   },
+   {
+    "id": 35456702,
+    "full_name": "standardebooks/arthur-conan-doyle_the-lost-world",
+    "created_at": "2015-05-11T23:59:50Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Lost World, by Arthur Conan Doyle",
+    "html_url": "https://github.com/standardebooks/arthur-conan-doyle_the-lost-world",
+    "language": "HTML"
+   },
+   {
+    "id": 35468193,
+    "full_name": "standardebooks/agatha-christie_the-mysterious-affair-at-styles",
+    "created_at": "2015-05-12T05:12:15Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Mysterious Affair at Styles, by Agatha Christie",
+    "html_url": "https://github.com/standardebooks/agatha-christie_the-mysterious-affair-at-styles",
+    "language": "HTML"
+   },
+   {
+    "id": 35468217,
+    "full_name": "standardebooks/alfred-lord-tennyson_idylls-of-the-king",
+    "created_at": "2015-05-12T05:13:01Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Idylls of the King, by Alfred, Lord Tennyson",
+    "html_url": "https://github.com/standardebooks/alfred-lord-tennyson_idylls-of-the-king",
+    "language": "HTML"
+   },
+   {
+    "id": 35468609,
+    "full_name": "standardebooks/apsley-cherry-garrard_the-worst-journey-in-the-world",
+    "created_at": "2015-05-12T05:25:44Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Worst Journey in the World, by Apsley Cherry-Garrard",
+    "html_url": "https://github.com/standardebooks/apsley-cherry-garrard_the-worst-journey-in-the-world",
+    "language": "HTML"
+   },
+   {
+    "id": 35468631,
+    "full_name": "standardebooks/bram-stoker_dracula",
+    "created_at": "2015-05-12T05:26:25Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Dracula, by Bram Stoker",
+    "html_url": "https://github.com/standardebooks/bram-stoker_dracula",
+    "language": "HTML"
+   },
+   {
+    "id": 35468696,
+    "full_name": "standardebooks/edgar-allan-poe_the-narrative-of-arthur-gordon-pym-of-nantucket",
+    "created_at": "2015-05-12T05:28:13Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Narrative of Gordon Arthur Pym of Nantucket, by Edgar Allan Poe",
+    "html_url": "https://github.com/standardebooks/edgar-allan-poe_the-narrative-of-arthur-gordon-pym-of-nantucket",
+    "language": "HTML"
+   },
+   {
+    "id": 35468707,
+    "full_name": "standardebooks/edgar-rice-burroughs_a-princess-of-mars",
+    "created_at": "2015-05-12T05:28:35Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of A Princess of Mars, by Edgar Rice Burroughs",
+    "html_url": "https://github.com/standardebooks/edgar-rice-burroughs_a-princess-of-mars",
+    "language": "HTML"
+   },
+   {
+    "id": 35468737,
+    "full_name": "standardebooks/friedrich-nietzsche_beyond-good-and-evil_helen-zimmern",
+    "created_at": "2015-05-12T05:29:43Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Beyond Good and Evil, by Friedrich Nietzsche. Translated by Helen Zimmern",
+    "html_url": "https://github.com/standardebooks/friedrich-nietzsche_beyond-good-and-evil_helen-zimmern",
+    "language": "HTML"
+   },
+   {
+    "id": 35468749,
+    "full_name": "standardebooks/henry-david-thoreau_walden",
+    "created_at": "2015-05-12T05:30:01Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Walden, by Henry David Thoreau",
+    "html_url": "https://github.com/standardebooks/henry-david-thoreau_walden",
+    "language": "HTML"
+   },
+   {
+    "id": 35468761,
+    "full_name": "standardebooks/henry-james_the-turn-of-the-screw",
+    "created_at": "2015-05-12T05:30:26Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Turn of the Screw, by Henry James",
+    "html_url": "https://github.com/standardebooks/henry-james_the-turn-of-the-screw",
+    "language": "HTML"
+   },
+   {
+    "id": 35468767,
+    "full_name": "standardebooks/h-g-wells_the-time-machine",
+    "created_at": "2015-05-12T05:30:43Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Time Machine, by H. G. Wells",
+    "html_url": "https://github.com/standardebooks/h-g-wells_the-time-machine",
+    "language": "HTML"
+   },
+   {
+    "id": 35468793,
+    "full_name": "standardebooks/jack-london_the-call-of-the-wild",
+    "created_at": "2015-05-12T05:31:35Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Call of the Wild, by Jack London",
+    "html_url": "https://github.com/standardebooks/jack-london_the-call-of-the-wild",
+    "language": "HTML"
+   },
+   {
+    "id": 35468807,
+    "full_name": "standardebooks/jack-london_white-fang",
+    "created_at": "2015-05-12T05:31:59Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of White Fang, by Jack London",
+    "html_url": "https://github.com/standardebooks/jack-london_white-fang",
+    "language": "HTML"
+   },
+   {
+    "id": 35468831,
+    "full_name": "standardebooks/jules-verne_around-the-world-in-eighty-days_george-makepeace-towle",
+    "created_at": "2015-05-12T05:32:41Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Around the World In Eighty Days, by Jules Verne. Translated by George Makepeace Towle",
+    "html_url": "https://github.com/standardebooks/jules-verne_around-the-world-in-eighty-days_george-makepeace-towle",
+    "language": "HTML"
+   },
+   {
+    "id": 35468860,
+    "full_name": "standardebooks/laozi_tao-te-ching_james-legge",
+    "created_at": "2015-05-12T05:33:47Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Tao Te Ching, by Laozi. Translated by James Legge",
+    "html_url": "https://github.com/standardebooks/laozi_tao-te-ching_james-legge",
+    "language": "HTML"
+   },
+   {
+    "id": 35468877,
+    "full_name": "standardebooks/lewis-carroll_alices-adventures-in-wonderland_john-tenniel",
+    "created_at": "2015-05-12T05:34:10Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Alice's Adventures in Wonderland, by Lewis Carroll. Illustrated by John Tenniel",
+    "html_url": "https://github.com/standardebooks/lewis-carroll_alices-adventures-in-wonderland_john-tenniel",
+    "language": "HTML"
+   },
+   {
+    "id": 35468882,
+    "full_name": "standardebooks/lord-dunsany_the-book-of-wonder_sidney-h-sime",
+    "created_at": "2015-05-12T05:34:31Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Book of Wonder, by Lord Dunsany. Illustrated by Sidney H. Sime",
+    "html_url": "https://github.com/standardebooks/lord-dunsany_the-book-of-wonder_sidney-h-sime",
+    "language": "HTML"
+   },
+   {
+    "id": 35468955,
+    "full_name": "standardebooks/marcus-aurelius_meditations_george-long",
+    "created_at": "2015-05-12T05:36:16Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Meditations, by Marcus Aurelius. Translated by George Long",
+    "html_url": "https://github.com/standardebooks/marcus-aurelius_meditations_george-long",
+    "language": "HTML"
+   },
+   {
+    "id": 35468979,
+    "full_name": "standardebooks/mark-twain_the-adventures-of-huckleberry-finn",
+    "created_at": "2015-05-12T05:37:09Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Adventures of Huckleberry Finn, by Mark Twain",
+    "html_url": "https://github.com/standardebooks/mark-twain_the-adventures-of-huckleberry-finn",
+    "language": "HTML"
+   },
+   {
+    "id": 35468993,
+    "full_name": "standardebooks/mary-shelley_frankenstein",
+    "created_at": "2015-05-12T05:37:31Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Frankenstein, by Mary Shelley",
+    "html_url": "https://github.com/standardebooks/mary-shelley_frankenstein",
+    "language": "HTML"
+   },
+   {
+    "id": 35469000,
+    "full_name": "standardebooks/niccolo-machiavelli_the-prince_w-k-marriott",
+    "created_at": "2015-05-12T05:37:45Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Prince, by Niccolò Machiavelli. Translated by W. K. Marriot",
+    "html_url": "https://github.com/standardebooks/niccolo-machiavelli_the-prince_w-k-marriott",
+    "language": "HTML"
+   },
+   {
+    "id": 35469007,
+    "full_name": "standardebooks/omar-khayyam_the-rubaiyat-of-omar-khayyam_edward-fitzgerald",
+    "created_at": "2015-05-12T05:37:57Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Rubáiyát of Omar Khayyám, by Omar Khayyám. Translated by Edward Fitzgerald",
+    "html_url": "https://github.com/standardebooks/omar-khayyam_the-rubaiyat-of-omar-khayyam_edward-fitzgerald",
+    "language": "HTML"
+   },
+   {
+    "id": 35469011,
+    "full_name": "standardebooks/oscar-wilde_the-importance-of-being-earnest",
+    "created_at": "2015-05-12T05:38:05Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Importance of Being Earnest, by Oscar Wilde",
+    "html_url": "https://github.com/standardebooks/oscar-wilde_the-importance-of-being-earnest",
+    "language": "HTML"
+   },
+   {
+    "id": 35469030,
+    "full_name": "standardebooks/oscar-wilde_the-picture-of-dorian-gray",
+    "created_at": "2015-05-12T05:38:32Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Picture of Dorian Gray, by Oscar Wilde",
+    "html_url": "https://github.com/standardebooks/oscar-wilde_the-picture-of-dorian-gray",
+    "language": "HTML"
+   },
+   {
+    "id": 35469033,
+    "full_name": "standardebooks/robert-frost_north-of-boston",
+    "created_at": "2015-05-12T05:38:41Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of North of Boston, by Robert Frost",
+    "html_url": "https://github.com/standardebooks/robert-frost_north-of-boston",
+    "language": "HTML"
+   },
+   {
+    "id": 35469040,
+    "full_name": "standardebooks/robert-louis-stevenson_treasure-island",
+    "created_at": "2015-05-12T05:38:59Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Treasure Island, by Robert Louis Stevenson",
+    "html_url": "https://github.com/standardebooks/robert-louis-stevenson_treasure-island",
+    "language": "HTML"
+   },
+   {
+    "id": 35469048,
+    "full_name": "standardebooks/rudolph-erich-raspe_the-surprising-adventures-of-baron-munchausen",
+    "created_at": "2015-05-12T05:39:08Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Surprising Adventures of Baron Munchausen, by Rudolph Erich Raspe",
+    "html_url": "https://github.com/standardebooks/rudolph-erich-raspe_the-surprising-adventures-of-baron-munchausen",
+    "language": "HTML"
+   },
+   {
+    "id": 35469057,
+    "full_name": "standardebooks/stanley-g-weinbaum_short-fiction",
+    "created_at": "2015-05-12T05:39:20Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Short Fiction, by Stanley G. Weinbaum",
+    "html_url": "https://github.com/standardebooks/stanley-g-weinbaum_short-fiction",
+    "language": "HTML"
+   },
+   {
+    "id": 35469062,
+    "full_name": "standardebooks/thomas-de-quincey_confessions-of-an-english-opium-eater",
+    "created_at": "2015-05-12T05:39:29Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Confessions of an English Opium-Eater, by Thomas De Quincey",
+    "html_url": "https://github.com/standardebooks/thomas-de-quincey_confessions-of-an-english-opium-eater",
+    "language": "HTML"
+   },
+   {
+    "id": 35469064,
+    "full_name": "standardebooks/upton-sinclair_the-jungle",
+    "created_at": "2015-05-12T05:39:33Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Jungle, by Upton Sinclair",
+    "html_url": "https://github.com/standardebooks/upton-sinclair_the-jungle",
+    "language": "HTML"
+   },
+   {
+    "id": 35469068,
+    "full_name": "standardebooks/voltaire_candide_the-modern-library",
+    "created_at": "2015-05-12T05:39:40Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Candide, by Voltaire. Translated by the Modern Library",
+    "html_url": "https://github.com/standardebooks/voltaire_candide_the-modern-library",
+    "language": "HTML"
+   },
+   {
+    "id": 35469072,
+    "full_name": "standardebooks/william-wordsworth_samuel-taylor-coleridge_lyrical-ballads",
+    "created_at": "2015-05-12T05:39:48Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Lyrical Ballads, by William Wordsworth and Samuel Taylor Coleridge",
+    "html_url": "https://github.com/standardebooks/william-wordsworth_samuel-taylor-coleridge_lyrical-ballads",
+    "language": "HTML"
+   },
+   {
+    "id": 35469079,
+    "full_name": "standardebooks/w-w-jacobs_the-lady-of-the-barge",
+    "created_at": "2015-05-12T05:39:54Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Lady of the Barge, by W. W. Jacobs",
+    "html_url": "https://github.com/standardebooks/w-w-jacobs_the-lady-of-the-barge",
+    "language": "HTML"
+   },
+   {
+    "id": 35469091,
+    "full_name": "standardebooks/charles-dickens_david-copperfield",
+    "created_at": "2015-05-12T05:40:19Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of David Copperfield, by Charles Dickens",
+    "html_url": "https://github.com/standardebooks/charles-dickens_david-copperfield",
+    "language": "HTML"
+   },
+   {
+    "id": 35469166,
+    "full_name": "standardebooks/miguel-de-cervantes-saavedra_don-quixote_john-ormsby",
+    "created_at": "2015-05-12T05:42:46Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Don Quixote, by Miguel de Cervantes. Translated by John Ormsby",
+    "html_url": "https://github.com/standardebooks/miguel-de-cervantes-saavedra_don-quixote_john-ormsby",
+    "language": "HTML"
+   },
+   {
+    "id": 35469208,
+    "full_name": "standardebooks/anton-chekhov_short-fiction_constance-garnett",
+    "created_at": "2015-05-12T05:43:49Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Short Fiction, by Anton Chekhov. Translated by Constance Garnett",
+    "html_url": "https://github.com/standardebooks/anton-chekhov_short-fiction_constance-garnett",
+    "language": "HTML"
+   },
+   {
+    "id": 37030966,
+    "full_name": "standardebooks/mark-twain_a-connecticut-yankee-in-king-arthurs-court",
+    "created_at": "2015-06-07T20:23:29Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of A Connecticut Yankee in King Arthur's Court, by Mark Twain",
+    "html_url": "https://github.com/standardebooks/mark-twain_a-connecticut-yankee-in-king-arthurs-court",
+    "language": "HTML"
+   },
+   {
+    "id": 37095028,
+    "full_name": "standardebooks/anton-chekhov_the-duel_constance-garnett",
+    "created_at": "2015-06-08T21:53:43Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Duel, by Anton Chekhov. Translated by Constance Garnett",
+    "html_url": "https://github.com/standardebooks/anton-chekhov_the-duel_constance-garnett",
+    "language": "HTML"
+   },
+   {
+    "id": 42750182,
+    "full_name": "standardebooks/arthur-machen_short-fiction",
+    "created_at": "2015-09-18T22:37:02Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Short Fiction, by Arthur Machen",
+    "html_url": "https://github.com/standardebooks/arthur-machen_short-fiction",
+    "language": "HTML"
+   },
+   {
+    "id": 43400054,
+    "full_name": "standardebooks/g-k-chesterton_the-man-who-was-thursday",
+    "created_at": "2015-09-29T23:22:43Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Man Who Was Thursday, by G. K. Chesterton",
+    "html_url": "https://github.com/standardebooks/g-k-chesterton_the-man-who-was-thursday",
+    "language": "HTML"
+   },
+   {
+    "id": 44135252,
+    "full_name": "standardebooks/kenneth-grahame_the-wind-in-the-willows",
+    "created_at": "2015-10-12T21:29:24Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Wind in the Willows, by Kenneth Grahame",
+    "html_url": "https://github.com/standardebooks/kenneth-grahame_the-wind-in-the-willows",
+    "language": "HTML"
+   },
+   {
+    "id": 44646511,
+    "full_name": "standardebooks/lord-dunsany_the-gods-of-pegana",
+    "created_at": "2015-10-21T01:59:49Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Gods of Pegāna, by Lord Dunsany",
+    "html_url": "https://github.com/standardebooks/lord-dunsany_the-gods-of-pegana",
+    "language": "HTML"
+   },
+   {
+    "id": 45370388,
+    "full_name": "standardebooks/fritz-leiber_the-big-time",
+    "created_at": "2015-11-02T03:33:42Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Big Time, by Fritz Leiber",
+    "html_url": "https://github.com/standardebooks/fritz-leiber_the-big-time",
+    "language": "HTML"
+   },
+   {
+    "id": 45574616,
+    "full_name": "standardebooks/algis-budrys_short-fiction",
+    "created_at": "2015-11-04T23:38:21Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Short Fiction, by Algis Budrys",
+    "html_url": "https://github.com/standardebooks/algis-budrys_short-fiction",
+    "language": "HTML"
+   },
+   {
+    "id": 45725967,
+    "full_name": "standardebooks/james-fenimore-cooper_the-last-of-the-mohicans",
+    "created_at": "2015-11-07T06:50:03Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Last of the Mohicans, by James Fenimore Cooper",
+    "html_url": "https://github.com/standardebooks/james-fenimore-cooper_the-last-of-the-mohicans",
+    "language": "HTML"
+   },
+   {
+    "id": 46751584,
+    "full_name": "standardebooks/leo-tolstoy_a-confession_aylmer-maude",
+    "created_at": "2015-11-23T22:21:14Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of A Confession, by Leo Tolstoy. Translated by Aylmer Maude",
+    "html_url": "https://github.com/standardebooks/leo-tolstoy_a-confession_aylmer-maude",
+    "language": "HTML"
+   },
+   {
+    "id": 46996266,
+    "full_name": "standardebooks/philip-k-dick_short-fiction",
+    "created_at": "2015-11-27T19:26:26Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Short Fiction, by Philip K. Dick",
+    "html_url": "https://github.com/standardebooks/philip-k-dick_short-fiction",
+    "language": "HTML"
+   },
+   {
+    "id": 47225905,
+    "full_name": "standardebooks/gustave-flaubert_madame-bovary_eleanor-marx-aveling",
+    "created_at": "2015-12-02T00:21:12Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Madame Bovary, by Gustave Flaubert",
+    "html_url": "https://github.com/standardebooks/gustave-flaubert_madame-bovary_eleanor-marx-aveling",
+    "language": "HTML"
+   },
+   {
+    "id": 48464892,
+    "full_name": "standardebooks/h-beam-piper_space-viking",
+    "created_at": "2015-12-23T02:37:42Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Space Viking, by H. Beam Piper",
+    "html_url": "https://github.com/standardebooks/h-beam-piper_space-viking",
+    "language": "HTML"
+   },
+   {
+    "id": 49049207,
+    "full_name": "standardebooks/p-g-wodehouse_right-ho-jeeves",
+    "created_at": "2016-01-05T07:20:45Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Right Ho, Jeeves, by P. G. Wodehouse",
+    "html_url": "https://github.com/standardebooks/p-g-wodehouse_right-ho-jeeves",
+    "language": "HTML"
+   },
+   {
+    "id": 49610753,
+    "full_name": "standardebooks/h-g-wells_the-war-of-the-worlds",
+    "created_at": "2016-01-14T00:12:05Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The War of the Worlds, by H. G. Wells",
+    "html_url": "https://github.com/standardebooks/h-g-wells_the-war-of-the-worlds",
+    "language": "HTML"
+   },
+   {
+    "id": 51030382,
+    "full_name": "standardebooks/jerome-k-jerome_three-men-in-a-boat",
+    "created_at": "2016-02-03T21:02:53Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Three Men in a Boat, by Jerome K. Jerome",
+    "html_url": "https://github.com/standardebooks/jerome-k-jerome_three-men-in-a-boat",
+    "language": "HTML"
+   },
+   {
+    "id": 51188579,
+    "full_name": "standardebooks/louisa-may-alcott_little-women",
+    "created_at": "2016-02-06T03:56:06Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Little Women, by Louisa May Alcott",
+    "html_url": "https://github.com/standardebooks/louisa-may-alcott_little-women",
+    "language": "HTML"
+   },
+   {
+    "id": 51740292,
+    "full_name": "standardebooks/william-makepeace-thackeray_the-luck-of-barry-lyndon",
+    "created_at": "2016-02-15T08:13:34Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Luck of Barry Lyndon, by William Makepeace Thackeray",
+    "html_url": "https://github.com/standardebooks/william-makepeace-thackeray_the-luck-of-barry-lyndon",
+    "language": "HTML"
+   },
+   {
+    "id": 52051016,
+    "full_name": "standardebooks/jane-austen_pride-and-prejudice",
+    "created_at": "2016-02-19T01:03:13Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Pride and Prejudice, by Jane Austen",
+    "html_url": "https://github.com/standardebooks/jane-austen_pride-and-prejudice",
+    "language": "HTML"
+   },
+   {
+    "id": 54746810,
+    "full_name": "standardebooks/g-k-chesterton_the-innocence-of-father-brown",
+    "created_at": "2016-03-25T20:51:50Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Innocence of Father Brown, by G. K. Chesterton",
+    "html_url": "https://github.com/standardebooks/g-k-chesterton_the-innocence-of-father-brown",
+    "language": "HTML"
+   },
+   {
+    "id": 55382279,
+    "full_name": "standardebooks/jules-verne_the-mysterious-island_stephen-w-white",
+    "created_at": "2016-04-04T03:17:25Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Mysterious Island, by Jules Verne. Translated by Stephen W. White",
+    "html_url": "https://github.com/standardebooks/jules-verne_the-mysterious-island_stephen-w-white",
+    "language": "HTML"
+   },
+   {
+    "id": 58182232,
+    "full_name": "standardebooks/samuel-johnson_the-history-of-rasselas-prince-of-abyssinia",
+    "created_at": "2016-05-06T05:06:26Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The History of Rasselas, Prince of Abyssinia, by Samuel Johnson",
+    "html_url": "https://github.com/standardebooks/samuel-johnson_the-history-of-rasselas-prince-of-abyssinia",
+    "language": "HTML"
+   },
+   {
+    "id": 58333959,
+    "full_name": "standardebooks/elizabeth-gaskell_cranford",
+    "created_at": "2016-05-08T22:15:50Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Cranford, by Elizabeth Gaskell",
+    "html_url": "https://github.com/standardebooks/elizabeth-gaskell_cranford",
+    "language": "HTML"
+   },
+   {
+    "id": 58837587,
+    "full_name": "standardebooks/rudyard-kipling_the-jungle-book",
+    "created_at": "2016-05-15T01:03:49Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Jungle Book, by Rudyard Kipling",
+    "html_url": "https://github.com/standardebooks/rudyard-kipling_the-jungle-book",
+    "language": "HTML"
+   },
+   {
+    "id": 58982883,
+    "full_name": "standardebooks/p-t-barnum_the-art-of-money-getting",
+    "created_at": "2016-05-17T02:14:34Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Art of Money Getting, by P. T. Barnum",
+    "html_url": "https://github.com/standardebooks/p-t-barnum_the-art-of-money-getting",
+    "language": "HTML"
+   },
+   {
+    "id": 59249679,
+    "full_name": "standardebooks/honore-de-balzac_father-goriot_ellen-marriage",
+    "created_at": "2016-05-19T23:18:35Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Father Goriot, by Honoré de Balzac. Translated by Ellen Marriage",
+    "html_url": "https://github.com/standardebooks/honore-de-balzac_father-goriot_ellen-marriage",
+    "language": "HTML"
+   },
+   {
+    "id": 59612730,
+    "full_name": "standardebooks/seneca_dialogues_aubrey-stewart",
+    "created_at": "2016-05-24T22:24:25Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Dialogues, by Seneca. Translated by Aubrey Stewart",
+    "html_url": "https://github.com/standardebooks/seneca_dialogues_aubrey-stewart",
+    "language": "HTML"
+   },
+   {
+    "id": 60423111,
+    "full_name": "standardebooks/sax-rohmer_the-insidious-dr-fu-manchu",
+    "created_at": "2016-06-04T17:53:44Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Insidious Dr. Fu-Manchu, by Sax Rohmer",
+    "html_url": "https://github.com/standardebooks/sax-rohmer_the-insidious-dr-fu-manchu",
+    "language": "HTML"
+   },
+   {
+    "id": 66157944,
+    "full_name": "standardebooks/emile-zola_his-masterpiece_ernest-alfred-vizetelly",
+    "created_at": "2016-08-20T16:57:22Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of His Masterpiece, by Émile Zola. Translated by Ernest Alfred Vizetelly",
+    "html_url": "https://github.com/standardebooks/emile-zola_his-masterpiece_ernest-alfred-vizetelly",
+    "language": "HTML"
+   },
+   {
+    "id": 66161593,
+    "full_name": "standardebooks/daniel-defoe_a-journal-of-the-plague-year",
+    "created_at": "2016-08-20T18:22:10Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of A Journal of the Plague Year, by Daniel Defoe",
+    "html_url": "https://github.com/standardebooks/daniel-defoe_a-journal-of-the-plague-year",
+    "language": "HTML"
+   },
+   {
+    "id": 66302465,
+    "full_name": "standardebooks/frances-hodgson-burnett_the-secret-garden",
+    "created_at": "2016-08-22T19:37:46Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Secret Garden, by Frances Hodgson Burnett",
+    "html_url": "https://github.com/standardebooks/frances-hodgson-burnett_the-secret-garden",
+    "language": "HTML"
+   },
+   {
+    "id": 69036661,
+    "full_name": "standardebooks/a-merritt_the-moon-pool",
+    "created_at": "2016-09-23T15:20:49Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Moon Pool, by A. Merritt",
+    "html_url": "https://github.com/standardebooks/a-merritt_the-moon-pool",
+    "language": "HTML"
+   },
+   {
+    "id": 72045300,
+    "full_name": "standardebooks/thomas-de-quincey_suspiria-de-profundis",
+    "created_at": "2016-10-26T21:19:03Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Suspiria de Profundis, by Thomas De Quincey",
+    "html_url": "https://github.com/standardebooks/thomas-de-quincey_suspiria-de-profundis",
+    "language": "HTML"
+   },
+   {
+    "id": 75047292,
+    "full_name": "standardebooks/leo-tolstoy_the-kingdom-of-god-is-within-you_leo-wiener",
+    "created_at": "2016-11-29T05:37:07Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Kingdom of God Is Within You, by Leo Tolstoy. Translated by Leo Wiener",
+    "html_url": "https://github.com/standardebooks/leo-tolstoy_the-kingdom-of-god-is-within-you_leo-wiener",
+    "language": "HTML"
+   },
+   {
+    "id": 75228792,
+    "full_name": "standardebooks/benjamin-franklin_the-autobiography-of-benjamin-franklin",
+    "created_at": "2016-11-30T21:29:28Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Autobiography of Benjamin Franklin, by Benjamin Franklin",
+    "html_url": "https://github.com/standardebooks/benjamin-franklin_the-autobiography-of-benjamin-franklin",
+    "language": "HTML"
+   },
+   {
+    "id": 77504625,
+    "full_name": "standardebooks/david-lindsay_a-voyage-to-arcturus",
+    "created_at": "2016-12-28T05:09:57Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of A Voyage to Arcturus, by David Lindsay",
+    "html_url": "https://github.com/standardebooks/david-lindsay_a-voyage-to-arcturus",
+    "language": "HTML"
+   },
+   {
+    "id": 77665715,
+    "full_name": "standardebooks/william-wollaston_the-religion-of-nature-delineated",
+    "created_at": "2016-12-30T06:25:01Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Religion of Nature Delineated, by William Wollaston",
+    "html_url": "https://github.com/standardebooks/william-wollaston_the-religion-of-nature-delineated",
+    "language": "HTML"
+   },
+   {
+    "id": 77800656,
+    "full_name": "standardebooks/william-hope-hodgson_the-house-on-the-borderland",
+    "created_at": "2017-01-01T23:10:31Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The House on the Borderland, by William Hope Hodgson",
+    "html_url": "https://github.com/standardebooks/william-hope-hodgson_the-house-on-the-borderland",
+    "language": "HTML"
+   },
+   {
+    "id": 78149695,
+    "full_name": "standardebooks/william-morris_the-wood-beyond-the-world",
+    "created_at": "2017-01-05T21:27:12Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Wood Beyond the World, by William Morris",
+    "html_url": "https://github.com/standardebooks/william-morris_the-wood-beyond-the-world",
+    "language": "HTML"
+   },
+   {
+    "id": 78774974,
+    "full_name": "standardebooks/robert-w-chambers_the-king-in-yellow",
+    "created_at": "2017-01-12T18:32:59Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The King in Yellow, by Robert W. Chambers",
+    "html_url": "https://github.com/standardebooks/robert-w-chambers_the-king-in-yellow",
+    "language": "HTML"
+   },
+   {
+    "id": 78963600,
+    "full_name": "standardebooks/joseph-conrad_the-secret-agent",
+    "created_at": "2017-01-14T20:03:23Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Secret Agent, by Joseph Conrad",
+    "html_url": "https://github.com/standardebooks/joseph-conrad_the-secret-agent",
+    "language": "HTML"
+   },
+   {
+    "id": 79499272,
+    "full_name": "standardebooks/c-j-cutcliffe-hyne_the-lost-continent",
+    "created_at": "2017-01-19T21:56:08Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Lost Continent, by C. J. Cutcliffe Hyne",
+    "html_url": "https://github.com/standardebooks/c-j-cutcliffe-hyne_the-lost-continent",
+    "language": "HTML"
+   },
+   {
+    "id": 80678313,
+    "full_name": "standardebooks/william-makepeace-thackeray_vanity-fair",
+    "created_at": "2017-02-02T00:15:28Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Vanity Fair, by William Makepeace Thackeray",
+    "html_url": "https://github.com/standardebooks/william-makepeace-thackeray_vanity-fair",
+    "language": "HTML"
+   },
+   {
+    "id": 80947659,
+    "full_name": "standardebooks/g-k-chesterton_the-napoleon-of-notting-hill",
+    "created_at": "2017-02-04T20:51:25Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Napoleon of Notting Hill, by G. K. Chesterton",
+    "html_url": "https://github.com/standardebooks/g-k-chesterton_the-napoleon-of-notting-hill",
+    "language": "HTML"
+   },
+   {
+    "id": 81255734,
+    "full_name": "standardebooks/george-macdonald_the-princess-and-the-goblin",
+    "created_at": "2017-02-07T21:23:55Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Princess and the Goblin, by George MacDonald",
+    "html_url": "https://github.com/standardebooks/george-macdonald_the-princess-and-the-goblin",
+    "language": "HTML"
+   },
+   {
+    "id": 82486852,
+    "full_name": "standardebooks/f-marion-crawford_khaled",
+    "created_at": "2017-02-19T20:19:33Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Khaled: A Tale of Arabia, by F. Marion Crawford",
+    "html_url": "https://github.com/standardebooks/f-marion-crawford_khaled",
+    "language": "HTML"
+   },
+   {
+    "id": 82493421,
+    "full_name": "standardebooks/agatha-christie_the-secret-adversary",
+    "created_at": "2017-02-19T22:15:04Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Secret Adversary, by Agatha Christie",
+    "html_url": "https://github.com/standardebooks/agatha-christie_the-secret-adversary",
+    "language": "HTML"
+   },
+   {
+    "id": 82604039,
+    "full_name": "standardebooks/william-hazlitt_table-talk",
+    "created_at": "2017-02-20T21:22:44Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Table-Talk, by William Hazlitt",
+    "html_url": "https://github.com/standardebooks/william-hazlitt_table-talk",
+    "language": "HTML"
+   },
+   {
+    "id": 84247120,
+    "full_name": "standardebooks/ethel-voynich_the-gadfly",
+    "created_at": "2017-03-07T21:19:07Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Gadfly, by Ethel Voynich",
+    "html_url": "https://github.com/standardebooks/ethel-voynich_the-gadfly",
+    "language": "HTML"
+   },
+   {
+    "id": 84375011,
+    "full_name": "standardebooks/horace-walpole_the-castle-of-otranto",
+    "created_at": "2017-03-08T23:08:17Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Castle of Otranto, by Horace Walpole",
+    "html_url": "https://github.com/standardebooks/horace-walpole_the-castle-of-otranto",
+    "language": "HTML"
+   },
+   {
+    "id": 84685830,
+    "full_name": "standardebooks/george-meredith_the-shaving-of-shagpat",
+    "created_at": "2017-03-11T23:08:22Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Shaving of Shagpat, by George Meredith",
+    "html_url": "https://github.com/standardebooks/george-meredith_the-shaving-of-shagpat",
+    "language": "HTML"
+   },
+   {
+    "id": 85631043,
+    "full_name": "standardebooks/philip-francis-nowlan_armageddon-2419-a-d",
+    "created_at": "2017-03-20T21:53:46Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Armageddon 2419 A.D., by Philip Francis Nowlan",
+    "html_url": "https://github.com/standardebooks/philip-francis-nowlan_armageddon-2419-a-d",
+    "language": "HTML"
+   },
+   {
+    "id": 85995034,
+    "full_name": "standardebooks/john-stuart-mill_on-liberty",
+    "created_at": "2017-03-23T20:35:49Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of On Liberty, by John Stuart Mill",
+    "html_url": "https://github.com/standardebooks/john-stuart-mill_on-liberty",
+    "language": "HTML"
+   },
+   {
+    "id": 86255044,
+    "full_name": "standardebooks/james-de-mille_a-strange-manuscript-found-in-a-copper-cylinder",
+    "created_at": "2017-03-26T18:27:37Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of A Strange Manuscript Found in a Copper Cylinder, by James De Mille",
+    "html_url": "https://github.com/standardebooks/james-de-mille_a-strange-manuscript-found-in-a-copper-cylinder",
+    "language": "HTML"
+   },
+   {
+    "id": 86276965,
+    "full_name": "standardebooks/francisco-de-quevedo_pablo-de-segovia-the-spanish-sharper_pedro-pineda",
+    "created_at": "2017-03-27T01:11:33Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Pablo de Segovia, the Spanish Sharper, by Francisco de Quevedo. Translated by Pedro Pineda",
+    "html_url": "https://github.com/standardebooks/francisco-de-quevedo_pablo-de-segovia-the-spanish-sharper_pedro-pineda",
+    "language": "HTML"
+   },
+   {
+    "id": 86512945,
+    "full_name": "standardebooks/erskine-childers_the-riddle-of-the-sands",
+    "created_at": "2017-03-28T22:27:20Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Riddle of the Sands, by Erskine Childers",
+    "html_url": "https://github.com/standardebooks/erskine-childers_the-riddle-of-the-sands",
+    "language": "HTML"
+   },
+   {
+    "id": 86854072,
+    "full_name": "standardebooks/max-beerbohm_zuleika-dobson",
+    "created_at": "2017-03-31T19:36:17Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Zuleika Dobson, by Max Beerbohm",
+    "html_url": "https://github.com/standardebooks/max-beerbohm_zuleika-dobson",
+    "language": "HTML"
+   },
+   {
+    "id": 87236808,
+    "full_name": "standardebooks/d-h-lawrence_sons-and-lovers",
+    "created_at": "2017-04-04T21:28:31Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Sons and Lovers, by D. H. Lawrence",
+    "html_url": "https://github.com/standardebooks/d-h-lawrence_sons-and-lovers",
+    "language": "HTML"
+   },
+   {
+    "id": 89898016,
+    "full_name": "standardebooks/thomas-carlyle_sartor-resartus",
+    "created_at": "2017-05-01T04:47:06Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Sartor Resartus, by Thomas Carlyle",
+    "html_url": "https://github.com/standardebooks/thomas-carlyle_sartor-resartus",
+    "language": "HTML"
+   },
+   {
+    "id": 90796382,
+    "full_name": "standardebooks/e-m-forster_a-room-with-a-view",
+    "created_at": "2017-05-09T22:11:36Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of A Room With a View, by E. M. Forster",
+    "html_url": "https://github.com/standardebooks/e-m-forster_a-room-with-a-view",
+    "language": "HTML"
+   }
+  ],
+  "eligible_repositories": [
+   {
+    "id": 33151783,
+    "full_name": "standardebooks/james-joyce_dubliners",
+    "created_at": "2015-03-30T22:30:30Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Dubliners, by James Joyce",
+    "html_url": "https://github.com/standardebooks/james-joyce_dubliners",
+    "language": "HTML"
+   },
+   {
+    "id": 34022572,
+    "full_name": "standardebooks/robert-louis-stevenson_the-strange-case-of-dr-jekyll-and-mr-hyde",
+    "created_at": "2015-04-15T22:52:24Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Strange Case of Dr. Jekyll and Mr. Hyde, by Robert Louis Stevenson",
+    "html_url": "https://github.com/standardebooks/robert-louis-stevenson_the-strange-case-of-dr-jekyll-and-mr-hyde",
+    "language": "HTML"
+   },
+   {
+    "id": 35385424,
+    "full_name": "standardebooks/hermann-hesse_siddhartha_various-translators",
+    "created_at": "2015-05-10T19:47:02Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Siddhartha, by Hermann Hesse. Translated by Gunther Olesch, Anke Dreher, Amy Coulter, Stefan Langer, and Semyon Chaichenets",
+    "html_url": "https://github.com/standardebooks/hermann-hesse_siddhartha_various-translators",
+    "language": "HTML"
+   },
+   {
+    "id": 35456702,
+    "full_name": "standardebooks/arthur-conan-doyle_the-lost-world",
+    "created_at": "2015-05-11T23:59:50Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Lost World, by Arthur Conan Doyle",
+    "html_url": "https://github.com/standardebooks/arthur-conan-doyle_the-lost-world",
+    "language": "HTML"
+   },
+   {
+    "id": 35468193,
+    "full_name": "standardebooks/agatha-christie_the-mysterious-affair-at-styles",
+    "created_at": "2015-05-12T05:12:15Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Mysterious Affair at Styles, by Agatha Christie",
+    "html_url": "https://github.com/standardebooks/agatha-christie_the-mysterious-affair-at-styles",
+    "language": "HTML"
+   },
+   {
+    "id": 35468217,
+    "full_name": "standardebooks/alfred-lord-tennyson_idylls-of-the-king",
+    "created_at": "2015-05-12T05:13:01Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Idylls of the King, by Alfred, Lord Tennyson",
+    "html_url": "https://github.com/standardebooks/alfred-lord-tennyson_idylls-of-the-king",
+    "language": "HTML"
+   },
+   {
+    "id": 35468609,
+    "full_name": "standardebooks/apsley-cherry-garrard_the-worst-journey-in-the-world",
+    "created_at": "2015-05-12T05:25:44Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Worst Journey in the World, by Apsley Cherry-Garrard",
+    "html_url": "https://github.com/standardebooks/apsley-cherry-garrard_the-worst-journey-in-the-world",
+    "language": "HTML"
+   },
+   {
+    "id": 35468631,
+    "full_name": "standardebooks/bram-stoker_dracula",
+    "created_at": "2015-05-12T05:26:25Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Dracula, by Bram Stoker",
+    "html_url": "https://github.com/standardebooks/bram-stoker_dracula",
+    "language": "HTML"
+   },
+   {
+    "id": 35468696,
+    "full_name": "standardebooks/edgar-allan-poe_the-narrative-of-arthur-gordon-pym-of-nantucket",
+    "created_at": "2015-05-12T05:28:13Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Narrative of Gordon Arthur Pym of Nantucket, by Edgar Allan Poe",
+    "html_url": "https://github.com/standardebooks/edgar-allan-poe_the-narrative-of-arthur-gordon-pym-of-nantucket",
+    "language": "HTML"
+   },
+   {
+    "id": 35468707,
+    "full_name": "standardebooks/edgar-rice-burroughs_a-princess-of-mars",
+    "created_at": "2015-05-12T05:28:35Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of A Princess of Mars, by Edgar Rice Burroughs",
+    "html_url": "https://github.com/standardebooks/edgar-rice-burroughs_a-princess-of-mars",
+    "language": "HTML"
+   },
+   {
+    "id": 35468737,
+    "full_name": "standardebooks/friedrich-nietzsche_beyond-good-and-evil_helen-zimmern",
+    "created_at": "2015-05-12T05:29:43Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Beyond Good and Evil, by Friedrich Nietzsche. Translated by Helen Zimmern",
+    "html_url": "https://github.com/standardebooks/friedrich-nietzsche_beyond-good-and-evil_helen-zimmern",
+    "language": "HTML"
+   },
+   {
+    "id": 35468749,
+    "full_name": "standardebooks/henry-david-thoreau_walden",
+    "created_at": "2015-05-12T05:30:01Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Walden, by Henry David Thoreau",
+    "html_url": "https://github.com/standardebooks/henry-david-thoreau_walden",
+    "language": "HTML"
+   },
+   {
+    "id": 35468761,
+    "full_name": "standardebooks/henry-james_the-turn-of-the-screw",
+    "created_at": "2015-05-12T05:30:26Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Turn of the Screw, by Henry James",
+    "html_url": "https://github.com/standardebooks/henry-james_the-turn-of-the-screw",
+    "language": "HTML"
+   },
+   {
+    "id": 35468767,
+    "full_name": "standardebooks/h-g-wells_the-time-machine",
+    "created_at": "2015-05-12T05:30:43Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Time Machine, by H. G. Wells",
+    "html_url": "https://github.com/standardebooks/h-g-wells_the-time-machine",
+    "language": "HTML"
+   },
+   {
+    "id": 35468793,
+    "full_name": "standardebooks/jack-london_the-call-of-the-wild",
+    "created_at": "2015-05-12T05:31:35Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Call of the Wild, by Jack London",
+    "html_url": "https://github.com/standardebooks/jack-london_the-call-of-the-wild",
+    "language": "HTML"
+   },
+   {
+    "id": 35468807,
+    "full_name": "standardebooks/jack-london_white-fang",
+    "created_at": "2015-05-12T05:31:59Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of White Fang, by Jack London",
+    "html_url": "https://github.com/standardebooks/jack-london_white-fang",
+    "language": "HTML"
+   },
+   {
+    "id": 35468831,
+    "full_name": "standardebooks/jules-verne_around-the-world-in-eighty-days_george-makepeace-towle",
+    "created_at": "2015-05-12T05:32:41Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Around the World In Eighty Days, by Jules Verne. Translated by George Makepeace Towle",
+    "html_url": "https://github.com/standardebooks/jules-verne_around-the-world-in-eighty-days_george-makepeace-towle",
+    "language": "HTML"
+   },
+   {
+    "id": 35468860,
+    "full_name": "standardebooks/laozi_tao-te-ching_james-legge",
+    "created_at": "2015-05-12T05:33:47Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Tao Te Ching, by Laozi. Translated by James Legge",
+    "html_url": "https://github.com/standardebooks/laozi_tao-te-ching_james-legge",
+    "language": "HTML"
+   },
+   {
+    "id": 35468877,
+    "full_name": "standardebooks/lewis-carroll_alices-adventures-in-wonderland_john-tenniel",
+    "created_at": "2015-05-12T05:34:10Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Alice's Adventures in Wonderland, by Lewis Carroll. Illustrated by John Tenniel",
+    "html_url": "https://github.com/standardebooks/lewis-carroll_alices-adventures-in-wonderland_john-tenniel",
+    "language": "HTML"
+   },
+   {
+    "id": 35468882,
+    "full_name": "standardebooks/lord-dunsany_the-book-of-wonder_sidney-h-sime",
+    "created_at": "2015-05-12T05:34:31Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Book of Wonder, by Lord Dunsany. Illustrated by Sidney H. Sime",
+    "html_url": "https://github.com/standardebooks/lord-dunsany_the-book-of-wonder_sidney-h-sime",
+    "language": "HTML"
+   },
+   {
+    "id": 35468955,
+    "full_name": "standardebooks/marcus-aurelius_meditations_george-long",
+    "created_at": "2015-05-12T05:36:16Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Meditations, by Marcus Aurelius. Translated by George Long",
+    "html_url": "https://github.com/standardebooks/marcus-aurelius_meditations_george-long",
+    "language": "HTML"
+   },
+   {
+    "id": 35468979,
+    "full_name": "standardebooks/mark-twain_the-adventures-of-huckleberry-finn",
+    "created_at": "2015-05-12T05:37:09Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Adventures of Huckleberry Finn, by Mark Twain",
+    "html_url": "https://github.com/standardebooks/mark-twain_the-adventures-of-huckleberry-finn",
+    "language": "HTML"
+   },
+   {
+    "id": 35468993,
+    "full_name": "standardebooks/mary-shelley_frankenstein",
+    "created_at": "2015-05-12T05:37:31Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Frankenstein, by Mary Shelley",
+    "html_url": "https://github.com/standardebooks/mary-shelley_frankenstein",
+    "language": "HTML"
+   },
+   {
+    "id": 35469000,
+    "full_name": "standardebooks/niccolo-machiavelli_the-prince_w-k-marriott",
+    "created_at": "2015-05-12T05:37:45Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Prince, by Niccolò Machiavelli. Translated by W. K. Marriot",
+    "html_url": "https://github.com/standardebooks/niccolo-machiavelli_the-prince_w-k-marriott",
+    "language": "HTML"
+   },
+   {
+    "id": 35469007,
+    "full_name": "standardebooks/omar-khayyam_the-rubaiyat-of-omar-khayyam_edward-fitzgerald",
+    "created_at": "2015-05-12T05:37:57Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Rubáiyát of Omar Khayyám, by Omar Khayyám. Translated by Edward Fitzgerald",
+    "html_url": "https://github.com/standardebooks/omar-khayyam_the-rubaiyat-of-omar-khayyam_edward-fitzgerald",
+    "language": "HTML"
+   },
+   {
+    "id": 35469011,
+    "full_name": "standardebooks/oscar-wilde_the-importance-of-being-earnest",
+    "created_at": "2015-05-12T05:38:05Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Importance of Being Earnest, by Oscar Wilde",
+    "html_url": "https://github.com/standardebooks/oscar-wilde_the-importance-of-being-earnest",
+    "language": "HTML"
+   },
+   {
+    "id": 35469030,
+    "full_name": "standardebooks/oscar-wilde_the-picture-of-dorian-gray",
+    "created_at": "2015-05-12T05:38:32Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Picture of Dorian Gray, by Oscar Wilde",
+    "html_url": "https://github.com/standardebooks/oscar-wilde_the-picture-of-dorian-gray",
+    "language": "HTML"
+   },
+   {
+    "id": 35469033,
+    "full_name": "standardebooks/robert-frost_north-of-boston",
+    "created_at": "2015-05-12T05:38:41Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of North of Boston, by Robert Frost",
+    "html_url": "https://github.com/standardebooks/robert-frost_north-of-boston",
+    "language": "HTML"
+   },
+   {
+    "id": 35469040,
+    "full_name": "standardebooks/robert-louis-stevenson_treasure-island",
+    "created_at": "2015-05-12T05:38:59Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Treasure Island, by Robert Louis Stevenson",
+    "html_url": "https://github.com/standardebooks/robert-louis-stevenson_treasure-island",
+    "language": "HTML"
+   },
+   {
+    "id": 35469048,
+    "full_name": "standardebooks/rudolph-erich-raspe_the-surprising-adventures-of-baron-munchausen",
+    "created_at": "2015-05-12T05:39:08Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Surprising Adventures of Baron Munchausen, by Rudolph Erich Raspe",
+    "html_url": "https://github.com/standardebooks/rudolph-erich-raspe_the-surprising-adventures-of-baron-munchausen",
+    "language": "HTML"
+   },
+   {
+    "id": 35469057,
+    "full_name": "standardebooks/stanley-g-weinbaum_short-fiction",
+    "created_at": "2015-05-12T05:39:20Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Short Fiction, by Stanley G. Weinbaum",
+    "html_url": "https://github.com/standardebooks/stanley-g-weinbaum_short-fiction",
+    "language": "HTML"
+   },
+   {
+    "id": 35469062,
+    "full_name": "standardebooks/thomas-de-quincey_confessions-of-an-english-opium-eater",
+    "created_at": "2015-05-12T05:39:29Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Confessions of an English Opium-Eater, by Thomas De Quincey",
+    "html_url": "https://github.com/standardebooks/thomas-de-quincey_confessions-of-an-english-opium-eater",
+    "language": "HTML"
+   },
+   {
+    "id": 35469064,
+    "full_name": "standardebooks/upton-sinclair_the-jungle",
+    "created_at": "2015-05-12T05:39:33Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Jungle, by Upton Sinclair",
+    "html_url": "https://github.com/standardebooks/upton-sinclair_the-jungle",
+    "language": "HTML"
+   },
+   {
+    "id": 35469068,
+    "full_name": "standardebooks/voltaire_candide_the-modern-library",
+    "created_at": "2015-05-12T05:39:40Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Candide, by Voltaire. Translated by the Modern Library",
+    "html_url": "https://github.com/standardebooks/voltaire_candide_the-modern-library",
+    "language": "HTML"
+   },
+   {
+    "id": 35469072,
+    "full_name": "standardebooks/william-wordsworth_samuel-taylor-coleridge_lyrical-ballads",
+    "created_at": "2015-05-12T05:39:48Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Lyrical Ballads, by William Wordsworth and Samuel Taylor Coleridge",
+    "html_url": "https://github.com/standardebooks/william-wordsworth_samuel-taylor-coleridge_lyrical-ballads",
+    "language": "HTML"
+   },
+   {
+    "id": 35469079,
+    "full_name": "standardebooks/w-w-jacobs_the-lady-of-the-barge",
+    "created_at": "2015-05-12T05:39:54Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Lady of the Barge, by W. W. Jacobs",
+    "html_url": "https://github.com/standardebooks/w-w-jacobs_the-lady-of-the-barge",
+    "language": "HTML"
+   },
+   {
+    "id": 35469091,
+    "full_name": "standardebooks/charles-dickens_david-copperfield",
+    "created_at": "2015-05-12T05:40:19Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of David Copperfield, by Charles Dickens",
+    "html_url": "https://github.com/standardebooks/charles-dickens_david-copperfield",
+    "language": "HTML"
+   },
+   {
+    "id": 35469166,
+    "full_name": "standardebooks/miguel-de-cervantes-saavedra_don-quixote_john-ormsby",
+    "created_at": "2015-05-12T05:42:46Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Don Quixote, by Miguel de Cervantes. Translated by John Ormsby",
+    "html_url": "https://github.com/standardebooks/miguel-de-cervantes-saavedra_don-quixote_john-ormsby",
+    "language": "HTML"
+   },
+   {
+    "id": 35469208,
+    "full_name": "standardebooks/anton-chekhov_short-fiction_constance-garnett",
+    "created_at": "2015-05-12T05:43:49Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Short Fiction, by Anton Chekhov. Translated by Constance Garnett",
+    "html_url": "https://github.com/standardebooks/anton-chekhov_short-fiction_constance-garnett",
+    "language": "HTML"
+   },
+   {
+    "id": 37030966,
+    "full_name": "standardebooks/mark-twain_a-connecticut-yankee-in-king-arthurs-court",
+    "created_at": "2015-06-07T20:23:29Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of A Connecticut Yankee in King Arthur's Court, by Mark Twain",
+    "html_url": "https://github.com/standardebooks/mark-twain_a-connecticut-yankee-in-king-arthurs-court",
+    "language": "HTML"
+   },
+   {
+    "id": 37095028,
+    "full_name": "standardebooks/anton-chekhov_the-duel_constance-garnett",
+    "created_at": "2015-06-08T21:53:43Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Duel, by Anton Chekhov. Translated by Constance Garnett",
+    "html_url": "https://github.com/standardebooks/anton-chekhov_the-duel_constance-garnett",
+    "language": "HTML"
+   },
+   {
+    "id": 42750182,
+    "full_name": "standardebooks/arthur-machen_short-fiction",
+    "created_at": "2015-09-18T22:37:02Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Short Fiction, by Arthur Machen",
+    "html_url": "https://github.com/standardebooks/arthur-machen_short-fiction",
+    "language": "HTML"
+   },
+   {
+    "id": 43400054,
+    "full_name": "standardebooks/g-k-chesterton_the-man-who-was-thursday",
+    "created_at": "2015-09-29T23:22:43Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Man Who Was Thursday, by G. K. Chesterton",
+    "html_url": "https://github.com/standardebooks/g-k-chesterton_the-man-who-was-thursday",
+    "language": "HTML"
+   },
+   {
+    "id": 44135252,
+    "full_name": "standardebooks/kenneth-grahame_the-wind-in-the-willows",
+    "created_at": "2015-10-12T21:29:24Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Wind in the Willows, by Kenneth Grahame",
+    "html_url": "https://github.com/standardebooks/kenneth-grahame_the-wind-in-the-willows",
+    "language": "HTML"
+   },
+   {
+    "id": 44646511,
+    "full_name": "standardebooks/lord-dunsany_the-gods-of-pegana",
+    "created_at": "2015-10-21T01:59:49Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Gods of Pegāna, by Lord Dunsany",
+    "html_url": "https://github.com/standardebooks/lord-dunsany_the-gods-of-pegana",
+    "language": "HTML"
+   },
+   {
+    "id": 45370388,
+    "full_name": "standardebooks/fritz-leiber_the-big-time",
+    "created_at": "2015-11-02T03:33:42Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Big Time, by Fritz Leiber",
+    "html_url": "https://github.com/standardebooks/fritz-leiber_the-big-time",
+    "language": "HTML"
+   },
+   {
+    "id": 45574616,
+    "full_name": "standardebooks/algis-budrys_short-fiction",
+    "created_at": "2015-11-04T23:38:21Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Short Fiction, by Algis Budrys",
+    "html_url": "https://github.com/standardebooks/algis-budrys_short-fiction",
+    "language": "HTML"
+   },
+   {
+    "id": 45725967,
+    "full_name": "standardebooks/james-fenimore-cooper_the-last-of-the-mohicans",
+    "created_at": "2015-11-07T06:50:03Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Last of the Mohicans, by James Fenimore Cooper",
+    "html_url": "https://github.com/standardebooks/james-fenimore-cooper_the-last-of-the-mohicans",
+    "language": "HTML"
+   },
+   {
+    "id": 46751584,
+    "full_name": "standardebooks/leo-tolstoy_a-confession_aylmer-maude",
+    "created_at": "2015-11-23T22:21:14Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of A Confession, by Leo Tolstoy. Translated by Aylmer Maude",
+    "html_url": "https://github.com/standardebooks/leo-tolstoy_a-confession_aylmer-maude",
+    "language": "HTML"
+   },
+   {
+    "id": 46996266,
+    "full_name": "standardebooks/philip-k-dick_short-fiction",
+    "created_at": "2015-11-27T19:26:26Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Short Fiction, by Philip K. Dick",
+    "html_url": "https://github.com/standardebooks/philip-k-dick_short-fiction",
+    "language": "HTML"
+   },
+   {
+    "id": 47225905,
+    "full_name": "standardebooks/gustave-flaubert_madame-bovary_eleanor-marx-aveling",
+    "created_at": "2015-12-02T00:21:12Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Madame Bovary, by Gustave Flaubert",
+    "html_url": "https://github.com/standardebooks/gustave-flaubert_madame-bovary_eleanor-marx-aveling",
+    "language": "HTML"
+   },
+   {
+    "id": 48464892,
+    "full_name": "standardebooks/h-beam-piper_space-viking",
+    "created_at": "2015-12-23T02:37:42Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Space Viking, by H. Beam Piper",
+    "html_url": "https://github.com/standardebooks/h-beam-piper_space-viking",
+    "language": "HTML"
+   },
+   {
+    "id": 49049207,
+    "full_name": "standardebooks/p-g-wodehouse_right-ho-jeeves",
+    "created_at": "2016-01-05T07:20:45Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Right Ho, Jeeves, by P. G. Wodehouse",
+    "html_url": "https://github.com/standardebooks/p-g-wodehouse_right-ho-jeeves",
+    "language": "HTML"
+   },
+   {
+    "id": 49610753,
+    "full_name": "standardebooks/h-g-wells_the-war-of-the-worlds",
+    "created_at": "2016-01-14T00:12:05Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The War of the Worlds, by H. G. Wells",
+    "html_url": "https://github.com/standardebooks/h-g-wells_the-war-of-the-worlds",
+    "language": "HTML"
+   },
+   {
+    "id": 51030382,
+    "full_name": "standardebooks/jerome-k-jerome_three-men-in-a-boat",
+    "created_at": "2016-02-03T21:02:53Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Three Men in a Boat, by Jerome K. Jerome",
+    "html_url": "https://github.com/standardebooks/jerome-k-jerome_three-men-in-a-boat",
+    "language": "HTML"
+   },
+   {
+    "id": 51188579,
+    "full_name": "standardebooks/louisa-may-alcott_little-women",
+    "created_at": "2016-02-06T03:56:06Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Little Women, by Louisa May Alcott",
+    "html_url": "https://github.com/standardebooks/louisa-may-alcott_little-women",
+    "language": "HTML"
+   },
+   {
+    "id": 51740292,
+    "full_name": "standardebooks/william-makepeace-thackeray_the-luck-of-barry-lyndon",
+    "created_at": "2016-02-15T08:13:34Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Luck of Barry Lyndon, by William Makepeace Thackeray",
+    "html_url": "https://github.com/standardebooks/william-makepeace-thackeray_the-luck-of-barry-lyndon",
+    "language": "HTML"
+   },
+   {
+    "id": 52051016,
+    "full_name": "standardebooks/jane-austen_pride-and-prejudice",
+    "created_at": "2016-02-19T01:03:13Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Pride and Prejudice, by Jane Austen",
+    "html_url": "https://github.com/standardebooks/jane-austen_pride-and-prejudice",
+    "language": "HTML"
+   },
+   {
+    "id": 54746810,
+    "full_name": "standardebooks/g-k-chesterton_the-innocence-of-father-brown",
+    "created_at": "2016-03-25T20:51:50Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Innocence of Father Brown, by G. K. Chesterton",
+    "html_url": "https://github.com/standardebooks/g-k-chesterton_the-innocence-of-father-brown",
+    "language": "HTML"
+   },
+   {
+    "id": 55382279,
+    "full_name": "standardebooks/jules-verne_the-mysterious-island_stephen-w-white",
+    "created_at": "2016-04-04T03:17:25Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Mysterious Island, by Jules Verne. Translated by Stephen W. White",
+    "html_url": "https://github.com/standardebooks/jules-verne_the-mysterious-island_stephen-w-white",
+    "language": "HTML"
+   },
+   {
+    "id": 58182232,
+    "full_name": "standardebooks/samuel-johnson_the-history-of-rasselas-prince-of-abyssinia",
+    "created_at": "2016-05-06T05:06:26Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The History of Rasselas, Prince of Abyssinia, by Samuel Johnson",
+    "html_url": "https://github.com/standardebooks/samuel-johnson_the-history-of-rasselas-prince-of-abyssinia",
+    "language": "HTML"
+   },
+   {
+    "id": 58333959,
+    "full_name": "standardebooks/elizabeth-gaskell_cranford",
+    "created_at": "2016-05-08T22:15:50Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Cranford, by Elizabeth Gaskell",
+    "html_url": "https://github.com/standardebooks/elizabeth-gaskell_cranford",
+    "language": "HTML"
+   },
+   {
+    "id": 58837587,
+    "full_name": "standardebooks/rudyard-kipling_the-jungle-book",
+    "created_at": "2016-05-15T01:03:49Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Jungle Book, by Rudyard Kipling",
+    "html_url": "https://github.com/standardebooks/rudyard-kipling_the-jungle-book",
+    "language": "HTML"
+   },
+   {
+    "id": 58982883,
+    "full_name": "standardebooks/p-t-barnum_the-art-of-money-getting",
+    "created_at": "2016-05-17T02:14:34Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Art of Money Getting, by P. T. Barnum",
+    "html_url": "https://github.com/standardebooks/p-t-barnum_the-art-of-money-getting",
+    "language": "HTML"
+   },
+   {
+    "id": 59249679,
+    "full_name": "standardebooks/honore-de-balzac_father-goriot_ellen-marriage",
+    "created_at": "2016-05-19T23:18:35Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Father Goriot, by Honoré de Balzac. Translated by Ellen Marriage",
+    "html_url": "https://github.com/standardebooks/honore-de-balzac_father-goriot_ellen-marriage",
+    "language": "HTML"
+   },
+   {
+    "id": 59612730,
+    "full_name": "standardebooks/seneca_dialogues_aubrey-stewart",
+    "created_at": "2016-05-24T22:24:25Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Dialogues, by Seneca. Translated by Aubrey Stewart",
+    "html_url": "https://github.com/standardebooks/seneca_dialogues_aubrey-stewart",
+    "language": "HTML"
+   },
+   {
+    "id": 60423111,
+    "full_name": "standardebooks/sax-rohmer_the-insidious-dr-fu-manchu",
+    "created_at": "2016-06-04T17:53:44Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Insidious Dr. Fu-Manchu, by Sax Rohmer",
+    "html_url": "https://github.com/standardebooks/sax-rohmer_the-insidious-dr-fu-manchu",
+    "language": "HTML"
+   },
+   {
+    "id": 66157944,
+    "full_name": "standardebooks/emile-zola_his-masterpiece_ernest-alfred-vizetelly",
+    "created_at": "2016-08-20T16:57:22Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of His Masterpiece, by Émile Zola. Translated by Ernest Alfred Vizetelly",
+    "html_url": "https://github.com/standardebooks/emile-zola_his-masterpiece_ernest-alfred-vizetelly",
+    "language": "HTML"
+   },
+   {
+    "id": 66161593,
+    "full_name": "standardebooks/daniel-defoe_a-journal-of-the-plague-year",
+    "created_at": "2016-08-20T18:22:10Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of A Journal of the Plague Year, by Daniel Defoe",
+    "html_url": "https://github.com/standardebooks/daniel-defoe_a-journal-of-the-plague-year",
+    "language": "HTML"
+   },
+   {
+    "id": 66302465,
+    "full_name": "standardebooks/frances-hodgson-burnett_the-secret-garden",
+    "created_at": "2016-08-22T19:37:46Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Secret Garden, by Frances Hodgson Burnett",
+    "html_url": "https://github.com/standardebooks/frances-hodgson-burnett_the-secret-garden",
+    "language": "HTML"
+   },
+   {
+    "id": 69036661,
+    "full_name": "standardebooks/a-merritt_the-moon-pool",
+    "created_at": "2016-09-23T15:20:49Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Moon Pool, by A. Merritt",
+    "html_url": "https://github.com/standardebooks/a-merritt_the-moon-pool",
+    "language": "HTML"
+   },
+   {
+    "id": 72045300,
+    "full_name": "standardebooks/thomas-de-quincey_suspiria-de-profundis",
+    "created_at": "2016-10-26T21:19:03Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Suspiria de Profundis, by Thomas De Quincey",
+    "html_url": "https://github.com/standardebooks/thomas-de-quincey_suspiria-de-profundis",
+    "language": "HTML"
+   },
+   {
+    "id": 75047292,
+    "full_name": "standardebooks/leo-tolstoy_the-kingdom-of-god-is-within-you_leo-wiener",
+    "created_at": "2016-11-29T05:37:07Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Kingdom of God Is Within You, by Leo Tolstoy. Translated by Leo Wiener",
+    "html_url": "https://github.com/standardebooks/leo-tolstoy_the-kingdom-of-god-is-within-you_leo-wiener",
+    "language": "HTML"
+   },
+   {
+    "id": 75228792,
+    "full_name": "standardebooks/benjamin-franklin_the-autobiography-of-benjamin-franklin",
+    "created_at": "2016-11-30T21:29:28Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Autobiography of Benjamin Franklin, by Benjamin Franklin",
+    "html_url": "https://github.com/standardebooks/benjamin-franklin_the-autobiography-of-benjamin-franklin",
+    "language": "HTML"
+   },
+   {
+    "id": 77504625,
+    "full_name": "standardebooks/david-lindsay_a-voyage-to-arcturus",
+    "created_at": "2016-12-28T05:09:57Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of A Voyage to Arcturus, by David Lindsay",
+    "html_url": "https://github.com/standardebooks/david-lindsay_a-voyage-to-arcturus",
+    "language": "HTML"
+   },
+   {
+    "id": 77665715,
+    "full_name": "standardebooks/william-wollaston_the-religion-of-nature-delineated",
+    "created_at": "2016-12-30T06:25:01Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Religion of Nature Delineated, by William Wollaston",
+    "html_url": "https://github.com/standardebooks/william-wollaston_the-religion-of-nature-delineated",
+    "language": "HTML"
+   },
+   {
+    "id": 77800656,
+    "full_name": "standardebooks/william-hope-hodgson_the-house-on-the-borderland",
+    "created_at": "2017-01-01T23:10:31Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The House on the Borderland, by William Hope Hodgson",
+    "html_url": "https://github.com/standardebooks/william-hope-hodgson_the-house-on-the-borderland",
+    "language": "HTML"
+   },
+   {
+    "id": 78149695,
+    "full_name": "standardebooks/william-morris_the-wood-beyond-the-world",
+    "created_at": "2017-01-05T21:27:12Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Wood Beyond the World, by William Morris",
+    "html_url": "https://github.com/standardebooks/william-morris_the-wood-beyond-the-world",
+    "language": "HTML"
+   },
+   {
+    "id": 78774974,
+    "full_name": "standardebooks/robert-w-chambers_the-king-in-yellow",
+    "created_at": "2017-01-12T18:32:59Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The King in Yellow, by Robert W. Chambers",
+    "html_url": "https://github.com/standardebooks/robert-w-chambers_the-king-in-yellow",
+    "language": "HTML"
+   },
+   {
+    "id": 78963600,
+    "full_name": "standardebooks/joseph-conrad_the-secret-agent",
+    "created_at": "2017-01-14T20:03:23Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Secret Agent, by Joseph Conrad",
+    "html_url": "https://github.com/standardebooks/joseph-conrad_the-secret-agent",
+    "language": "HTML"
+   },
+   {
+    "id": 79499272,
+    "full_name": "standardebooks/c-j-cutcliffe-hyne_the-lost-continent",
+    "created_at": "2017-01-19T21:56:08Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Lost Continent, by C. J. Cutcliffe Hyne",
+    "html_url": "https://github.com/standardebooks/c-j-cutcliffe-hyne_the-lost-continent",
+    "language": "HTML"
+   },
+   {
+    "id": 80678313,
+    "full_name": "standardebooks/william-makepeace-thackeray_vanity-fair",
+    "created_at": "2017-02-02T00:15:28Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Vanity Fair, by William Makepeace Thackeray",
+    "html_url": "https://github.com/standardebooks/william-makepeace-thackeray_vanity-fair",
+    "language": "HTML"
+   },
+   {
+    "id": 80947659,
+    "full_name": "standardebooks/g-k-chesterton_the-napoleon-of-notting-hill",
+    "created_at": "2017-02-04T20:51:25Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Napoleon of Notting Hill, by G. K. Chesterton",
+    "html_url": "https://github.com/standardebooks/g-k-chesterton_the-napoleon-of-notting-hill",
+    "language": "HTML"
+   },
+   {
+    "id": 81255734,
+    "full_name": "standardebooks/george-macdonald_the-princess-and-the-goblin",
+    "created_at": "2017-02-07T21:23:55Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Princess and the Goblin, by George MacDonald",
+    "html_url": "https://github.com/standardebooks/george-macdonald_the-princess-and-the-goblin",
+    "language": "HTML"
+   },
+   {
+    "id": 82486852,
+    "full_name": "standardebooks/f-marion-crawford_khaled",
+    "created_at": "2017-02-19T20:19:33Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Khaled: A Tale of Arabia, by F. Marion Crawford",
+    "html_url": "https://github.com/standardebooks/f-marion-crawford_khaled",
+    "language": "HTML"
+   },
+   {
+    "id": 82493421,
+    "full_name": "standardebooks/agatha-christie_the-secret-adversary",
+    "created_at": "2017-02-19T22:15:04Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Secret Adversary, by Agatha Christie",
+    "html_url": "https://github.com/standardebooks/agatha-christie_the-secret-adversary",
+    "language": "HTML"
+   },
+   {
+    "id": 82604039,
+    "full_name": "standardebooks/william-hazlitt_table-talk",
+    "created_at": "2017-02-20T21:22:44Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Table-Talk, by William Hazlitt",
+    "html_url": "https://github.com/standardebooks/william-hazlitt_table-talk",
+    "language": "HTML"
+   },
+   {
+    "id": 84247120,
+    "full_name": "standardebooks/ethel-voynich_the-gadfly",
+    "created_at": "2017-03-07T21:19:07Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Gadfly, by Ethel Voynich",
+    "html_url": "https://github.com/standardebooks/ethel-voynich_the-gadfly",
+    "language": "HTML"
+   },
+   {
+    "id": 84375011,
+    "full_name": "standardebooks/horace-walpole_the-castle-of-otranto",
+    "created_at": "2017-03-08T23:08:17Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Castle of Otranto, by Horace Walpole",
+    "html_url": "https://github.com/standardebooks/horace-walpole_the-castle-of-otranto",
+    "language": "HTML"
+   },
+   {
+    "id": 84685830,
+    "full_name": "standardebooks/george-meredith_the-shaving-of-shagpat",
+    "created_at": "2017-03-11T23:08:22Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Shaving of Shagpat, by George Meredith",
+    "html_url": "https://github.com/standardebooks/george-meredith_the-shaving-of-shagpat",
+    "language": "HTML"
+   },
+   {
+    "id": 85631043,
+    "full_name": "standardebooks/philip-francis-nowlan_armageddon-2419-a-d",
+    "created_at": "2017-03-20T21:53:46Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Armageddon 2419 A.D., by Philip Francis Nowlan",
+    "html_url": "https://github.com/standardebooks/philip-francis-nowlan_armageddon-2419-a-d",
+    "language": "HTML"
+   },
+   {
+    "id": 85995034,
+    "full_name": "standardebooks/john-stuart-mill_on-liberty",
+    "created_at": "2017-03-23T20:35:49Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of On Liberty, by John Stuart Mill",
+    "html_url": "https://github.com/standardebooks/john-stuart-mill_on-liberty",
+    "language": "HTML"
+   },
+   {
+    "id": 86255044,
+    "full_name": "standardebooks/james-de-mille_a-strange-manuscript-found-in-a-copper-cylinder",
+    "created_at": "2017-03-26T18:27:37Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of A Strange Manuscript Found in a Copper Cylinder, by James De Mille",
+    "html_url": "https://github.com/standardebooks/james-de-mille_a-strange-manuscript-found-in-a-copper-cylinder",
+    "language": "HTML"
+   },
+   {
+    "id": 86276965,
+    "full_name": "standardebooks/francisco-de-quevedo_pablo-de-segovia-the-spanish-sharper_pedro-pineda",
+    "created_at": "2017-03-27T01:11:33Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Pablo de Segovia, the Spanish Sharper, by Francisco de Quevedo. Translated by Pedro Pineda",
+    "html_url": "https://github.com/standardebooks/francisco-de-quevedo_pablo-de-segovia-the-spanish-sharper_pedro-pineda",
+    "language": "HTML"
+   },
+   {
+    "id": 86512945,
+    "full_name": "standardebooks/erskine-childers_the-riddle-of-the-sands",
+    "created_at": "2017-03-28T22:27:20Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Riddle of the Sands, by Erskine Childers",
+    "html_url": "https://github.com/standardebooks/erskine-childers_the-riddle-of-the-sands",
+    "language": "HTML"
+   },
+   {
+    "id": 86854072,
+    "full_name": "standardebooks/max-beerbohm_zuleika-dobson",
+    "created_at": "2017-03-31T19:36:17Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Zuleika Dobson, by Max Beerbohm",
+    "html_url": "https://github.com/standardebooks/max-beerbohm_zuleika-dobson",
+    "language": "HTML"
+   },
+   {
+    "id": 87236808,
+    "full_name": "standardebooks/d-h-lawrence_sons-and-lovers",
+    "created_at": "2017-04-04T21:28:31Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Sons and Lovers, by D. H. Lawrence",
+    "html_url": "https://github.com/standardebooks/d-h-lawrence_sons-and-lovers",
+    "language": "HTML"
+   },
+   {
+    "id": 89898016,
+    "full_name": "standardebooks/thomas-carlyle_sartor-resartus",
+    "created_at": "2017-05-01T04:47:06Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Sartor Resartus, by Thomas Carlyle",
+    "html_url": "https://github.com/standardebooks/thomas-carlyle_sartor-resartus",
+    "language": "HTML"
+   },
+   {
+    "id": 90796382,
+    "full_name": "standardebooks/e-m-forster_a-room-with-a-view",
+    "created_at": "2017-05-09T22:11:36Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of A Room With a View, by E. M. Forster",
+    "html_url": "https://github.com/standardebooks/e-m-forster_a-room-with-a-view",
+    "language": "HTML"
+   }
+  ],
+  "rechecked_at_utc": "2026-12-02T08:30:44.060900+00:00",
+  "rechecked_page_ids_stable": true,
+  "rechecked_page_metadata": [
+   {
+    "id": 33149077,
+    "full_name": "standardebooks/tools",
+    "pushed_at": "2026-12-01T22:47:09Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 33151783,
+    "full_name": "standardebooks/james-joyce_dubliners",
+    "pushed_at": "2026-11-15T03:02:11Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 34022572,
+    "full_name": "standardebooks/robert-louis-stevenson_the-strange-case-of-dr-jekyll-and-mr-hyde",
+    "pushed_at": "2026-11-15T03:08:00Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35385424,
+    "full_name": "standardebooks/hermann-hesse_siddhartha_various-translators",
+    "pushed_at": "2026-11-15T03:01:20Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35456702,
+    "full_name": "standardebooks/arthur-conan-doyle_the-lost-world",
+    "pushed_at": "2026-11-30T05:37:52Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35468193,
+    "full_name": "standardebooks/agatha-christie_the-mysterious-affair-at-styles",
+    "pushed_at": "2026-11-24T04:37:20Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35468217,
+    "full_name": "standardebooks/alfred-lord-tennyson_idylls-of-the-king",
+    "pushed_at": "2026-11-15T02:54:47Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35468609,
+    "full_name": "standardebooks/apsley-cherry-garrard_the-worst-journey-in-the-world",
+    "pushed_at": "2026-11-15T02:55:38Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35468631,
+    "full_name": "standardebooks/bram-stoker_dracula",
+    "pushed_at": "2026-11-24T04:37:40Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35468696,
+    "full_name": "standardebooks/edgar-allan-poe_the-narrative-of-arthur-gordon-pym-of-nantucket",
+    "pushed_at": "2026-11-16T16:40:32Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35468707,
+    "full_name": "standardebooks/edgar-rice-burroughs_a-princess-of-mars",
+    "pushed_at": "2026-11-15T02:57:42Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35468737,
+    "full_name": "standardebooks/friedrich-nietzsche_beyond-good-and-evil_helen-zimmern",
+    "pushed_at": "2026-11-30T05:38:34Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35468749,
+    "full_name": "standardebooks/henry-david-thoreau_walden",
+    "pushed_at": "2026-11-30T05:38:46Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35468761,
+    "full_name": "standardebooks/henry-james_the-turn-of-the-screw",
+    "pushed_at": "2026-11-30T05:38:46Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35468767,
+    "full_name": "standardebooks/h-g-wells_the-time-machine",
+    "pushed_at": "2026-11-15T03:01:27Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35468793,
+    "full_name": "standardebooks/jack-london_the-call-of-the-wild",
+    "pushed_at": "2026-11-24T04:40:39Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35468807,
+    "full_name": "standardebooks/jack-london_white-fang",
+    "pushed_at": "2026-11-15T03:02:03Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35468831,
+    "full_name": "standardebooks/jules-verne_around-the-world-in-eighty-days_george-makepeace-towle",
+    "pushed_at": "2026-11-15T03:03:31Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35468860,
+    "full_name": "standardebooks/laozi_tao-te-ching_james-legge",
+    "pushed_at": "2026-11-25T18:11:55Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35468877,
+    "full_name": "standardebooks/lewis-carroll_alices-adventures-in-wonderland_john-tenniel",
+    "pushed_at": "2026-11-30T05:39:22Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35468882,
+    "full_name": "standardebooks/lord-dunsany_the-book-of-wonder_sidney-h-sime",
+    "pushed_at": "2026-11-30T05:39:25Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35468955,
+    "full_name": "standardebooks/marcus-aurelius_meditations_george-long",
+    "pushed_at": "2026-11-30T05:39:27Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35468979,
+    "full_name": "standardebooks/mark-twain_the-adventures-of-huckleberry-finn",
+    "pushed_at": "2026-11-15T03:05:30Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35468993,
+    "full_name": "standardebooks/mary-shelley_frankenstein",
+    "pushed_at": "2026-11-30T05:39:32Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35469000,
+    "full_name": "standardebooks/niccolo-machiavelli_the-prince_w-k-marriott",
+    "pushed_at": "2026-11-30T05:39:38Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35469007,
+    "full_name": "standardebooks/omar-khayyam_the-rubaiyat-of-omar-khayyam_edward-fitzgerald",
+    "pushed_at": "2026-11-15T03:06:35Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35469011,
+    "full_name": "standardebooks/oscar-wilde_the-importance-of-being-earnest",
+    "pushed_at": "2026-11-15T03:06:41Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35469030,
+    "full_name": "standardebooks/oscar-wilde_the-picture-of-dorian-gray",
+    "pushed_at": "2026-12-01T22:41:42Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35469033,
+    "full_name": "standardebooks/robert-frost_north-of-boston",
+    "pushed_at": "2026-11-15T03:07:55Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35469040,
+    "full_name": "standardebooks/robert-louis-stevenson_treasure-island",
+    "pushed_at": "2026-11-15T03:08:02Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35469048,
+    "full_name": "standardebooks/rudolph-erich-raspe_the-surprising-adventures-of-baron-munchausen",
+    "pushed_at": "2026-11-16T16:42:15Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35469057,
+    "full_name": "standardebooks/stanley-g-weinbaum_short-fiction",
+    "pushed_at": "2026-11-30T05:40:04Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35469062,
+    "full_name": "standardebooks/thomas-de-quincey_confessions-of-an-english-opium-eater",
+    "pushed_at": "2026-11-15T03:09:07Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35469064,
+    "full_name": "standardebooks/upton-sinclair_the-jungle",
+    "pushed_at": "2026-11-15T03:09:32Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35469068,
+    "full_name": "standardebooks/voltaire_candide_the-modern-library",
+    "pushed_at": "2026-11-15T03:09:43Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35469072,
+    "full_name": "standardebooks/william-wordsworth_samuel-taylor-coleridge_lyrical-ballads",
+    "pushed_at": "2026-11-25T17:59:25Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35469079,
+    "full_name": "standardebooks/w-w-jacobs_the-lady-of-the-barge",
+    "pushed_at": "2026-11-30T05:40:25Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35469091,
+    "full_name": "standardebooks/charles-dickens_david-copperfield",
+    "pushed_at": "2026-11-15T02:56:44Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35469166,
+    "full_name": "standardebooks/miguel-de-cervantes-saavedra_don-quixote_john-ormsby",
+    "pushed_at": "2026-11-15T03:06:10Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 35469208,
+    "full_name": "standardebooks/anton-chekhov_short-fiction_constance-garnett",
+    "pushed_at": "2026-11-15T02:55:33Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 37030966,
+    "full_name": "standardebooks/mark-twain_a-connecticut-yankee-in-king-arthurs-court",
+    "pushed_at": "2026-11-15T03:05:25Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 37095028,
+    "full_name": "standardebooks/anton-chekhov_the-duel_constance-garnett",
+    "pushed_at": "2026-11-15T02:55:36Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 42750182,
+    "full_name": "standardebooks/arthur-machen_short-fiction",
+    "pushed_at": "2026-11-30T05:37:53Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 43400054,
+    "full_name": "standardebooks/g-k-chesterton_the-man-who-was-thursday",
+    "pushed_at": "2026-11-30T05:38:41Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 44135252,
+    "full_name": "standardebooks/kenneth-grahame_the-wind-in-the-willows",
+    "pushed_at": "2026-11-15T03:03:53Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 44646511,
+    "full_name": "standardebooks/lord-dunsany_the-gods-of-pegana",
+    "pushed_at": "2026-11-30T05:39:27Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 45370388,
+    "full_name": "standardebooks/fritz-leiber_the-big-time",
+    "pushed_at": "2026-11-15T02:59:37Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 45574616,
+    "full_name": "standardebooks/algis-budrys_short-fiction",
+    "pushed_at": "2026-11-15T02:54:51Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 45725967,
+    "full_name": "standardebooks/james-fenimore-cooper_the-last-of-the-mohicans",
+    "pushed_at": "2026-11-15T03:02:09Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 46751584,
+    "full_name": "standardebooks/leo-tolstoy_a-confession_aylmer-maude",
+    "pushed_at": "2026-11-15T03:03:58Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 46996266,
+    "full_name": "standardebooks/philip-k-dick_short-fiction",
+    "pushed_at": "2026-11-15T03:07:12Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 47225905,
+    "full_name": "standardebooks/gustave-flaubert_madame-bovary_eleanor-marx-aveling",
+    "pushed_at": "2026-11-15T03:00:40Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 48464892,
+    "full_name": "standardebooks/h-beam-piper_space-viking",
+    "pushed_at": "2026-11-15T03:00:52Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 49049207,
+    "full_name": "standardebooks/p-g-wodehouse_right-ho-jeeves",
+    "pushed_at": "2026-11-24T04:41:50Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 49610753,
+    "full_name": "standardebooks/h-g-wells_the-war-of-the-worlds",
+    "pushed_at": "2026-11-24T04:40:26Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 51030382,
+    "full_name": "standardebooks/jerome-k-jerome_three-men-in-a-boat",
+    "pushed_at": "2026-11-15T03:02:25Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 51188579,
+    "full_name": "standardebooks/louisa-may-alcott_little-women",
+    "pushed_at": "2026-11-24T04:41:24Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 51740292,
+    "full_name": "standardebooks/william-makepeace-thackeray_the-luck-of-barry-lyndon",
+    "pushed_at": "2026-11-15T03:10:25Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 52051016,
+    "full_name": "standardebooks/jane-austen_pride-and-prejudice",
+    "pushed_at": "2026-11-15T03:02:21Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 54746810,
+    "full_name": "standardebooks/g-k-chesterton_the-innocence-of-father-brown",
+    "pushed_at": "2026-11-30T05:38:41Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 55382279,
+    "full_name": "standardebooks/jules-verne_the-mysterious-island_stephen-w-white",
+    "pushed_at": "2026-11-15T03:03:40Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 58182232,
+    "full_name": "standardebooks/samuel-johnson_the-history-of-rasselas-prince-of-abyssinia",
+    "pushed_at": "2026-11-15T03:08:19Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 58333959,
+    "full_name": "standardebooks/elizabeth-gaskell_cranford",
+    "pushed_at": "2026-11-15T02:58:31Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 58837587,
+    "full_name": "standardebooks/rudyard-kipling_the-jungle-book",
+    "pushed_at": "2026-11-30T05:39:59Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 58982883,
+    "full_name": "standardebooks/p-t-barnum_the-art-of-money-getting",
+    "pushed_at": "2026-11-15T03:07:20Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 59249679,
+    "full_name": "standardebooks/honore-de-balzac_father-goriot_ellen-marriage",
+    "pushed_at": "2026-11-15T03:01:40Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 59612730,
+    "full_name": "standardebooks/seneca_dialogues_aubrey-stewart",
+    "pushed_at": "2026-11-30T05:40:01Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 60423111,
+    "full_name": "standardebooks/sax-rohmer_the-insidious-dr-fu-manchu",
+    "pushed_at": "2026-11-15T03:08:24Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 66157944,
+    "full_name": "standardebooks/emile-zola_his-masterpiece_ernest-alfred-vizetelly",
+    "pushed_at": "2026-11-15T02:58:41Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 66161593,
+    "full_name": "standardebooks/daniel-defoe_a-journal-of-the-plague-year",
+    "pushed_at": "2026-11-24T04:37:44Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 66302465,
+    "full_name": "standardebooks/frances-hodgson-burnett_the-secret-garden",
+    "pushed_at": "2026-11-15T02:59:17Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 69036661,
+    "full_name": "standardebooks/a-merritt_the-moon-pool",
+    "pushed_at": "2026-11-30T05:37:45Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 72045300,
+    "full_name": "standardebooks/thomas-de-quincey_suspiria-de-profundis",
+    "pushed_at": "2026-11-15T03:09:10Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 75047292,
+    "full_name": "standardebooks/leo-tolstoy_the-kingdom-of-god-is-within-you_leo-wiener",
+    "pushed_at": "2026-11-30T05:39:22Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 75228792,
+    "full_name": "standardebooks/benjamin-franklin_the-autobiography-of-benjamin-franklin",
+    "pushed_at": "2026-11-24T04:37:39Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 77504625,
+    "full_name": "standardebooks/david-lindsay_a-voyage-to-arcturus",
+    "pushed_at": "2026-11-15T02:57:18Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 77665715,
+    "full_name": "standardebooks/william-wollaston_the-religion-of-nature-delineated",
+    "pushed_at": "2026-11-24T04:42:43Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 77800656,
+    "full_name": "standardebooks/william-hope-hodgson_the-house-on-the-borderland",
+    "pushed_at": "2026-11-30T05:40:19Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 78149695,
+    "full_name": "standardebooks/william-morris_the-wood-beyond-the-world",
+    "pushed_at": "2026-11-15T03:10:30Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 78774974,
+    "full_name": "standardebooks/robert-w-chambers_the-king-in-yellow",
+    "pushed_at": "2026-11-30T05:39:56Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 78963600,
+    "full_name": "standardebooks/joseph-conrad_the-secret-agent",
+    "pushed_at": "2026-11-15T03:03:12Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 79499272,
+    "full_name": "standardebooks/c-j-cutcliffe-hyne_the-lost-continent",
+    "pushed_at": "2026-11-30T05:38:05Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 80678313,
+    "full_name": "standardebooks/william-makepeace-thackeray_vanity-fair",
+    "pushed_at": "2026-12-01T22:41:53Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 80947659,
+    "full_name": "standardebooks/g-k-chesterton_the-napoleon-of-notting-hill",
+    "pushed_at": "2026-11-15T03:00:34Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 81255734,
+    "full_name": "standardebooks/george-macdonald_the-princess-and-the-goblin",
+    "pushed_at": "2026-11-15T03:00:17Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 82486852,
+    "full_name": "standardebooks/f-marion-crawford_khaled",
+    "pushed_at": "2026-11-15T02:59:10Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 82493421,
+    "full_name": "standardebooks/agatha-christie_the-secret-adversary",
+    "pushed_at": "2026-11-24T04:37:22Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 82604039,
+    "full_name": "standardebooks/william-hazlitt_table-talk",
+    "pushed_at": "2026-11-15T03:10:19Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 84247120,
+    "full_name": "standardebooks/ethel-voynich_the-gadfly",
+    "pushed_at": "2026-11-30T05:38:29Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 84375011,
+    "full_name": "standardebooks/horace-walpole_the-castle-of-otranto",
+    "pushed_at": "2026-11-24T04:40:34Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 84685830,
+    "full_name": "standardebooks/george-meredith_the-shaving-of-shagpat",
+    "pushed_at": "2026-11-15T03:00:19Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 85631043,
+    "full_name": "standardebooks/philip-francis-nowlan_armageddon-2419-a-d",
+    "pushed_at": "2026-11-15T03:07:10Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 85995034,
+    "full_name": "standardebooks/john-stuart-mill_on-liberty",
+    "pushed_at": "2026-11-30T05:39:06Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 86255044,
+    "full_name": "standardebooks/james-de-mille_a-strange-manuscript-found-in-a-copper-cylinder",
+    "pushed_at": "2026-11-15T03:02:09Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 86276965,
+    "full_name": "standardebooks/francisco-de-quevedo_pablo-de-segovia-the-spanish-sharper_pedro-pineda",
+    "pushed_at": "2026-11-15T02:59:19Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 86512945,
+    "full_name": "standardebooks/erskine-childers_the-riddle-of-the-sands",
+    "pushed_at": "2026-11-16T16:40:47Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 86854072,
+    "full_name": "standardebooks/max-beerbohm_zuleika-dobson",
+    "pushed_at": "2026-11-30T05:39:34Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 87236808,
+    "full_name": "standardebooks/d-h-lawrence_sons-and-lovers",
+    "pushed_at": "2026-11-15T02:57:21Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 89898016,
+    "full_name": "standardebooks/thomas-carlyle_sartor-resartus",
+    "pushed_at": "2026-11-15T03:09:07Z",
+    "default_branch": "master"
+   },
+   {
+    "id": 90796382,
+    "full_name": "standardebooks/e-m-forster_a-room-with-a-view",
+    "pushed_at": "2026-11-15T02:58:36Z",
+    "default_branch": "master"
+   }
+  ]
+ },
+ "sampling": {
+  "method": "Simple random sample without replacement from the frozen eligible list using Python random.Random with 256-bit OS entropy seed.",
+  "seed_hex": "262fe1014fba2e77a96f750eb41fda8ac7464147f310d67f0b4b89665b205e6b",
+  "seed_generated_after_frame_capture": true,
+  "sample_size": 24,
+  "replacement_or_substitution": false,
+  "selected_repositories": [
+   {
+    "id": 82493421,
+    "full_name": "standardebooks/agatha-christie_the-secret-adversary",
+    "created_at": "2017-02-19T22:15:04Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Secret Adversary, by Agatha Christie",
+    "html_url": "https://github.com/standardebooks/agatha-christie_the-secret-adversary",
+    "language": "HTML",
+    "head_commit": "8a5e0906244abc0e5c47b72e755bb8d0d3d43d10"
+   },
+   {
+    "id": 42750182,
+    "full_name": "standardebooks/arthur-machen_short-fiction",
+    "created_at": "2015-09-18T22:37:02Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Short Fiction, by Arthur Machen",
+    "html_url": "https://github.com/standardebooks/arthur-machen_short-fiction",
+    "language": "HTML",
+    "head_commit": "2bb0755738c4686672eeecd9daf7a91bb3937888"
+   },
+   {
+    "id": 75228792,
+    "full_name": "standardebooks/benjamin-franklin_the-autobiography-of-benjamin-franklin",
+    "created_at": "2016-11-30T21:29:28Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Autobiography of Benjamin Franklin, by Benjamin Franklin",
+    "html_url": "https://github.com/standardebooks/benjamin-franklin_the-autobiography-of-benjamin-franklin",
+    "language": "HTML",
+    "head_commit": "130142cf2ce6bd7ab883e4e830c29aea5dfe11a8"
+   },
+   {
+    "id": 77504625,
+    "full_name": "standardebooks/david-lindsay_a-voyage-to-arcturus",
+    "created_at": "2016-12-28T05:09:57Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of A Voyage to Arcturus, by David Lindsay",
+    "html_url": "https://github.com/standardebooks/david-lindsay_a-voyage-to-arcturus",
+    "language": "HTML",
+    "head_commit": "5b1218d4226e40aabbf32924c35b89d7f25c3c59"
+   },
+   {
+    "id": 35468696,
+    "full_name": "standardebooks/edgar-allan-poe_the-narrative-of-arthur-gordon-pym-of-nantucket",
+    "created_at": "2015-05-12T05:28:13Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Narrative of Gordon Arthur Pym of Nantucket, by Edgar Allan Poe",
+    "html_url": "https://github.com/standardebooks/edgar-allan-poe_the-narrative-of-arthur-gordon-pym-of-nantucket",
+    "language": "HTML",
+    "head_commit": "65a53b7671c4f4d2ab3af6aa6746a86de90ea86b"
+   },
+   {
+    "id": 86276965,
+    "full_name": "standardebooks/francisco-de-quevedo_pablo-de-segovia-the-spanish-sharper_pedro-pineda",
+    "created_at": "2017-03-27T01:11:33Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Pablo de Segovia, the Spanish Sharper, by Francisco de Quevedo. Translated by Pedro Pineda",
+    "html_url": "https://github.com/standardebooks/francisco-de-quevedo_pablo-de-segovia-the-spanish-sharper_pedro-pineda",
+    "language": "HTML",
+    "head_commit": "9ec7a282c363799e4ae17078f026eafa240929a0"
+   },
+   {
+    "id": 80947659,
+    "full_name": "standardebooks/g-k-chesterton_the-napoleon-of-notting-hill",
+    "created_at": "2017-02-04T20:51:25Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Napoleon of Notting Hill, by G. K. Chesterton",
+    "html_url": "https://github.com/standardebooks/g-k-chesterton_the-napoleon-of-notting-hill",
+    "language": "HTML",
+    "head_commit": "8aa8f764ff57d9e8e5a0c75e3551d66b4387e589"
+   },
+   {
+    "id": 47225905,
+    "full_name": "standardebooks/gustave-flaubert_madame-bovary_eleanor-marx-aveling",
+    "created_at": "2015-12-02T00:21:12Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Madame Bovary, by Gustave Flaubert",
+    "html_url": "https://github.com/standardebooks/gustave-flaubert_madame-bovary_eleanor-marx-aveling",
+    "language": "HTML",
+    "head_commit": "dee1d5ab45bdf2ddae66b01920f86d5f13354209"
+   },
+   {
+    "id": 49610753,
+    "full_name": "standardebooks/h-g-wells_the-war-of-the-worlds",
+    "created_at": "2016-01-14T00:12:05Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The War of the Worlds, by H. G. Wells",
+    "html_url": "https://github.com/standardebooks/h-g-wells_the-war-of-the-worlds",
+    "language": "HTML",
+    "head_commit": "696b09da16c4e9dffecf59de7a306b421f79b27c"
+   },
+   {
+    "id": 35468749,
+    "full_name": "standardebooks/henry-david-thoreau_walden",
+    "created_at": "2015-05-12T05:30:01Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Walden, by Henry David Thoreau",
+    "html_url": "https://github.com/standardebooks/henry-david-thoreau_walden",
+    "language": "HTML",
+    "head_commit": "6150ab9940ecfa2a8c07a2945196651d7b87db77"
+   },
+   {
+    "id": 35468807,
+    "full_name": "standardebooks/jack-london_white-fang",
+    "created_at": "2015-05-12T05:31:59Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of White Fang, by Jack London",
+    "html_url": "https://github.com/standardebooks/jack-london_white-fang",
+    "language": "HTML",
+    "head_commit": "086c86416c9cbd99b22d99e9c1893f885f4d2691"
+   },
+   {
+    "id": 85995034,
+    "full_name": "standardebooks/john-stuart-mill_on-liberty",
+    "created_at": "2017-03-23T20:35:49Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of On Liberty, by John Stuart Mill",
+    "html_url": "https://github.com/standardebooks/john-stuart-mill_on-liberty",
+    "language": "HTML",
+    "head_commit": "5de96a518ab9addd11626818b8a05b742626582c"
+   },
+   {
+    "id": 75047292,
+    "full_name": "standardebooks/leo-tolstoy_the-kingdom-of-god-is-within-you_leo-wiener",
+    "created_at": "2016-11-29T05:37:07Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Kingdom of God Is Within You, by Leo Tolstoy. Translated by Leo Wiener",
+    "html_url": "https://github.com/standardebooks/leo-tolstoy_the-kingdom-of-god-is-within-you_leo-wiener",
+    "language": "HTML",
+    "head_commit": "3219dcd3517a890a9e10a043aa1c9176bed048a6"
+   },
+   {
+    "id": 35468877,
+    "full_name": "standardebooks/lewis-carroll_alices-adventures-in-wonderland_john-tenniel",
+    "created_at": "2015-05-12T05:34:10Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Alice's Adventures in Wonderland, by Lewis Carroll. Illustrated by John Tenniel",
+    "html_url": "https://github.com/standardebooks/lewis-carroll_alices-adventures-in-wonderland_john-tenniel",
+    "language": "HTML",
+    "head_commit": "22e95777836f210049106f953983af7fc13cf40a"
+   },
+   {
+    "id": 37030966,
+    "full_name": "standardebooks/mark-twain_a-connecticut-yankee-in-king-arthurs-court",
+    "created_at": "2015-06-07T20:23:29Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of A Connecticut Yankee in King Arthur's Court, by Mark Twain",
+    "html_url": "https://github.com/standardebooks/mark-twain_a-connecticut-yankee-in-king-arthurs-court",
+    "language": "HTML",
+    "head_commit": "3b4ba5fc07361d6bae9b862d0ba98c04f771e90b"
+   },
+   {
+    "id": 35468993,
+    "full_name": "standardebooks/mary-shelley_frankenstein",
+    "created_at": "2015-05-12T05:37:31Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Frankenstein, by Mary Shelley",
+    "html_url": "https://github.com/standardebooks/mary-shelley_frankenstein",
+    "language": "HTML",
+    "head_commit": "9566fb298e3d9b99a730a6226a63462b1d8dc963"
+   },
+   {
+    "id": 35469000,
+    "full_name": "standardebooks/niccolo-machiavelli_the-prince_w-k-marriott",
+    "created_at": "2015-05-12T05:37:45Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Prince, by Niccolò Machiavelli. Translated by W. K. Marriot",
+    "html_url": "https://github.com/standardebooks/niccolo-machiavelli_the-prince_w-k-marriott",
+    "language": "HTML",
+    "head_commit": "be90f1987d6ef513a2df008f9a5b4679da4da83e"
+   },
+   {
+    "id": 35469011,
+    "full_name": "standardebooks/oscar-wilde_the-importance-of-being-earnest",
+    "created_at": "2015-05-12T05:38:05Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Importance of Being Earnest, by Oscar Wilde",
+    "html_url": "https://github.com/standardebooks/oscar-wilde_the-importance-of-being-earnest",
+    "language": "HTML",
+    "head_commit": "03f272cbb27267f0e6e27b0d0297ff82e65b2b2a"
+   },
+   {
+    "id": 78774974,
+    "full_name": "standardebooks/robert-w-chambers_the-king-in-yellow",
+    "created_at": "2017-01-12T18:32:59Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The King in Yellow, by Robert W. Chambers",
+    "html_url": "https://github.com/standardebooks/robert-w-chambers_the-king-in-yellow",
+    "language": "HTML",
+    "head_commit": "aa55818abeb1de97f77f13a281fdd01a585e0767"
+   },
+   {
+    "id": 35469048,
+    "full_name": "standardebooks/rudolph-erich-raspe_the-surprising-adventures-of-baron-munchausen",
+    "created_at": "2015-05-12T05:39:08Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Surprising Adventures of Baron Munchausen, by Rudolph Erich Raspe",
+    "html_url": "https://github.com/standardebooks/rudolph-erich-raspe_the-surprising-adventures-of-baron-munchausen",
+    "language": "HTML",
+    "head_commit": "b684a806d7618e760eab217982c8b8e00e1bcfb3"
+   },
+   {
+    "id": 58837587,
+    "full_name": "standardebooks/rudyard-kipling_the-jungle-book",
+    "created_at": "2016-05-15T01:03:49Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Jungle Book, by Rudyard Kipling",
+    "html_url": "https://github.com/standardebooks/rudyard-kipling_the-jungle-book",
+    "language": "HTML",
+    "head_commit": "5691565fe75c68c934765355fba5854fd6ff0ca4"
+   },
+   {
+    "id": 58182232,
+    "full_name": "standardebooks/samuel-johnson_the-history-of-rasselas-prince-of-abyssinia",
+    "created_at": "2016-05-06T05:06:26Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The History of Rasselas, Prince of Abyssinia, by Samuel Johnson",
+    "html_url": "https://github.com/standardebooks/samuel-johnson_the-history-of-rasselas-prince-of-abyssinia",
+    "language": "HTML",
+    "head_commit": "da451373340bf255e00da6afabd53ff946653a7d"
+   },
+   {
+    "id": 35469057,
+    "full_name": "standardebooks/stanley-g-weinbaum_short-fiction",
+    "created_at": "2015-05-12T05:39:20Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of Short Fiction, by Stanley G. Weinbaum",
+    "html_url": "https://github.com/standardebooks/stanley-g-weinbaum_short-fiction",
+    "language": "HTML",
+    "head_commit": "aea486a68c3a0317e2bfde99e685c57e5ec6c7b3"
+   },
+   {
+    "id": 35469079,
+    "full_name": "standardebooks/w-w-jacobs_the-lady-of-the-barge",
+    "created_at": "2015-05-12T05:39:54Z",
+    "archived": false,
+    "fork": false,
+    "description": "Epub source for the Standard Ebooks edition of The Lady of the Barge, by W. W. Jacobs",
+    "html_url": "https://github.com/standardebooks/w-w-jacobs_the-lady-of-the-barge",
+    "language": "HTML",
+    "head_commit": "70152c1b168d93f943a248ca03296720b2930a00"
+   }
+  ],
+  "pin_method": "git ls-remote HEAD via proxy at reservation time; immutable commit SHA recorded per selected repository.",
+  "pinned_at_utc": "2026-12-02T08:28:45.168393+00:00",
+  "sample_replay": {
+   "algorithm": "Preserve original API order for eligible repositories. Apply Python random.Random(bytes.fromhex(seed_hex)).sample(eligible, 24). Sort sampled full_name strings only for recorded output.",
+   "reproduced_selected_identifiers": [
+    "standardebooks/agatha-christie_the-secret-adversary",
+    "standardebooks/arthur-machen_short-fiction",
+    "standardebooks/benjamin-franklin_the-autobiography-of-benjamin-franklin",
+    "standardebooks/david-lindsay_a-voyage-to-arcturus",
+    "standardebooks/edgar-allan-poe_the-narrative-of-arthur-gordon-pym-of-nantucket",
+    "standardebooks/francisco-de-quevedo_pablo-de-segovia-the-spanish-sharper_pedro-pineda",
+    "standardebooks/g-k-chesterton_the-napoleon-of-notting-hill",
+    "standardebooks/gustave-flaubert_madame-bovary_eleanor-marx-aveling",
+    "standardebooks/h-g-wells_the-war-of-the-worlds",
+    "standardebooks/henry-david-thoreau_walden",
+    "standardebooks/jack-london_white-fang",
+    "standardebooks/john-stuart-mill_on-liberty",
+    "standardebooks/leo-tolstoy_the-kingdom-of-god-is-within-you_leo-wiener",
+    "standardebooks/lewis-carroll_alices-adventures-in-wonderland_john-tenniel",
+    "standardebooks/mark-twain_a-connecticut-yankee-in-king-arthurs-court",
+    "standardebooks/mary-shelley_frankenstein",
+    "standardebooks/niccolo-machiavelli_the-prince_w-k-marriott",
+    "standardebooks/oscar-wilde_the-importance-of-being-earnest",
+    "standardebooks/robert-w-chambers_the-king-in-yellow",
+    "standardebooks/rudolph-erich-raspe_the-surprising-adventures-of-baron-munchausen",
+    "standardebooks/rudyard-kipling_the-jungle-book",
+    "standardebooks/samuel-johnson_the-history-of-rasselas-prince-of-abyssinia",
+    "standardebooks/stanley-g-weinbaum_short-fiction",
+    "standardebooks/w-w-jacobs_the-lady-of-the-barge"
+   ],
+   "matches_original_selection": true
+  }
+ },
+ "limitations": [
+  "The first 100 items are an API pagination stratum, not a random sample of all organization repositories.",
+  "The API snapshot was not atomic across time and can change as repositories are added.",
+  "English language was not verified from metadata; selected works can include translations.",
+  "This file reserves potential work-level units only. No clean passages have been sampled or scored, and source overlap with LexiNorm experiments is not checked.",
+  "Standard Ebooks describes its produced content as CC0 1.0; confirm applicable rights and work-level provenance before evaluation.",
+  "The page listing and 99 HEAD pins are non-atomic requests. The page IDs were stable, all 99 pushed_at values precede the frame timestamp, and all 24 original sample SHAs match, but this temporal inference depends on GitHub metadata."
+ ],
+ "audit": {
+  "metadata_source": "GitHub REST API public organization repository list",
+  "payloads_opened": false,
+  "text_or_book_content_read": false,
+  "evaluation_or_scoring_performed": false,
+  "network_access": "Public GitHub organization metadata and git ls-remote HEAD for the eligible repositories.",
+  "full_metadata_record_sha256": "1d1a54cd04c1332d93c887146f8f224b1ef21910a3e18159ac270951b61fae56"
+ },
+ "repository_revision_manifest": {
+  "observed_at_utc": "2026-12-02T08:30:44.060900+00:00",
+  "unit_count": 99,
+  "scope": "All 99 eligible repositories in fixed first-page stratum. Current observed HEAD SHAs.",
+  "states": [
+   {
+    "id": 33151783,
+    "full_name": "standardebooks/james-joyce_dubliners",
+    "created_at": "2015-03-30T22:30:30Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:02:11Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "cc85bb3d5856d30fbac8899e2f22e83c02f41f6b",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 34022572,
+    "full_name": "standardebooks/robert-louis-stevenson_the-strange-case-of-dr-jekyll-and-mr-hyde",
+    "created_at": "2015-04-15T22:52:24Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:08:00Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "5f08816a0c6cba6eb43acb17bf8f65d123a3025c",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 35385424,
+    "full_name": "standardebooks/hermann-hesse_siddhartha_various-translators",
+    "created_at": "2015-05-10T19:47:02Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:01:20Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "206a34cf6bda7e738e44fcf2bee1129b310a6623",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 35456702,
+    "full_name": "standardebooks/arthur-conan-doyle_the-lost-world",
+    "created_at": "2015-05-11T23:59:50Z",
+    "pushed_at_current_metadata_query": "2026-11-30T05:37:52Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "b08f00e1cbe71336d4bced5736561e6b2b7128eb",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 35468193,
+    "full_name": "standardebooks/agatha-christie_the-mysterious-affair-at-styles",
+    "created_at": "2015-05-12T05:12:15Z",
+    "pushed_at_current_metadata_query": "2026-11-24T04:37:20Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "85570f520f68588fd9cc69ff2760fafdb21a54c0",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 35468217,
+    "full_name": "standardebooks/alfred-lord-tennyson_idylls-of-the-king",
+    "created_at": "2015-05-12T05:13:01Z",
+    "pushed_at_current_metadata_query": "2026-11-15T02:54:47Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "4149b84e24dd780669b493b52e64976d58305102",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 35468609,
+    "full_name": "standardebooks/apsley-cherry-garrard_the-worst-journey-in-the-world",
+    "created_at": "2015-05-12T05:25:44Z",
+    "pushed_at_current_metadata_query": "2026-11-15T02:55:38Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "3c50f8b104763e21b8b33c196a9d47bde88521e9",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 35468631,
+    "full_name": "standardebooks/bram-stoker_dracula",
+    "created_at": "2015-05-12T05:26:25Z",
+    "pushed_at_current_metadata_query": "2026-11-24T04:37:40Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "56fe98b00b4c322929effc9c9ec2bdf601743f5d",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 35468696,
+    "full_name": "standardebooks/edgar-allan-poe_the-narrative-of-arthur-gordon-pym-of-nantucket",
+    "created_at": "2015-05-12T05:28:13Z",
+    "pushed_at_current_metadata_query": "2026-11-16T16:40:32Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "65a53b7671c4f4d2ab3af6aa6746a86de90ea86b",
+    "head_matches_original_sample_pin": true
+   },
+   {
+    "id": 35468707,
+    "full_name": "standardebooks/edgar-rice-burroughs_a-princess-of-mars",
+    "created_at": "2015-05-12T05:28:35Z",
+    "pushed_at_current_metadata_query": "2026-11-15T02:57:42Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "52a3c75ddb992f7f05b326b5d2e325093c0ff4b3",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 35468737,
+    "full_name": "standardebooks/friedrich-nietzsche_beyond-good-and-evil_helen-zimmern",
+    "created_at": "2015-05-12T05:29:43Z",
+    "pushed_at_current_metadata_query": "2026-11-30T05:38:34Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "9474db1de83a8d0d0f2b51e03c2d56c1e9ede00d",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 35468749,
+    "full_name": "standardebooks/henry-david-thoreau_walden",
+    "created_at": "2015-05-12T05:30:01Z",
+    "pushed_at_current_metadata_query": "2026-11-30T05:38:46Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "6150ab9940ecfa2a8c07a2945196651d7b87db77",
+    "head_matches_original_sample_pin": true
+   },
+   {
+    "id": 35468761,
+    "full_name": "standardebooks/henry-james_the-turn-of-the-screw",
+    "created_at": "2015-05-12T05:30:26Z",
+    "pushed_at_current_metadata_query": "2026-11-30T05:38:46Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "1903c2022a39940a5f4fdaceedad0b3ff0fe72dd",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 35468767,
+    "full_name": "standardebooks/h-g-wells_the-time-machine",
+    "created_at": "2015-05-12T05:30:43Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:01:27Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "fbd98543d4195ffdd8dbb90facb4309223bcb147",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 35468793,
+    "full_name": "standardebooks/jack-london_the-call-of-the-wild",
+    "created_at": "2015-05-12T05:31:35Z",
+    "pushed_at_current_metadata_query": "2026-11-24T04:40:39Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "062b5dcb1a15b541da47f530729e12f018575d20",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 35468807,
+    "full_name": "standardebooks/jack-london_white-fang",
+    "created_at": "2015-05-12T05:31:59Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:02:03Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "086c86416c9cbd99b22d99e9c1893f885f4d2691",
+    "head_matches_original_sample_pin": true
+   },
+   {
+    "id": 35468831,
+    "full_name": "standardebooks/jules-verne_around-the-world-in-eighty-days_george-makepeace-towle",
+    "created_at": "2015-05-12T05:32:41Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:03:31Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "c52a318967f40664160b9afefe0ef46160744b5b",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 35468860,
+    "full_name": "standardebooks/laozi_tao-te-ching_james-legge",
+    "created_at": "2015-05-12T05:33:47Z",
+    "pushed_at_current_metadata_query": "2026-11-25T18:11:55Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "ead51357eae472555c91d4627ae2b3d3f1f57b25",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 35468877,
+    "full_name": "standardebooks/lewis-carroll_alices-adventures-in-wonderland_john-tenniel",
+    "created_at": "2015-05-12T05:34:10Z",
+    "pushed_at_current_metadata_query": "2026-11-30T05:39:22Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "22e95777836f210049106f953983af7fc13cf40a",
+    "head_matches_original_sample_pin": true
+   },
+   {
+    "id": 35468882,
+    "full_name": "standardebooks/lord-dunsany_the-book-of-wonder_sidney-h-sime",
+    "created_at": "2015-05-12T05:34:31Z",
+    "pushed_at_current_metadata_query": "2026-11-30T05:39:25Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "5aff1310209968b2c37acf08b169278164276fdd",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 35468955,
+    "full_name": "standardebooks/marcus-aurelius_meditations_george-long",
+    "created_at": "2015-05-12T05:36:16Z",
+    "pushed_at_current_metadata_query": "2026-11-30T05:39:27Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "f9c673e3d3d2d90934c2789683a2473f99c914a7",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 35468979,
+    "full_name": "standardebooks/mark-twain_the-adventures-of-huckleberry-finn",
+    "created_at": "2015-05-12T05:37:09Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:05:30Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "81474726bcc54aa4c9afd81511334d8f02f38d3c",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 35468993,
+    "full_name": "standardebooks/mary-shelley_frankenstein",
+    "created_at": "2015-05-12T05:37:31Z",
+    "pushed_at_current_metadata_query": "2026-11-30T05:39:32Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "9566fb298e3d9b99a730a6226a63462b1d8dc963",
+    "head_matches_original_sample_pin": true
+   },
+   {
+    "id": 35469000,
+    "full_name": "standardebooks/niccolo-machiavelli_the-prince_w-k-marriott",
+    "created_at": "2015-05-12T05:37:45Z",
+    "pushed_at_current_metadata_query": "2026-11-30T05:39:38Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "be90f1987d6ef513a2df008f9a5b4679da4da83e",
+    "head_matches_original_sample_pin": true
+   },
+   {
+    "id": 35469007,
+    "full_name": "standardebooks/omar-khayyam_the-rubaiyat-of-omar-khayyam_edward-fitzgerald",
+    "created_at": "2015-05-12T05:37:57Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:06:35Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "a0ecde2618048be807018991210c5d1d74843bc7",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 35469011,
+    "full_name": "standardebooks/oscar-wilde_the-importance-of-being-earnest",
+    "created_at": "2015-05-12T05:38:05Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:06:41Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "03f272cbb27267f0e6e27b0d0297ff82e65b2b2a",
+    "head_matches_original_sample_pin": true
+   },
+   {
+    "id": 35469030,
+    "full_name": "standardebooks/oscar-wilde_the-picture-of-dorian-gray",
+    "created_at": "2015-05-12T05:38:32Z",
+    "pushed_at_current_metadata_query": "2026-12-01T22:41:42Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "9f38f064e93a364504910bed04e24ae8eaf374e7",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 35469033,
+    "full_name": "standardebooks/robert-frost_north-of-boston",
+    "created_at": "2015-05-12T05:38:41Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:07:55Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "1d782dcbc0bff98496cdc28c9f9ead89e2f70a9b",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 35469040,
+    "full_name": "standardebooks/robert-louis-stevenson_treasure-island",
+    "created_at": "2015-05-12T05:38:59Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:08:02Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "8bd59dd6644e732c748d17e89b7370aacda67d76",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 35469048,
+    "full_name": "standardebooks/rudolph-erich-raspe_the-surprising-adventures-of-baron-munchausen",
+    "created_at": "2015-05-12T05:39:08Z",
+    "pushed_at_current_metadata_query": "2026-11-16T16:42:15Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "b684a806d7618e760eab217982c8b8e00e1bcfb3",
+    "head_matches_original_sample_pin": true
+   },
+   {
+    "id": 35469057,
+    "full_name": "standardebooks/stanley-g-weinbaum_short-fiction",
+    "created_at": "2015-05-12T05:39:20Z",
+    "pushed_at_current_metadata_query": "2026-11-30T05:40:04Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "aea486a68c3a0317e2bfde99e685c57e5ec6c7b3",
+    "head_matches_original_sample_pin": true
+   },
+   {
+    "id": 35469062,
+    "full_name": "standardebooks/thomas-de-quincey_confessions-of-an-english-opium-eater",
+    "created_at": "2015-05-12T05:39:29Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:09:07Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "cf92009f20d9dafaea62aecbae5d3a0fb0db80b8",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 35469064,
+    "full_name": "standardebooks/upton-sinclair_the-jungle",
+    "created_at": "2015-05-12T05:39:33Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:09:32Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "b1db324473a76c2584fc806c74a9b3122cb0ccd2",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 35469068,
+    "full_name": "standardebooks/voltaire_candide_the-modern-library",
+    "created_at": "2015-05-12T05:39:40Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:09:43Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "5256f22bbf2b93cc15f2d4d8fade518c76ddc6c4",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 35469072,
+    "full_name": "standardebooks/william-wordsworth_samuel-taylor-coleridge_lyrical-ballads",
+    "created_at": "2015-05-12T05:39:48Z",
+    "pushed_at_current_metadata_query": "2026-11-25T17:59:25Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "5ae965ff694b0a6693194ea7f329d6f25e3ba0cd",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 35469079,
+    "full_name": "standardebooks/w-w-jacobs_the-lady-of-the-barge",
+    "created_at": "2015-05-12T05:39:54Z",
+    "pushed_at_current_metadata_query": "2026-11-30T05:40:25Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "70152c1b168d93f943a248ca03296720b2930a00",
+    "head_matches_original_sample_pin": true
+   },
+   {
+    "id": 35469091,
+    "full_name": "standardebooks/charles-dickens_david-copperfield",
+    "created_at": "2015-05-12T05:40:19Z",
+    "pushed_at_current_metadata_query": "2026-11-15T02:56:44Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "3f3f273b63ee9f78087940735c458610319d1d43",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 35469166,
+    "full_name": "standardebooks/miguel-de-cervantes-saavedra_don-quixote_john-ormsby",
+    "created_at": "2015-05-12T05:42:46Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:06:10Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "e99920c0f0349794997265a27d28a73e838b501c",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 35469208,
+    "full_name": "standardebooks/anton-chekhov_short-fiction_constance-garnett",
+    "created_at": "2015-05-12T05:43:49Z",
+    "pushed_at_current_metadata_query": "2026-11-15T02:55:33Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "9d21356557bbbd2f0fb3dad0278932a9ec2822ee",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 37030966,
+    "full_name": "standardebooks/mark-twain_a-connecticut-yankee-in-king-arthurs-court",
+    "created_at": "2015-06-07T20:23:29Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:05:25Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "3b4ba5fc07361d6bae9b862d0ba98c04f771e90b",
+    "head_matches_original_sample_pin": true
+   },
+   {
+    "id": 37095028,
+    "full_name": "standardebooks/anton-chekhov_the-duel_constance-garnett",
+    "created_at": "2015-06-08T21:53:43Z",
+    "pushed_at_current_metadata_query": "2026-11-15T02:55:36Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "af72065b8b1f35ce278002a9545b3b4d457602d2",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 42750182,
+    "full_name": "standardebooks/arthur-machen_short-fiction",
+    "created_at": "2015-09-18T22:37:02Z",
+    "pushed_at_current_metadata_query": "2026-11-30T05:37:53Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "2bb0755738c4686672eeecd9daf7a91bb3937888",
+    "head_matches_original_sample_pin": true
+   },
+   {
+    "id": 43400054,
+    "full_name": "standardebooks/g-k-chesterton_the-man-who-was-thursday",
+    "created_at": "2015-09-29T23:22:43Z",
+    "pushed_at_current_metadata_query": "2026-11-30T05:38:41Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "3d71eb1c2487db7fc9fee63d8558e7b9425c8c83",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 44135252,
+    "full_name": "standardebooks/kenneth-grahame_the-wind-in-the-willows",
+    "created_at": "2015-10-12T21:29:24Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:03:53Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "78d1d426c9a233532f50245a8b33495f78616047",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 44646511,
+    "full_name": "standardebooks/lord-dunsany_the-gods-of-pegana",
+    "created_at": "2015-10-21T01:59:49Z",
+    "pushed_at_current_metadata_query": "2026-11-30T05:39:27Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "313c817cb880cf199d196c3bb044c6a1d72a5939",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 45370388,
+    "full_name": "standardebooks/fritz-leiber_the-big-time",
+    "created_at": "2015-11-02T03:33:42Z",
+    "pushed_at_current_metadata_query": "2026-11-15T02:59:37Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "554c2c4557469386be1147f59b80450c5dc4bc33",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 45574616,
+    "full_name": "standardebooks/algis-budrys_short-fiction",
+    "created_at": "2015-11-04T23:38:21Z",
+    "pushed_at_current_metadata_query": "2026-11-15T02:54:51Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "2eb1fe7aef40bc5a3bb741fc34d49bc59d3d0d9d",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 45725967,
+    "full_name": "standardebooks/james-fenimore-cooper_the-last-of-the-mohicans",
+    "created_at": "2015-11-07T06:50:03Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:02:09Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "303122699af0818fbd5ef3726473665049e18667",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 46751584,
+    "full_name": "standardebooks/leo-tolstoy_a-confession_aylmer-maude",
+    "created_at": "2015-11-23T22:21:14Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:03:58Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "b2fb83e14b09e808e8cd6a5f19869b952c6a9c63",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 46996266,
+    "full_name": "standardebooks/philip-k-dick_short-fiction",
+    "created_at": "2015-11-27T19:26:26Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:07:12Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "3abc7b537143debe04bfa308eddb361ee38d2ea0",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 47225905,
+    "full_name": "standardebooks/gustave-flaubert_madame-bovary_eleanor-marx-aveling",
+    "created_at": "2015-12-02T00:21:12Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:00:40Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "dee1d5ab45bdf2ddae66b01920f86d5f13354209",
+    "head_matches_original_sample_pin": true
+   },
+   {
+    "id": 48464892,
+    "full_name": "standardebooks/h-beam-piper_space-viking",
+    "created_at": "2015-12-23T02:37:42Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:00:52Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "2e010072b73fed7f0310aadbe87d757a3b1c1d05",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 49049207,
+    "full_name": "standardebooks/p-g-wodehouse_right-ho-jeeves",
+    "created_at": "2016-01-05T07:20:45Z",
+    "pushed_at_current_metadata_query": "2026-11-24T04:41:50Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "fcf83484fdc7240fbabf4e086b98bfb6b06425a5",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 49610753,
+    "full_name": "standardebooks/h-g-wells_the-war-of-the-worlds",
+    "created_at": "2016-01-14T00:12:05Z",
+    "pushed_at_current_metadata_query": "2026-11-24T04:40:26Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "696b09da16c4e9dffecf59de7a306b421f79b27c",
+    "head_matches_original_sample_pin": true
+   },
+   {
+    "id": 51030382,
+    "full_name": "standardebooks/jerome-k-jerome_three-men-in-a-boat",
+    "created_at": "2016-02-03T21:02:53Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:02:25Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "b6d7f980ce18165be6a40fce2803da23449e0834",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 51188579,
+    "full_name": "standardebooks/louisa-may-alcott_little-women",
+    "created_at": "2016-02-06T03:56:06Z",
+    "pushed_at_current_metadata_query": "2026-11-24T04:41:24Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "42705dbc72d16bd1cd3bcfddb60dd45696969f6a",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 51740292,
+    "full_name": "standardebooks/william-makepeace-thackeray_the-luck-of-barry-lyndon",
+    "created_at": "2016-02-15T08:13:34Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:10:25Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "255d7825bf7c709243f19138688bff5859d8c800",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 52051016,
+    "full_name": "standardebooks/jane-austen_pride-and-prejudice",
+    "created_at": "2016-02-19T01:03:13Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:02:21Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "a77a2dbbc0d11a17d6c68c581f17e26a65bd8168",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 54746810,
+    "full_name": "standardebooks/g-k-chesterton_the-innocence-of-father-brown",
+    "created_at": "2016-03-25T20:51:50Z",
+    "pushed_at_current_metadata_query": "2026-11-30T05:38:41Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "277cf9f3159f65e4429d33b79af1ddc047b650e2",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 55382279,
+    "full_name": "standardebooks/jules-verne_the-mysterious-island_stephen-w-white",
+    "created_at": "2016-04-04T03:17:25Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:03:40Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "62381f3ab9cb5ef98a35ba9d48f9eaad784c024f",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 58182232,
+    "full_name": "standardebooks/samuel-johnson_the-history-of-rasselas-prince-of-abyssinia",
+    "created_at": "2016-05-06T05:06:26Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:08:19Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "da451373340bf255e00da6afabd53ff946653a7d",
+    "head_matches_original_sample_pin": true
+   },
+   {
+    "id": 58333959,
+    "full_name": "standardebooks/elizabeth-gaskell_cranford",
+    "created_at": "2016-05-08T22:15:50Z",
+    "pushed_at_current_metadata_query": "2026-11-15T02:58:31Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "545afe0a6df5acc9e641eb8ef4020439f3cf7343",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 58837587,
+    "full_name": "standardebooks/rudyard-kipling_the-jungle-book",
+    "created_at": "2016-05-15T01:03:49Z",
+    "pushed_at_current_metadata_query": "2026-11-30T05:39:59Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "5691565fe75c68c934765355fba5854fd6ff0ca4",
+    "head_matches_original_sample_pin": true
+   },
+   {
+    "id": 58982883,
+    "full_name": "standardebooks/p-t-barnum_the-art-of-money-getting",
+    "created_at": "2016-05-17T02:14:34Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:07:20Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "ffc19381bd9f5bb66295d8ff0d38bb4185e75ac2",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 59249679,
+    "full_name": "standardebooks/honore-de-balzac_father-goriot_ellen-marriage",
+    "created_at": "2016-05-19T23:18:35Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:01:40Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "e9457d031b7f183a28ad6866098defebe2c04ac4",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 59612730,
+    "full_name": "standardebooks/seneca_dialogues_aubrey-stewart",
+    "created_at": "2016-05-24T22:24:25Z",
+    "pushed_at_current_metadata_query": "2026-11-30T05:40:01Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "19e9aff06620fa59f21e6e545db040404e30d892",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 60423111,
+    "full_name": "standardebooks/sax-rohmer_the-insidious-dr-fu-manchu",
+    "created_at": "2016-06-04T17:53:44Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:08:24Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "334ff8e689d471ac1c0d5f2d8498b390d9f0c1bc",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 66157944,
+    "full_name": "standardebooks/emile-zola_his-masterpiece_ernest-alfred-vizetelly",
+    "created_at": "2016-08-20T16:57:22Z",
+    "pushed_at_current_metadata_query": "2026-11-15T02:58:41Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "ea8c556c7245635444ace1d836569bdaae03061a",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 66161593,
+    "full_name": "standardebooks/daniel-defoe_a-journal-of-the-plague-year",
+    "created_at": "2016-08-20T18:22:10Z",
+    "pushed_at_current_metadata_query": "2026-11-24T04:37:44Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "0c39afd6a2d6bc097d5ec9351d69b0f17f36280e",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 66302465,
+    "full_name": "standardebooks/frances-hodgson-burnett_the-secret-garden",
+    "created_at": "2016-08-22T19:37:46Z",
+    "pushed_at_current_metadata_query": "2026-11-15T02:59:17Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "3e0b252cc4d9ee7790fb48cfa0e513862d52c5d9",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 69036661,
+    "full_name": "standardebooks/a-merritt_the-moon-pool",
+    "created_at": "2016-09-23T15:20:49Z",
+    "pushed_at_current_metadata_query": "2026-11-30T05:37:45Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "cad396065dc3a40ba96a3957d3fe3a7aa5992a9e",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 72045300,
+    "full_name": "standardebooks/thomas-de-quincey_suspiria-de-profundis",
+    "created_at": "2016-10-26T21:19:03Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:09:10Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "ec0400e93b53fb6ed750cf93bac4e9e88b289ee9",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 75047292,
+    "full_name": "standardebooks/leo-tolstoy_the-kingdom-of-god-is-within-you_leo-wiener",
+    "created_at": "2016-11-29T05:37:07Z",
+    "pushed_at_current_metadata_query": "2026-11-30T05:39:22Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "3219dcd3517a890a9e10a043aa1c9176bed048a6",
+    "head_matches_original_sample_pin": true
+   },
+   {
+    "id": 75228792,
+    "full_name": "standardebooks/benjamin-franklin_the-autobiography-of-benjamin-franklin",
+    "created_at": "2016-11-30T21:29:28Z",
+    "pushed_at_current_metadata_query": "2026-11-24T04:37:39Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "130142cf2ce6bd7ab883e4e830c29aea5dfe11a8",
+    "head_matches_original_sample_pin": true
+   },
+   {
+    "id": 77504625,
+    "full_name": "standardebooks/david-lindsay_a-voyage-to-arcturus",
+    "created_at": "2016-12-28T05:09:57Z",
+    "pushed_at_current_metadata_query": "2026-11-15T02:57:18Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "5b1218d4226e40aabbf32924c35b89d7f25c3c59",
+    "head_matches_original_sample_pin": true
+   },
+   {
+    "id": 77665715,
+    "full_name": "standardebooks/william-wollaston_the-religion-of-nature-delineated",
+    "created_at": "2016-12-30T06:25:01Z",
+    "pushed_at_current_metadata_query": "2026-11-24T04:42:43Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "94eae9233822a781beaa9645cdf1ba7109ae8f4e",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 77800656,
+    "full_name": "standardebooks/william-hope-hodgson_the-house-on-the-borderland",
+    "created_at": "2017-01-01T23:10:31Z",
+    "pushed_at_current_metadata_query": "2026-11-30T05:40:19Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "1cd10b1b02cc9ddfa2eccfa65a7c3810c3d84672",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 78149695,
+    "full_name": "standardebooks/william-morris_the-wood-beyond-the-world",
+    "created_at": "2017-01-05T21:27:12Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:10:30Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "a981891ce48b6c1bc9d1dd113ee75d3105658bdb",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 78774974,
+    "full_name": "standardebooks/robert-w-chambers_the-king-in-yellow",
+    "created_at": "2017-01-12T18:32:59Z",
+    "pushed_at_current_metadata_query": "2026-11-30T05:39:56Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "aa55818abeb1de97f77f13a281fdd01a585e0767",
+    "head_matches_original_sample_pin": true
+   },
+   {
+    "id": 78963600,
+    "full_name": "standardebooks/joseph-conrad_the-secret-agent",
+    "created_at": "2017-01-14T20:03:23Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:03:12Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "763d9428f5a7e34d9c7a4c71a1b4ea2e764e6f62",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 79499272,
+    "full_name": "standardebooks/c-j-cutcliffe-hyne_the-lost-continent",
+    "created_at": "2017-01-19T21:56:08Z",
+    "pushed_at_current_metadata_query": "2026-11-30T05:38:05Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "b96523e7b7dbd63bff3d358210408078802c797a",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 80678313,
+    "full_name": "standardebooks/william-makepeace-thackeray_vanity-fair",
+    "created_at": "2017-02-02T00:15:28Z",
+    "pushed_at_current_metadata_query": "2026-12-01T22:41:53Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "8cbad19255d5a2fb7ded9acdbb5a1c2082295e52",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 80947659,
+    "full_name": "standardebooks/g-k-chesterton_the-napoleon-of-notting-hill",
+    "created_at": "2017-02-04T20:51:25Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:00:34Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "8aa8f764ff57d9e8e5a0c75e3551d66b4387e589",
+    "head_matches_original_sample_pin": true
+   },
+   {
+    "id": 81255734,
+    "full_name": "standardebooks/george-macdonald_the-princess-and-the-goblin",
+    "created_at": "2017-02-07T21:23:55Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:00:17Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "3eb9e7539df8bce8e815caedb995f0398ae291f3",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 82486852,
+    "full_name": "standardebooks/f-marion-crawford_khaled",
+    "created_at": "2017-02-19T20:19:33Z",
+    "pushed_at_current_metadata_query": "2026-11-15T02:59:10Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "713668016c7d5466ba65fd0f5507254ec93a7912",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 82493421,
+    "full_name": "standardebooks/agatha-christie_the-secret-adversary",
+    "created_at": "2017-02-19T22:15:04Z",
+    "pushed_at_current_metadata_query": "2026-11-24T04:37:22Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "8a5e0906244abc0e5c47b72e755bb8d0d3d43d10",
+    "head_matches_original_sample_pin": true
+   },
+   {
+    "id": 82604039,
+    "full_name": "standardebooks/william-hazlitt_table-talk",
+    "created_at": "2017-02-20T21:22:44Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:10:19Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "981f65c07bdd51890831348ea62c908733208ce2",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 84247120,
+    "full_name": "standardebooks/ethel-voynich_the-gadfly",
+    "created_at": "2017-03-07T21:19:07Z",
+    "pushed_at_current_metadata_query": "2026-11-30T05:38:29Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "31b144cc1c07094e28a28c55e8f63e65e76e78d1",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 84375011,
+    "full_name": "standardebooks/horace-walpole_the-castle-of-otranto",
+    "created_at": "2017-03-08T23:08:17Z",
+    "pushed_at_current_metadata_query": "2026-11-24T04:40:34Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "b4602cb75865cf0c1cc2fd89a1149544d2d5e9a2",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 84685830,
+    "full_name": "standardebooks/george-meredith_the-shaving-of-shagpat",
+    "created_at": "2017-03-11T23:08:22Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:00:19Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "6fbd5e67c6d416ed534f52ad9cd2f439fd4acb2f",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 85631043,
+    "full_name": "standardebooks/philip-francis-nowlan_armageddon-2419-a-d",
+    "created_at": "2017-03-20T21:53:46Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:07:10Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "831eb31a9c16dfeb25a437b7f2f8eedf1bbc212e",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 85995034,
+    "full_name": "standardebooks/john-stuart-mill_on-liberty",
+    "created_at": "2017-03-23T20:35:49Z",
+    "pushed_at_current_metadata_query": "2026-11-30T05:39:06Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "5de96a518ab9addd11626818b8a05b742626582c",
+    "head_matches_original_sample_pin": true
+   },
+   {
+    "id": 86255044,
+    "full_name": "standardebooks/james-de-mille_a-strange-manuscript-found-in-a-copper-cylinder",
+    "created_at": "2017-03-26T18:27:37Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:02:09Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "3b4edfc61dfd0a83b6e8ff171a604176b08851f2",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 86276965,
+    "full_name": "standardebooks/francisco-de-quevedo_pablo-de-segovia-the-spanish-sharper_pedro-pineda",
+    "created_at": "2017-03-27T01:11:33Z",
+    "pushed_at_current_metadata_query": "2026-11-15T02:59:19Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "9ec7a282c363799e4ae17078f026eafa240929a0",
+    "head_matches_original_sample_pin": true
+   },
+   {
+    "id": 86512945,
+    "full_name": "standardebooks/erskine-childers_the-riddle-of-the-sands",
+    "created_at": "2017-03-28T22:27:20Z",
+    "pushed_at_current_metadata_query": "2026-11-16T16:40:47Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "23a11e21be7931dab9d4a415cc7450b5eed49540",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 86854072,
+    "full_name": "standardebooks/max-beerbohm_zuleika-dobson",
+    "created_at": "2017-03-31T19:36:17Z",
+    "pushed_at_current_metadata_query": "2026-11-30T05:39:34Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "6703bcee96f798742b6675f636dd11614a8a17e3",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 87236808,
+    "full_name": "standardebooks/d-h-lawrence_sons-and-lovers",
+    "created_at": "2017-04-04T21:28:31Z",
+    "pushed_at_current_metadata_query": "2026-11-15T02:57:21Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "55f8b5ad5e310297d66be59e27b4b75602c9f7f2",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 89898016,
+    "full_name": "standardebooks/thomas-carlyle_sartor-resartus",
+    "created_at": "2017-05-01T04:47:06Z",
+    "pushed_at_current_metadata_query": "2026-11-15T03:09:07Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "ebc873914b5319e265da7c1c14bc32fd7e50aa55",
+    "head_matches_original_sample_pin": null
+   },
+   {
+    "id": 90796382,
+    "full_name": "standardebooks/e-m-forster_a-room-with-a-view",
+    "created_at": "2017-05-09T22:11:36Z",
+    "pushed_at_current_metadata_query": "2026-11-15T02:58:36Z",
+    "default_branch_current_metadata_query": "master",
+    "head_commit_observed_at_manifest_query": "3a3e401f0f71a50b8f50c9842562f19a84a674ef",
+    "head_matches_original_sample_pin": null
+   }
+  ],
+  "selected_original_heads_match": 24,
+  "selected_original_heads_total": 24,
+  "interpretation": "All 99 eligible repository HEAD SHAs were captured in a single bounded manifest operation. The page-1 repository IDs remained stable on recheck. Current pushed_at metadata for every eligible repository is no later than the original population capture, and the 24 originally pinned sample SHAs still match. This supports treating the manifest HEAD states as the revision state at the seed draw, conditional on GitHub pushed_at metadata being reliable.",
+  "temporal_binding": {
+   "initial_population_capture_utc": "2026-12-02T08:28:35.6140133Z",
+   "revision_manifest_query_utc": "2026-12-02T08:30:44.060900+00:00",
+   "pushed_after_population_capture": [],
+   "pushed_at_missing": [],
+   "selected_heads_match_original_pre_draw_pins": true,
+   "interpretation": "All 99 metadata pushed_at values are present and no later than the population capture timestamp; all 24 pre-draw sample HEAD pins still match the manifest query. The 99 current HEADs are therefore used as the finite population revision state, conditional on GitHub pushed_at accurately recording changes to default-branch HEADs."
+  }
+ }
+}
