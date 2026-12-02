@@ -1,0 +1,13 @@
+# Why did the same-edition rule leave known boundaries wrong?
+
+The [completed regression](LEXINORM-EDITION-CONTEXT-RESULTS.md) identifies the affected cases. Before examining their paragraph counts, we predict that neither spelling occurs in the retained same-work context at the known clean failure and at more than half of the six control-only missed repairs. A contrary result points to competing spellings, insufficient repetition or collateral edits. This is a diagnosis of exposed, outcome-selected cases. It cannot estimate population prevalence.
+
+Use the fixed 96-work frame, exact same-XHTML and rotated-donor contexts, target exclusions, local candidates, RFC decisions, gold and full-passage decisions from the original regression. Select three groups by direction where applicable:
+
+1. On clean passages altered by both RFC and Combined, inspect each distinct erroneous toggle issued by either arm. The desired state is the original spelling.
+2. On planted SPLIT and MERGE passages exactly repaired by at least one original control (local ranking or allocation), and missed by both RFC and Combined, inspect the planted coordinate. The desired state is the toggled spelling.
+3. Contrast with planted passages newly restored exactly by Combined compared with RFC. These are a decision-consistency control selected on the outcome, with no independent accuracy interpretation.
+
+Freeze each context vote according to the two distinct-paragraph counts for desired and competing forms. Both zero is absence. A strict maximum of one is weak support for its side. Equal positive counts are a tie. A strict maximum of at least two supports its side. Record exact count-pair histograms, eligibility in the high-confidence pool, applied RFC/Combined decisions and other edits that spoil a passage. Count works and focal positions separately. Compare own versus rotated donor and report both directional strata before pooling. Stop after one diagnostic per previously selected coordinate. Do not change the policy, search additional chapters or tune thresholds on these counts.
+
+Compile the vote-classification implication in Lean. Run positive, reversed, tie, no-evidence and collateral controls before access. A second implementation must reproduce the aggregate counts and case selection from frozen sources. Bind the prior public and private digests and expose only aggregated counts. Missing or contradictory witnesses leave the diagnosis indeterminate. The [separate natural OCR comparison](LEXINORM-ICDAR-ENDORSEMENT-PROTOCOL.md) uses a different reference and does not make these cases independent.

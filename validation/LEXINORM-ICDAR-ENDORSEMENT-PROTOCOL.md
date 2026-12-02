@@ -1,0 +1,17 @@
+# Can frozen RFC endorsement reduce spacing errors in historical OCR?
+
+The previous unrestricted local policy repaired 60 scorable natural gaps and damaged 550 on the [48 reserved ICDAR English files](LEXINORM-RANKED-GAPS-RESULTS.md). The 96-edition study used planted errors. This follow-up tests the frozen RFC rule on actual OCR and the organizers' alignment. The earlier local outcome was available when choosing this comparison. Treat this as a prespecified comparison on a previously exposed source family. BLN600 issue metadata are investigated separately without opening its OCR or transcription for this experiment.
+
+## Frozen operating point and outcome
+
+Use every ICDAR English EN1 evaluation member, in the frozen listing order, with its original bytes, existing corpus/dictionaries, historical protections, gap odds, cutoff and 990-document RFC index. Rank from literal OCR only. Score every high-confidence gap with the existing RFC flank and endorsement rule. Collect selected coordinates for all files before using any reference to score them. Apply all qualifying endorsements at their natural edit count $K$. Compare with copying, issuing all local high-confidence candidates, local rank at exactly $K$, and local rank at $K$ matched to the number of edits in inputs with one or several high-confidence candidates. A tie between those last two policies is informative about the control's ability to discriminate. Matching the total preserves possible differences in edits landing at unscorable positions.
+
+Use the organizer's pre-aligned OCR and transcription with the previously frozen two-letter anchor contract. A scorable original ASCII gap can be either correct or erroneous. A single issued toggle either repairs an erroneous gap or breaks a correct one. Record gains $G$, losses $L$, unscorable issued edits $U$, net $G-L$, total and scorable issuance by operation. Report initial and surviving errors, number of improved/tied/worsened members and paired gains or losses unique to each arm. If every excluded edit could instead be given an unknown binary correctness label, the possible all-edit net lies between $G-L-U$ and $G-L+U$. This is a sensitivity exercise, not an estimate for ambiguous regions. The entire document may contain other OCR errors.
+
+Acceptance on the declared scorable subset requires all of the following:
+
+- Positive RFC issuance, at least one natural gap repaired in each direction, and strictly more scorable gains than losses versus copying.
+- Strictly greater scorable net than *each* control at the same total issuance. At zero issuance the matched comparison is undefined. At zero scorable issued edits the conditional precision is undefined.
+- All 48 original payloads pass their size, CRC and listing checks. The unrestricted local arm reproduces all earlier per-member counts and the frozen scorer totals of 44,550 eligible gaps, 35,261 scorable gaps and 129 initially erroneous scorable gaps. Any integrity or replay discrepancy invalidates the comparison.
+
+Before outcome access, compile the Lean net-count identity and sensitivity bounds. Exercise the actual scorer on planted gains, losses, unscorable edits and empty issuance. Check policy selection against the production endorsement routine. Independently recount the applied toggles against aligned character columns. No threshold selection, model refit, payload redistribution, extrapolation to 48 independent books, or multilingual risk estimate is part of this comparison. Stop after the single fixed replay and retain a failed prediction.
