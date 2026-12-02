@@ -42,18 +42,27 @@ def test_replay_checks_the_blind_coordinates(tmp_path, monkeypatch):
     candidates = {"a lot": {}, "alot": {(1, False): 1}, "a l ot": {(3, True): 0}}
     rows = tmp_path / "input.jsonl"
     rows.write_bytes(
-        "".join(json.dumps({"id": key, "text": text}) + "\n" for key, text in inputs.items()).encode()
+        "".join(
+            json.dumps({"id": key, "text": text}) + "\n" for key, text in inputs.items()
+        ).encode()
     )
     study.write_json(
         tmp_path / "keys.json",
         [
             {"id": key, "work": "one", "arm": arm, "target": target}
-            for key, arm, target in (("copy", "clean", None), ("split", "split", 1), ("merge", "merge", 3))
+            for key, arm, target in (
+                ("copy", "clean", None),
+                ("split", "split", 1),
+                ("merge", "merge", 3),
+            )
         ],
     )
     witness = {
         "input_sha256": study.file_sha256(rows),
-        "rows": [{"id": key, "edits": [[1, False]] if key == "split" else []} for key in inputs],
+        "rows": [
+            {"id": key, "edits": [[1, False]] if key == "split" else []}
+            for key in inputs
+        ],
     }
     prediction = tmp_path / "prediction.json"
     study.write_json(prediction, witness)
@@ -62,7 +71,12 @@ def test_replay_checks_the_blind_coordinates(tmp_path, monkeypatch):
         "input_sha256": witness["input_sha256"],
         "private_predictions_sha256": study.file_sha256(prediction),
         "groups": {
-            arm: {"works": 1, "exact": exact, "target_selected": exact, "target_with_collateral": 0}
+            arm: {
+                "works": 1,
+                "exact": exact,
+                "target_selected": exact,
+                "target_with_collateral": 0,
+            }
             for arm, exact in (("split", 1), ("merge", 0))
         },
     }

@@ -228,11 +228,10 @@ def unique_index(rows):
     return indexed
 
 
-def summarize(frame, directory):
+def score_pins(pins, directory):
     def load(name):
         return json.loads((directory / name).read_bytes())
 
-    pins = frame_pins(frame)
     locators = load("locators.json")
     if [(r["work"], r["commit"]) for r in locators] != pins:
         raise ValueError("Source identities differ")
@@ -249,6 +248,7 @@ def summarize(frame, directory):
         raise ValueError("Missing or additional predictions")
     groups = {arm: Counter() for arm in ARMS}
     eligible = set()
+    per_work = {}
     for record in locators:
         if "missing" in record:
             continue
@@ -264,17 +264,39 @@ def summarize(frame, directory):
                 or inputs[key]["text"] != observed
             ):
                 raise ValueError("Perturbation identity differs")
-            groups[arm].update(assess(observed, clean, arm, target, pred[key]["edits"]))
+            counts = assess(observed, clean, arm, target, pred[key]["edits"])
             count = len(pred[key]["edits"])
             if issuance[key]["edits"] != count or issuance[key]["changed"] != bool(
                 count
             ):
                 raise ValueError("Public issuance disagrees with edit coordinates")
-            groups[arm]["eligible_gaps"] += issuance[key]["eligible_gaps"]
+            gaps = issuance[key]["eligible_gaps"]
+            if type(gaps) is not int or not count <= gaps <= len(observed):
+                raise ValueError("Invalid eligible gap count")
+            counts["eligible_gaps"] = gaps
+            groups[arm].update(counts)
+            per_work.setdefault(work, {})[arm] = counts
             eligible.add(key)
     if eligible != set(pred):
         raise ValueError("Unexpected observations for missing work")
-    N, n = frame["population"]["eligible_count"], len(pins)
+    witnesses = {
+        "input_sha256": digest(lines),
+        "private_predictions_sha256": digest(
+            (directory / "prediction.json").read_bytes()
+        ),
+    }
+    return groups, locators, witnesses, per_work
+
+
+def summarize(frame, directory):
+    pins = frame_pins(frame)
+    return summarize_sample(
+        frame["population"]["eligible_count"], len(pins), score_pins(pins, directory)
+    )
+
+
+def summarize_sample(N, n, scored):
+    groups, locators, witnesses, _ = scored
     missing = n - groups["clean"]["works"]
     hits = groups["clean"]["works_altered"]
     worst = hits + missing
@@ -285,10 +307,7 @@ def summarize(frame, directory):
         "population": N,
         "sample": n,
         "missing": missing,
-        "input_sha256": digest(lines),
-        "private_predictions_sha256": digest(
-            (directory / "prediction.json").read_bytes()
-        ),
+        **witnesses,
         "groups": groups,
         "copy_comparator_exact": {
             arm: groups[arm]["works"] if arm == "clean" else 0 for arm in ARMS
