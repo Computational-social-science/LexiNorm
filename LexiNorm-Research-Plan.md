@@ -20,6 +20,8 @@ The 99-edition passage census found one alteration in 96 eligible publisher pass
 
 ## BootLoops project planning
 
+The next natural-OCR comparison freezes an input-only four-neighbour lexical check, two direction-matched controls and the exact distribution of possible readable-text outcomes at its edit budget. Its decision is whether the observed context selects useful edits and whether the available proposals could support a useful selection at all. [Registered comparison](validation/LEXINORM-CONTEXT-GUARD-PROTOCOL.md)
+
 | Project decision | Evidence at this revision | Next decision criterion |
 | --- | --- | --- |
 | Does same-work context justify changing the policy? | Combined restored 9/96 missing-space and 34/96 extra-space passages. Shuffled context restored 8/96 and 35/96. Both kept the known clean failure. | The regression and source-attribution criteria failed. Same-resource votes were absent or below threshold in all seven examined failures. Consider evidence tied to the actual passage and evaluate support coverage before changing the decision threshold. |
