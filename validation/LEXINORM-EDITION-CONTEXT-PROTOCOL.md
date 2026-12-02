@@ -14,11 +14,11 @@ For each eligible gap, form its closed token and its two open words at the origi
 
 - **RFC** replays the frozen decisions. **Veto** drops an RFC edit if the original spelling is favoured. **Combined** applies the veto and can add an originally unendorsed, locally high-confidence edit if the proposed spelling is favoured. With no local-context vote, both reproduce RFC at that position.
 - **Shuffled** applies the combined rule using the next eligible work in ASCII repository order, cycling at the end. For each donor, omit its selected source paragraph and exclude copies of the receiving target. Compare the direction and identity of changes with the same-work rule.
-- Replay the frozen local and allocation controls for the earlier RFC issuance. Also compare Combined with local ranking at its own positive edit count per condition and with a control matching its per-input allocation. At zero issuance a matched precision or ranking comparison is undefined.
+- Replay the frozen local and allocation controls for the earlier RFC issuance. Also compare Combined with local ranking at its own positive edit count per condition and with the earlier allocation control applied at the new count. It matches the number of edits issued on inputs with exactly one locally high-confidence candidate and on inputs with multiple such candidates. It can select different works within those strata. At zero issuance a matched precision or ranking comparison is undefined.
 
 ## Registered decision
 
-Each condition has 96 independent work identifiers within this frame, with one observed paragraph per work. The three versions of a paragraph are paired. Record complete reference matches, changed clean paragraphs, issued edits, gains and losses by work and direction. Report the three works without eligible paragraphs separately.
+Each condition has 96 distinct work identifiers within this frame, with one observed paragraph per work. The three versions of a paragraph are paired. Record complete reference matches, changed clean paragraphs, issued edits, gains and losses by work and direction. Report the three works without eligible paragraphs separately.
 
 1. Veto passes the regression if it reduces altered clean passages from one to zero and retains every RFC-exact repair by identity (six missing-space and 28 extra-space passages).
 2. Combined must meet the same clean and identity gates and recover at least one previously control-only exact repair in **each** direction. The eligible recovery set is the union of the original local-only and allocation-only works for that direction, relative to RFC. Report each intersection and their union. Newly repaired unrelated passages cannot substitute for these cases.
