@@ -8,6 +8,7 @@ import string
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path, PurePosixPath
+from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
@@ -117,20 +118,34 @@ def work_inputs(work, clean):
     return rows
 
 
-def acquire_work(work, pin, cache):
+def acquire_work(work, pin, cache, *, attempts=1):
     if not re.fullmatch(r"[a-zA-Z0-9_.-]+", work) or work in {".", ".."}:
         raise ValueError("Invalid repository identifier")
     if not re.fullmatch(r"[0-9a-f]{40}", pin):
         raise ValueError("Invalid revision")
+    if attempts < 1:
+        raise ValueError("Expected at least one acquisition attempt")
     raw_hashes = {}
+    retried = {}
 
     def read(path):
         dest = cache / work / pin / path
         if not dest.exists():
             url = f"https://raw.githubusercontent.com/standardebooks/{work}/{pin}/{quote(path)}"
             req = Request(url, headers={"User-Agent": "LexiNorm-research"})
-            with urlopen(req, timeout=20) as response:
-                raw = response.read()
+            for attempt in range(attempts):
+                try:
+                    with urlopen(req, timeout=20) as response:
+                        raw = response.read()
+                except (URLError, TimeoutError) as error:
+                    recoverable = not isinstance(error, HTTPError) or (
+                        error.code == 429 or 500 <= error.code < 600
+                    )
+                    if not recoverable or attempt + 1 == attempts:
+                        raise
+                    retried[path] = attempt + 1
+                else:
+                    break
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(raw)
         raw = dest.read_bytes()
@@ -138,6 +153,8 @@ def acquire_work(work, pin, cache):
         return raw
 
     record = {"work": work, "commit": pin, "objects": raw_hashes}
+    if attempts > 1:
+        record["transport_retries"] = retried
     try:
         text, path, ordinal = passage(read)
     except (OSError, ValueError, KeyError, ET.ParseError) as exc:
@@ -155,10 +172,12 @@ def write_json(path, value):
         target.write("\n")
 
 
-def prepare(pins, directory, cache):
+def prepare(pins, directory, cache, *, attempts=1):
     directory.mkdir(parents=True, exist_ok=False)
     with ThreadPoolExecutor(4) as workers:
-        results = list(workers.map(lambda row: acquire_work(*row, cache), pins))
+        results = list(
+            workers.map(lambda row: acquire_work(*row, cache, attempts=attempts), pins)
+        )
     blind, references, locators = [], [], []
     for record, inputs in results:
         locators.append(record)

@@ -12,6 +12,8 @@ On 500 exposed ACL development lines, requiring two anomalies on the same line l
 
 All 72 planned windows for the prospective technical-prose study have source and notice records. The current packet includes 24 matched pairs and 24 natural extra-space candidates, with zero adjudications. The research plan specifies the candidate-generation and selection questions, the four DECISION v3 gaps and a separate machine-assisted silver reference. [Problem setup](validation/LEXINORM-PROBLEM-SETUP.md) · [Version 5 intake](validation/LEXINORM-INTAKE-V5.md) · [Research plan](LexiNorm-Research-Plan.md)
 
+In a census of 99 fixed Standard Ebooks editions, 96 had a qualifying publisher passage. The frozen RFC policy altered one original, fully repaired 6/96 planted missing spaces and 28/96 planted extra spaces. The observed alteration refutes the 0.2% passage-fidelity target for that frame. [Edition census and matched controls](validation/LEXINORM-CLEAN-CENSUS-RESULTS.md)
+
 To try the CRSI/SIM paper agent with the question below, give a file-reading LLM access to the [agent folder](research/agents/yu-2026-sim-paper/) and ask it to start at [SKILL.md](research/agents/yu-2026-sim-paper/SKILL.md).
 
 > When does an edit enter memory if it fails to fix the predicted case? Cite the update rule and a worked example. Then use Table 3 to identify one run where transferring memory lowered the score.

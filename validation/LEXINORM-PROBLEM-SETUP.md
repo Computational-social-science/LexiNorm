@@ -47,6 +47,8 @@ For the proposed pairwise training loss, let $d$ be an incorrect path's score mi
 
 ### Denominators, assumptions and scope
 
+A check on the 99-edition Standard Ebooks frame illustrates the unit-of-analysis choice. Zero alterations in the initial draw of 24 canonical passages allowed a one-sided 95% upper limit of 10 affected editions out of 99. The subsequent enumeration found one changed passage among 96 eligible and three works without a qualifying paragraph. Even the favourable completion, 1/99, exceeds 0.2%. The same policy restored 6/96 missing-space and 28/96 extra-space perturbations. This tests exact fidelity to a publisher passage and repair of a controlled perturbation. Whole-book harm, natural OCR error recall and exchangeable future-document risk each need their own design. [Sample](LEXINORM-CLEAN-PASSAGE-RESULTS.md) · [Census](LEXINORM-CLEAN-CENSUS-RESULTS.md)
+
 | Quantity | Numerator and denominator | Interpretation |
 | --- | --- | --- |
 | Repair recall | Initially wrong eligible units repaired / all initially wrong eligible units | Report per gap, whole line, and error burden. Exact repair of a noisy entity uses the full annotated mention. |

@@ -267,7 +267,7 @@ def main():
         frame = checked_json(args.frame, FRAME_SHA)
         if args.action == "prepare":
             _, pins = partition(frame)
-            prepare(pins, args.directory, args.cache)
+            prepare(pins, args.directory, args.cache, attempts=2)
         else:
             sample = checked_json(args.sample_result, SAMPLE_SHA)
             write_json(

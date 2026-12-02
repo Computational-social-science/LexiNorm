@@ -1,11 +1,13 @@
 """Build the local LexiNorm site from its checked-in research evidence."""
 
 import argparse
+import hashlib
 import json
 import re
 import sys
 from collections import Counter
 from html import escape
+from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 from string import Template
 
@@ -76,6 +78,11 @@ RFC_GAP_RESULT = Path("validation/lexinorm-rfc-gap-selection-results.json")
 RFC_GAP_PROTOCOL = Path("validation/LEXINORM-RFC-GAP-PROTOCOL.md")
 RFC_GAP_REPORT = Path("validation/LEXINORM-RFC-GAP-RESULTS.md")
 RFC_GAP_OVERLAP = Path("validation/lexinorm-rfc-gap-overlap.json")
+CLEAN_PASSAGE_RESULT = Path("validation/lexinorm-clean-passage-results.json")
+CLEAN_PASSAGE_REPORT = Path("validation/LEXINORM-CLEAN-PASSAGE-RESULTS.md")
+CLEAN_PASSAGE_PROTOCOL = Path("validation/LEXINORM-CLEAN-PASSAGE-PROTOCOL.md")
+CLEAN_CENSUS_RESULT = Path("validation/lexinorm-clean-passage-census.json")
+CLEAN_CENSUS_REPORT = Path("validation/LEXINORM-CLEAN-CENSUS-RESULTS.md")
 SPACING_DEVELOPMENT = Path("validation/lexinorm-acl-spacing-factorial-development.json")
 SPACING_TEST = Path("validation/lexinorm-acl-spacing-factorial-test.json")
 SPACING_REPORT = Path("validation/LEXINORM-SPACING-FACTORIAL-RESULTS.md")
@@ -113,6 +120,18 @@ OPTIONAL_DOWNLOADS = (
     RFC_GAP_PROTOCOL,
     RFC_GAP_REPORT,
     RFC_GAP_OVERLAP,
+    CLEAN_PASSAGE_REPORT,
+    CLEAN_PASSAGE_PROTOCOL,
+    CLEAN_CENSUS_REPORT,
+    Path("validation/LEXINORM-CLEAN-CENSUS-PROTOCOL.md"),
+    Path("validation/LEXINORM-EDITVETO-SOURCE.md"),
+    Path("validation/lexinorm-clean-passage-ceiling.json"),
+    Path("validation/lexinorm-clean-passage-verification.json"),
+    Path("validation/lexinorm-clean-census-verification.json"),
+    Path("validation/lexinorm-clean-census-matched.json"),
+    Path("validation/lexinorm-standardebooks-frame.json"),
+    Path("validation/lexinorm_clean_risk.py"),
+    Path("validation/CleanRiskResolution.lean"),
     Path("validation/RfcGapAllocation.lean"),
     Path("validation/diagnose_rfc_discordance.py"),
     Path("validation/LEXINORM-RFC-ABSTENTION-PROTOCOL.md"),
@@ -1594,6 +1613,254 @@ def ranked_gap_panel(root, available):
     )
 
 
+def clean_passage_counts(group, observed, *, clean):
+    keys = (
+        "works",
+        "edits",
+        "works_altered",
+        "exact",
+        "target_selected",
+        "target_with_collateral",
+        "missed_target",
+        "off_target_edits",
+        "eligible_gaps",
+    )
+    if observed == 0 and group == {}:
+        return 0, 0, 0
+    if set(group) != set(keys) or any(type(group[key]) is not int for key in keys):
+        raise ValueError("Invalid preservation count fields")
+    works, edits, altered, exact, selected, collateral, missed, off, gaps = (
+        group[key] for key in keys
+    )
+    if (
+        works != observed
+        or not 0 <= altered <= min(works, edits)
+        or bool(altered) != bool(edits)
+        or not 0 <= edits <= gaps
+        or not 0 <= exact <= works
+        or not 0 <= collateral <= selected <= altered
+        or not 0 <= collateral <= off
+        or off + selected != edits
+    ):
+        raise ValueError("Inconsistent preservation counts")
+    if clean:
+        if selected or collateral or missed or exact + altered != works:
+            raise ValueError("Inconsistent clean passage scores")
+    elif exact + collateral != selected or selected + missed != works:
+        raise ValueError("Inconsistent planted error scores")
+    return altered, exact, edits
+
+
+def clean_passage_inference(record, population, sample, alterations, missing):
+    # Resolve the checked-in implementation independently of the build directory.
+    path = ROOT / "validation" / "lexinorm_clean_risk.py"
+    spec = spec_from_file_location("clean_passage_risk", path)
+    risk = module_from_spec(spec)
+    spec.loader.exec_module(risk)
+    worst = alterations + missing
+    pvalue = risk.finite_risk_pvalue(population, sample, worst)
+    upper = risk.finite_risk_upper_count(population, sample, worst)
+    expected = {
+        "sample_harm_interval": [alterations, worst],
+        "upper_population_harmed_count": upper,
+        "upper_at_zero_observed_and_missing": risk.finite_risk_upper_count(
+            population, sample, 0
+        ),
+        "minimum_zero_hit_sample_at_1_per_500": risk.finite_zero_hit_minimum(
+            population
+        ),
+        "worst_case_pvalue_fraction": str(pvalue),
+        "supports_at_most_1_per_500": pvalue <= risk.DEFAULT_ALPHA,
+    }
+    if (
+        record != expected
+        or record["supports_at_most_1_per_500"]
+        is not expected["supports_at_most_1_per_500"]
+    ):
+        raise ValueError("Preservation inference disagrees with counts")
+    return upper, expected["supports_at_most_1_per_500"]
+
+
+def clean_passage_development(record):
+    population, sample, missing = (
+        record[key] for key in ("population", "sample", "missing")
+    )
+    if (
+        type(record["version"]) is not int
+        or record["version"] != 1
+        or record["policy"] != "RFC endorsement at natural issuance"
+        or type(population) is not int
+        or population < 24
+        or type(sample) is not int
+        or sample != 24
+        or not bounded_count(missing, sample)
+    ):
+        raise ValueError("Invalid preservation study identity")
+    groups = record["groups"]
+    observed = sample - missing
+    if set(groups) != {"clean", "split", "merge"}:
+        raise ValueError("Invalid preservation arms")
+    clean, split, merge = (
+        clean_passage_counts(groups[arm], observed, clean=arm == "clean")
+        for arm in ("clean", "split", "merge")
+    )
+    repairs = split[1] > 0 and merge[1] > 0
+    if (
+        record["copy_comparator_exact"] != {"clean": observed, "split": 0, "merge": 0}
+        or record["both_planted_directions_repaired"] is not repairs
+    ):
+        raise ValueError("Preservation comparison disagrees with counts")
+    upper, supports = clean_passage_inference(
+        record["finite_frame"], population, sample, clean[0], missing
+    )
+    rows = "".join(
+        f'<tr><th scope="row">{label}</th><td>{count}/{observed}</td><td>{edits}</td></tr>'
+        for label, count, edits in (
+            ("Publisher passages altered", clean[0], clean[2]),
+            ("Planted SPLIT passages restored exactly", split[1], split[2]),
+            ("Planted MERGE passages restored exactly", merge[1], merge[2]),
+        )
+    )
+    if observed == 0:
+        repair_message = "No eligible observations for the planted repair criterion."
+    elif repairs:
+        repair_message = (
+            "At least one planted case was fully repaired in each direction."
+        )
+    else:
+        repair_message = "The requirement of at least one exact repair per planted direction was unmet."
+    inference = (
+        "The calculation meets the 1-in-500 risk target."
+        if supports
+        else "The calculation leaves the 1-in-500 risk target unestablished."
+    )
+    return (
+        f"<p>One prespecified opening passage per observed work. Missing works {missing}/{sample}.</p>"
+        '<div class="table-wrap" role="region" aria-label="Passage outcomes" tabindex="0">'
+        "<table><caption>RFC endorsement at natural issuance</caption>"
+        '<thead><tr><th scope="col">Outcome</th><th scope="col">Works</th>'
+        f'<th scope="col">Edits issued</th></tr></thead><tbody>{rows}</tbody></table></div>'
+        f"<p>{repair_message}</p>"
+        f"<p>Conditional on uniform sampling from the fixed edition stratum, the one-sided "
+        f"95% upper limit is {upper:,}/{population:,} works with an alteration to their selected "
+        f"opening passage. The calculation counts missing works as altered. {inference}</p>"
+    )
+
+
+def edition_census_table(record, sample_raw):
+    sample = json.loads(sample_raw)
+    cohorts = record["cohorts"]
+    original = cohorts["original"]
+    if (
+        record["original_sample_result_sha256_lf"]
+        != hashlib.sha256(sample_raw.replace(b"\r\n", b"\n")).hexdigest()
+        or record["version"] != 1
+        or record["policy"] != sample["policy"]
+        or original["groups"] != sample["groups"]
+    ):
+        raise ValueError("Census does not preserve the registered sample")
+    rows = []
+    for key, label, size in (
+        ("original", "Original draw", 24),
+        ("complement", "Remaining editions", 75),
+        ("all", "Full frame", 99),
+    ):
+        part = cohorts[key]
+        n = part["observed"]
+        if (
+            part["works"] != size
+            or not bounded_count(n, size)
+            or part["missing"] != size - n
+        ):
+            raise ValueError("Invalid census denominator")
+        groups = part["groups"]
+        clean, split, merge = [
+            clean_passage_counts(groups[arm], n, clean=arm == "clean")
+            for arm in ("clean", "split", "merge")
+        ]
+        if clean[0] != part["clean_altered"] or clean[1] != part["clean_preserved"]:
+            raise ValueError("Census preservation totals disagree")
+        if key == "all":
+            for arm, metrics in groups.items():
+                for field, value in metrics.items():
+                    if value != sum(
+                        cohorts[p]["groups"][arm].get(field, 0)
+                        for p in ("original", "complement")
+                    ):
+                        raise ValueError("Census totals disagree with the partition")
+        rows.append(
+            f'<tr><th scope="row">{label}</th><td>{n}/{size}</td><td>{clean[0]}</td>'
+            f"<td>{split[1]}</td><td>{merge[1]}</td></tr>"
+        )
+    full = cohorts["all"]
+    h, m = full["clean_altered"], full["missing"]
+    expected = {
+        "denominator": 99,
+        "numerator": [h, h + m],
+        "lower_exceeds_1_per_500": 500 * h > 99,
+        "supports_at_most_1_per_500": 500 * (h + m) <= 99,
+    }
+    if record["clean_alteration_fraction_range"] != expected:
+        raise ValueError("Census risk range disagrees with counts")
+    range_text = (
+        f"{h}/99 altered passages"
+        if not m
+        else f"between {h} and {h + m} altered passages in 99"
+    )
+    return (
+        '<h3 id="edition-census">Edition census</h3>'
+        '<div class="table-wrap" role="region" aria-label="Edition census results" tabindex="0"><table>'
+        "<caption>One designated passage per edition. Each observed passage also received one planted error in each direction.</caption>"
+        '<thead><tr><th scope="col">Cohort</th><th scope="col">Observed</th><th scope="col">Publisher passages altered</th>'
+        '<th scope="col">SPLIT restored</th><th scope="col">MERGE restored</th></tr></thead>'
+        f'<tbody>{"".join(rows)}</tbody></table></div><p>The full pinned frame contains {range_text}. '
+        "The two repair columns count exact restorations of artificial spacing errors.</p>"
+    )
+
+
+def clean_passage_panel(root, available):
+    result_path = root / CLEAN_PASSAGE_RESULT
+    if not result_path.is_file() and CLEAN_PASSAGE_PROTOCOL not in available:
+        return ""
+    references = [(CLEAN_PASSAGE_PROTOCOL, "Passage protocol")]
+    try:
+        raw = result_path.read_bytes()
+        counts = clean_passage_development(json.loads(raw))
+    except FileNotFoundError:
+        counts = "<p>Scored passage outcomes are unavailable.</p>"
+    except (OSError, KeyError, TypeError, ValueError, AttributeError):
+        counts = "<p>Passage outcomes could not be verified for display.</p>"
+    else:
+        available[CLEAN_PASSAGE_RESULT] = raw
+        references += [
+            (CLEAN_PASSAGE_REPORT, "Passage results and interpretation"),
+            (CLEAN_PASSAGE_RESULT, "Passage result record"),
+        ]
+        if (root / CLEAN_CENSUS_RESULT).is_file():
+            try:
+                census_raw = (root / CLEAN_CENSUS_RESULT).read_bytes()
+                counts += edition_census_table(json.loads(census_raw), raw)
+            except (OSError, KeyError, TypeError, ValueError, AttributeError):
+                counts += "<p>Census counts could not be verified for display.</p>"
+            else:
+                available[CLEAN_CENSUS_RESULT] = census_raw
+                references.extend(
+                    (
+                        (CLEAN_CENSUS_REPORT, "Census and matched controls"),
+                        (CLEAN_CENSUS_RESULT, "Census record"),
+                    )
+                )
+    links = " · ".join(
+        f'<a href="evidence/{path.as_posix()}">{label}</a>'
+        for path, label in references
+        if path in available
+    )
+    return (
+        '<section class="panel" id="clean-passage"><h2>Publisher passage preservation</h2>'
+        f'{counts}{f"<p>{links}</p>" if links else ""}</section>'
+    )
+
+
 def intake_panels(source, available):
     data = json.loads(source)
     status = data["status"]
@@ -2326,6 +2593,7 @@ def pages(root):
         commit_oracle_panel(files)
         + memory_panel(files)
         + ranked_gap_panel(root, files)
+        + clean_passage_panel(root, files)
         + context
     )
     progress_path = root / BOUNDARY_WORK

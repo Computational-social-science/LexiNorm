@@ -1,7 +1,9 @@
 """Exercise the fixed catalogue scorer on planted data and broken witnesses."""
 
 import json
+from io import BytesIO
 from pathlib import Path
+from urllib.error import URLError
 
 import pytest
 
@@ -193,3 +195,38 @@ def test_partition_rejects_duplicate_revision(study):
     ]
     with pytest.raises(ValueError, match="Invalid catalogue identity or revision"):
         study.partition(frame)
+
+
+def test_transport_retry_reuses_exact_revision(study, tmp_path, monkeypatch):
+    import clean_passage_challenge as challenge
+
+    urls = []
+
+    def fetch(request, timeout):
+        urls.append(request.full_url)
+        if len(urls) == 1:
+            raise URLError("planted transient error")
+        return BytesIO(
+            b'<package xmlns="http://www.idpf.org/2007/opf" '
+            b'xmlns:dc="http://purl.org/dc/elements/1.1/">'
+            b"<metadata><dc:language>fr</dc:language></metadata></package>"
+        )
+
+    monkeypatch.setattr(challenge, "urlopen", fetch)
+    row, inputs = challenge.acquire_work("sample", "1" * 40, tmp_path, attempts=2)
+    assert urls == [urls[0]] * 2
+    assert row["transport_retries"] == {challenge.PACKAGE: 1}
+    assert not inputs and study.verify_locator(row, tmp_path) == "structural"
+
+
+def test_complete_observations_leave_no_missingness(study):
+    counter = study.Counter
+    groups = {
+        "clean": counter(works=99, exact=99, works_altered=0),
+        "split": counter(works=99, exact=1),
+        "merge": counter(works=99, exact=2),
+    }
+    result = study.cohort(groups, 99, [{} for _ in range(99)])
+    assert result["observed"] == 99 and result["missing"] == 0
+    assert result["clean_preserved_fraction"] == [99, 99]
+    assert result["both_planted_directions_repaired"]

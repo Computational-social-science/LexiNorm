@@ -6,6 +6,7 @@ import random
 import re
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
 from fractions import Fraction
 from hashlib import sha1, sha256
 from math import comb
@@ -25,6 +26,9 @@ RFC_SHA = "9a2576e14d7215e964707c5248973cf8c51a1d0a94d4513d3f43cf76de8525c3"
 RFC_INDEX_SHA = "701ae6afa7c1c577fc4cdf30e6015225b7d7ee2809ee43f6ad6f6989518e2efe"
 SOFTWARE_SHA = "db389a911b011aa82fb194352965226a14548310c1a028f6041b1619c7f2dc65"
 ACL_MANIFEST_SHA = "86c582014b2d0b46cb8d635c9fc4da36606e176000b6c7cc35f788dea4cb4f14"
+STRUCTURAL_MISSING = frozenset(
+    ("language_outside_scope", "no_eligible_paragraph", "unsupported_spine_path")
+)
 
 
 def check(valid, label):
@@ -403,15 +407,7 @@ def github_blob_pins(cache, locators):
     }
 
 
-def verify(
-    frame_path, directory, cache, summary_path, overlap=None, verify_blobs=False
-):
-    raw_frame = frame_path.read_bytes()
-    frame = json.loads(raw_frame)
-    pins = sample(frame)
-    record = json.loads(summary_path.read_bytes())
-    public_hash = digest(raw_frame.replace(b"\r\n", b"\n"))
-    check(record["frame_sha256_lf"] == public_hash, "Sample frame hash differs")
+def replay_batch(directory, cache, record, pins, *, census=False):
     inputs = (directory / "input.jsonl").read_bytes()
     input_hash = digest(inputs)
     observations = indexed([json.loads(line) for line in inputs.splitlines()])
@@ -443,6 +439,7 @@ def verify(
             continue
         passages.append(clean)
         work = locator["work"]
+        work_counts = {}
         for kind in KINDS:
             observed, target = planted(work, clean, kind)
             row_id = digest(f"v1/{work}/{kind}".encode())
@@ -462,7 +459,16 @@ def verify(
             )
             result["eligible_gaps"] = public["eligible_gaps"]
             groups[kind].update(result)
+            work_counts[kind] = result
             seen.add(row_id)
+        if census:
+            expected = digest(
+                json.dumps(work_counts, sort_keys=True, separators=(",", ":")).encode()
+            )
+            check(
+                record["outcome_hashes"].get(work) == expected,
+                f"Per-work outcome digest differs for {work}",
+            )
     check(
         seen
         == observations.keys()
@@ -481,6 +487,22 @@ def verify(
             "edits": sum(group["edits"] for group in groups.values()),
         },
         "Policy issuance totals differ",
+    )
+    return groups, passages, locators, input_hash
+
+
+def verify(
+    frame_path, directory, cache, summary_path, overlap=None, verify_blobs=False
+):
+    raw_frame = frame_path.read_bytes()
+    frame = json.loads(raw_frame)
+    pins = sample(frame)
+    raw_summary = summary_path.read_bytes()
+    record = json.loads(raw_summary)
+    public_hash = digest(raw_frame.replace(b"\r\n", b"\n"))
+    check(record["frame_sha256_lf"] == public_hash, "Sample frame hash differs")
+    groups, passages, locators, input_hash = replay_batch(
+        directory, cache, record, pins
     )
     passage_count = len(passages)
     comparator = {"clean": passage_count, "split": 0, "merge": 0}
@@ -506,10 +528,10 @@ def verify(
     report = {
         "frame_sha256_lf": public_hash,
         "input_sha256": input_hash,
-        "summary_sha256_lf": digest(summary_path.read_bytes().replace(b"\r\n", b"\n")),
+        "summary_sha256_lf": digest(raw_summary.replace(b"\r\n", b"\n")),
         "sampled": len(pins),
         "verified_passages": passage_count,
-        "verified_policy_rows": len(seen),
+        "verified_policy_rows": len(KINDS) * passage_count,
         "missing": missing,
         "groups": groups,
         "finite_frame": record["finite_frame"],
@@ -520,6 +542,179 @@ def verify(
         )
     if verify_blobs:
         report["independent_blob_pins"] = github_blob_pins(cache, locators)
+    return report
+
+
+def lf_digest(path):
+    return digest(path.read_bytes().replace(b"\r\n", b"\n"))
+
+
+def cohort_record(groups, size, rows):
+    missing_by_kind = {}
+    for row in rows:
+        if "missing" in row:
+            label = (
+                "structural" if row["missing"] in STRUCTURAL_MISSING else "unverified"
+            )
+            check(row.get("missingness") == label, "Missingness classification differs")
+            check("outcome_sha256" not in row, "Missing work carries an outcome")
+            missing_by_kind[label] = missing_by_kind.get(label, 0) + 1
+        else:
+            check("missingness" not in row, "Observed work classified as missing")
+    observed = groups["clean"]["works"]
+    check(sum(missing_by_kind.values()) + observed == size, "Cohort size differs")
+    check(
+        all(groups[kind]["works"] == observed for kind in KINDS),
+        "Unequal arm denominators",
+    )
+    check(
+        groups["clean"]["exact"] + groups["clean"]["works_altered"] == observed,
+        "Clean exact counts do not partition",
+    )
+    return {
+        "works": size,
+        "observed": observed,
+        "missing": size - observed,
+        "missing_by_kind": missing_by_kind,
+        "groups": groups,
+        "copy_comparator_exact": {
+            kind: observed if kind == "clean" else 0 for kind in KINDS
+        },
+        "clean_altered": groups["clean"]["works_altered"],
+        "clean_preserved": groups["clean"]["exact"],
+        "clean_preserved_fraction": (
+            [groups["clean"]["exact"], observed] if observed else None
+        ),
+        "both_planted_directions_repaired": (
+            groups["split"]["exact"] > 0 and groups["merge"]["exact"] > 0
+        ),
+    }
+
+
+def verify_census(args):
+    frame = json.loads(args.frame.read_bytes())
+    original_pins = sample(frame)
+    original = verify(args.frame, args.directory, args.cache, args.summary)
+    result = json.loads(args.census_summary.read_bytes())
+    check(
+        result["version"] == 1
+        and result["policy"] == "RFC endorsement at natural issuance"
+        and result["frame_sha256_lf"] == original["frame_sha256_lf"]
+        and result["original_sample_result_sha256_lf"] == original["summary_sha256_lf"],
+        "Original frame, policy or sample summary differs",
+    )
+    catalogue = result["works_with_source_locator"]
+    check(
+        len(catalogue) == len({row["work"] for row in catalogue}) == 99
+        and {row["partition"] for row in catalogue} == {"original", "complement"},
+        "Incomplete or overlapping census catalogue",
+    )
+    original_names = {work for work, _ in original_pins}
+    states = frame["repository_revision_manifest"]["states"]
+    population = frame["population"]
+    rechecked = {row["id"]: row for row in population["rechecked_page_metadata"]}
+    check(
+        len(rechecked) == len(population["rechecked_page_metadata"])
+        and list(rechecked) == [row["id"] for row in population["all_page_metadata"]],
+        "Rechecked repository IDs or order differ",
+    )
+    captured = datetime.fromisoformat(
+        population["captured_at_utc"].replace("Z", "+00:00")
+    )
+    check(
+        {row["full_name"]: row["id"] for row in states}
+        == {row["full_name"]: row["id"] for row in population["eligible_repositories"]},
+        "Census repository IDs differ from eligible catalogue",
+    )
+    for row in states:
+        metadata = rechecked[row["id"]]
+        pushed_at = row["pushed_at_current_metadata_query"]
+        check(
+            row["full_name"] == metadata["full_name"]
+            and row["default_branch_current_metadata_query"]
+            == metadata["default_branch"]
+            and pushed_at == metadata["pushed_at"]
+            and datetime.fromisoformat(pushed_at.replace("Z", "+00:00")) <= captured,
+            "Catalogue revision cannot be tied to the recorded capture time",
+        )
+    complement_pins = [
+        (
+            row["full_name"].split("/", 1)[1],
+            row["head_commit_observed_at_manifest_query"],
+        )
+        for row in states
+        if row["full_name"].split("/", 1)[1] not in original_names
+    ]
+    check(len(complement_pins) == 75, "Complement size differs")
+    all_groups = {kind: Counter() for kind in KINDS}
+    all_passages = []
+    cohorts = {}
+    parts = (
+        ("original", args.directory, original_pins),
+        ("complement", args.complement_directory, complement_pins),
+    )
+    for name, directory, pins in parts:
+        rows = [row for row in catalogue if row["partition"] == name]
+        witnesses = result["replay_digests"][name]
+        check(
+            witnesses["issuance_sha256_lf"] == lf_digest(directory / "issuance.json"),
+            "Census issuance digest differs",
+        )
+        revised = {
+            **witnesses,
+            "groups": result["cohorts"][name]["groups"],
+            "works_with_source_locator": [
+                {
+                    k: v
+                    for k, v in row.items()
+                    if k not in {"partition", "missingness", "outcome_sha256"}
+                }
+                for row in rows
+            ],
+            "outcome_hashes": {
+                row["work"]: row["outcome_sha256"]
+                for row in rows
+                if "missing" not in row
+            },
+        }
+        groups, passages, _, _ = replay_batch(
+            directory, args.cache, revised, pins, census=True
+        )
+        cohorts[name] = cohort_record(groups, len(pins), rows)
+        for kind in KINDS:
+            all_groups[kind].update(groups[kind])
+        all_passages.extend(passages)
+    complete = cohort_record(all_groups, len(catalogue), catalogue)
+    cohorts["all"] = complete
+    check(cohorts == result["cohorts"], "Independent census cohort totals differ")
+    harms, missing = complete["clean_altered"], complete["missing"]
+    resolution = {
+        "numerator": [harms, harms + missing],
+        "denominator": len(catalogue),
+        "lower_exceeds_1_per_500": 500 * harms > len(catalogue),
+        "supports_at_most_1_per_500": 500 * (harms + missing) <= len(catalogue),
+    }
+    check(
+        result["clean_alteration_fraction_range"] == resolution,
+        "Census risk arithmetic differs",
+    )
+    report = {
+        "version": 1,
+        "frame_sha256_lf": original["frame_sha256_lf"],
+        "original_sample_result_sha256_lf": original["summary_sha256_lf"],
+        "census_summary_sha256_lf": lf_digest(args.census_summary),
+        "cohorts": cohorts,
+        "clean_alteration_fraction_range": resolution,
+        "verified_passages": len(all_passages),
+        "verified_policy_rows": len(KINDS) * len(all_passages),
+        "replay_digests": result["replay_digests"],
+    }
+    if args.overlap:
+        report["descriptive_source_overlap"] = screened_overlap(
+            all_passages, overlap_inputs(*args.overlap)
+        )
+    if args.verify_git_blobs:
+        report["independent_blob_pins"] = github_blob_pins(args.cache, catalogue)
     return report
 
 
@@ -580,6 +775,18 @@ def self_test():
         },
         "Overlap control failed",
     )
+    groups = {kind: Counter(works=1, exact=int(kind == "clean")) for kind in KINDS}
+    rows = [{}, {"missing": "no_eligible_paragraph", "missingness": "structural"}]
+    check(
+        cohort_record(groups, 2, rows)["missing"] == 1, "Census missing control failed"
+    )
+    rows[-1]["missingness"] = "unverified"
+    try:
+        cohort_record(groups, 2, rows)
+    except ValueError:
+        pass
+    else:
+        raise ValueError("Census misclassified missingness control passed")
 
 
 def main():
@@ -587,12 +794,16 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("self-test")
     replay = sub.add_parser("verify")
-    for name in ("frame", "directory", "cache", "summary", "output"):
-        replay.add_argument("--" + name, type=Path, required=True)
-    replay.add_argument(
-        "--overlap", type=Path, nargs=3, metavar=("RFC", "SOFTWARE", "ACL_DIR")
-    )
-    replay.add_argument("--verify-git-blobs", action="store_true")
+    census = sub.add_parser("census")
+    for command in (replay, census):
+        for name in ("frame", "directory", "cache", "summary", "output"):
+            command.add_argument("--" + name, type=Path, required=True)
+        command.add_argument(
+            "--overlap", type=Path, nargs=3, metavar=("RFC", "SOFTWARE", "ACL_DIR")
+        )
+        command.add_argument("--verify-git-blobs", action="store_true")
+    for name in ("complement-directory", "census-summary"):
+        census.add_argument("--" + name, type=Path, required=True)
     args = parser.parse_args()
     self_test()
     if args.command == "verify":
@@ -604,6 +815,11 @@ def main():
             args.overlap,
             args.verify_git_blobs,
         )
+    elif args.command == "census":
+        report = verify_census(args)
+    else:
+        report = None
+    if report is not None:
         with args.output.open("x", encoding="utf-8", newline="\n") as dest:
             dest.write(json.dumps(report, sort_keys=True, separators=(",", ":")) + "\n")
     print("Independent clean-passage " + args.command + " passed")

@@ -119,7 +119,9 @@ def comparison(cases, kind, pool, endorsed, eligibility):
         observed, control_exact, control_repaired = measure(cases, kind, picks)
         results[name] = {
             "totals": observed,
-            "shared_coordinates_with_endorsement": len(set(picks).intersection(endorsed)),
+            "shared_coordinates_with_endorsement": len(
+                set(picks).intersection(endorsed)
+            ),
             "singleton_edits": sum(multiplicity[row] == 1 for row, _, _ in picks),
             "endorsement_only_exact": len(exact - control_exact),
             "control_only_exact": len(control_exact - exact),
